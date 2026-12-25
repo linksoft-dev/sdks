@@ -22,13 +22,16 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from linksoft_sdk.pb.plugins.validate import validate_pb2 as plugins_dot_validate_dot_validate__pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as plugins_dot_service_dot_service__pb2
 from linksoft_sdk.pb.filter import filter_pb2 as filter_dot_filter__pb2
 from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_dot_metadata__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n/apps/vendas/inactivityrule/inactivityrule.proto\x12\x0einactivityrule\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xca\x04\n\x0eInactivityRule\x12?\n\ncreated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\tcreatedAt\x12?\n\nupdated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\tupdatedAt\x12\x1d\n\x07user_id\x18\x03 \x01(\tB\x04\xe2\x41\x01\x03R\x06userId\x12!\n\tuser_name\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\x08userName\x12\x14\n\x02id\x18\x05 \x01(\tB\x04\xe2\x41\x01\x03R\x02id\x12-\n\x06\x66ields\x18\x06 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x1d\n\x04name\x18\x07 \x01(\tB\t\xfa\x42\x06r\x04\x10\x03\x18PR\x04name\x12\x34\n\x08situacao\x18\x08 \x01(\x0e\x32\x18.inactivityrule.SituacaoR\x08situacao\x12\x12\n\x04\x64ias\x18\t \x01(\x05R\x04\x64ias\x12.\n\x0e\x66iltro_cliente\x18\n \x01(\x0b\x32\x07.FilterR\rfiltroCliente\x12*\n\x0c\x66iltro_venda\x18\x0b \x01(\x0b\x32\x07.FilterR\x0b\x66iltroVenda\x12@\n\x0c\x64\x65stinatario\x18\x0c \x01(\x0e\x32\x1c.inactivityrule.DestinatarioR\x0c\x64\x65stinatario\x12#\n\ravisa_cliente\x18\r \x01(\x08R\x0c\x61visaCliente:\x03\xc0>\x01*N\n\x08Situacao\x12\x18\n\x14SITUACAO_UNSPECIFIED\x10\x00\x12\x12\n\x0eSITUACAO_ATIVO\x10\x01\x12\x14\n\x10SITUACAO_INATIVO\x10\x02*_\n\x0c\x44\x65stinatario\x12\x1c\n\x18\x44\x45STINATARIO_UNSPECIFIED\x10\x00\x12\x16\n\x12\x44\x45STINATARIO_TODOS\x10\x01\x12\x19\n\x15\x44\x45STINATARIO_VENDEDOR\x10\x02\x42%Z#comps/pb/apps/vendas/inactivityruleb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n/apps/vendas/inactivityrule/inactivityrule.proto\x12\x0einactivityrule\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xca\x04\n\x0eInactivityRule\x12?\n\ncreated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\tcreatedAt\x12?\n\nupdated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x04\xe2\x41\x01\x03R\tupdatedAt\x12\x1d\n\x07user_id\x18\x03 \x01(\tB\x04\xe2\x41\x01\x03R\x06userId\x12!\n\tuser_name\x18\x04 \x01(\tB\x04\xe2\x41\x01\x03R\x08userName\x12\x14\n\x02id\x18\x05 \x01(\tB\x04\xe2\x41\x01\x03R\x02id\x12-\n\x06\x66ields\x18\x06 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x1d\n\x04name\x18\x07 \x01(\tB\t\xfa\x42\x06r\x04\x10\x03\x18PR\x04name\x12\x34\n\x08situacao\x18\x08 \x01(\x0e\x32\x18.inactivityrule.SituacaoR\x08situacao\x12\x12\n\x04\x64ias\x18\t \x01(\x05R\x04\x64ias\x12.\n\x0e\x66iltro_cliente\x18\n \x01(\x0b\x32\x07.FilterR\rfiltroCliente\x12*\n\x0c\x66iltro_venda\x18\x0b \x01(\x0b\x32\x07.FilterR\x0b\x66iltroVenda\x12@\n\x0c\x64\x65stinatario\x18\x0c \x01(\x0e\x32\x1c.inactivityrule.DestinatarioR\x0c\x64\x65stinatario\x12#\n\ravisa_cliente\x18\r \x01(\x08R\x0c\x61visaCliente:\x03\xc0>\x01\"\xd6\x03\n\x10InactivityNotice\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x17\n\x07rule_id\x18\x03 \x01(\tR\x06ruleId\x12\x1b\n\trule_name\x18\x04 \x01(\tR\x08ruleName\x12\x1b\n\tpessoa_id\x18\x05 \x01(\tR\x08pessoaId\x12\x1f\n\x0bpessoa_nome\x18\x06 \x01(\tR\npessoaNome\x12\x1b\n\tpedido_id\x18\x07 \x01(\tR\x08pedidoId\x12#\n\rpedido_numero\x18\x08 \x01(\x05R\x0cpedidoNumero\x12\x1f\n\x0bpedido_tipo\x18\t \x01(\tR\npedidoTipo\x12=\n\x0cultima_venda\x18\n \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0bultimaVenda\x12\x12\n\x04\x64ias\x18\x0b \x01(\x05R\x04\x64ias\x12#\n\rcanal_cliente\x18\x0c \x01(\tR\x0c\x63\x61nalCliente\x12#\n\rfalha_cliente\x18\r \x01(\tR\x0c\x66\x61lhaCliente:\x03\xd0>\x01\"f\n\x1b\x43reateInactivityRuleRequest\x12G\n\x0finactivity_rule\x18\x01 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"g\n\x1c\x43reateInactivityRuleResponse\x12G\n\x0finactivity_rule\x18\x01 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"\xac\x01\n\x1bUpdateInactivityRuleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12G\n\x0finactivity_rule\x18\x02 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"g\n\x1cUpdateInactivityRuleResponse\x12G\n\x0finactivity_rule\x18\x01 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"A\n\x1b\x44\x65leteInactivityRuleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\"\x1e\n\x1c\x44\x65leteInactivityRuleResponse\"*\n\x18GetInactivityRuleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"d\n\x19GetInactivityRuleResponse\x12G\n\x0finactivity_rule\x18\x01 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"\xab\x01\n\x19ListInactivityRuleRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12G\n\x0finactivity_rule\x18\x03 \x01(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"n\n\x1aListInactivityRuleResponse\x12P\n\x14inactivity_rule_list\x18\x01 \x03(\x0b\x32\x1e.inactivityrule.InactivityRuleR\x12inactivityRuleList\"W\n\x1bListInactivityNoticeRequest\x12\x17\n\x07rule_id\x18\x01 \x01(\tR\x06ruleId\x12\x1f\n\x06\x66ilter\x18\x02 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"Z\n\x1cListInactivityNoticeResponse\x12:\n\x07notices\x18\x01 \x03(\x0b\x32 .inactivityrule.InactivityNoticeR\x07notices*N\n\x08Situacao\x12\x18\n\x14SITUACAO_UNSPECIFIED\x10\x00\x12\x12\n\x0eSITUACAO_ATIVO\x10\x01\x12\x14\n\x10SITUACAO_INATIVO\x10\x02*_\n\x0c\x44\x65stinatario\x12\x1c\n\x18\x44\x45STINATARIO_UNSPECIFIED\x10\x00\x12\x16\n\x12\x44\x45STINATARIO_TODOS\x10\x01\x12\x19\n\x15\x44\x45STINATARIO_VENDEDOR\x10\x02\x32\xd7\x06\n\x15InactivityRuleService\x12\x85\x01\n\x06\x43reate\x12+.inactivityrule.CreateInactivityRuleRequest\x1a,.inactivityrule.CreateInactivityRuleResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/inactivity-rules\x12\x8a\x01\n\x06Update\x12+.inactivityrule.UpdateInactivityRuleRequest\x1a,.inactivityrule.UpdateInactivityRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\x1a\x1a/api/inactivity-rules/{id}\x12\x87\x01\n\x06\x44\x65lete\x12+.inactivityrule.DeleteInactivityRuleRequest\x1a,.inactivityrule.DeleteInactivityRuleResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/api/inactivity-rules/{id}\x12~\n\x03Get\x12(.inactivityrule.GetInactivityRuleRequest\x1a).inactivityrule.GetInactivityRuleResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/inactivity-rules/{id}\x12\x84\x01\n\x04List\x12).inactivityrule.ListInactivityRuleRequest\x1a*.inactivityrule.ListInactivityRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/inactivity-rules/list\x12\x97\x01\n\x0bListNotices\x12+.inactivityrule.ListInactivityNoticeRequest\x1a,.inactivityrule.ListInactivityNoticeResponse\"-\x82\xd3\xe4\x93\x02\':\x01*\"\"/api/inactivity-rules/notices/listB%Z#comps/pb/apps/vendas/inactivityruleb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -50,10 +53,52 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_INACTIVITYRULE'].fields_by_name['name']._serialized_options = b'\372B\006r\004\020\003\030P'
   _globals['_INACTIVITYRULE']._loaded_options = None
   _globals['_INACTIVITYRULE']._serialized_options = b'\300>\001'
-  _globals['_SITUACAO']._serialized_start=773
-  _globals['_SITUACAO']._serialized_end=851
-  _globals['_DESTINATARIO']._serialized_start=853
-  _globals['_DESTINATARIO']._serialized_end=948
-  _globals['_INACTIVITYRULE']._serialized_start=185
-  _globals['_INACTIVITYRULE']._serialized_end=771
+  _globals['_INACTIVITYNOTICE']._loaded_options = None
+  _globals['_INACTIVITYNOTICE']._serialized_options = b'\320>\001'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Create']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Create']._serialized_options = b'\202\323\344\223\002\032:\001*\"\025/api/inactivity-rules'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Update']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Update']._serialized_options = b'\202\323\344\223\002\037:\001*\032\032/api/inactivity-rules/{id}'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Delete']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Delete']._serialized_options = b'\202\323\344\223\002\034*\032/api/inactivity-rules/{id}'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Get']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['Get']._serialized_options = b'\202\323\344\223\002\034\022\032/api/inactivity-rules/{id}'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['List']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['List']._serialized_options = b'\202\323\344\223\002\037:\001*\"\032/api/inactivity-rules/list'
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['ListNotices']._loaded_options = None
+  _globals['_INACTIVITYRULESERVICE'].methods_by_name['ListNotices']._serialized_options = b'\202\323\344\223\002\':\001*\"\"/api/inactivity-rules/notices/list'
+  _globals['_SITUACAO']._serialized_start=2543
+  _globals['_SITUACAO']._serialized_end=2621
+  _globals['_DESTINATARIO']._serialized_start=2623
+  _globals['_DESTINATARIO']._serialized_end=2718
+  _globals['_INACTIVITYRULE']._serialized_start=281
+  _globals['_INACTIVITYRULE']._serialized_end=867
+  _globals['_INACTIVITYNOTICE']._serialized_start=870
+  _globals['_INACTIVITYNOTICE']._serialized_end=1340
+  _globals['_CREATEINACTIVITYRULEREQUEST']._serialized_start=1342
+  _globals['_CREATEINACTIVITYRULEREQUEST']._serialized_end=1444
+  _globals['_CREATEINACTIVITYRULERESPONSE']._serialized_start=1446
+  _globals['_CREATEINACTIVITYRULERESPONSE']._serialized_end=1549
+  _globals['_UPDATEINACTIVITYRULEREQUEST']._serialized_start=1552
+  _globals['_UPDATEINACTIVITYRULEREQUEST']._serialized_end=1724
+  _globals['_UPDATEINACTIVITYRULERESPONSE']._serialized_start=1726
+  _globals['_UPDATEINACTIVITYRULERESPONSE']._serialized_end=1829
+  _globals['_DELETEINACTIVITYRULEREQUEST']._serialized_start=1831
+  _globals['_DELETEINACTIVITYRULEREQUEST']._serialized_end=1896
+  _globals['_DELETEINACTIVITYRULERESPONSE']._serialized_start=1898
+  _globals['_DELETEINACTIVITYRULERESPONSE']._serialized_end=1928
+  _globals['_GETINACTIVITYRULEREQUEST']._serialized_start=1930
+  _globals['_GETINACTIVITYRULEREQUEST']._serialized_end=1972
+  _globals['_GETINACTIVITYRULERESPONSE']._serialized_start=1974
+  _globals['_GETINACTIVITYRULERESPONSE']._serialized_end=2074
+  _globals['_LISTINACTIVITYRULEREQUEST']._serialized_start=2077
+  _globals['_LISTINACTIVITYRULEREQUEST']._serialized_end=2248
+  _globals['_LISTINACTIVITYRULERESPONSE']._serialized_start=2250
+  _globals['_LISTINACTIVITYRULERESPONSE']._serialized_end=2360
+  _globals['_LISTINACTIVITYNOTICEREQUEST']._serialized_start=2362
+  _globals['_LISTINACTIVITYNOTICEREQUEST']._serialized_end=2449
+  _globals['_LISTINACTIVITYNOTICERESPONSE']._serialized_start=2451
+  _globals['_LISTINACTIVITYNOTICERESPONSE']._serialized_end=2541
+  _globals['_INACTIVITYRULESERVICE']._serialized_start=2721
+  _globals['_INACTIVITYRULESERVICE']._serialized_end=3576
 # @@protoc_insertion_point(module_scope)

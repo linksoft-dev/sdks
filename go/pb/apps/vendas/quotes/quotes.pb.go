@@ -26,7 +26,7 @@ var File_apps_vendas_quotes_quotes_proto protoreflect.FileDescriptor
 
 const file_apps_vendas_quotes_quotes_proto_rawDesc = "" +
 	"\n" +
-	"\x1fapps/vendas/quotes/quotes.proto\x12\x06quotes\x1a\x1cgoogle/api/annotations.proto\x1a\x1fapps/vendas/pedido/pedido.proto2\xda\x18\n" +
+	"\x1fapps/vendas/quotes/quotes.proto\x12\x06quotes\x1a\x1cgoogle/api/annotations.proto\x1a\x1fapps/vendas/pedido/pedido.proto2\xcf\x1a\n" +
 	"\rQuotesService\x12[\n" +
 	"\x06Create\x12\x1b.pedido.CreatePedidoRequest\x1a\x1c.pedido.CreatePedidoResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/api/quotes\x12u\n" +
 	"\x0fCreateValidated\x12\x1b.pedido.CreatePedidoRequest\x1a\x1c.pedido.CreatePedidoResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/quotes/create-validated\x12t\n" +
@@ -50,7 +50,10 @@ const file_apps_vendas_quotes_quotes_proto_rawDesc = "" +
 	"\n" +
 	"AddService\x12\x19.pedido.AddServiceRequest\x1a\x1a.pedido.AddServiceResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/quotes/{parentId}/servicos\x12x\n" +
 	"\rUpdateService\x12\x1c.pedido.UpdateServiceRequest\x1a\x1d.pedido.UpdateServiceResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\x1a\x1f/api/quotes/{parentId}/servicos\x12\x81\x01\n" +
-	"\rDeleteService\x12\x1c.pedido.DeleteServiceRequest\x1a\x1d.pedido.DeleteServiceResponse\"3\x82\xd3\xe4\x93\x02-*+/api/quotes/{parentId}/servicos/{serviceId}\x12w\n" +
+	"\rDeleteService\x12\x1c.pedido.DeleteServiceRequest\x1a\x1d.pedido.DeleteServiceResponse\"3\x82\xd3\xe4\x93\x02-*+/api/quotes/{parentId}/servicos/{serviceId}\x12o\n" +
+	"\n" +
+	"AddPayment\x12\x19.pedido.AddPaymentRequest\x1a\x1a.pedido.AddPaymentResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/quotes/{parentId}/payments\x12\x81\x01\n" +
+	"\rDeletePayment\x12\x1c.pedido.DeletePaymentRequest\x1a\x1d.pedido.DeletePaymentResponse\"3\x82\xd3\xe4\x93\x02-*+/api/quotes/{parentId}/payments/{paymentId}\x12w\n" +
 	"\vSendByEmail\x12\x1a.pedido.SendByEmailRequest\x1a\x1b.pedido.SendByEmailResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/quotes/{pedidoId}/send-by-email\x12t\n" +
 	"\fSendReminder\x12\x1b.pedido.SendReminderRequest\x1a\x1c.pedido.SendReminderResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/quotes/{id}/send-reminder\x12\x8f\x01\n" +
 	"\x11AplicaTabelaPreco\x12 .pedido.AplicaTabelaPrecoRequest\x1a!.pedido.AplicaTabelaPrecoResponse\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/quotes/{pedidoId}/aplica-tabela-preco\x12V\n" +
@@ -82,40 +85,44 @@ var file_apps_vendas_quotes_quotes_proto_goTypes = []any{
 	(*pedido.AddServiceRequest)(nil),             // 17: pedido.AddServiceRequest
 	(*pedido.UpdateServiceRequest)(nil),          // 18: pedido.UpdateServiceRequest
 	(*pedido.DeleteServiceRequest)(nil),          // 19: pedido.DeleteServiceRequest
-	(*pedido.SendByEmailRequest)(nil),            // 20: pedido.SendByEmailRequest
-	(*pedido.SendReminderRequest)(nil),           // 21: pedido.SendReminderRequest
-	(*pedido.AplicaTabelaPrecoRequest)(nil),      // 22: pedido.AplicaTabelaPrecoRequest
-	(*pedido.ReportRequest)(nil),                 // 23: pedido.ReportRequest
-	(*pedido.ImportRequest)(nil),                 // 24: pedido.ImportRequest
-	(*pedido.SincronizaPessoaRequest)(nil),       // 25: pedido.SincronizaPessoaRequest
-	(*pedido.DashboardOrcamentosRequest)(nil),    // 26: pedido.DashboardOrcamentosRequest
-	(*pedido.CreatePedidoResponse)(nil),          // 27: pedido.CreatePedidoResponse
-	(*pedido.LeDocumentoIaResponse)(nil),         // 28: pedido.LeDocumentoIaResponse
-	(*pedido.UpdatePedidoResponse)(nil),          // 29: pedido.UpdatePedidoResponse
-	(*pedido.SetAcompanhamentoResponse)(nil),     // 30: pedido.SetAcompanhamentoResponse
-	(*pedido.ReorderItemsResponse)(nil),          // 31: pedido.ReorderItemsResponse
-	(*pedido.ExportOrdersResponse)(nil),          // 32: pedido.ExportOrdersResponse
-	(*pedido.DeletePedidoResponse)(nil),          // 33: pedido.DeletePedidoResponse
-	(*pedido.GetPedidoResponse)(nil),             // 34: pedido.GetPedidoResponse
-	(*pedido.ListPedidoResponse)(nil),            // 35: pedido.ListPedidoResponse
-	(*pedido.PrintPedidoResponse)(nil),           // 36: pedido.PrintPedidoResponse
-	(*pedido.GenerateFromOrcamentoResponse)(nil), // 37: pedido.GenerateFromOrcamentoResponse
-	(*pedido.CancelPedidoResponse)(nil),          // 38: pedido.CancelPedidoResponse
-	(*pedido.ClonePedidoResponse)(nil),           // 39: pedido.ClonePedidoResponse
-	(*pedido.RenumberResponse)(nil),              // 40: pedido.RenumberResponse
-	(*pedido.AddProductResponse)(nil),            // 41: pedido.AddProductResponse
-	(*pedido.UpdateProductResponse)(nil),         // 42: pedido.UpdateProductResponse
-	(*pedido.DeleteProductResponse)(nil),         // 43: pedido.DeleteProductResponse
-	(*pedido.AddServiceResponse)(nil),            // 44: pedido.AddServiceResponse
-	(*pedido.UpdateServiceResponse)(nil),         // 45: pedido.UpdateServiceResponse
-	(*pedido.DeleteServiceResponse)(nil),         // 46: pedido.DeleteServiceResponse
-	(*pedido.SendByEmailResponse)(nil),           // 47: pedido.SendByEmailResponse
-	(*pedido.SendReminderResponse)(nil),          // 48: pedido.SendReminderResponse
-	(*pedido.AplicaTabelaPrecoResponse)(nil),     // 49: pedido.AplicaTabelaPrecoResponse
-	(*pedido.ReportResponse)(nil),                // 50: pedido.ReportResponse
-	(*pedido.ImportResponse)(nil),                // 51: pedido.ImportResponse
-	(*pedido.SincronizaPessoaResponse)(nil),      // 52: pedido.SincronizaPessoaResponse
-	(*pedido.DashboardOrcamentosResponse)(nil),   // 53: pedido.DashboardOrcamentosResponse
+	(*pedido.AddPaymentRequest)(nil),             // 20: pedido.AddPaymentRequest
+	(*pedido.DeletePaymentRequest)(nil),          // 21: pedido.DeletePaymentRequest
+	(*pedido.SendByEmailRequest)(nil),            // 22: pedido.SendByEmailRequest
+	(*pedido.SendReminderRequest)(nil),           // 23: pedido.SendReminderRequest
+	(*pedido.AplicaTabelaPrecoRequest)(nil),      // 24: pedido.AplicaTabelaPrecoRequest
+	(*pedido.ReportRequest)(nil),                 // 25: pedido.ReportRequest
+	(*pedido.ImportRequest)(nil),                 // 26: pedido.ImportRequest
+	(*pedido.SincronizaPessoaRequest)(nil),       // 27: pedido.SincronizaPessoaRequest
+	(*pedido.DashboardOrcamentosRequest)(nil),    // 28: pedido.DashboardOrcamentosRequest
+	(*pedido.CreatePedidoResponse)(nil),          // 29: pedido.CreatePedidoResponse
+	(*pedido.LeDocumentoIaResponse)(nil),         // 30: pedido.LeDocumentoIaResponse
+	(*pedido.UpdatePedidoResponse)(nil),          // 31: pedido.UpdatePedidoResponse
+	(*pedido.SetAcompanhamentoResponse)(nil),     // 32: pedido.SetAcompanhamentoResponse
+	(*pedido.ReorderItemsResponse)(nil),          // 33: pedido.ReorderItemsResponse
+	(*pedido.ExportOrdersResponse)(nil),          // 34: pedido.ExportOrdersResponse
+	(*pedido.DeletePedidoResponse)(nil),          // 35: pedido.DeletePedidoResponse
+	(*pedido.GetPedidoResponse)(nil),             // 36: pedido.GetPedidoResponse
+	(*pedido.ListPedidoResponse)(nil),            // 37: pedido.ListPedidoResponse
+	(*pedido.PrintPedidoResponse)(nil),           // 38: pedido.PrintPedidoResponse
+	(*pedido.GenerateFromOrcamentoResponse)(nil), // 39: pedido.GenerateFromOrcamentoResponse
+	(*pedido.CancelPedidoResponse)(nil),          // 40: pedido.CancelPedidoResponse
+	(*pedido.ClonePedidoResponse)(nil),           // 41: pedido.ClonePedidoResponse
+	(*pedido.RenumberResponse)(nil),              // 42: pedido.RenumberResponse
+	(*pedido.AddProductResponse)(nil),            // 43: pedido.AddProductResponse
+	(*pedido.UpdateProductResponse)(nil),         // 44: pedido.UpdateProductResponse
+	(*pedido.DeleteProductResponse)(nil),         // 45: pedido.DeleteProductResponse
+	(*pedido.AddServiceResponse)(nil),            // 46: pedido.AddServiceResponse
+	(*pedido.UpdateServiceResponse)(nil),         // 47: pedido.UpdateServiceResponse
+	(*pedido.DeleteServiceResponse)(nil),         // 48: pedido.DeleteServiceResponse
+	(*pedido.AddPaymentResponse)(nil),            // 49: pedido.AddPaymentResponse
+	(*pedido.DeletePaymentResponse)(nil),         // 50: pedido.DeletePaymentResponse
+	(*pedido.SendByEmailResponse)(nil),           // 51: pedido.SendByEmailResponse
+	(*pedido.SendReminderResponse)(nil),          // 52: pedido.SendReminderResponse
+	(*pedido.AplicaTabelaPrecoResponse)(nil),     // 53: pedido.AplicaTabelaPrecoResponse
+	(*pedido.ReportResponse)(nil),                // 54: pedido.ReportResponse
+	(*pedido.ImportResponse)(nil),                // 55: pedido.ImportResponse
+	(*pedido.SincronizaPessoaResponse)(nil),      // 56: pedido.SincronizaPessoaResponse
+	(*pedido.DashboardOrcamentosResponse)(nil),   // 57: pedido.DashboardOrcamentosResponse
 }
 var file_apps_vendas_quotes_quotes_proto_depIdxs = []int32{
 	0,  // 0: quotes.QuotesService.Create:input_type -> pedido.CreatePedidoRequest
@@ -139,43 +146,47 @@ var file_apps_vendas_quotes_quotes_proto_depIdxs = []int32{
 	17, // 18: quotes.QuotesService.AddService:input_type -> pedido.AddServiceRequest
 	18, // 19: quotes.QuotesService.UpdateService:input_type -> pedido.UpdateServiceRequest
 	19, // 20: quotes.QuotesService.DeleteService:input_type -> pedido.DeleteServiceRequest
-	20, // 21: quotes.QuotesService.SendByEmail:input_type -> pedido.SendByEmailRequest
-	21, // 22: quotes.QuotesService.SendReminder:input_type -> pedido.SendReminderRequest
-	22, // 23: quotes.QuotesService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
-	23, // 24: quotes.QuotesService.Report:input_type -> pedido.ReportRequest
-	24, // 25: quotes.QuotesService.Import:input_type -> pedido.ImportRequest
-	25, // 26: quotes.QuotesService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
-	26, // 27: quotes.QuotesService.Dashboard:input_type -> pedido.DashboardOrcamentosRequest
-	27, // 28: quotes.QuotesService.Create:output_type -> pedido.CreatePedidoResponse
-	27, // 29: quotes.QuotesService.CreateValidated:output_type -> pedido.CreatePedidoResponse
-	28, // 30: quotes.QuotesService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
-	29, // 31: quotes.QuotesService.Update:output_type -> pedido.UpdatePedidoResponse
-	30, // 32: quotes.QuotesService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
-	31, // 33: quotes.QuotesService.ReorderItems:output_type -> pedido.ReorderItemsResponse
-	32, // 34: quotes.QuotesService.Export:output_type -> pedido.ExportOrdersResponse
-	33, // 35: quotes.QuotesService.Delete:output_type -> pedido.DeletePedidoResponse
-	34, // 36: quotes.QuotesService.Get:output_type -> pedido.GetPedidoResponse
-	35, // 37: quotes.QuotesService.List:output_type -> pedido.ListPedidoResponse
-	36, // 38: quotes.QuotesService.Print:output_type -> pedido.PrintPedidoResponse
-	37, // 39: quotes.QuotesService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
-	38, // 40: quotes.QuotesService.Cancel:output_type -> pedido.CancelPedidoResponse
-	39, // 41: quotes.QuotesService.Clone:output_type -> pedido.ClonePedidoResponse
-	40, // 42: quotes.QuotesService.Renumber:output_type -> pedido.RenumberResponse
-	41, // 43: quotes.QuotesService.AddProduct:output_type -> pedido.AddProductResponse
-	42, // 44: quotes.QuotesService.UpdateProduct:output_type -> pedido.UpdateProductResponse
-	43, // 45: quotes.QuotesService.DeleteProduct:output_type -> pedido.DeleteProductResponse
-	44, // 46: quotes.QuotesService.AddService:output_type -> pedido.AddServiceResponse
-	45, // 47: quotes.QuotesService.UpdateService:output_type -> pedido.UpdateServiceResponse
-	46, // 48: quotes.QuotesService.DeleteService:output_type -> pedido.DeleteServiceResponse
-	47, // 49: quotes.QuotesService.SendByEmail:output_type -> pedido.SendByEmailResponse
-	48, // 50: quotes.QuotesService.SendReminder:output_type -> pedido.SendReminderResponse
-	49, // 51: quotes.QuotesService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
-	50, // 52: quotes.QuotesService.Report:output_type -> pedido.ReportResponse
-	51, // 53: quotes.QuotesService.Import:output_type -> pedido.ImportResponse
-	52, // 54: quotes.QuotesService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
-	53, // 55: quotes.QuotesService.Dashboard:output_type -> pedido.DashboardOrcamentosResponse
-	28, // [28:56] is the sub-list for method output_type
-	0,  // [0:28] is the sub-list for method input_type
+	20, // 21: quotes.QuotesService.AddPayment:input_type -> pedido.AddPaymentRequest
+	21, // 22: quotes.QuotesService.DeletePayment:input_type -> pedido.DeletePaymentRequest
+	22, // 23: quotes.QuotesService.SendByEmail:input_type -> pedido.SendByEmailRequest
+	23, // 24: quotes.QuotesService.SendReminder:input_type -> pedido.SendReminderRequest
+	24, // 25: quotes.QuotesService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
+	25, // 26: quotes.QuotesService.Report:input_type -> pedido.ReportRequest
+	26, // 27: quotes.QuotesService.Import:input_type -> pedido.ImportRequest
+	27, // 28: quotes.QuotesService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
+	28, // 29: quotes.QuotesService.Dashboard:input_type -> pedido.DashboardOrcamentosRequest
+	29, // 30: quotes.QuotesService.Create:output_type -> pedido.CreatePedidoResponse
+	29, // 31: quotes.QuotesService.CreateValidated:output_type -> pedido.CreatePedidoResponse
+	30, // 32: quotes.QuotesService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
+	31, // 33: quotes.QuotesService.Update:output_type -> pedido.UpdatePedidoResponse
+	32, // 34: quotes.QuotesService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
+	33, // 35: quotes.QuotesService.ReorderItems:output_type -> pedido.ReorderItemsResponse
+	34, // 36: quotes.QuotesService.Export:output_type -> pedido.ExportOrdersResponse
+	35, // 37: quotes.QuotesService.Delete:output_type -> pedido.DeletePedidoResponse
+	36, // 38: quotes.QuotesService.Get:output_type -> pedido.GetPedidoResponse
+	37, // 39: quotes.QuotesService.List:output_type -> pedido.ListPedidoResponse
+	38, // 40: quotes.QuotesService.Print:output_type -> pedido.PrintPedidoResponse
+	39, // 41: quotes.QuotesService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
+	40, // 42: quotes.QuotesService.Cancel:output_type -> pedido.CancelPedidoResponse
+	41, // 43: quotes.QuotesService.Clone:output_type -> pedido.ClonePedidoResponse
+	42, // 44: quotes.QuotesService.Renumber:output_type -> pedido.RenumberResponse
+	43, // 45: quotes.QuotesService.AddProduct:output_type -> pedido.AddProductResponse
+	44, // 46: quotes.QuotesService.UpdateProduct:output_type -> pedido.UpdateProductResponse
+	45, // 47: quotes.QuotesService.DeleteProduct:output_type -> pedido.DeleteProductResponse
+	46, // 48: quotes.QuotesService.AddService:output_type -> pedido.AddServiceResponse
+	47, // 49: quotes.QuotesService.UpdateService:output_type -> pedido.UpdateServiceResponse
+	48, // 50: quotes.QuotesService.DeleteService:output_type -> pedido.DeleteServiceResponse
+	49, // 51: quotes.QuotesService.AddPayment:output_type -> pedido.AddPaymentResponse
+	50, // 52: quotes.QuotesService.DeletePayment:output_type -> pedido.DeletePaymentResponse
+	51, // 53: quotes.QuotesService.SendByEmail:output_type -> pedido.SendByEmailResponse
+	52, // 54: quotes.QuotesService.SendReminder:output_type -> pedido.SendReminderResponse
+	53, // 55: quotes.QuotesService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
+	54, // 56: quotes.QuotesService.Report:output_type -> pedido.ReportResponse
+	55, // 57: quotes.QuotesService.Import:output_type -> pedido.ImportResponse
+	56, // 58: quotes.QuotesService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
+	57, // 59: quotes.QuotesService.Dashboard:output_type -> pedido.DashboardOrcamentosResponse
+	30, // [30:60] is the sub-list for method output_type
+	0,  // [0:30] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

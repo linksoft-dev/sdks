@@ -2,3 +2,251 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from linksoft_sdk.pb.apps.vendas.billingplan import billingplan_pb2 as apps_dot_vendas_dot_billingplan_dot_billingplan__pb2
+
+
+class BillingPlanServiceStub:
+    """BillingPlanService defines CRUD operations for billing plans.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.Create = channel.unary_unary(
+                '/billingplan.BillingPlanService/Create',
+                request_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanResponse.FromString,
+                _registered_method=True)
+        self.Update = channel.unary_unary(
+                '/billingplan.BillingPlanService/Update',
+                request_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanResponse.FromString,
+                _registered_method=True)
+        self.Delete = channel.unary_unary(
+                '/billingplan.BillingPlanService/Delete',
+                request_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanResponse.FromString,
+                _registered_method=True)
+        self.Get = channel.unary_unary(
+                '/billingplan.BillingPlanService/Get',
+                request_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanResponse.FromString,
+                _registered_method=True)
+        self.List = channel.unary_unary(
+                '/billingplan.BillingPlanService/List',
+                request_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanResponse.FromString,
+                _registered_method=True)
+
+
+class BillingPlanServiceServicer:
+    """BillingPlanService defines CRUD operations for billing plans.
+    """
+
+    def Create(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Update(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Delete(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Get(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def List(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_BillingPlanServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'Create': grpc.unary_unary_rpc_method_handler(
+                    servicer.Create,
+                    request_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanResponse.SerializeToString,
+            ),
+            'Update': grpc.unary_unary_rpc_method_handler(
+                    servicer.Update,
+                    request_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanResponse.SerializeToString,
+            ),
+            'Delete': grpc.unary_unary_rpc_method_handler(
+                    servicer.Delete,
+                    request_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanResponse.SerializeToString,
+            ),
+            'Get': grpc.unary_unary_rpc_method_handler(
+                    servicer.Get,
+                    request_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanResponse.SerializeToString,
+            ),
+            'List': grpc.unary_unary_rpc_method_handler(
+                    servicer.List,
+                    request_deserializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'billingplan.BillingPlanService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('billingplan.BillingPlanService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class BillingPlanService:
+    """BillingPlanService defines CRUD operations for billing plans.
+    """
+
+    @staticmethod
+    def Create(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/billingplan.BillingPlanService/Create',
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.CreateBillingPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Update(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/billingplan.BillingPlanService/Update',
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.UpdateBillingPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Delete(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/billingplan.BillingPlanService/Delete',
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.DeleteBillingPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Get(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/billingplan.BillingPlanService/Get',
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.GetBillingPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def List(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/billingplan.BillingPlanService/List',
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_billingplan_dot_billingplan__pb2.ListBillingPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

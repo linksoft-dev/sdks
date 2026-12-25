@@ -27,6 +27,60 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Equipamento ligado ao sistema que cobra a forma de pagamento na venda.
+type PhysicalIntegration int32
+
+const (
+	// Nenhum: a cobrança é feita fora do sistema (numa maquininha sem integração, por exemplo) e o
+	// número da transação é digitado na venda.
+	PhysicalIntegration_PHYSICAL_INTEGRATION_NONE PhysicalIntegration = 0
+	// No TEF, pelo agente instalado no computador do caixa.
+	PhysicalIntegration_PHYSICAL_INTEGRATION_TEF PhysicalIntegration = 1
+	// No InfiniteTap da InfinitePay, por aproximação no celular, pelo aplicativo do sistema para Android.
+	PhysicalIntegration_PHYSICAL_INTEGRATION_INFINITETAP PhysicalIntegration = 2
+)
+
+// Enum value maps for PhysicalIntegration.
+var (
+	PhysicalIntegration_name = map[int32]string{
+		0: "PHYSICAL_INTEGRATION_NONE",
+		1: "PHYSICAL_INTEGRATION_TEF",
+		2: "PHYSICAL_INTEGRATION_INFINITETAP",
+	}
+	PhysicalIntegration_value = map[string]int32{
+		"PHYSICAL_INTEGRATION_NONE":        0,
+		"PHYSICAL_INTEGRATION_TEF":         1,
+		"PHYSICAL_INTEGRATION_INFINITETAP": 2,
+	}
+)
+
+func (x PhysicalIntegration) Enum() *PhysicalIntegration {
+	p := new(PhysicalIntegration)
+	*p = x
+	return p
+}
+
+func (x PhysicalIntegration) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PhysicalIntegration) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[0].Descriptor()
+}
+
+func (PhysicalIntegration) Type() protoreflect.EnumType {
+	return &file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[0]
+}
+
+func (x PhysicalIntegration) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PhysicalIntegration.Descriptor instead.
+func (PhysicalIntegration) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_formapagamento_formas_pagamento_proto_rawDescGZIP(), []int{0}
+}
+
 // Como o cliente informa o cartão no pagamento online.
 type ModalidadeCartao int32
 
@@ -60,11 +114,11 @@ func (x ModalidadeCartao) String() string {
 }
 
 func (ModalidadeCartao) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[0].Descriptor()
+	return file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[1].Descriptor()
 }
 
 func (ModalidadeCartao) Type() protoreflect.EnumType {
-	return &file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[0]
+	return &file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes[1]
 }
 
 func (x ModalidadeCartao) Number() protoreflect.EnumNumber {
@@ -73,7 +127,7 @@ func (x ModalidadeCartao) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ModalidadeCartao.Descriptor instead.
 func (ModalidadeCartao) EnumDescriptor() ([]byte, []int) {
-	return file_apps_vendas_formapagamento_formas_pagamento_proto_rawDescGZIP(), []int{0}
+	return file_apps_vendas_formapagamento_formas_pagamento_proto_rawDescGZIP(), []int{1}
 }
 
 // PaymentMethod structure to represent payment methods on the service
@@ -108,6 +162,8 @@ type PaymentMethod struct {
 	ManualReviewPolicy             *ManualReviewPolicy    `protobuf:"bytes,37,opt,name=manual_review_policy,json=manualReviewPolicy,proto3" json:"manual_review_policy,omitempty"`
 	CaixaId                        string                 `protobuf:"bytes,38,opt,name=caixa_id,json=caixaId,proto3" json:"caixa_id,omitempty"`
 	CaixaNome                      string                 `protobuf:"bytes,39,opt,name=caixa_nome,json=caixaNome,proto3" json:"caixa_nome,omitempty"`
+	// Venda paga com esta forma entra direto no caixa informado em caixa_id, e não no caixa de vendas.
+	CashAccountOnSale bool `protobuf:"varint,52,opt,name=cash_account_on_sale,json=cashAccountOnSale,proto3" json:"cash_account_on_sale,omitempty"`
 	// Se verdadeiro, pagamentos com esta forma não geram lançamento no movimento de caixa
 	// (o valor não entra no financeiro da empresa, ex.: pago diretamente a um terceiro).
 	NaoMovimentaCaixa bool `protobuf:"varint,40,opt,name=nao_movimenta_caixa,json=naoMovimentaCaixa,proto3" json:"nao_movimenta_caixa,omitempty"`
@@ -135,8 +191,11 @@ type PaymentMethod struct {
 	// Posição da forma na tela de pagamento da venda, em ordem crescente. Zero não define posição:
 	// a forma vem depois das numeradas. O mesmo número não se repete entre as formas da empresa.
 	OrdemExibicao int32 `protobuf:"varint,51,opt,name=ordem_exibicao,json=ordemExibicao,proto3" json:"ordem_exibicao,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Equipamento ligado ao sistema que cobra esta forma na venda. O TEF e o InfiniteTap só cobram
+	// cartão de crédito e de débito.
+	PhysicalIntegration PhysicalIntegration `protobuf:"varint,53,opt,name=physical_integration,json=physicalIntegration,proto3,enum=PaymentMethod.PhysicalIntegration" json:"physical_integration,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *PaymentMethod) Reset() {
@@ -365,6 +424,13 @@ func (x *PaymentMethod) GetCaixaNome() string {
 	return ""
 }
 
+func (x *PaymentMethod) GetCashAccountOnSale() bool {
+	if x != nil {
+		return x.CashAccountOnSale
+	}
+	return false
+}
+
 func (x *PaymentMethod) GetNaoMovimentaCaixa() bool {
 	if x != nil {
 		return x.NaoMovimentaCaixa
@@ -440,6 +506,13 @@ func (x *PaymentMethod) GetOrdemExibicao() int32 {
 		return x.OrdemExibicao
 	}
 	return 0
+}
+
+func (x *PaymentMethod) GetPhysicalIntegration() PhysicalIntegration {
+	if x != nil {
+		return x.PhysicalIntegration
+	}
+	return PhysicalIntegration_PHYSICAL_INTEGRATION_NONE
 }
 
 type FraudIntegration struct {
@@ -773,7 +846,8 @@ type Integration struct {
 	DiasPagamentoAposVencimento int32 `protobuf:"varint,13,opt,name=dias_pagamento_apos_vencimento,json=diasPagamentoAposVencimento,proto3" json:"dias_pagamento_apos_vencimento,omitempty"`
 	// Contrato de cobrança da empresa no banco, usado no registro do boleto pelos bancos que
 	// registram o título num convênio: número do convênio (ou o código do beneficiário, no
-	// banco que identifica o contrato pela agência e conta), carteira e variação da carteira
+	// banco que identifica o contrato pela agência e conta), carteira e variação da carteira.
+	// No BTG Pactual, o convênio é a conta com o dígito e a carteira é a agência
 	ConvenioCobranca         string `protobuf:"bytes,14,opt,name=convenio_cobranca,json=convenioCobranca,proto3" json:"convenio_cobranca,omitempty"`
 	CarteiraCobranca         string `protobuf:"bytes,15,opt,name=carteira_cobranca,json=carteiraCobranca,proto3" json:"carteira_cobranca,omitempty"`
 	VariacaoCarteiraCobranca string `protobuf:"bytes,16,opt,name=variacao_carteira_cobranca,json=variacaoCarteiraCobranca,proto3" json:"variacao_carteira_cobranca,omitempty"`
@@ -1879,7 +1953,7 @@ var File_apps_vendas_formapagamento_formas_pagamento_proto protoreflect.FileDesc
 
 const file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc = "" +
 	"\n" +
-	"1apps/vendas/formapagamento/formas_pagamento.proto\x12\rPaymentMethod\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/api/field_behavior.proto\"\xf8\r\n" +
+	"1apps/vendas/formapagamento/formas_pagamento.proto\x12\rPaymentMethod\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\"\x80\x0f\n" +
 	"\rPaymentMethod\x129\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
@@ -1912,7 +1986,8 @@ const file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc = "" +
 	"\x14manual_review_policy\x18% \x01(\v2!.PaymentMethod.ManualReviewPolicyR\x12manualReviewPolicy\x12\x19\n" +
 	"\bcaixa_id\x18& \x01(\tR\acaixaId\x12\x1d\n" +
 	"\n" +
-	"caixa_nome\x18' \x01(\tR\tcaixaNome\x12.\n" +
+	"caixa_nome\x18' \x01(\tR\tcaixaNome\x12/\n" +
+	"\x14cash_account_on_sale\x184 \x01(\bR\x11cashAccountOnSale\x12.\n" +
 	"\x13nao_movimenta_caixa\x18( \x01(\bR\x11naoMovimentaCaixa\x12*\n" +
 	"\x11nao_gera_comissao\x18) \x01(\bR\x0fnaoGeraComissao\x12-\n" +
 	"\x06fields\x18* \x01(\v2\x15.metadata.BasicFieldsR\x06fields\x12!\n" +
@@ -1923,7 +1998,8 @@ const file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc = "" +
 	"\radquirente_id\x180 \x01(\tR\fadquirenteId\x12\x1a\n" +
 	"\bbandeira\x181 \x01(\tR\bbandeira\x12H\n" +
 	"\x13desconto_percentual\x182 \x01(\x01B\x17\xfaB\x14\x12\x12\x19\x00\x00\x00\x00\x00\x00Y@)\x00\x00\x00\x00\x00\x00\x00\x00R\x12descontoPercentual\x12.\n" +
-	"\x0eordem_exibicao\x183 \x01(\x05B\a\xfaB\x04\x1a\x02(\x00R\rordemExibicao:\x03\xc0>\x01J\x04\b\b\x10\t\"t\n" +
+	"\x0eordem_exibicao\x183 \x01(\x05B\a\xfaB\x04\x1a\x02(\x00R\rordemExibicao\x12U\n" +
+	"\x14physical_integration\x185 \x01(\x0e2\".PaymentMethod.PhysicalIntegrationR\x13physicalIntegration:\x03\xc0>\x01J\x04\b\b\x10\t\"t\n" +
 	"\x10FraudIntegration\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -2033,7 +2109,11 @@ const file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc = "" +
 	"\x19ClonePaymentMethodRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"a\n" +
 	"\x1aClonePaymentMethodResponse\x12C\n" +
-	"\x0epayment_method\x18\x01 \x01(\v2\x1c.PaymentMethod.PaymentMethodR\rpaymentMethod*^\n" +
+	"\x0epayment_method\x18\x01 \x01(\v2\x1c.PaymentMethod.PaymentMethodR\rpaymentMethod*x\n" +
+	"\x13PhysicalIntegration\x12\x1d\n" +
+	"\x19PHYSICAL_INTEGRATION_NONE\x10\x00\x12\x1c\n" +
+	"\x18PHYSICAL_INTEGRATION_TEF\x10\x01\x12$\n" +
+	" PHYSICAL_INTEGRATION_INFINITETAP\x10\x02*^\n" +
 	"\x10ModalidadeCartao\x12\"\n" +
 	"\x1eMODALIDADE_CARTAO_TRANSPARENTE\x10\x00\x12&\n" +
 	"\"MODALIDADE_CARTAO_REDIRECIONAMENTO\x10\x012\xaa\a\n" +
@@ -2059,81 +2139,83 @@ func file_apps_vendas_formapagamento_formas_pagamento_proto_rawDescGZIP() []byte
 	return file_apps_vendas_formapagamento_formas_pagamento_proto_rawDescData
 }
 
-var file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_apps_vendas_formapagamento_formas_pagamento_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_apps_vendas_formapagamento_formas_pagamento_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_apps_vendas_formapagamento_formas_pagamento_proto_goTypes = []any{
-	(ModalidadeCartao)(0),               // 0: PaymentMethod.ModalidadeCartao
-	(*PaymentMethod)(nil),               // 1: PaymentMethod.PaymentMethod
-	(*FraudIntegration)(nil),            // 2: PaymentMethod.FraudIntegration
-	(*AntifraudCriteria)(nil),           // 3: PaymentMethod.AntifraudCriteria
-	(*FraudPolicy)(nil),                 // 4: PaymentMethod.FraudPolicy
-	(*ManualReviewPolicy)(nil),          // 5: PaymentMethod.ManualReviewPolicy
-	(*Integration)(nil),                 // 6: PaymentMethod.Integration
-	(*GatewayPix)(nil),                  // 7: PaymentMethod.GatewayPix
-	(*CertificadoPix)(nil),              // 8: PaymentMethod.CertificadoPix
-	(*Parcelas)(nil),                    // 9: PaymentMethod.Parcelas
-	(*CreatePaymentMethodRequest)(nil),  // 10: PaymentMethod.CreatePaymentMethodRequest
-	(*CreatePaymentMethodResponse)(nil), // 11: PaymentMethod.CreatePaymentMethodResponse
-	(*UpdatePaymentMethodRequest)(nil),  // 12: PaymentMethod.UpdatePaymentMethodRequest
-	(*UpdatePaymentMethodResponse)(nil), // 13: PaymentMethod.UpdatePaymentMethodResponse
-	(*DeletePaymentMethodRequest)(nil),  // 14: PaymentMethod.DeletePaymentMethodRequest
-	(*DeletePaymentMethodResponse)(nil), // 15: PaymentMethod.DeletePaymentMethodResponse
-	(*GetPaymentMethodRequest)(nil),     // 16: PaymentMethod.GetPaymentMethodRequest
-	(*GetPaymentMethodResponse)(nil),    // 17: PaymentMethod.GetPaymentMethodResponse
-	(*ListPaymentMethodRequest)(nil),    // 18: PaymentMethod.ListPaymentMethodRequest
-	(*ListPaymentMethodResponse)(nil),   // 19: PaymentMethod.ListPaymentMethodResponse
-	(*ImportPaymentMethodRequest)(nil),  // 20: PaymentMethod.ImportPaymentMethodRequest
-	(*ImportPaymentMethodResponse)(nil), // 21: PaymentMethod.ImportPaymentMethodResponse
-	(*ClonePaymentMethodRequest)(nil),   // 22: PaymentMethod.ClonePaymentMethodRequest
-	(*ClonePaymentMethodResponse)(nil),  // 23: PaymentMethod.ClonePaymentMethodResponse
-	(*timestamppb.Timestamp)(nil),       // 24: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),        // 25: metadata.BasicFields
-	(*metadata.FieldMask)(nil),          // 26: metadata.FieldMask
-	(*filter.Filter)(nil),               // 27: Filter
+	(PhysicalIntegration)(0),            // 0: PaymentMethod.PhysicalIntegration
+	(ModalidadeCartao)(0),               // 1: PaymentMethod.ModalidadeCartao
+	(*PaymentMethod)(nil),               // 2: PaymentMethod.PaymentMethod
+	(*FraudIntegration)(nil),            // 3: PaymentMethod.FraudIntegration
+	(*AntifraudCriteria)(nil),           // 4: PaymentMethod.AntifraudCriteria
+	(*FraudPolicy)(nil),                 // 5: PaymentMethod.FraudPolicy
+	(*ManualReviewPolicy)(nil),          // 6: PaymentMethod.ManualReviewPolicy
+	(*Integration)(nil),                 // 7: PaymentMethod.Integration
+	(*GatewayPix)(nil),                  // 8: PaymentMethod.GatewayPix
+	(*CertificadoPix)(nil),              // 9: PaymentMethod.CertificadoPix
+	(*Parcelas)(nil),                    // 10: PaymentMethod.Parcelas
+	(*CreatePaymentMethodRequest)(nil),  // 11: PaymentMethod.CreatePaymentMethodRequest
+	(*CreatePaymentMethodResponse)(nil), // 12: PaymentMethod.CreatePaymentMethodResponse
+	(*UpdatePaymentMethodRequest)(nil),  // 13: PaymentMethod.UpdatePaymentMethodRequest
+	(*UpdatePaymentMethodResponse)(nil), // 14: PaymentMethod.UpdatePaymentMethodResponse
+	(*DeletePaymentMethodRequest)(nil),  // 15: PaymentMethod.DeletePaymentMethodRequest
+	(*DeletePaymentMethodResponse)(nil), // 16: PaymentMethod.DeletePaymentMethodResponse
+	(*GetPaymentMethodRequest)(nil),     // 17: PaymentMethod.GetPaymentMethodRequest
+	(*GetPaymentMethodResponse)(nil),    // 18: PaymentMethod.GetPaymentMethodResponse
+	(*ListPaymentMethodRequest)(nil),    // 19: PaymentMethod.ListPaymentMethodRequest
+	(*ListPaymentMethodResponse)(nil),   // 20: PaymentMethod.ListPaymentMethodResponse
+	(*ImportPaymentMethodRequest)(nil),  // 21: PaymentMethod.ImportPaymentMethodRequest
+	(*ImportPaymentMethodResponse)(nil), // 22: PaymentMethod.ImportPaymentMethodResponse
+	(*ClonePaymentMethodRequest)(nil),   // 23: PaymentMethod.ClonePaymentMethodRequest
+	(*ClonePaymentMethodResponse)(nil),  // 24: PaymentMethod.ClonePaymentMethodResponse
+	(*timestamppb.Timestamp)(nil),       // 25: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),        // 26: metadata.BasicFields
+	(*metadata.FieldMask)(nil),          // 27: metadata.FieldMask
+	(*filter.Filter)(nil),               // 28: Filter
 }
 var file_apps_vendas_formapagamento_formas_pagamento_proto_depIdxs = []int32{
-	24, // 0: PaymentMethod.PaymentMethod.created_at:type_name -> google.protobuf.Timestamp
-	24, // 1: PaymentMethod.PaymentMethod.updated_at:type_name -> google.protobuf.Timestamp
-	9,  // 2: PaymentMethod.PaymentMethod.parcelas:type_name -> PaymentMethod.Parcelas
-	6,  // 3: PaymentMethod.PaymentMethod.integration:type_name -> PaymentMethod.Integration
-	4,  // 4: PaymentMethod.PaymentMethod.antifraud_policy:type_name -> PaymentMethod.FraudPolicy
-	5,  // 5: PaymentMethod.PaymentMethod.manual_review_policy:type_name -> PaymentMethod.ManualReviewPolicy
-	25, // 6: PaymentMethod.PaymentMethod.fields:type_name -> metadata.BasicFields
-	2,  // 7: PaymentMethod.FraudPolicy.integration:type_name -> PaymentMethod.FraudIntegration
-	3,  // 8: PaymentMethod.FraudPolicy.criteria:type_name -> PaymentMethod.AntifraudCriteria
-	7,  // 9: PaymentMethod.Integration.gateway_pix:type_name -> PaymentMethod.GatewayPix
-	0,  // 10: PaymentMethod.Integration.modalidade_cartao:type_name -> PaymentMethod.ModalidadeCartao
-	8,  // 11: PaymentMethod.GatewayPix.certificado_pix:type_name -> PaymentMethod.CertificadoPix
-	1,  // 12: PaymentMethod.CreatePaymentMethodRequest.payment_method:type_name -> PaymentMethod.PaymentMethod
-	1,  // 13: PaymentMethod.CreatePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
-	1,  // 14: PaymentMethod.UpdatePaymentMethodRequest.payment_method:type_name -> PaymentMethod.PaymentMethod
-	26, // 15: PaymentMethod.UpdatePaymentMethodRequest.update_mask:type_name -> metadata.FieldMask
-	1,  // 16: PaymentMethod.UpdatePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
-	1,  // 17: PaymentMethod.GetPaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
-	27, // 18: PaymentMethod.ListPaymentMethodRequest.filter:type_name -> Filter
-	1,  // 19: PaymentMethod.ListPaymentMethodResponse.payment_method_list:type_name -> PaymentMethod.PaymentMethod
-	1,  // 20: PaymentMethod.ImportPaymentMethodRequest.payment_methods:type_name -> PaymentMethod.PaymentMethod
-	1,  // 21: PaymentMethod.ImportPaymentMethodResponse.payment_methods:type_name -> PaymentMethod.PaymentMethod
-	1,  // 22: PaymentMethod.ClonePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
-	10, // 23: PaymentMethod.PaymentMethodService.Create:input_type -> PaymentMethod.CreatePaymentMethodRequest
-	12, // 24: PaymentMethod.PaymentMethodService.Update:input_type -> PaymentMethod.UpdatePaymentMethodRequest
-	14, // 25: PaymentMethod.PaymentMethodService.Delete:input_type -> PaymentMethod.DeletePaymentMethodRequest
-	16, // 26: PaymentMethod.PaymentMethodService.Get:input_type -> PaymentMethod.GetPaymentMethodRequest
-	18, // 27: PaymentMethod.PaymentMethodService.List:input_type -> PaymentMethod.ListPaymentMethodRequest
-	20, // 28: PaymentMethod.PaymentMethodService.Import:input_type -> PaymentMethod.ImportPaymentMethodRequest
-	22, // 29: PaymentMethod.PaymentMethodService.Clone:input_type -> PaymentMethod.ClonePaymentMethodRequest
-	11, // 30: PaymentMethod.PaymentMethodService.Create:output_type -> PaymentMethod.CreatePaymentMethodResponse
-	13, // 31: PaymentMethod.PaymentMethodService.Update:output_type -> PaymentMethod.UpdatePaymentMethodResponse
-	15, // 32: PaymentMethod.PaymentMethodService.Delete:output_type -> PaymentMethod.DeletePaymentMethodResponse
-	17, // 33: PaymentMethod.PaymentMethodService.Get:output_type -> PaymentMethod.GetPaymentMethodResponse
-	19, // 34: PaymentMethod.PaymentMethodService.List:output_type -> PaymentMethod.ListPaymentMethodResponse
-	21, // 35: PaymentMethod.PaymentMethodService.Import:output_type -> PaymentMethod.ImportPaymentMethodResponse
-	23, // 36: PaymentMethod.PaymentMethodService.Clone:output_type -> PaymentMethod.ClonePaymentMethodResponse
-	30, // [30:37] is the sub-list for method output_type
-	23, // [23:30] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	25, // 0: PaymentMethod.PaymentMethod.created_at:type_name -> google.protobuf.Timestamp
+	25, // 1: PaymentMethod.PaymentMethod.updated_at:type_name -> google.protobuf.Timestamp
+	10, // 2: PaymentMethod.PaymentMethod.parcelas:type_name -> PaymentMethod.Parcelas
+	7,  // 3: PaymentMethod.PaymentMethod.integration:type_name -> PaymentMethod.Integration
+	5,  // 4: PaymentMethod.PaymentMethod.antifraud_policy:type_name -> PaymentMethod.FraudPolicy
+	6,  // 5: PaymentMethod.PaymentMethod.manual_review_policy:type_name -> PaymentMethod.ManualReviewPolicy
+	26, // 6: PaymentMethod.PaymentMethod.fields:type_name -> metadata.BasicFields
+	0,  // 7: PaymentMethod.PaymentMethod.physical_integration:type_name -> PaymentMethod.PhysicalIntegration
+	3,  // 8: PaymentMethod.FraudPolicy.integration:type_name -> PaymentMethod.FraudIntegration
+	4,  // 9: PaymentMethod.FraudPolicy.criteria:type_name -> PaymentMethod.AntifraudCriteria
+	8,  // 10: PaymentMethod.Integration.gateway_pix:type_name -> PaymentMethod.GatewayPix
+	1,  // 11: PaymentMethod.Integration.modalidade_cartao:type_name -> PaymentMethod.ModalidadeCartao
+	9,  // 12: PaymentMethod.GatewayPix.certificado_pix:type_name -> PaymentMethod.CertificadoPix
+	2,  // 13: PaymentMethod.CreatePaymentMethodRequest.payment_method:type_name -> PaymentMethod.PaymentMethod
+	2,  // 14: PaymentMethod.CreatePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
+	2,  // 15: PaymentMethod.UpdatePaymentMethodRequest.payment_method:type_name -> PaymentMethod.PaymentMethod
+	27, // 16: PaymentMethod.UpdatePaymentMethodRequest.update_mask:type_name -> metadata.FieldMask
+	2,  // 17: PaymentMethod.UpdatePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
+	2,  // 18: PaymentMethod.GetPaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
+	28, // 19: PaymentMethod.ListPaymentMethodRequest.filter:type_name -> Filter
+	2,  // 20: PaymentMethod.ListPaymentMethodResponse.payment_method_list:type_name -> PaymentMethod.PaymentMethod
+	2,  // 21: PaymentMethod.ImportPaymentMethodRequest.payment_methods:type_name -> PaymentMethod.PaymentMethod
+	2,  // 22: PaymentMethod.ImportPaymentMethodResponse.payment_methods:type_name -> PaymentMethod.PaymentMethod
+	2,  // 23: PaymentMethod.ClonePaymentMethodResponse.payment_method:type_name -> PaymentMethod.PaymentMethod
+	11, // 24: PaymentMethod.PaymentMethodService.Create:input_type -> PaymentMethod.CreatePaymentMethodRequest
+	13, // 25: PaymentMethod.PaymentMethodService.Update:input_type -> PaymentMethod.UpdatePaymentMethodRequest
+	15, // 26: PaymentMethod.PaymentMethodService.Delete:input_type -> PaymentMethod.DeletePaymentMethodRequest
+	17, // 27: PaymentMethod.PaymentMethodService.Get:input_type -> PaymentMethod.GetPaymentMethodRequest
+	19, // 28: PaymentMethod.PaymentMethodService.List:input_type -> PaymentMethod.ListPaymentMethodRequest
+	21, // 29: PaymentMethod.PaymentMethodService.Import:input_type -> PaymentMethod.ImportPaymentMethodRequest
+	23, // 30: PaymentMethod.PaymentMethodService.Clone:input_type -> PaymentMethod.ClonePaymentMethodRequest
+	12, // 31: PaymentMethod.PaymentMethodService.Create:output_type -> PaymentMethod.CreatePaymentMethodResponse
+	14, // 32: PaymentMethod.PaymentMethodService.Update:output_type -> PaymentMethod.UpdatePaymentMethodResponse
+	16, // 33: PaymentMethod.PaymentMethodService.Delete:output_type -> PaymentMethod.DeletePaymentMethodResponse
+	18, // 34: PaymentMethod.PaymentMethodService.Get:output_type -> PaymentMethod.GetPaymentMethodResponse
+	20, // 35: PaymentMethod.PaymentMethodService.List:output_type -> PaymentMethod.ListPaymentMethodResponse
+	22, // 36: PaymentMethod.PaymentMethodService.Import:output_type -> PaymentMethod.ImportPaymentMethodResponse
+	24, // 37: PaymentMethod.PaymentMethodService.Clone:output_type -> PaymentMethod.ClonePaymentMethodResponse
+	31, // [31:38] is the sub-list for method output_type
+	24, // [24:31] is the sub-list for method input_type
+	24, // [24:24] is the sub-list for extension type_name
+	24, // [24:24] is the sub-list for extension extendee
+	0,  // [0:24] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_formapagamento_formas_pagamento_proto_init() }
@@ -2146,7 +2228,7 @@ func file_apps_vendas_formapagamento_formas_pagamento_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc), len(file_apps_vendas_formapagamento_formas_pagamento_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,

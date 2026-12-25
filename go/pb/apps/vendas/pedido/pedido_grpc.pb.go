@@ -11,6 +11,7 @@ import (
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
+	structpb "google.golang.org/protobuf/types/known/structpb"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -49,6 +50,9 @@ const (
 	PedidoService_AddPayment_FullMethodName                   = "/pedido.PedidoService/AddPayment"
 	PedidoService_DeletePayment_FullMethodName                = "/pedido.PedidoService/DeletePayment"
 	PedidoService_CancelPayment_FullMethodName                = "/pedido.PedidoService/CancelPayment"
+	PedidoService_ChangePaymentMethod_FullMethodName          = "/pedido.PedidoService/ChangePaymentMethod"
+	PedidoService_ChangePaymentDate_FullMethodName            = "/pedido.PedidoService/ChangePaymentDate"
+	PedidoService_SuggestPaymentCorrection_FullMethodName     = "/pedido.PedidoService/SuggestPaymentCorrection"
 	PedidoService_EffectuatePayments_FullMethodName           = "/pedido.PedidoService/EffectuatePayments"
 	PedidoService_SendByEmail_FullMethodName                  = "/pedido.PedidoService/SendByEmail"
 	PedidoService_AplicaTabelaPreco_FullMethodName            = "/pedido.PedidoService/AplicaTabelaPreco"
@@ -58,6 +62,7 @@ const (
 	PedidoService_AddPedidoVinculado_FullMethodName           = "/pedido.PedidoService/AddPedidoVinculado"
 	PedidoService_DeletePedidoVinculado_FullMethodName        = "/pedido.PedidoService/DeletePedidoVinculado"
 	PedidoService_EnviaNFe_FullMethodName                     = "/pedido.PedidoService/EnviaNFe"
+	PedidoService_SetDeliverySchedule_FullMethodName          = "/pedido.PedidoService/SetDeliverySchedule"
 	PedidoService_SincronizaNFe_FullMethodName                = "/pedido.PedidoService/SincronizaNFe"
 	PedidoService_SincronizaPessoa_FullMethodName             = "/pedido.PedidoService/SincronizaPessoa"
 	PedidoService_VinculaNFManual_FullMethodName              = "/pedido.PedidoService/VinculaNFManual"
@@ -71,12 +76,16 @@ const (
 	PedidoService_SetFileApproval_FullMethodName              = "/pedido.PedidoService/SetFileApproval"
 	PedidoService_Export_FullMethodName                       = "/pedido.PedidoService/Export"
 	PedidoService_SendReviewEmail_FullMethodName              = "/pedido.PedidoService/SendReviewEmail"
+	PedidoService_WarrantyDashboard_FullMethodName            = "/pedido.PedidoService/WarrantyDashboard"
 	PedidoService_RecalcularComissao_FullMethodName           = "/pedido.PedidoService/RecalcularComissao"
 	PedidoService_Renumber_FullMethodName                     = "/pedido.PedidoService/Renumber"
+	PedidoService_RecalculateItemCost_FullMethodName          = "/pedido.PedidoService/RecalculateItemCost"
 	PedidoService_EnviarProducao_FullMethodName               = "/pedido.PedidoService/EnviarProducao"
 	PedidoService_ConfirmarImpressaoProducao_FullMethodName   = "/pedido.PedidoService/ConfirmarImpressaoProducao"
 	PedidoService_MarcarItemEntregue_FullMethodName           = "/pedido.PedidoService/MarcarItemEntregue"
 	PedidoService_GetQuickProdutos_FullMethodName             = "/pedido.PedidoService/GetQuickProdutos"
+	PedidoService_DashboardGrupo_FullMethodName               = "/pedido.PedidoService/DashboardGrupo"
+	PedidoService_Dashboard_FullMethodName                    = "/pedido.PedidoService/Dashboard"
 	PedidoService_ResumoVendasPorVendedor_FullMethodName      = "/pedido.PedidoService/ResumoVendasPorVendedor"
 )
 
@@ -132,6 +141,16 @@ type PedidoServiceClient interface {
 	AddPayment(ctx context.Context, in *AddPaymentRequest, opts ...grpc.CallOption) (*AddPaymentResponse, error)
 	DeletePayment(ctx context.Context, in *DeletePaymentRequest, opts ...grpc.CallOption) (*DeletePaymentResponse, error)
 	CancelPayment(ctx context.Context, in *CancelPaymentRequest, opts ...grpc.CallOption) (*CancelPaymentResponse, error)
+	// Troca a forma de um pagamento já recebido sem reabrir a venda: o contas a receber e a taxa
+	// da forma antiga são cancelados e os da forma nova são lançados com a data da venda. A nota
+	// fiscal já emitida não muda.
+	ChangePaymentMethod(ctx context.Context, in *ChangePaymentMethodRequest, opts ...grpc.CallOption) (*ChangePaymentMethodResponse, error)
+	// Passa um pagamento já recebido para outra data (a venda que ficou sem lançar no dia): o
+	// lançamento no caixa e o contas a receber vão para a data informada.
+	ChangePaymentDate(ctx context.Context, in *ChangePaymentDateRequest, opts ...grpc.CallOption) (*ChangePaymentDateResponse, error)
+	// Sugere os pagamentos a trocar de forma para que os totais do período fiquem iguais aos do
+	// relatório da maquininha. Não grava nada.
+	SuggestPaymentCorrection(ctx context.Context, in *SuggestPaymentCorrectionRequest, opts ...grpc.CallOption) (*SuggestPaymentCorrectionResponse, error)
 	// Efetiva pagamentos com status LANCADO, realizando lancamentos financeiros e fechando o pedido
 	EffectuatePayments(ctx context.Context, in *EffectuatePaymentsRequest, opts ...grpc.CallOption) (*EffectuatePaymentsResponse, error)
 	SendByEmail(ctx context.Context, in *SendByEmailRequest, opts ...grpc.CallOption) (*SendByEmailResponse, error)
@@ -146,6 +165,8 @@ type PedidoServiceClient interface {
 	DeletePedidoVinculado(ctx context.Context, in *DeletePedidoVinculadoRequest, opts ...grpc.CallOption) (*DeletePedidoVinculadoResponse, error)
 	// Envia uma nota fiscal de acordo com as configurações de integração
 	EnviaNFe(ctx context.Context, in *EnviaNFeRequest, opts ...grpc.CallOption) (*EnviaNFeResponse, error)
+	// Grava as entregas programadas do documento: em que data sai cada parte dos itens.
+	SetDeliverySchedule(ctx context.Context, in *SetDeliveryScheduleRequest, opts ...grpc.CallOption) (*SetDeliveryScheduleResponse, error)
 	// Sincroniza o pedido com o estado atual da NF vinculada
 	SincronizaNFe(ctx context.Context, in *SincronizaNFeRequest, opts ...grpc.CallOption) (*SincronizaNFeResponse, error)
 	// Sincroniza os dados desnormalizados da pessoa (e vinculos) a partir do cadastro.
@@ -169,12 +190,17 @@ type PedidoServiceClient interface {
 	Export(ctx context.Context, in *ExportOrdersRequest, opts ...grpc.CallOption) (*ExportOrdersResponse, error)
 	// Envia email solicitando avaliacao dos produtos do pedido
 	SendReviewEmail(ctx context.Context, in *SendReviewEmailRequest, opts ...grpc.CallOption) (*SendReviewEmailResponse, error)
+	// Agregado de garantia ativa para o widget de dashboard (sem listar pedidos)
+	WarrantyDashboard(ctx context.Context, in *WarrantyDashboardRequest, opts ...grpc.CallOption) (*WarrantyDashboardResponse, error)
 	// Recalcula a comissao de todos os itens do pedido com base no percentual atual do vendedor/tecnico
 	RecalcularComissao(ctx context.Context, in *RecalcularComissaoRequest, opts ...grpc.CallOption) (*RecalcularComissaoResponse, error)
 	// Renumera todos os documentos do tipo em ordem de criação, a partir do número
 	// informado; o próximo documento criado continua depois do último. Recusado quando
 	// algum documento do tipo tem pagamento, nota fiscal ou já foi fechado.
 	Renumber(ctx context.Context, in *RenumberRequest, opts ...grpc.CallOption) (*RenumberResponse, error)
+	// Troca, nas vendas fechadas no período, o custo gravado nos itens do produto pelo custo que
+	// ele tem hoje no cadastro, e recalcula o lucro desses itens. Sem apply, só devolve o que mudaria.
+	RecalculateItemCost(ctx context.Context, in *RecalculateItemCostRequest, opts ...grpc.CallOption) (*RecalculateItemCostResponse, error)
 	// Agrupa os itens ainda não enviados por impressora de produção e devolve os
 	// jobs de impressão (cozinha/bar), marcando os itens como enviados.
 	EnviarProducao(ctx context.Context, in *EnviarProducaoRequest, opts ...grpc.CallOption) (*EnviarProducaoResponse, error)
@@ -185,6 +211,13 @@ type PedidoServiceClient interface {
 	MarcarItemEntregue(ctx context.Context, in *MarcarItemEntregueRequest, opts ...grpc.CallOption) (*MarcarItemEntregueResponse, error)
 	// Produtos para inserção rápida no PDV: mais vendidos e últimos lançados.
 	GetQuickProdutos(ctx context.Context, in *GetQuickProdutosRequest, opts ...grpc.CallOption) (*GetQuickProdutosResponse, error)
+	// Resumo de vendas de cada empresa do grupo no mês, com o total consolidado. É a visão
+	// que o painel do grupo mostra: comparar as empresas e ver o conjunto.
+	DashboardGrupo(ctx context.Context, in *DashboardGrupoRequest, opts ...grpc.CallOption) (*DashboardGrupoResponse, error)
+	// Painel de vendas: faturado, pendente e cancelado dos últimos 12 meses e, no mês escolhido,
+	// rankings, formas de pagamento, lucro, desconto, melhor dia, idade dos pendentes e conversão
+	// de orçamentos, mais a curva ABC de clientes.
+	Dashboard(ctx context.Context, in *DashboardVendasRequest, opts ...grpc.CallOption) (*structpb.Struct, error)
 	// Soma o que cada vendedor realizou no período, para quem acompanha meta. A base diz o que
 	// conta: o valor do documento na data dele, ou o valor pago em cada pagamento, na data do
 	// pagamento — nesse caso um documento parcialmente pago entra pelo que já foi pago.
@@ -499,6 +532,36 @@ func (c *pedidoServiceClient) CancelPayment(ctx context.Context, in *CancelPayme
 	return out, nil
 }
 
+func (c *pedidoServiceClient) ChangePaymentMethod(ctx context.Context, in *ChangePaymentMethodRequest, opts ...grpc.CallOption) (*ChangePaymentMethodResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChangePaymentMethodResponse)
+	err := c.cc.Invoke(ctx, PedidoService_ChangePaymentMethod_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) ChangePaymentDate(ctx context.Context, in *ChangePaymentDateRequest, opts ...grpc.CallOption) (*ChangePaymentDateResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ChangePaymentDateResponse)
+	err := c.cc.Invoke(ctx, PedidoService_ChangePaymentDate_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) SuggestPaymentCorrection(ctx context.Context, in *SuggestPaymentCorrectionRequest, opts ...grpc.CallOption) (*SuggestPaymentCorrectionResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SuggestPaymentCorrectionResponse)
+	err := c.cc.Invoke(ctx, PedidoService_SuggestPaymentCorrection_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *pedidoServiceClient) EffectuatePayments(ctx context.Context, in *EffectuatePaymentsRequest, opts ...grpc.CallOption) (*EffectuatePaymentsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EffectuatePaymentsResponse)
@@ -583,6 +646,16 @@ func (c *pedidoServiceClient) EnviaNFe(ctx context.Context, in *EnviaNFeRequest,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EnviaNFeResponse)
 	err := c.cc.Invoke(ctx, PedidoService_EnviaNFe_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) SetDeliverySchedule(ctx context.Context, in *SetDeliveryScheduleRequest, opts ...grpc.CallOption) (*SetDeliveryScheduleResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SetDeliveryScheduleResponse)
+	err := c.cc.Invoke(ctx, PedidoService_SetDeliverySchedule_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -719,6 +792,16 @@ func (c *pedidoServiceClient) SendReviewEmail(ctx context.Context, in *SendRevie
 	return out, nil
 }
 
+func (c *pedidoServiceClient) WarrantyDashboard(ctx context.Context, in *WarrantyDashboardRequest, opts ...grpc.CallOption) (*WarrantyDashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(WarrantyDashboardResponse)
+	err := c.cc.Invoke(ctx, PedidoService_WarrantyDashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *pedidoServiceClient) RecalcularComissao(ctx context.Context, in *RecalcularComissaoRequest, opts ...grpc.CallOption) (*RecalcularComissaoResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RecalcularComissaoResponse)
@@ -733,6 +816,16 @@ func (c *pedidoServiceClient) Renumber(ctx context.Context, in *RenumberRequest,
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(RenumberResponse)
 	err := c.cc.Invoke(ctx, PedidoService_Renumber_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) RecalculateItemCost(ctx context.Context, in *RecalculateItemCostRequest, opts ...grpc.CallOption) (*RecalculateItemCostResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RecalculateItemCostResponse)
+	err := c.cc.Invoke(ctx, PedidoService_RecalculateItemCost_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -773,6 +866,26 @@ func (c *pedidoServiceClient) GetQuickProdutos(ctx context.Context, in *GetQuick
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetQuickProdutosResponse)
 	err := c.cc.Invoke(ctx, PedidoService_GetQuickProdutos_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) DashboardGrupo(ctx context.Context, in *DashboardGrupoRequest, opts ...grpc.CallOption) (*DashboardGrupoResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DashboardGrupoResponse)
+	err := c.cc.Invoke(ctx, PedidoService_DashboardGrupo_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *pedidoServiceClient) Dashboard(ctx context.Context, in *DashboardVendasRequest, opts ...grpc.CallOption) (*structpb.Struct, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(structpb.Struct)
+	err := c.cc.Invoke(ctx, PedidoService_Dashboard_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -841,6 +954,16 @@ type PedidoServiceServer interface {
 	AddPayment(context.Context, *AddPaymentRequest) (*AddPaymentResponse, error)
 	DeletePayment(context.Context, *DeletePaymentRequest) (*DeletePaymentResponse, error)
 	CancelPayment(context.Context, *CancelPaymentRequest) (*CancelPaymentResponse, error)
+	// Troca a forma de um pagamento já recebido sem reabrir a venda: o contas a receber e a taxa
+	// da forma antiga são cancelados e os da forma nova são lançados com a data da venda. A nota
+	// fiscal já emitida não muda.
+	ChangePaymentMethod(context.Context, *ChangePaymentMethodRequest) (*ChangePaymentMethodResponse, error)
+	// Passa um pagamento já recebido para outra data (a venda que ficou sem lançar no dia): o
+	// lançamento no caixa e o contas a receber vão para a data informada.
+	ChangePaymentDate(context.Context, *ChangePaymentDateRequest) (*ChangePaymentDateResponse, error)
+	// Sugere os pagamentos a trocar de forma para que os totais do período fiquem iguais aos do
+	// relatório da maquininha. Não grava nada.
+	SuggestPaymentCorrection(context.Context, *SuggestPaymentCorrectionRequest) (*SuggestPaymentCorrectionResponse, error)
 	// Efetiva pagamentos com status LANCADO, realizando lancamentos financeiros e fechando o pedido
 	EffectuatePayments(context.Context, *EffectuatePaymentsRequest) (*EffectuatePaymentsResponse, error)
 	SendByEmail(context.Context, *SendByEmailRequest) (*SendByEmailResponse, error)
@@ -855,6 +978,8 @@ type PedidoServiceServer interface {
 	DeletePedidoVinculado(context.Context, *DeletePedidoVinculadoRequest) (*DeletePedidoVinculadoResponse, error)
 	// Envia uma nota fiscal de acordo com as configurações de integração
 	EnviaNFe(context.Context, *EnviaNFeRequest) (*EnviaNFeResponse, error)
+	// Grava as entregas programadas do documento: em que data sai cada parte dos itens.
+	SetDeliverySchedule(context.Context, *SetDeliveryScheduleRequest) (*SetDeliveryScheduleResponse, error)
 	// Sincroniza o pedido com o estado atual da NF vinculada
 	SincronizaNFe(context.Context, *SincronizaNFeRequest) (*SincronizaNFeResponse, error)
 	// Sincroniza os dados desnormalizados da pessoa (e vinculos) a partir do cadastro.
@@ -878,12 +1003,17 @@ type PedidoServiceServer interface {
 	Export(context.Context, *ExportOrdersRequest) (*ExportOrdersResponse, error)
 	// Envia email solicitando avaliacao dos produtos do pedido
 	SendReviewEmail(context.Context, *SendReviewEmailRequest) (*SendReviewEmailResponse, error)
+	// Agregado de garantia ativa para o widget de dashboard (sem listar pedidos)
+	WarrantyDashboard(context.Context, *WarrantyDashboardRequest) (*WarrantyDashboardResponse, error)
 	// Recalcula a comissao de todos os itens do pedido com base no percentual atual do vendedor/tecnico
 	RecalcularComissao(context.Context, *RecalcularComissaoRequest) (*RecalcularComissaoResponse, error)
 	// Renumera todos os documentos do tipo em ordem de criação, a partir do número
 	// informado; o próximo documento criado continua depois do último. Recusado quando
 	// algum documento do tipo tem pagamento, nota fiscal ou já foi fechado.
 	Renumber(context.Context, *RenumberRequest) (*RenumberResponse, error)
+	// Troca, nas vendas fechadas no período, o custo gravado nos itens do produto pelo custo que
+	// ele tem hoje no cadastro, e recalcula o lucro desses itens. Sem apply, só devolve o que mudaria.
+	RecalculateItemCost(context.Context, *RecalculateItemCostRequest) (*RecalculateItemCostResponse, error)
 	// Agrupa os itens ainda não enviados por impressora de produção e devolve os
 	// jobs de impressão (cozinha/bar), marcando os itens como enviados.
 	EnviarProducao(context.Context, *EnviarProducaoRequest) (*EnviarProducaoResponse, error)
@@ -894,6 +1024,13 @@ type PedidoServiceServer interface {
 	MarcarItemEntregue(context.Context, *MarcarItemEntregueRequest) (*MarcarItemEntregueResponse, error)
 	// Produtos para inserção rápida no PDV: mais vendidos e últimos lançados.
 	GetQuickProdutos(context.Context, *GetQuickProdutosRequest) (*GetQuickProdutosResponse, error)
+	// Resumo de vendas de cada empresa do grupo no mês, com o total consolidado. É a visão
+	// que o painel do grupo mostra: comparar as empresas e ver o conjunto.
+	DashboardGrupo(context.Context, *DashboardGrupoRequest) (*DashboardGrupoResponse, error)
+	// Painel de vendas: faturado, pendente e cancelado dos últimos 12 meses e, no mês escolhido,
+	// rankings, formas de pagamento, lucro, desconto, melhor dia, idade dos pendentes e conversão
+	// de orçamentos, mais a curva ABC de clientes.
+	Dashboard(context.Context, *DashboardVendasRequest) (*structpb.Struct, error)
 	// Soma o que cada vendedor realizou no período, para quem acompanha meta. A base diz o que
 	// conta: o valor do documento na data dele, ou o valor pago em cada pagamento, na data do
 	// pagamento — nesse caso um documento parcialmente pago entra pelo que já foi pago.
@@ -998,6 +1135,15 @@ func (UnimplementedPedidoServiceServer) DeletePayment(context.Context, *DeletePa
 func (UnimplementedPedidoServiceServer) CancelPayment(context.Context, *CancelPaymentRequest) (*CancelPaymentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelPayment not implemented")
 }
+func (UnimplementedPedidoServiceServer) ChangePaymentMethod(context.Context, *ChangePaymentMethodRequest) (*ChangePaymentMethodResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChangePaymentMethod not implemented")
+}
+func (UnimplementedPedidoServiceServer) ChangePaymentDate(context.Context, *ChangePaymentDateRequest) (*ChangePaymentDateResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ChangePaymentDate not implemented")
+}
+func (UnimplementedPedidoServiceServer) SuggestPaymentCorrection(context.Context, *SuggestPaymentCorrectionRequest) (*SuggestPaymentCorrectionResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SuggestPaymentCorrection not implemented")
+}
 func (UnimplementedPedidoServiceServer) EffectuatePayments(context.Context, *EffectuatePaymentsRequest) (*EffectuatePaymentsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EffectuatePayments not implemented")
 }
@@ -1024,6 +1170,9 @@ func (UnimplementedPedidoServiceServer) DeletePedidoVinculado(context.Context, *
 }
 func (UnimplementedPedidoServiceServer) EnviaNFe(context.Context, *EnviaNFeRequest) (*EnviaNFeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnviaNFe not implemented")
+}
+func (UnimplementedPedidoServiceServer) SetDeliverySchedule(context.Context, *SetDeliveryScheduleRequest) (*SetDeliveryScheduleResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetDeliverySchedule not implemented")
 }
 func (UnimplementedPedidoServiceServer) SincronizaNFe(context.Context, *SincronizaNFeRequest) (*SincronizaNFeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SincronizaNFe not implemented")
@@ -1064,11 +1213,17 @@ func (UnimplementedPedidoServiceServer) Export(context.Context, *ExportOrdersReq
 func (UnimplementedPedidoServiceServer) SendReviewEmail(context.Context, *SendReviewEmailRequest) (*SendReviewEmailResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendReviewEmail not implemented")
 }
+func (UnimplementedPedidoServiceServer) WarrantyDashboard(context.Context, *WarrantyDashboardRequest) (*WarrantyDashboardResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method WarrantyDashboard not implemented")
+}
 func (UnimplementedPedidoServiceServer) RecalcularComissao(context.Context, *RecalcularComissaoRequest) (*RecalcularComissaoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RecalcularComissao not implemented")
 }
 func (UnimplementedPedidoServiceServer) Renumber(context.Context, *RenumberRequest) (*RenumberResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Renumber not implemented")
+}
+func (UnimplementedPedidoServiceServer) RecalculateItemCost(context.Context, *RecalculateItemCostRequest) (*RecalculateItemCostResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RecalculateItemCost not implemented")
 }
 func (UnimplementedPedidoServiceServer) EnviarProducao(context.Context, *EnviarProducaoRequest) (*EnviarProducaoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnviarProducao not implemented")
@@ -1081,6 +1236,12 @@ func (UnimplementedPedidoServiceServer) MarcarItemEntregue(context.Context, *Mar
 }
 func (UnimplementedPedidoServiceServer) GetQuickProdutos(context.Context, *GetQuickProdutosRequest) (*GetQuickProdutosResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetQuickProdutos not implemented")
+}
+func (UnimplementedPedidoServiceServer) DashboardGrupo(context.Context, *DashboardGrupoRequest) (*DashboardGrupoResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DashboardGrupo not implemented")
+}
+func (UnimplementedPedidoServiceServer) Dashboard(context.Context, *DashboardVendasRequest) (*structpb.Struct, error) {
+	return nil, status.Error(codes.Unimplemented, "method Dashboard not implemented")
 }
 func (UnimplementedPedidoServiceServer) ResumoVendasPorVendedor(context.Context, *ResumoVendasPorVendedorRequest) (*ResumoVendasPorVendedorResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResumoVendasPorVendedor not implemented")
@@ -1646,6 +1807,60 @@ func _PedidoService_CancelPayment_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PedidoService_ChangePaymentMethod_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangePaymentMethodRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).ChangePaymentMethod(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_ChangePaymentMethod_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).ChangePaymentMethod(ctx, req.(*ChangePaymentMethodRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_ChangePaymentDate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangePaymentDateRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).ChangePaymentDate(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_ChangePaymentDate_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).ChangePaymentDate(ctx, req.(*ChangePaymentDateRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_SuggestPaymentCorrection_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SuggestPaymentCorrectionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).SuggestPaymentCorrection(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_SuggestPaymentCorrection_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).SuggestPaymentCorrection(ctx, req.(*SuggestPaymentCorrectionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PedidoService_EffectuatePayments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(EffectuatePaymentsRequest)
 	if err := dec(in); err != nil {
@@ -1804,6 +2019,24 @@ func _PedidoService_EnviaNFe_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PedidoServiceServer).EnviaNFe(ctx, req.(*EnviaNFeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_SetDeliverySchedule_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetDeliveryScheduleRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).SetDeliverySchedule(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_SetDeliverySchedule_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).SetDeliverySchedule(ctx, req.(*SetDeliveryScheduleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2042,6 +2275,24 @@ func _PedidoService_SendReviewEmail_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PedidoService_WarrantyDashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(WarrantyDashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).WarrantyDashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_WarrantyDashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).WarrantyDashboard(ctx, req.(*WarrantyDashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PedidoService_RecalcularComissao_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(RecalcularComissaoRequest)
 	if err := dec(in); err != nil {
@@ -2074,6 +2325,24 @@ func _PedidoService_Renumber_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PedidoServiceServer).Renumber(ctx, req.(*RenumberRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_RecalculateItemCost_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RecalculateItemCostRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).RecalculateItemCost(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_RecalculateItemCost_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).RecalculateItemCost(ctx, req.(*RecalculateItemCostRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2146,6 +2415,42 @@ func _PedidoService_GetQuickProdutos_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(PedidoServiceServer).GetQuickProdutos(ctx, req.(*GetQuickProdutosRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_DashboardGrupo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DashboardGrupoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).DashboardGrupo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_DashboardGrupo_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).DashboardGrupo(ctx, req.(*DashboardGrupoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _PedidoService_Dashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DashboardVendasRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).Dashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_Dashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).Dashboard(ctx, req.(*DashboardVendasRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -2296,6 +2601,18 @@ var PedidoService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _PedidoService_CancelPayment_Handler,
 		},
 		{
+			MethodName: "ChangePaymentMethod",
+			Handler:    _PedidoService_ChangePaymentMethod_Handler,
+		},
+		{
+			MethodName: "ChangePaymentDate",
+			Handler:    _PedidoService_ChangePaymentDate_Handler,
+		},
+		{
+			MethodName: "SuggestPaymentCorrection",
+			Handler:    _PedidoService_SuggestPaymentCorrection_Handler,
+		},
+		{
 			MethodName: "EffectuatePayments",
 			Handler:    _PedidoService_EffectuatePayments_Handler,
 		},
@@ -2330,6 +2647,10 @@ var PedidoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "EnviaNFe",
 			Handler:    _PedidoService_EnviaNFe_Handler,
+		},
+		{
+			MethodName: "SetDeliverySchedule",
+			Handler:    _PedidoService_SetDeliverySchedule_Handler,
 		},
 		{
 			MethodName: "SincronizaNFe",
@@ -2384,12 +2705,20 @@ var PedidoService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _PedidoService_SendReviewEmail_Handler,
 		},
 		{
+			MethodName: "WarrantyDashboard",
+			Handler:    _PedidoService_WarrantyDashboard_Handler,
+		},
+		{
 			MethodName: "RecalcularComissao",
 			Handler:    _PedidoService_RecalcularComissao_Handler,
 		},
 		{
 			MethodName: "Renumber",
 			Handler:    _PedidoService_Renumber_Handler,
+		},
+		{
+			MethodName: "RecalculateItemCost",
+			Handler:    _PedidoService_RecalculateItemCost_Handler,
 		},
 		{
 			MethodName: "EnviarProducao",
@@ -2406,6 +2735,14 @@ var PedidoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetQuickProdutos",
 			Handler:    _PedidoService_GetQuickProdutos_Handler,
+		},
+		{
+			MethodName: "DashboardGrupo",
+			Handler:    _PedidoService_DashboardGrupo_Handler,
+		},
+		{
+			MethodName: "Dashboard",
+			Handler:    _PedidoService_Dashboard_Handler,
 		},
 		{
 			MethodName: "ResumoVendasPorVendedor",

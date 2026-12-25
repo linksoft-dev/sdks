@@ -7,8 +7,14 @@
 package readjustmentplan
 
 import (
+	metadata "github.com/linksoft-dev/sdks/go/pb/common/metadata"
+	filter "github.com/linksoft-dev/sdks/go/pb/filter"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/service"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -20,6 +26,55 @@ const (
 	// Verify that runtime/protoimpl is sufficiently up-to-date.
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
+
+type Situacao int32
+
+const (
+	Situacao_SITUACAO_UNSPECIFIED Situacao = 0
+	Situacao_SITUACAO_ATIVO       Situacao = 1
+	Situacao_SITUACAO_INATIVO     Situacao = 2 // o contrato que aponta para ele deixa de reajustar
+)
+
+// Enum value maps for Situacao.
+var (
+	Situacao_name = map[int32]string{
+		0: "SITUACAO_UNSPECIFIED",
+		1: "SITUACAO_ATIVO",
+		2: "SITUACAO_INATIVO",
+	}
+	Situacao_value = map[string]int32{
+		"SITUACAO_UNSPECIFIED": 0,
+		"SITUACAO_ATIVO":       1,
+		"SITUACAO_INATIVO":     2,
+	}
+)
+
+func (x Situacao) Enum() *Situacao {
+	p := new(Situacao)
+	*p = x
+	return p
+}
+
+func (x Situacao) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Situacao) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[0].Descriptor()
+}
+
+func (Situacao) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[0]
+}
+
+func (x Situacao) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Situacao.Descriptor instead.
+func (Situacao) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{0}
+}
 
 type TipoReajuste int32
 
@@ -57,11 +112,11 @@ func (x TipoReajuste) String() string {
 }
 
 func (TipoReajuste) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[0].Descriptor()
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[1].Descriptor()
 }
 
 func (TipoReajuste) Type() protoreflect.EnumType {
-	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[0]
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[1]
 }
 
 func (x TipoReajuste) Number() protoreflect.EnumNumber {
@@ -70,19 +125,1710 @@ func (x TipoReajuste) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use TipoReajuste.Descriptor instead.
 func (TipoReajuste) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{1}
+}
+
+type Indice int32
+
+const (
+	Indice_INDICE_UNSPECIFIED Indice = 0
+	Indice_INDICE_IPCA        Indice = 1
+	Indice_INDICE_IGPM        Indice = 2
+	Indice_INDICE_INPC        Indice = 3
+)
+
+// Enum value maps for Indice.
+var (
+	Indice_name = map[int32]string{
+		0: "INDICE_UNSPECIFIED",
+		1: "INDICE_IPCA",
+		2: "INDICE_IGPM",
+		3: "INDICE_INPC",
+	}
+	Indice_value = map[string]int32{
+		"INDICE_UNSPECIFIED": 0,
+		"INDICE_IPCA":        1,
+		"INDICE_IGPM":        2,
+		"INDICE_INPC":        3,
+	}
+)
+
+func (x Indice) Enum() *Indice {
+	p := new(Indice)
+	*p = x
+	return p
+}
+
+func (x Indice) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Indice) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[2].Descriptor()
+}
+
+func (Indice) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[2]
+}
+
+func (x Indice) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Indice.Descriptor instead.
+func (Indice) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{2}
+}
+
+// De onde se contam os meses até o reajuste
+type BaseContagem int32
+
+const (
+	BaseContagem_BASE_CONTAGEM_UNSPECIFIED     BaseContagem = 0 // vazio = data de contratação
+	BaseContagem_BASE_CONTAGEM_CONTRATACAO     BaseContagem = 1
+	BaseContagem_BASE_CONTAGEM_ULTIMO_REAJUSTE BaseContagem = 2 // sem reajuste anterior, conta da contratação
+	BaseContagem_BASE_CONTAGEM_DATA_FIXA       BaseContagem = 3 // mesmo dia e mês para todos os contratos
+)
+
+// Enum value maps for BaseContagem.
+var (
+	BaseContagem_name = map[int32]string{
+		0: "BASE_CONTAGEM_UNSPECIFIED",
+		1: "BASE_CONTAGEM_CONTRATACAO",
+		2: "BASE_CONTAGEM_ULTIMO_REAJUSTE",
+		3: "BASE_CONTAGEM_DATA_FIXA",
+	}
+	BaseContagem_value = map[string]int32{
+		"BASE_CONTAGEM_UNSPECIFIED":     0,
+		"BASE_CONTAGEM_CONTRATACAO":     1,
+		"BASE_CONTAGEM_ULTIMO_REAJUSTE": 2,
+		"BASE_CONTAGEM_DATA_FIXA":       3,
+	}
+)
+
+func (x BaseContagem) Enum() *BaseContagem {
+	p := new(BaseContagem)
+	*p = x
+	return p
+}
+
+func (x BaseContagem) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BaseContagem) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[3].Descriptor()
+}
+
+func (BaseContagem) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[3]
+}
+
+func (x BaseContagem) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BaseContagem.Descriptor instead.
+func (BaseContagem) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{3}
+}
+
+type Arredondamento int32
+
+const (
+	Arredondamento_ARREDONDAMENTO_UNSPECIFIED Arredondamento = 0 // vazio = centavos
+	Arredondamento_ARREDONDAMENTO_CENTAVOS    Arredondamento = 1
+	Arredondamento_ARREDONDAMENTO_REAL_ACIMA  Arredondamento = 2 // valor novo sobe para o próximo real inteiro
+	Arredondamento_ARREDONDAMENTO_FINAL_90    Arredondamento = 3 // valor novo termina em ,90 (o mais próximo acima)
+)
+
+// Enum value maps for Arredondamento.
+var (
+	Arredondamento_name = map[int32]string{
+		0: "ARREDONDAMENTO_UNSPECIFIED",
+		1: "ARREDONDAMENTO_CENTAVOS",
+		2: "ARREDONDAMENTO_REAL_ACIMA",
+		3: "ARREDONDAMENTO_FINAL_90",
+	}
+	Arredondamento_value = map[string]int32{
+		"ARREDONDAMENTO_UNSPECIFIED": 0,
+		"ARREDONDAMENTO_CENTAVOS":    1,
+		"ARREDONDAMENTO_REAL_ACIMA":  2,
+		"ARREDONDAMENTO_FINAL_90":    3,
+	}
+)
+
+func (x Arredondamento) Enum() *Arredondamento {
+	p := new(Arredondamento)
+	*p = x
+	return p
+}
+
+func (x Arredondamento) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Arredondamento) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[4].Descriptor()
+}
+
+func (Arredondamento) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[4]
+}
+
+func (x Arredondamento) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Arredondamento.Descriptor instead.
+func (Arredondamento) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{4}
+}
+
+// Quais contratos o plano reajusta
+type Abrangencia int32
+
+const (
+	Abrangencia_ABRANGENCIA_UNSPECIFIED Abrangencia = 0 // vazio = todos do plano
+	Abrangencia_ABRANGENCIA_TODOS       Abrangencia = 1 // os contratos que usam o plano
+	Abrangencia_ABRANGENCIA_CRITERIOS   Abrangencia = 2 // os do plano e os sem plano que atendem aos critérios
+	Abrangencia_ABRANGENCIA_MANUAL      Abrangencia = 3 // só os contratos escolhidos
+)
+
+// Enum value maps for Abrangencia.
+var (
+	Abrangencia_name = map[int32]string{
+		0: "ABRANGENCIA_UNSPECIFIED",
+		1: "ABRANGENCIA_TODOS",
+		2: "ABRANGENCIA_CRITERIOS",
+		3: "ABRANGENCIA_MANUAL",
+	}
+	Abrangencia_value = map[string]int32{
+		"ABRANGENCIA_UNSPECIFIED": 0,
+		"ABRANGENCIA_TODOS":       1,
+		"ABRANGENCIA_CRITERIOS":   2,
+		"ABRANGENCIA_MANUAL":      3,
+	}
+)
+
+func (x Abrangencia) Enum() *Abrangencia {
+	p := new(Abrangencia)
+	*p = x
+	return p
+}
+
+func (x Abrangencia) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Abrangencia) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[5].Descriptor()
+}
+
+func (Abrangencia) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[5]
+}
+
+func (x Abrangencia) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Abrangencia.Descriptor instead.
+func (Abrangencia) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{5}
+}
+
+type ClientesModo int32
+
+const (
+	ClientesModo_CLIENTES_MODO_UNSPECIFIED ClientesModo = 0 // vazio = todos os clientes
+	ClientesModo_CLIENTES_MODO_TODOS       ClientesModo = 1
+	ClientesModo_CLIENTES_MODO_GRUPOS      ClientesModo = 2
+	ClientesModo_CLIENTES_MODO_LISTA       ClientesModo = 3
+)
+
+// Enum value maps for ClientesModo.
+var (
+	ClientesModo_name = map[int32]string{
+		0: "CLIENTES_MODO_UNSPECIFIED",
+		1: "CLIENTES_MODO_TODOS",
+		2: "CLIENTES_MODO_GRUPOS",
+		3: "CLIENTES_MODO_LISTA",
+	}
+	ClientesModo_value = map[string]int32{
+		"CLIENTES_MODO_UNSPECIFIED": 0,
+		"CLIENTES_MODO_TODOS":       1,
+		"CLIENTES_MODO_GRUPOS":      2,
+		"CLIENTES_MODO_LISTA":       3,
+	}
+)
+
+func (x ClientesModo) Enum() *ClientesModo {
+	p := new(ClientesModo)
+	*p = x
+	return p
+}
+
+func (x ClientesModo) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ClientesModo) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[6].Descriptor()
+}
+
+func (ClientesModo) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[6]
+}
+
+func (x ClientesModo) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ClientesModo.Descriptor instead.
+func (ClientesModo) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{6}
+}
+
+type ItensModo int32
+
+const (
+	ItensModo_ITENS_MODO_UNSPECIFIED ItensModo = 0 // vazio = contém qualquer um
+	ItensModo_ITENS_MODO_QUALQUER    ItensModo = 1
+	ItensModo_ITENS_MODO_TODOS       ItensModo = 2
+)
+
+// Enum value maps for ItensModo.
+var (
+	ItensModo_name = map[int32]string{
+		0: "ITENS_MODO_UNSPECIFIED",
+		1: "ITENS_MODO_QUALQUER",
+		2: "ITENS_MODO_TODOS",
+	}
+	ItensModo_value = map[string]int32{
+		"ITENS_MODO_UNSPECIFIED": 0,
+		"ITENS_MODO_QUALQUER":    1,
+		"ITENS_MODO_TODOS":       2,
+	}
+)
+
+func (x ItensModo) Enum() *ItensModo {
+	p := new(ItensModo)
+	*p = x
+	return p
+}
+
+func (x ItensModo) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ItensModo) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[7].Descriptor()
+}
+
+func (ItensModo) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[7]
+}
+
+func (x ItensModo) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ItensModo.Descriptor instead.
+func (ItensModo) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{7}
+}
+
+type SituacaoContrato int32
+
+const (
+	SituacaoContrato_SITUACAO_CONTRATO_UNSPECIFIED SituacaoContrato = 0
+	SituacaoContrato_SITUACAO_CONTRATO_ATIVO       SituacaoContrato = 1
+	SituacaoContrato_SITUACAO_CONTRATO_SUSPENSO    SituacaoContrato = 2
+	SituacaoContrato_SITUACAO_CONTRATO_EM_ATRASO   SituacaoContrato = 3 // com parcela vencida e não paga
+)
+
+// Enum value maps for SituacaoContrato.
+var (
+	SituacaoContrato_name = map[int32]string{
+		0: "SITUACAO_CONTRATO_UNSPECIFIED",
+		1: "SITUACAO_CONTRATO_ATIVO",
+		2: "SITUACAO_CONTRATO_SUSPENSO",
+		3: "SITUACAO_CONTRATO_EM_ATRASO",
+	}
+	SituacaoContrato_value = map[string]int32{
+		"SITUACAO_CONTRATO_UNSPECIFIED": 0,
+		"SITUACAO_CONTRATO_ATIVO":       1,
+		"SITUACAO_CONTRATO_SUSPENSO":    2,
+		"SITUACAO_CONTRATO_EM_ATRASO":   3,
+	}
+)
+
+func (x SituacaoContrato) Enum() *SituacaoContrato {
+	p := new(SituacaoContrato)
+	*p = x
+	return p
+}
+
+func (x SituacaoContrato) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SituacaoContrato) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[8].Descriptor()
+}
+
+func (SituacaoContrato) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[8]
+}
+
+func (x SituacaoContrato) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SituacaoContrato.Descriptor instead.
+func (SituacaoContrato) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{8}
+}
+
+// Quais itens do contrato sobem
+type ItensAlvo int32
+
+const (
+	ItensAlvo_ITENS_ALVO_UNSPECIFIED ItensAlvo = 0 // vazio = todos os itens
+	ItensAlvo_ITENS_ALVO_TODOS       ItensAlvo = 1
+	ItensAlvo_ITENS_ALVO_FILTRADOS   ItensAlvo = 2 // só os serviços e produtos dos critérios
+	ItensAlvo_ITENS_ALVO_POR_ITEM    ItensAlvo = 3 // percentual próprio por serviço ou produto
+)
+
+// Enum value maps for ItensAlvo.
+var (
+	ItensAlvo_name = map[int32]string{
+		0: "ITENS_ALVO_UNSPECIFIED",
+		1: "ITENS_ALVO_TODOS",
+		2: "ITENS_ALVO_FILTRADOS",
+		3: "ITENS_ALVO_POR_ITEM",
+	}
+	ItensAlvo_value = map[string]int32{
+		"ITENS_ALVO_UNSPECIFIED": 0,
+		"ITENS_ALVO_TODOS":       1,
+		"ITENS_ALVO_FILTRADOS":   2,
+		"ITENS_ALVO_POR_ITEM":    3,
+	}
+)
+
+func (x ItensAlvo) Enum() *ItensAlvo {
+	p := new(ItensAlvo)
+	*p = x
+	return p
+}
+
+func (x ItensAlvo) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ItensAlvo) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[9].Descriptor()
+}
+
+func (ItensAlvo) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[9]
+}
+
+func (x ItensAlvo) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ItensAlvo.Descriptor instead.
+func (ItensAlvo) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{9}
+}
+
+type Canal int32
+
+const (
+	Canal_CANAL_UNSPECIFIED Canal = 0
+	Canal_CANAL_EMAIL       Canal = 1
+	Canal_CANAL_WHATSAPP    Canal = 2
+)
+
+// Enum value maps for Canal.
+var (
+	Canal_name = map[int32]string{
+		0: "CANAL_UNSPECIFIED",
+		1: "CANAL_EMAIL",
+		2: "CANAL_WHATSAPP",
+	}
+	Canal_value = map[string]int32{
+		"CANAL_UNSPECIFIED": 0,
+		"CANAL_EMAIL":       1,
+		"CANAL_WHATSAPP":    2,
+	}
+)
+
+func (x Canal) Enum() *Canal {
+	p := new(Canal)
+	*p = x
+	return p
+}
+
+func (x Canal) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Canal) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[10].Descriptor()
+}
+
+func (Canal) Type() protoreflect.EnumType {
+	return &file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes[10]
+}
+
+func (x Canal) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Canal.Descriptor instead.
+func (Canal) EnumDescriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{10}
+}
+
+type Ref struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Ref) Reset() {
+	*x = Ref{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Ref) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Ref) ProtoMessage() {}
+
+func (x *Ref) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Ref.ProtoReflect.Descriptor instead.
+func (*Ref) Descriptor() ([]byte, []int) {
 	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *Ref) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Ref) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// Contrato: o cliente e o número identificam todos os ciclos
+type ContratoRef struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PersonId      string                 `protobuf:"bytes,1,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	Number        string                 `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"`
+	PersonName    string                 `protobuf:"bytes,3,opt,name=person_name,json=personName,proto3" json:"person_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ContratoRef) Reset() {
+	*x = ContratoRef{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ContratoRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ContratoRef) ProtoMessage() {}
+
+func (x *ContratoRef) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ContratoRef.ProtoReflect.Descriptor instead.
+func (*ContratoRef) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ContratoRef) GetPersonId() string {
+	if x != nil {
+		return x.PersonId
+	}
+	return ""
+}
+
+func (x *ContratoRef) GetNumber() string {
+	if x != nil {
+		return x.Number
+	}
+	return ""
+}
+
+func (x *ContratoRef) GetPersonName() string {
+	if x != nil {
+		return x.PersonName
+	}
+	return ""
+}
+
+type PercentualItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ItemId        string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"` // serviço ou produto do cadastro
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Percentual    float64                `protobuf:"fixed64,3,opt,name=percentual,proto3" json:"percentual,omitempty"` // zero não reajusta o item
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PercentualItem) Reset() {
+	*x = PercentualItem{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PercentualItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PercentualItem) ProtoMessage() {}
+
+func (x *PercentualItem) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PercentualItem.ProtoReflect.Descriptor instead.
+func (*PercentualItem) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *PercentualItem) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+func (x *PercentualItem) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *PercentualItem) GetPercentual() float64 {
+	if x != nil {
+		return x.Percentual
+	}
+	return 0
+}
+
+type Criterios struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Tags             []string               `protobuf:"bytes,1,rep,name=tags,proto3" json:"tags,omitempty"` // tags do contrato; vazio = qualquer uma
+	ClientesModo     ClientesModo           `protobuf:"varint,2,opt,name=clientes_modo,json=clientesModo,proto3,enum=readjustmentplan.ClientesModo" json:"clientes_modo,omitempty"`
+	GruposClientes   []*Ref                 `protobuf:"bytes,3,rep,name=grupos_clientes,json=gruposClientes,proto3" json:"grupos_clientes,omitempty"`
+	Clientes         []*Ref                 `protobuf:"bytes,4,rep,name=clientes,proto3" json:"clientes,omitempty"`
+	ItensModo        ItensModo              `protobuf:"varint,5,opt,name=itens_modo,json=itensModo,proto3,enum=readjustmentplan.ItensModo" json:"itens_modo,omitempty"`
+	Itens            []*Ref                 `protobuf:"bytes,6,rep,name=itens,proto3" json:"itens,omitempty"`                                                         // serviços e produtos; vazio = qualquer contrato
+	MesesSemReajuste int32                  `protobuf:"varint,7,opt,name=meses_sem_reajuste,json=mesesSemReajuste,proto3" json:"meses_sem_reajuste,omitempty"`        // zero = não filtra
+	ValorMin         float64                `protobuf:"fixed64,8,opt,name=valor_min,json=valorMin,proto3" json:"valor_min,omitempty"`                                 // valor por ciclo; zero = sem mínimo
+	ValorMax         float64                `protobuf:"fixed64,9,opt,name=valor_max,json=valorMax,proto3" json:"valor_max,omitempty"`                                 // zero = sem máximo
+	Situacoes        []SituacaoContrato     `protobuf:"varint,10,rep,packed,name=situacoes,proto3,enum=readjustmentplan.SituacaoContrato" json:"situacoes,omitempty"` // vazio = qualquer situação
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *Criterios) Reset() {
+	*x = Criterios{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Criterios) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Criterios) ProtoMessage() {}
+
+func (x *Criterios) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Criterios.ProtoReflect.Descriptor instead.
+func (*Criterios) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Criterios) GetTags() []string {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+func (x *Criterios) GetClientesModo() ClientesModo {
+	if x != nil {
+		return x.ClientesModo
+	}
+	return ClientesModo_CLIENTES_MODO_UNSPECIFIED
+}
+
+func (x *Criterios) GetGruposClientes() []*Ref {
+	if x != nil {
+		return x.GruposClientes
+	}
+	return nil
+}
+
+func (x *Criterios) GetClientes() []*Ref {
+	if x != nil {
+		return x.Clientes
+	}
+	return nil
+}
+
+func (x *Criterios) GetItensModo() ItensModo {
+	if x != nil {
+		return x.ItensModo
+	}
+	return ItensModo_ITENS_MODO_UNSPECIFIED
+}
+
+func (x *Criterios) GetItens() []*Ref {
+	if x != nil {
+		return x.Itens
+	}
+	return nil
+}
+
+func (x *Criterios) GetMesesSemReajuste() int32 {
+	if x != nil {
+		return x.MesesSemReajuste
+	}
+	return 0
+}
+
+func (x *Criterios) GetValorMin() float64 {
+	if x != nil {
+		return x.ValorMin
+	}
+	return 0
+}
+
+func (x *Criterios) GetValorMax() float64 {
+	if x != nil {
+		return x.ValorMax
+	}
+	return 0
+}
+
+func (x *Criterios) GetSituacoes() []SituacaoContrato {
+	if x != nil {
+		return x.Situacoes
+	}
+	return nil
+}
+
+type ReadjustmentPlan struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	UserId         string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	UserName       string                 `protobuf:"bytes,4,opt,name=user_name,json=userName,proto3" json:"user_name,omitempty"`
+	Id             string                 `protobuf:"bytes,5,opt,name=id,proto3" json:"id,omitempty"`
+	Fields         *metadata.BasicFields  `protobuf:"bytes,6,opt,name=fields,proto3" json:"fields,omitempty"`
+	Name           string                 `protobuf:"bytes,7,opt,name=name,proto3" json:"name,omitempty"`
+	Situacao       Situacao               `protobuf:"varint,8,opt,name=situacao,proto3,enum=readjustmentplan.Situacao" json:"situacao,omitempty"` // vazio = ativo
+	Tipo           TipoReajuste           `protobuf:"varint,9,opt,name=tipo,proto3,enum=readjustmentplan.TipoReajuste" json:"tipo,omitempty"`
+	Valor          float64                `protobuf:"fixed64,10,opt,name=valor,proto3" json:"valor,omitempty"`                                        // percentual (10 = 10%) ou valor em R$, conforme o tipo
+	IntervaloMeses int32                  `protobuf:"varint,11,opt,name=intervalo_meses,json=intervaloMeses,proto3" json:"intervalo_meses,omitempty"` // meses entre um reajuste e o seguinte
+	DiasAviso      int32                  `protobuf:"varint,12,opt,name=dias_aviso,json=diasAviso,proto3" json:"dias_aviso,omitempty"`                // dias antes do reajuste em que o cliente é avisado; zero não avisa
+	Padrao         bool                   `protobuf:"varint,13,opt,name=padrao,proto3" json:"padrao,omitempty"`                                       // contrato novo já nasce com este plano
+	Canais         []Canal                `protobuf:"varint,14,rep,packed,name=canais,proto3,enum=readjustmentplan.Canal" json:"canais,omitempty"`    // canais do aviso; vazio = e-mail
+	// E-mail: integração usada no aviso (vazio = integração de e-mail conectada da organização, ou o
+	// envio nativo da plataforma)
+	EmailIntegrationId string `protobuf:"bytes,15,opt,name=email_integration_id,json=emailIntegrationId,proto3" json:"email_integration_id,omitempty"`
+	// WhatsApp: integração (API oficial ou por QR code) que envia; obrigatória para o canal
+	WhatsappIntegrationId string            `protobuf:"bytes,16,opt,name=whatsapp_integration_id,json=whatsappIntegrationId,proto3" json:"whatsapp_integration_id,omitempty"`
+	Indice                Indice            `protobuf:"varint,17,opt,name=indice,proto3,enum=readjustmentplan.Indice" json:"indice,omitempty"`
+	Adicional             float64           `protobuf:"fixed64,18,opt,name=adicional,proto3" json:"adicional,omitempty"` // percentual somado ao índice
+	BaseContagem          BaseContagem      `protobuf:"varint,19,opt,name=base_contagem,json=baseContagem,proto3,enum=readjustmentplan.BaseContagem" json:"base_contagem,omitempty"`
+	DiaFixo               int32             `protobuf:"varint,20,opt,name=dia_fixo,json=diaFixo,proto3" json:"dia_fixo,omitempty"` // data fixa: dia do reajuste
+	MesFixo               int32             `protobuf:"varint,21,opt,name=mes_fixo,json=mesFixo,proto3" json:"mes_fixo,omitempty"` // data fixa: mês do reajuste
+	Teto                  float64           `protobuf:"fixed64,22,opt,name=teto,proto3" json:"teto,omitempty"`                     // maior reajuste em %; zero = sem teto
+	Arredondamento        Arredondamento    `protobuf:"varint,23,opt,name=arredondamento,proto3,enum=readjustmentplan.Arredondamento" json:"arredondamento,omitempty"`
+	Abrangencia           Abrangencia       `protobuf:"varint,24,opt,name=abrangencia,proto3,enum=readjustmentplan.Abrangencia" json:"abrangencia,omitempty"`
+	Criterios             *Criterios        `protobuf:"bytes,25,opt,name=criterios,proto3" json:"criterios,omitempty"`
+	Contratos             []*ContratoRef    `protobuf:"bytes,26,rep,name=contratos,proto3" json:"contratos,omitempty"` // abrangência manual
+	Excluidos             []*ContratoRef    `protobuf:"bytes,27,rep,name=excluidos,proto3" json:"excluidos,omitempty"` // nunca reajustados por este plano
+	ItensAlvo             ItensAlvo         `protobuf:"varint,28,opt,name=itens_alvo,json=itensAlvo,proto3,enum=readjustmentplan.ItensAlvo" json:"itens_alvo,omitempty"`
+	PercentuaisItens      []*PercentualItem `protobuf:"bytes,29,rep,name=percentuais_itens,json=percentuaisItens,proto3" json:"percentuais_itens,omitempty"`         // item fora da lista usa o reajuste geral
+	EmailTemplateId       string            `protobuf:"bytes,30,opt,name=email_template_id,json=emailTemplateId,proto3" json:"email_template_id,omitempty"`          // modelo de mensagem do e-mail; vazio = o escolhido em Modelos de Mensagem
+	WhatsappTemplateId    string            `protobuf:"bytes,31,opt,name=whatsapp_template_id,json=whatsappTemplateId,proto3" json:"whatsapp_template_id,omitempty"` // modelo de mensagem do WhatsApp; vazio = o escolhido em Modelos de Mensagem
+	Lembrete              bool              `protobuf:"varint,32,opt,name=lembrete,proto3" json:"lembrete,omitempty"`                                                // lembra o cliente de novo 3 dias antes do reajuste
+	Aprovacao             bool              `protobuf:"varint,33,opt,name=aprovacao,proto3" json:"aprovacao,omitempty"`                                              // o reajuste só vale depois de aprovado em lote
+	PularEmAtraso         bool              `protobuf:"varint,34,opt,name=pular_em_atraso,json=pularEmAtraso,proto3" json:"pular_em_atraso,omitempty"`               // no dia do reajuste, contrato com parcela vencida fica sem reajuste
+	unknownFields         protoimpl.UnknownFields
+	sizeCache             protoimpl.SizeCache
+}
+
+func (x *ReadjustmentPlan) Reset() {
+	*x = ReadjustmentPlan{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReadjustmentPlan) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReadjustmentPlan) ProtoMessage() {}
+
+func (x *ReadjustmentPlan) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReadjustmentPlan.ProtoReflect.Descriptor instead.
+func (*ReadjustmentPlan) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *ReadjustmentPlan) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetUserName() string {
+	if x != nil {
+		return x.UserName
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetFields() *metadata.BasicFields {
+	if x != nil {
+		return x.Fields
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetSituacao() Situacao {
+	if x != nil {
+		return x.Situacao
+	}
+	return Situacao_SITUACAO_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetTipo() TipoReajuste {
+	if x != nil {
+		return x.Tipo
+	}
+	return TipoReajuste_TIPO_REAJUSTE_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetValor() float64 {
+	if x != nil {
+		return x.Valor
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetIntervaloMeses() int32 {
+	if x != nil {
+		return x.IntervaloMeses
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetDiasAviso() int32 {
+	if x != nil {
+		return x.DiasAviso
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetPadrao() bool {
+	if x != nil {
+		return x.Padrao
+	}
+	return false
+}
+
+func (x *ReadjustmentPlan) GetCanais() []Canal {
+	if x != nil {
+		return x.Canais
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetEmailIntegrationId() string {
+	if x != nil {
+		return x.EmailIntegrationId
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetWhatsappIntegrationId() string {
+	if x != nil {
+		return x.WhatsappIntegrationId
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetIndice() Indice {
+	if x != nil {
+		return x.Indice
+	}
+	return Indice_INDICE_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetAdicional() float64 {
+	if x != nil {
+		return x.Adicional
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetBaseContagem() BaseContagem {
+	if x != nil {
+		return x.BaseContagem
+	}
+	return BaseContagem_BASE_CONTAGEM_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetDiaFixo() int32 {
+	if x != nil {
+		return x.DiaFixo
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetMesFixo() int32 {
+	if x != nil {
+		return x.MesFixo
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetTeto() float64 {
+	if x != nil {
+		return x.Teto
+	}
+	return 0
+}
+
+func (x *ReadjustmentPlan) GetArredondamento() Arredondamento {
+	if x != nil {
+		return x.Arredondamento
+	}
+	return Arredondamento_ARREDONDAMENTO_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetAbrangencia() Abrangencia {
+	if x != nil {
+		return x.Abrangencia
+	}
+	return Abrangencia_ABRANGENCIA_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetCriterios() *Criterios {
+	if x != nil {
+		return x.Criterios
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetContratos() []*ContratoRef {
+	if x != nil {
+		return x.Contratos
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetExcluidos() []*ContratoRef {
+	if x != nil {
+		return x.Excluidos
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetItensAlvo() ItensAlvo {
+	if x != nil {
+		return x.ItensAlvo
+	}
+	return ItensAlvo_ITENS_ALVO_UNSPECIFIED
+}
+
+func (x *ReadjustmentPlan) GetPercentuaisItens() []*PercentualItem {
+	if x != nil {
+		return x.PercentuaisItens
+	}
+	return nil
+}
+
+func (x *ReadjustmentPlan) GetEmailTemplateId() string {
+	if x != nil {
+		return x.EmailTemplateId
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetWhatsappTemplateId() string {
+	if x != nil {
+		return x.WhatsappTemplateId
+	}
+	return ""
+}
+
+func (x *ReadjustmentPlan) GetLembrete() bool {
+	if x != nil {
+		return x.Lembrete
+	}
+	return false
+}
+
+func (x *ReadjustmentPlan) GetAprovacao() bool {
+	if x != nil {
+		return x.Aprovacao
+	}
+	return false
+}
+
+func (x *ReadjustmentPlan) GetPularEmAtraso() bool {
+	if x != nil {
+		return x.PularEmAtraso
+	}
+	return false
+}
+
+type CreateReadjustmentPlanRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,1,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateReadjustmentPlanRequest) Reset() {
+	*x = CreateReadjustmentPlanRequest{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateReadjustmentPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateReadjustmentPlanRequest) ProtoMessage() {}
+
+func (x *CreateReadjustmentPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateReadjustmentPlanRequest.ProtoReflect.Descriptor instead.
+func (*CreateReadjustmentPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *CreateReadjustmentPlanRequest) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+type CreateReadjustmentPlanResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,1,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *CreateReadjustmentPlanResponse) Reset() {
+	*x = CreateReadjustmentPlanResponse{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateReadjustmentPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateReadjustmentPlanResponse) ProtoMessage() {}
+
+func (x *CreateReadjustmentPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateReadjustmentPlanResponse.ProtoReflect.Descriptor instead.
+func (*CreateReadjustmentPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *CreateReadjustmentPlanResponse) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+type UpdateReadjustmentPlanRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Id               string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,2,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	UpdateMask       *metadata.FieldMask    `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateReadjustmentPlanRequest) Reset() {
+	*x = UpdateReadjustmentPlanRequest{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateReadjustmentPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateReadjustmentPlanRequest) ProtoMessage() {}
+
+func (x *UpdateReadjustmentPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateReadjustmentPlanRequest.ProtoReflect.Descriptor instead.
+func (*UpdateReadjustmentPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *UpdateReadjustmentPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateReadjustmentPlanRequest) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+func (x *UpdateReadjustmentPlanRequest) GetUpdateMask() *metadata.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+type UpdateReadjustmentPlanResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,1,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *UpdateReadjustmentPlanResponse) Reset() {
+	*x = UpdateReadjustmentPlanResponse{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateReadjustmentPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateReadjustmentPlanResponse) ProtoMessage() {}
+
+func (x *UpdateReadjustmentPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateReadjustmentPlanResponse.ProtoReflect.Descriptor instead.
+func (*UpdateReadjustmentPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *UpdateReadjustmentPlanResponse) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+type DeleteReadjustmentPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hard          bool                   `protobuf:"varint,2,opt,name=hard,proto3" json:"hard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteReadjustmentPlanRequest) Reset() {
+	*x = DeleteReadjustmentPlanRequest{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteReadjustmentPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteReadjustmentPlanRequest) ProtoMessage() {}
+
+func (x *DeleteReadjustmentPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteReadjustmentPlanRequest.ProtoReflect.Descriptor instead.
+func (*DeleteReadjustmentPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *DeleteReadjustmentPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteReadjustmentPlanRequest) GetHard() bool {
+	if x != nil {
+		return x.Hard
+	}
+	return false
+}
+
+type DeleteReadjustmentPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteReadjustmentPlanResponse) Reset() {
+	*x = DeleteReadjustmentPlanResponse{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteReadjustmentPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteReadjustmentPlanResponse) ProtoMessage() {}
+
+func (x *DeleteReadjustmentPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteReadjustmentPlanResponse.ProtoReflect.Descriptor instead.
+func (*DeleteReadjustmentPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{10}
+}
+
+type GetReadjustmentPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetReadjustmentPlanRequest) Reset() {
+	*x = GetReadjustmentPlanRequest{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReadjustmentPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReadjustmentPlanRequest) ProtoMessage() {}
+
+func (x *GetReadjustmentPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReadjustmentPlanRequest.ProtoReflect.Descriptor instead.
+func (*GetReadjustmentPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetReadjustmentPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetReadjustmentPlanResponse struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,1,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GetReadjustmentPlanResponse) Reset() {
+	*x = GetReadjustmentPlanResponse{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetReadjustmentPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetReadjustmentPlanResponse) ProtoMessage() {}
+
+func (x *GetReadjustmentPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetReadjustmentPlanResponse.ProtoReflect.Descriptor instead.
+func (*GetReadjustmentPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *GetReadjustmentPlanResponse) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+type ListReadjustmentPlanRequest struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Ids              []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	Name             string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ReadjustmentPlan *ReadjustmentPlan      `protobuf:"bytes,3,opt,name=readjustment_plan,json=readjustmentPlan,proto3" json:"readjustment_plan,omitempty"`
+	Filter           *filter.Filter         `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *ListReadjustmentPlanRequest) Reset() {
+	*x = ListReadjustmentPlanRequest{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReadjustmentPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReadjustmentPlanRequest) ProtoMessage() {}
+
+func (x *ListReadjustmentPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReadjustmentPlanRequest.ProtoReflect.Descriptor instead.
+func (*ListReadjustmentPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListReadjustmentPlanRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListReadjustmentPlanRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListReadjustmentPlanRequest) GetReadjustmentPlan() *ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlan
+	}
+	return nil
+}
+
+func (x *ListReadjustmentPlanRequest) GetFilter() *filter.Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+type ListReadjustmentPlanResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	ReadjustmentPlanList []*ReadjustmentPlan    `protobuf:"bytes,1,rep,name=readjustment_plan_list,json=readjustmentPlanList,proto3" json:"readjustment_plan_list,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *ListReadjustmentPlanResponse) Reset() {
+	*x = ListReadjustmentPlanResponse{}
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListReadjustmentPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListReadjustmentPlanResponse) ProtoMessage() {}
+
+func (x *ListReadjustmentPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListReadjustmentPlanResponse.ProtoReflect.Descriptor instead.
+func (*ListReadjustmentPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *ListReadjustmentPlanResponse) GetReadjustmentPlanList() []*ReadjustmentPlan {
+	if x != nil {
+		return x.ReadjustmentPlanList
+	}
+	return nil
 }
 
 var File_apps_vendas_readjustmentplan_readjustmentplan_proto protoreflect.FileDescriptor
 
 const file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDesc = "" +
 	"\n" +
-	"3apps/vendas/readjustmentplan/readjustmentplan.proto\x12\x10readjustmentplan*~\n" +
+	"3apps/vendas/readjustmentplan/readjustmentplan.proto\x12\x10readjustmentplan\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\")\n" +
+	"\x03Ref\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"c\n" +
+	"\vContratoRef\x12\x1b\n" +
+	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x16\n" +
+	"\x06number\x18\x02 \x01(\tR\x06number\x12\x1f\n" +
+	"\vperson_name\x18\x03 \x01(\tR\n" +
+	"personName\"]\n" +
+	"\x0ePercentualItem\x12\x17\n" +
+	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1e\n" +
+	"\n" +
+	"percentual\x18\x03 \x01(\x01R\n" +
+	"percentual\"\xea\x03\n" +
+	"\tCriterios\x12\x12\n" +
+	"\x04tags\x18\x01 \x03(\tR\x04tags\x12C\n" +
+	"\rclientes_modo\x18\x02 \x01(\x0e2\x1e.readjustmentplan.ClientesModoR\fclientesModo\x12>\n" +
+	"\x0fgrupos_clientes\x18\x03 \x03(\v2\x15.readjustmentplan.RefR\x0egruposClientes\x121\n" +
+	"\bclientes\x18\x04 \x03(\v2\x15.readjustmentplan.RefR\bclientes\x12:\n" +
+	"\n" +
+	"itens_modo\x18\x05 \x01(\x0e2\x1b.readjustmentplan.ItensModoR\titensModo\x12+\n" +
+	"\x05itens\x18\x06 \x03(\v2\x15.readjustmentplan.RefR\x05itens\x12,\n" +
+	"\x12meses_sem_reajuste\x18\a \x01(\x05R\x10mesesSemReajuste\x12\x1b\n" +
+	"\tvalor_min\x18\b \x01(\x01R\bvalorMin\x12\x1b\n" +
+	"\tvalor_max\x18\t \x01(\x01R\bvalorMax\x12@\n" +
+	"\tsituacoes\x18\n" +
+	" \x03(\x0e2\".readjustmentplan.SituacaoContratoR\tsituacoes\"\xa6\f\n" +
+	"\x10ReadjustmentPlan\x12?\n" +
+	"\n" +
+	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12?\n" +
+	"\n" +
+	"updated_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tupdatedAt\x12\x1d\n" +
+	"\auser_id\x18\x03 \x01(\tB\x04\xe2A\x01\x03R\x06userId\x12!\n" +
+	"\tuser_name\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\buserName\x12\x14\n" +
+	"\x02id\x18\x05 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12-\n" +
+	"\x06fields\x18\x06 \x01(\v2\x15.metadata.BasicFieldsR\x06fields\x12\x1d\n" +
+	"\x04name\x18\a \x01(\tB\t\xfaB\x06r\x04\x10\x03\x18PR\x04name\x126\n" +
+	"\bsituacao\x18\b \x01(\x0e2\x1a.readjustmentplan.SituacaoR\bsituacao\x122\n" +
+	"\x04tipo\x18\t \x01(\x0e2\x1e.readjustmentplan.TipoReajusteR\x04tipo\x12\x14\n" +
+	"\x05valor\x18\n" +
+	" \x01(\x01R\x05valor\x12'\n" +
+	"\x0fintervalo_meses\x18\v \x01(\x05R\x0eintervaloMeses\x12\x1d\n" +
+	"\n" +
+	"dias_aviso\x18\f \x01(\x05R\tdiasAviso\x12\x16\n" +
+	"\x06padrao\x18\r \x01(\bR\x06padrao\x12/\n" +
+	"\x06canais\x18\x0e \x03(\x0e2\x17.readjustmentplan.CanalR\x06canais\x120\n" +
+	"\x14email_integration_id\x18\x0f \x01(\tR\x12emailIntegrationId\x126\n" +
+	"\x17whatsapp_integration_id\x18\x10 \x01(\tR\x15whatsappIntegrationId\x120\n" +
+	"\x06indice\x18\x11 \x01(\x0e2\x18.readjustmentplan.IndiceR\x06indice\x12\x1c\n" +
+	"\tadicional\x18\x12 \x01(\x01R\tadicional\x12C\n" +
+	"\rbase_contagem\x18\x13 \x01(\x0e2\x1e.readjustmentplan.BaseContagemR\fbaseContagem\x12\x19\n" +
+	"\bdia_fixo\x18\x14 \x01(\x05R\adiaFixo\x12\x19\n" +
+	"\bmes_fixo\x18\x15 \x01(\x05R\amesFixo\x12\x12\n" +
+	"\x04teto\x18\x16 \x01(\x01R\x04teto\x12H\n" +
+	"\x0earredondamento\x18\x17 \x01(\x0e2 .readjustmentplan.ArredondamentoR\x0earredondamento\x12?\n" +
+	"\vabrangencia\x18\x18 \x01(\x0e2\x1d.readjustmentplan.AbrangenciaR\vabrangencia\x129\n" +
+	"\tcriterios\x18\x19 \x01(\v2\x1b.readjustmentplan.CriteriosR\tcriterios\x12;\n" +
+	"\tcontratos\x18\x1a \x03(\v2\x1d.readjustmentplan.ContratoRefR\tcontratos\x12;\n" +
+	"\texcluidos\x18\x1b \x03(\v2\x1d.readjustmentplan.ContratoRefR\texcluidos\x12:\n" +
+	"\n" +
+	"itens_alvo\x18\x1c \x01(\x0e2\x1b.readjustmentplan.ItensAlvoR\titensAlvo\x12M\n" +
+	"\x11percentuais_itens\x18\x1d \x03(\v2 .readjustmentplan.PercentualItemR\x10percentuaisItens\x12*\n" +
+	"\x11email_template_id\x18\x1e \x01(\tR\x0femailTemplateId\x120\n" +
+	"\x14whatsapp_template_id\x18\x1f \x01(\tR\x12whatsappTemplateId\x12\x1a\n" +
+	"\blembrete\x18  \x01(\bR\blembrete\x12\x1c\n" +
+	"\taprovacao\x18! \x01(\bR\taprovacao\x12&\n" +
+	"\x0fpular_em_atraso\x18\" \x01(\bR\rpularEmAtraso:\x03\xc0>\x01\"p\n" +
+	"\x1dCreateReadjustmentPlanRequest\x12O\n" +
+	"\x11readjustment_plan\x18\x01 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\"q\n" +
+	"\x1eCreateReadjustmentPlanResponse\x12O\n" +
+	"\x11readjustment_plan\x18\x01 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\"\xb6\x01\n" +
+	"\x1dUpdateReadjustmentPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12O\n" +
+	"\x11readjustment_plan\x18\x02 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\x124\n" +
+	"\vupdate_mask\x18\x03 \x01(\v2\x13.metadata.FieldMaskR\n" +
+	"updateMask\"q\n" +
+	"\x1eUpdateReadjustmentPlanResponse\x12O\n" +
+	"\x11readjustment_plan\x18\x01 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\"C\n" +
+	"\x1dDeleteReadjustmentPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04hard\x18\x02 \x01(\bR\x04hard\" \n" +
+	"\x1eDeleteReadjustmentPlanResponse\",\n" +
+	"\x1aGetReadjustmentPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"n\n" +
+	"\x1bGetReadjustmentPlanResponse\x12O\n" +
+	"\x11readjustment_plan\x18\x01 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\"\xb5\x01\n" +
+	"\x1bListReadjustmentPlanRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12O\n" +
+	"\x11readjustment_plan\x18\x03 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x10readjustmentPlan\x12\x1f\n" +
+	"\x06filter\x18\x04 \x01(\v2\a.FilterR\x06filter\"x\n" +
+	"\x1cListReadjustmentPlanResponse\x12X\n" +
+	"\x16readjustment_plan_list\x18\x01 \x03(\v2\".readjustmentplan.ReadjustmentPlanR\x14readjustmentPlanList*N\n" +
+	"\bSituacao\x12\x18\n" +
+	"\x14SITUACAO_UNSPECIFIED\x10\x00\x12\x12\n" +
+	"\x0eSITUACAO_ATIVO\x10\x01\x12\x14\n" +
+	"\x10SITUACAO_INATIVO\x10\x02*~\n" +
 	"\fTipoReajuste\x12\x1d\n" +
 	"\x19TIPO_REAJUSTE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18TIPO_REAJUSTE_PERCENTUAL\x10\x01\x12\x17\n" +
 	"\x13TIPO_REAJUSTE_VALOR\x10\x02\x12\x18\n" +
-	"\x14TIPO_REAJUSTE_INDICE\x10\x03B\xce\x01\n" +
+	"\x14TIPO_REAJUSTE_INDICE\x10\x03*S\n" +
+	"\x06Indice\x12\x16\n" +
+	"\x12INDICE_UNSPECIFIED\x10\x00\x12\x0f\n" +
+	"\vINDICE_IPCA\x10\x01\x12\x0f\n" +
+	"\vINDICE_IGPM\x10\x02\x12\x0f\n" +
+	"\vINDICE_INPC\x10\x03*\x8c\x01\n" +
+	"\fBaseContagem\x12\x1d\n" +
+	"\x19BASE_CONTAGEM_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19BASE_CONTAGEM_CONTRATACAO\x10\x01\x12!\n" +
+	"\x1dBASE_CONTAGEM_ULTIMO_REAJUSTE\x10\x02\x12\x1b\n" +
+	"\x17BASE_CONTAGEM_DATA_FIXA\x10\x03*\x89\x01\n" +
+	"\x0eArredondamento\x12\x1e\n" +
+	"\x1aARREDONDAMENTO_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17ARREDONDAMENTO_CENTAVOS\x10\x01\x12\x1d\n" +
+	"\x19ARREDONDAMENTO_REAL_ACIMA\x10\x02\x12\x1b\n" +
+	"\x17ARREDONDAMENTO_FINAL_90\x10\x03*t\n" +
+	"\vAbrangencia\x12\x1b\n" +
+	"\x17ABRANGENCIA_UNSPECIFIED\x10\x00\x12\x15\n" +
+	"\x11ABRANGENCIA_TODOS\x10\x01\x12\x19\n" +
+	"\x15ABRANGENCIA_CRITERIOS\x10\x02\x12\x16\n" +
+	"\x12ABRANGENCIA_MANUAL\x10\x03*y\n" +
+	"\fClientesModo\x12\x1d\n" +
+	"\x19CLIENTES_MODO_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13CLIENTES_MODO_TODOS\x10\x01\x12\x18\n" +
+	"\x14CLIENTES_MODO_GRUPOS\x10\x02\x12\x17\n" +
+	"\x13CLIENTES_MODO_LISTA\x10\x03*V\n" +
+	"\tItensModo\x12\x1a\n" +
+	"\x16ITENS_MODO_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13ITENS_MODO_QUALQUER\x10\x01\x12\x14\n" +
+	"\x10ITENS_MODO_TODOS\x10\x02*\x93\x01\n" +
+	"\x10SituacaoContrato\x12!\n" +
+	"\x1dSITUACAO_CONTRATO_UNSPECIFIED\x10\x00\x12\x1b\n" +
+	"\x17SITUACAO_CONTRATO_ATIVO\x10\x01\x12\x1e\n" +
+	"\x1aSITUACAO_CONTRATO_SUSPENSO\x10\x02\x12\x1f\n" +
+	"\x1bSITUACAO_CONTRATO_EM_ATRASO\x10\x03*p\n" +
+	"\tItensAlvo\x12\x1a\n" +
+	"\x16ITENS_ALVO_UNSPECIFIED\x10\x00\x12\x14\n" +
+	"\x10ITENS_ALVO_TODOS\x10\x01\x12\x18\n" +
+	"\x14ITENS_ALVO_FILTRADOS\x10\x02\x12\x17\n" +
+	"\x13ITENS_ALVO_POR_ITEM\x10\x03*C\n" +
+	"\x05Canal\x12\x15\n" +
+	"\x11CANAL_UNSPECIFIED\x10\x00\x12\x0f\n" +
+	"\vCANAL_EMAIL\x10\x01\x12\x12\n" +
+	"\x0eCANAL_WHATSAPP\x10\x022\xf2\x05\n" +
+	"\x17ReadjustmentPlanService\x12\x8f\x01\n" +
+	"\x06Create\x12/.readjustmentplan.CreateReadjustmentPlanRequest\x1a0.readjustmentplan.CreateReadjustmentPlanResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/api/readjustment-plans\x12\x94\x01\n" +
+	"\x06Update\x12/.readjustmentplan.UpdateReadjustmentPlanRequest\x1a0.readjustmentplan.UpdateReadjustmentPlanResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\x1a\x1c/api/readjustment-plans/{id}\x12\x91\x01\n" +
+	"\x06Delete\x12/.readjustmentplan.DeleteReadjustmentPlanRequest\x1a0.readjustmentplan.DeleteReadjustmentPlanResponse\"$\x82\xd3\xe4\x93\x02\x1e*\x1c/api/readjustment-plans/{id}\x12\x88\x01\n" +
+	"\x03Get\x12,.readjustmentplan.GetReadjustmentPlanRequest\x1a-.readjustmentplan.GetReadjustmentPlanResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/readjustment-plans/{id}\x12\x8e\x01\n" +
+	"\x04List\x12-.readjustmentplan.ListReadjustmentPlanRequest\x1a..readjustmentplan.ListReadjustmentPlanResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/readjustment-plans/listB\xce\x01\n" +
 	"\x14com.readjustmentplanB\x15ReadjustmentplanProtoP\x01Z?github.com/linksoft-dev/sdks/go/pb/apps/vendas/readjustmentplan\xa2\x02\x03RXX\xaa\x02\x10Readjustmentplan\xca\x02\x10Readjustmentplan\xe2\x02\x1cReadjustmentplan\\GPBMetadata\xea\x02\x10Readjustmentplanb\x06proto3"
 
 var (
@@ -97,16 +1843,86 @@ func file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescGZIP() []by
 	return file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDescData
 }
 
-var file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes = make([]protoimpl.EnumInfo, 11)
+var file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
 var file_apps_vendas_readjustmentplan_readjustmentplan_proto_goTypes = []any{
-	(TipoReajuste)(0), // 0: readjustmentplan.TipoReajuste
+	(Situacao)(0),                          // 0: readjustmentplan.Situacao
+	(TipoReajuste)(0),                      // 1: readjustmentplan.TipoReajuste
+	(Indice)(0),                            // 2: readjustmentplan.Indice
+	(BaseContagem)(0),                      // 3: readjustmentplan.BaseContagem
+	(Arredondamento)(0),                    // 4: readjustmentplan.Arredondamento
+	(Abrangencia)(0),                       // 5: readjustmentplan.Abrangencia
+	(ClientesModo)(0),                      // 6: readjustmentplan.ClientesModo
+	(ItensModo)(0),                         // 7: readjustmentplan.ItensModo
+	(SituacaoContrato)(0),                  // 8: readjustmentplan.SituacaoContrato
+	(ItensAlvo)(0),                         // 9: readjustmentplan.ItensAlvo
+	(Canal)(0),                             // 10: readjustmentplan.Canal
+	(*Ref)(nil),                            // 11: readjustmentplan.Ref
+	(*ContratoRef)(nil),                    // 12: readjustmentplan.ContratoRef
+	(*PercentualItem)(nil),                 // 13: readjustmentplan.PercentualItem
+	(*Criterios)(nil),                      // 14: readjustmentplan.Criterios
+	(*ReadjustmentPlan)(nil),               // 15: readjustmentplan.ReadjustmentPlan
+	(*CreateReadjustmentPlanRequest)(nil),  // 16: readjustmentplan.CreateReadjustmentPlanRequest
+	(*CreateReadjustmentPlanResponse)(nil), // 17: readjustmentplan.CreateReadjustmentPlanResponse
+	(*UpdateReadjustmentPlanRequest)(nil),  // 18: readjustmentplan.UpdateReadjustmentPlanRequest
+	(*UpdateReadjustmentPlanResponse)(nil), // 19: readjustmentplan.UpdateReadjustmentPlanResponse
+	(*DeleteReadjustmentPlanRequest)(nil),  // 20: readjustmentplan.DeleteReadjustmentPlanRequest
+	(*DeleteReadjustmentPlanResponse)(nil), // 21: readjustmentplan.DeleteReadjustmentPlanResponse
+	(*GetReadjustmentPlanRequest)(nil),     // 22: readjustmentplan.GetReadjustmentPlanRequest
+	(*GetReadjustmentPlanResponse)(nil),    // 23: readjustmentplan.GetReadjustmentPlanResponse
+	(*ListReadjustmentPlanRequest)(nil),    // 24: readjustmentplan.ListReadjustmentPlanRequest
+	(*ListReadjustmentPlanResponse)(nil),   // 25: readjustmentplan.ListReadjustmentPlanResponse
+	(*timestamppb.Timestamp)(nil),          // 26: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),           // 27: metadata.BasicFields
+	(*metadata.FieldMask)(nil),             // 28: metadata.FieldMask
+	(*filter.Filter)(nil),                  // 29: Filter
 }
 var file_apps_vendas_readjustmentplan_readjustmentplan_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	6,  // 0: readjustmentplan.Criterios.clientes_modo:type_name -> readjustmentplan.ClientesModo
+	11, // 1: readjustmentplan.Criterios.grupos_clientes:type_name -> readjustmentplan.Ref
+	11, // 2: readjustmentplan.Criterios.clientes:type_name -> readjustmentplan.Ref
+	7,  // 3: readjustmentplan.Criterios.itens_modo:type_name -> readjustmentplan.ItensModo
+	11, // 4: readjustmentplan.Criterios.itens:type_name -> readjustmentplan.Ref
+	8,  // 5: readjustmentplan.Criterios.situacoes:type_name -> readjustmentplan.SituacaoContrato
+	26, // 6: readjustmentplan.ReadjustmentPlan.created_at:type_name -> google.protobuf.Timestamp
+	26, // 7: readjustmentplan.ReadjustmentPlan.updated_at:type_name -> google.protobuf.Timestamp
+	27, // 8: readjustmentplan.ReadjustmentPlan.fields:type_name -> metadata.BasicFields
+	0,  // 9: readjustmentplan.ReadjustmentPlan.situacao:type_name -> readjustmentplan.Situacao
+	1,  // 10: readjustmentplan.ReadjustmentPlan.tipo:type_name -> readjustmentplan.TipoReajuste
+	10, // 11: readjustmentplan.ReadjustmentPlan.canais:type_name -> readjustmentplan.Canal
+	2,  // 12: readjustmentplan.ReadjustmentPlan.indice:type_name -> readjustmentplan.Indice
+	3,  // 13: readjustmentplan.ReadjustmentPlan.base_contagem:type_name -> readjustmentplan.BaseContagem
+	4,  // 14: readjustmentplan.ReadjustmentPlan.arredondamento:type_name -> readjustmentplan.Arredondamento
+	5,  // 15: readjustmentplan.ReadjustmentPlan.abrangencia:type_name -> readjustmentplan.Abrangencia
+	14, // 16: readjustmentplan.ReadjustmentPlan.criterios:type_name -> readjustmentplan.Criterios
+	12, // 17: readjustmentplan.ReadjustmentPlan.contratos:type_name -> readjustmentplan.ContratoRef
+	12, // 18: readjustmentplan.ReadjustmentPlan.excluidos:type_name -> readjustmentplan.ContratoRef
+	9,  // 19: readjustmentplan.ReadjustmentPlan.itens_alvo:type_name -> readjustmentplan.ItensAlvo
+	13, // 20: readjustmentplan.ReadjustmentPlan.percentuais_itens:type_name -> readjustmentplan.PercentualItem
+	15, // 21: readjustmentplan.CreateReadjustmentPlanRequest.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	15, // 22: readjustmentplan.CreateReadjustmentPlanResponse.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	15, // 23: readjustmentplan.UpdateReadjustmentPlanRequest.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	28, // 24: readjustmentplan.UpdateReadjustmentPlanRequest.update_mask:type_name -> metadata.FieldMask
+	15, // 25: readjustmentplan.UpdateReadjustmentPlanResponse.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	15, // 26: readjustmentplan.GetReadjustmentPlanResponse.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	15, // 27: readjustmentplan.ListReadjustmentPlanRequest.readjustment_plan:type_name -> readjustmentplan.ReadjustmentPlan
+	29, // 28: readjustmentplan.ListReadjustmentPlanRequest.filter:type_name -> Filter
+	15, // 29: readjustmentplan.ListReadjustmentPlanResponse.readjustment_plan_list:type_name -> readjustmentplan.ReadjustmentPlan
+	16, // 30: readjustmentplan.ReadjustmentPlanService.Create:input_type -> readjustmentplan.CreateReadjustmentPlanRequest
+	18, // 31: readjustmentplan.ReadjustmentPlanService.Update:input_type -> readjustmentplan.UpdateReadjustmentPlanRequest
+	20, // 32: readjustmentplan.ReadjustmentPlanService.Delete:input_type -> readjustmentplan.DeleteReadjustmentPlanRequest
+	22, // 33: readjustmentplan.ReadjustmentPlanService.Get:input_type -> readjustmentplan.GetReadjustmentPlanRequest
+	24, // 34: readjustmentplan.ReadjustmentPlanService.List:input_type -> readjustmentplan.ListReadjustmentPlanRequest
+	17, // 35: readjustmentplan.ReadjustmentPlanService.Create:output_type -> readjustmentplan.CreateReadjustmentPlanResponse
+	19, // 36: readjustmentplan.ReadjustmentPlanService.Update:output_type -> readjustmentplan.UpdateReadjustmentPlanResponse
+	21, // 37: readjustmentplan.ReadjustmentPlanService.Delete:output_type -> readjustmentplan.DeleteReadjustmentPlanResponse
+	23, // 38: readjustmentplan.ReadjustmentPlanService.Get:output_type -> readjustmentplan.GetReadjustmentPlanResponse
+	25, // 39: readjustmentplan.ReadjustmentPlanService.List:output_type -> readjustmentplan.ListReadjustmentPlanResponse
+	35, // [35:40] is the sub-list for method output_type
+	30, // [30:35] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_readjustmentplan_readjustmentplan_proto_init() }
@@ -119,14 +1935,15 @@ func file_apps_vendas_readjustmentplan_readjustmentplan_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDesc), len(file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   0,
+			NumEnums:      11,
+			NumMessages:   15,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_apps_vendas_readjustmentplan_readjustmentplan_proto_goTypes,
 		DependencyIndexes: file_apps_vendas_readjustmentplan_readjustmentplan_proto_depIdxs,
 		EnumInfos:         file_apps_vendas_readjustmentplan_readjustmentplan_proto_enumTypes,
+		MessageInfos:      file_apps_vendas_readjustmentplan_readjustmentplan_proto_msgTypes,
 	}.Build()
 	File_apps_vendas_readjustmentplan_readjustmentplan_proto = out.File
 	file_apps_vendas_readjustmentplan_readjustmentplan_proto_goTypes = nil

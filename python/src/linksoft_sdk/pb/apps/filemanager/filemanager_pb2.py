@@ -22,11 +22,17 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from google.api import annotations_pb2 as google_dot_api_dot_annotations__pb2
+from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior__pb2
+from linksoft_sdk.pb.plugins.validate import validate_pb2 as plugins_dot_validate_dot_validate__pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as plugins_dot_service_dot_service__pb2
+from linksoft_sdk.pb.filter import filter_pb2 as filter_dot_filter__pb2
+from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_dot_metadata__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
+from linksoft_sdk.pb.apps.integrations import integrations_pb2 as apps_dot_integrations_dot_integrations__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"apps/filemanager/filemanager.proto\x12\x0b\x66ilemanager\x1a\x1dplugins/service/service.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf3\x07\n\x04\x46ile\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x05 \x01(\tR\x08userName\x12\x12\n\x04path\x18\x06 \x01(\tR\x04path\x12\x17\n\x07\x66ile_id\x18\x07 \x01(\tR\x06\x66ileId\x12\x1b\n\tfile_name\x18\x08 \x01(\tR\x08\x66ileName\x12%\n\x0e\x66ile_extension\x18\t \x01(\tR\rfileExtension\x12\x1b\n\tfile_size\x18\n \x01(\x05R\x08\x66ileSize\x12!\n\x0c\x63ontent_type\x18\x0b \x01(\tR\x0b\x63ontentType\x12\x12\n\x04temp\x18\x0c \x01(\x08R\x04temp\x12\x1b\n\tfile_hash\x18\r \x01(\tR\x08\x66ileHash\x12\x1b\n\tfile_type\x18\x0e \x01(\tR\x08\x66ileType\x12\x1d\n\npath_table\x18\x0f \x01(\tR\tpathTable\x12%\n\x0e\x62\x61se64_content\x18\x10 \x01(\tR\rbase64Content\x12\x32\n\x07history\x18\x11 \x03(\x0b\x32\x18.filemanager.FileHistoryR\x07history\x12\x1d\n\x04name\x18\x12 \x01(\tB\t\xfa\x42\x06r\x04\x10\x03\x18<R\x04name\x12\x12\n\x04link\x18\x13 \x01(\tR\x04link\x12%\n\x0b\x62ucket_name\x18\x14 \x01(\tB\x04\xe2\x41\x01\x03R\nbucketName\x12 \n\x08provider\x18\x15 \x01(\tB\x04\xe2\x41\x01\x03R\x08provider\x12)\n\rprovider_link\x18\x16 \x01(\tB\x04\xe2\x41\x01\x03R\x0cproviderLink\x12\x31\n\x07\x61\x63tions\x18\x17 \x03(\x0b\x32\x17.filemanager.FileActionR\x07\x61\x63tions\x12%\n\x0e\x64ownload_count\x18\x18 \x01(\x05R\rdownloadCount\x12\x1b\n\tis_public\x18\x19 \x01(\x08R\x08isPublic\x12H\n\x0f\x61pproval_status\x18\x1a \x01(\x0e\x32\x1f.filemanager.FileApprovalStatusR\x0e\x61pprovalStatus\x12#\n\rapproval_note\x18\x1b \x01(\tR\x0c\x61pprovalNote\x12$\n\nrestricted\x18\x1c \x01(\x08\x42\x04\xe2\x41\x01\x03R\nrestricted:\x03\xc0>\x01\"\xb5\x02\n\nFileAction\x12\x1f\n\x0b\x61\x63tion_type\x18\x01 \x01(\tR\nactionType\x12\x38\n\ttimestamp\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\ttimestamp\x12\x16\n\x06origin\x18\x03 \x01(\tR\x06origin\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x05 \x01(\tR\x08userName\x12\x41\n\x08metadata\x18\x06 \x03(\x0b\x32%.filemanager.FileAction.MetadataEntryR\x08metadata\x1a;\n\rMetadataEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x02\x38\x01\"\xe9\x01\n\x0b\x46ileHistory\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1d\n\ncreated_by\x18\x04 \x01(\tR\tcreatedBy\x12\x1d\n\nupdated_by\x18\x05 \x01(\tR\tupdatedBy\x12\x16\n\x06\x61\x63tion\x18\x06 \x01(\tR\x06\x61\x63tion*\xa2\x01\n\x12\x46ileApprovalStatus\x12$\n FILE_APPROVAL_STATUS_UNSPECIFIED\x10\x00\x12 \n\x1c\x46ILE_APPROVAL_STATUS_PENDING\x10\x01\x12!\n\x1d\x46ILE_APPROVAL_STATUS_APPROVED\x10\x02\x12!\n\x1d\x46ILE_APPROVAL_STATUS_REJECTED\x10\x03\x42\x1bZ\x19\x63omps/pb/apps/filemanagerb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\"apps/filemanager/filemanager.proto\x12\x0b\x66ilemanager\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$apps/integrations/integrations.proto\"\xf3\x07\n\x04\x46ile\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x05 \x01(\tR\x08userName\x12\x12\n\x04path\x18\x06 \x01(\tR\x04path\x12\x17\n\x07\x66ile_id\x18\x07 \x01(\tR\x06\x66ileId\x12\x1b\n\tfile_name\x18\x08 \x01(\tR\x08\x66ileName\x12%\n\x0e\x66ile_extension\x18\t \x01(\tR\rfileExtension\x12\x1b\n\tfile_size\x18\n \x01(\x05R\x08\x66ileSize\x12!\n\x0c\x63ontent_type\x18\x0b \x01(\tR\x0b\x63ontentType\x12\x12\n\x04temp\x18\x0c \x01(\x08R\x04temp\x12\x1b\n\tfile_hash\x18\r \x01(\tR\x08\x66ileHash\x12\x1b\n\tfile_type\x18\x0e \x01(\tR\x08\x66ileType\x12\x1d\n\npath_table\x18\x0f \x01(\tR\tpathTable\x12%\n\x0e\x62\x61se64_content\x18\x10 \x01(\tR\rbase64Content\x12\x32\n\x07history\x18\x11 \x03(\x0b\x32\x18.filemanager.FileHistoryR\x07history\x12\x1d\n\x04name\x18\x12 \x01(\tB\t\xfa\x42\x06r\x04\x10\x03\x18<R\x04name\x12\x12\n\x04link\x18\x13 \x01(\tR\x04link\x12%\n\x0b\x62ucket_name\x18\x14 \x01(\tB\x04\xe2\x41\x01\x03R\nbucketName\x12 \n\x08provider\x18\x15 \x01(\tB\x04\xe2\x41\x01\x03R\x08provider\x12)\n\rprovider_link\x18\x16 \x01(\tB\x04\xe2\x41\x01\x03R\x0cproviderLink\x12\x31\n\x07\x61\x63tions\x18\x17 \x03(\x0b\x32\x17.filemanager.FileActionR\x07\x61\x63tions\x12%\n\x0e\x64ownload_count\x18\x18 \x01(\x05R\rdownloadCount\x12\x1b\n\tis_public\x18\x19 \x01(\x08R\x08isPublic\x12H\n\x0f\x61pproval_status\x18\x1a \x01(\x0e\x32\x1f.filemanager.FileApprovalStatusR\x0e\x61pprovalStatus\x12#\n\rapproval_note\x18\x1b \x01(\tR\x0c\x61pprovalNote\x12$\n\nrestricted\x18\x1c \x01(\x08\x42\x04\xe2\x41\x01\x03R\nrestricted:\x03\xc0>\x01\"\xb5\x02\n\nFileAction\x12\x1f\n\x0b\x61\x63tion_type\x18\x01 \x01(\tR\nactionType\x12\x38\n\ttimestamp\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\ttimestamp\x12\x16\n\x06origin\x18\x03 \x01(\tR\x06origin\x12\x17\n\x07user_id\x18\x04 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x05 \x01(\tR\x08userName\x12\x41\n\x08metadata\x18\x06 \x03(\x0b\x32%.filemanager.FileAction.MetadataEntryR\x08metadata\x1a;\n\rMetadataEntry\x12\x10\n\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n\x05value\x18\x02 \x01(\tR\x05value:\x02\x38\x01\"\xe9\x01\n\x0b\x46ileHistory\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x39\n\ncreated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1d\n\ncreated_by\x18\x04 \x01(\tR\tcreatedBy\x12\x1d\n\nupdated_by\x18\x05 \x01(\tR\tupdatedBy\x12\x16\n\x06\x61\x63tion\x18\x06 \x01(\tR\x06\x61\x63tion\"W\n\rCreateRequest\x12%\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\x12\x1f\n\x0bskip_upload\x18\x02 \x01(\x08R\nskipUpload\"7\n\x0e\x43reateResponse\x12%\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\"|\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12%\n\x04\x66ile\x18\x02 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"7\n\x0eUpdateResponse\x12%\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"[\n\x0bGetResponse\x12%\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\x12%\n\x0e\x62\x61se64_content\x18\x02 \x01(\tR\rbase64Content\"\xb4\x01\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1b\n\tpage_size\x18\x02 \x01(\rR\x08pageSize\x12\x1d\n\npage_token\x18\x03 \x01(\tR\tpageToken\x12\x1f\n\x06\x66ilter\x18\x05 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12\x19\n\x08\x66ile_ids\x18\x06 \x03(\tR\x07\x66ileIds\x12\x1b\n\twith_link\x18\x07 \x01(\x08R\x08withLink\"e\n\x0cListResponse\x12-\n\x08\x66ileList\x18\x01 \x03(\x0b\x32\x11.filemanager.FileR\x08\x66ileList\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\\\n\x10\x42\x61tchSaveRequest\x12\'\n\x05\x66iles\x18\x01 \x03(\x0b\x32\x11.filemanager.FileR\x05\x66iles\x12\x1f\n\x0bskip_upload\x18\x02 \x01(\x08R\nskipUpload\"<\n\x11\x42\x61tchSaveResponse\x12\'\n\x05\x66iles\x18\x01 \x03(\x0b\x32\x11.filemanager.FileR\x05\x66iles\"h\n\x13GetSignedUrlRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x14\n\x05links\x18\x02 \x03(\tR\x05links\x12)\n\x10service_download\x18\x03 \x01(\x08R\x0fserviceDownload\"\xaa\x01\n\x0fSignedUrlResult\x12\x1d\n\nsigned_url\x18\x01 \x01(\tR\tsignedUrl\x12\x17\n\x07\x66ile_id\x18\x02 \x01(\tR\x06\x66ileId\x12\x1b\n\tfile_hash\x18\x03 \x01(\tR\x08\x66ileHash\x12\x1f\n\x0bheader_name\x18\x04 \x01(\tR\nheaderName\x12!\n\x0cheader_value\x18\x05 \x01(\tR\x0bheaderValue\"N\n\x14GetSignedUrlResponse\x12\x36\n\x07results\x18\x01 \x03(\x0b\x32\x1c.filemanager.SignedUrlResultR\x07results\"V\n\x13\x44ownloadFileRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n\tfile_hash\x18\x02 \x01(\tR\x08\x66ileHash\x12\x12\n\x04path\x18\x03 \x01(\tR\x04path\"j\n\x14\x44ownloadFileResponse\x12\x12\n\x04\x64\x61ta\x18\x01 \x01(\x0cR\x04\x64\x61ta\x12\x1b\n\tfile_name\x18\x02 \x01(\tR\x08\x66ileName\x12!\n\x0c\x63ontent_type\x18\x03 \x01(\tR\x0b\x63ontentType\"\x82\x02\n\x15\x45xternalMediaProvider\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x32\n\x08provider\x18\x03 \x01(\x0e\x32\x16.integrations.ProviderR\x08provider\x12M\n\x0bsource_type\x18\x04 \x01(\x0e\x32,.filemanager.ExternalMediaProviderSourceTypeR\nsourceType\x12%\n\x0eintegration_id\x18\x05 \x01(\tR\rintegrationId\x12\x1b\n\thelp_text\x18\x06 \x01(\tR\x08helpText\"\xaf\x03\n\x11\x45xternalMediaItem\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n\x0bprovider_id\x18\x02 \x01(\tR\nproviderId\x12=\n\nmedia_type\x18\x03 \x01(\x0e\x32\x1e.filemanager.ExternalMediaTypeR\tmediaType\x12\x14\n\x05title\x18\x04 \x01(\tR\x05title\x12 \n\x0b\x64\x65scription\x18\x05 \x01(\tR\x0b\x64\x65scription\x12\x10\n\x03url\x18\x06 \x01(\tR\x03url\x12#\n\rthumbnail_url\x18\x07 \x01(\tR\x0cthumbnailUrl\x12&\n\x0fsource_page_url\x18\x08 \x01(\tR\rsourcePageUrl\x12\x1f\n\x0b\x61uthor_name\x18\t \x01(\tR\nauthorName\x12\x1d\n\nauthor_url\x18\n \x01(\tR\tauthorUrl\x12\x14\n\x05width\x18\x0b \x01(\x05R\x05width\x12\x16\n\x06height\x18\x0c \x01(\x05R\x06height\x12%\n\x0e\x66ile_extension\x18\r \x01(\tR\rfileExtension\"\x18\n\x16GetStorageUsageRequest\"\x9a\x01\n\x17GetStorageUsageResponse\x12\x12\n\x04plan\x18\x01 \x01(\tR\x04plan\x12\x1d\n\nused_bytes\x18\x02 \x01(\x03R\tusedBytes\x12&\n\x0fmax_total_bytes\x18\x03 \x01(\x03R\rmaxTotalBytes\x12$\n\x0emax_file_bytes\x18\x04 \x01(\x03R\x0cmaxFileBytes\"#\n!ListExternalMediaProvidersRequest\"f\n\"ListExternalMediaProvidersResponse\x12@\n\tproviders\x18\x01 \x03(\x0b\x32\".filemanager.ExternalMediaProviderR\tproviders\"\xa0\x01\n\x1aSearchExternalMediaRequest\x12-\n\x0bprovider_id\x18\x01 \x01(\tB\x0c\xfa\x42\tr\x07\xda\x01\x04\x08\x03\x10xR\nproviderId\x12\"\n\x05query\x18\x02 \x01(\tB\x0c\xfa\x42\tr\x07\xda\x01\x04\x08\x02\x10xR\x05query\x12\x12\n\x04page\x18\x03 \x01(\rR\x04page\x12\x1b\n\tpage_size\x18\x04 \x01(\rR\x08pageSize\"\xa8\x01\n\x1bSearchExternalMediaResponse\x12\x34\n\x05items\x18\x01 \x03(\x0b\x32\x1e.filemanager.ExternalMediaItemR\x05items\x12\x12\n\x04page\x18\x02 \x01(\rR\x04page\x12\x1b\n\tpage_size\x18\x03 \x01(\rR\x08pageSize\x12\"\n\rhas_next_page\x18\x04 \x01(\x08R\x0bhasNextPage\"\xe5\x02\n\x1aImportExternalMediaRequest\x12-\n\x0bprovider_id\x18\x01 \x01(\tB\x0c\xfa\x42\tr\x07\xda\x01\x04\x08\x03\x10xR\nproviderId\x12\x1f\n\x03url\x18\x02 \x01(\tB\r\xfa\x42\nr\x08\xda\x01\x05\x08\x08\x10\xd0\x0fR\x03url\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title\x12\x1b\n\tfile_name\x18\x04 \x01(\tR\x08\x66ileName\x12\x1d\n\npath_table\x18\x05 \x01(\tR\tpathTable\x12&\n\x0fsource_page_url\x18\x06 \x01(\tR\rsourcePageUrl\x12\x1f\n\x0b\x61uthor_name\x18\x07 \x01(\tR\nauthorName\x12\x1d\n\nauthor_url\x18\x08 \x01(\tR\tauthorUrl\x12=\n\nmedia_type\x18\t \x01(\x0e\x32\x1e.filemanager.ExternalMediaTypeR\tmediaType\"z\n\x1bImportExternalMediaResponse\x12%\n\x04\x66ile\x18\x01 \x01(\x0b\x32\x11.filemanager.FileR\x04\x66ile\x12\x34\n\x05media\x18\x02 \x01(\x0b\x32\x1e.filemanager.ExternalMediaItemR\x05media*\xa2\x01\n\x12\x46ileApprovalStatus\x12$\n FILE_APPROVAL_STATUS_UNSPECIFIED\x10\x00\x12 \n\x1c\x46ILE_APPROVAL_STATUS_PENDING\x10\x01\x12!\n\x1d\x46ILE_APPROVAL_STATUS_APPROVED\x10\x02\x12!\n\x1d\x46ILE_APPROVAL_STATUS_REJECTED\x10\x03*\xbb\x01\n\x1f\x45xternalMediaProviderSourceType\x12\x33\n/EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED\x10\x00\x12.\n*EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_NATIVE\x10\x01\x12\x33\n/EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_INTEGRATION\x10\x02*v\n\x11\x45xternalMediaType\x12#\n\x1f\x45XTERNAL_MEDIA_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n\x19\x45XTERNAL_MEDIA_TYPE_IMAGE\x10\x01\x12\x1d\n\x19\x45XTERNAL_MEDIA_TYPE_VIDEO\x10\x02\x32\xca\x0b\n\x0b\x46ileService\x12^\n\x06\x43reate\x12\x1a.filemanager.CreateRequest\x1a\x1b.filemanager.CreateResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/filemanager\x12^\n\x06Update\x12\x1a.filemanager.UpdateRequest\x1a\x1b.filemanager.UpdateResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/filemanager\x12`\n\x06\x44\x65lete\x12\x1a.filemanager.DeleteRequest\x1a\x1b.filemanager.DeleteResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/api/filemanager/{id}\x12W\n\x03Get\x12\x17.filemanager.GetRequest\x1a\x18.filemanager.GetResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/filemanager/{id}\x12]\n\x04List\x12\x18.filemanager.ListRequest\x1a\x19.filemanager.ListResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/filemanager/list\x12r\n\tBatchSave\x12\x1d.filemanager.BatchSaveRequest\x1a\x1e.filemanager.BatchSaveResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/filemanager/batch-save\x12\x7f\n\x0cGetSignedUrl\x12 .filemanager.GetSignedUrlRequest\x1a!.filemanager.GetSignedUrlResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/filemanager/get-signed-url\x12v\n\x0c\x44ownloadFile\x12 .filemanager.DownloadFileRequest\x1a!.filemanager.DownloadFileResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/filemanager/download\x12\xb0\x01\n\x1aListExternalMediaProviders\x12..filemanager.ListExternalMediaProvidersRequest\x1a/.filemanager.ListExternalMediaProvidersResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/filemanager/external-media/providers\x12\x9b\x01\n\x13SearchExternalMedia\x12\'.filemanager.SearchExternalMediaRequest\x1a(.filemanager.SearchExternalMediaResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/filemanager/external-media/search\x12\x9b\x01\n\x13ImportExternalMedia\x12\'.filemanager.ImportExternalMediaRequest\x1a(.filemanager.ImportExternalMediaResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/filemanager/external-media/import\x12\x84\x01\n\x0fGetStorageUsage\x12#.filemanager.GetStorageUsageRequest\x1a$.filemanager.GetStorageUsageResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/filemanager/storage-usageB\x1bZ\x19\x63omps/pb/apps/filemanagerb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -48,14 +54,106 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_FILE']._serialized_options = b'\300>\001'
   _globals['_FILEACTION_METADATAENTRY']._loaded_options = None
   _globals['_FILEACTION_METADATAENTRY']._serialized_options = b'8\001'
-  _globals['_FILEAPPROVALSTATUS']._serialized_start=1678
-  _globals['_FILEAPPROVALSTATUS']._serialized_end=1840
-  _globals['_FILE']._serialized_start=116
-  _globals['_FILE']._serialized_end=1127
-  _globals['_FILEACTION']._serialized_start=1130
-  _globals['_FILEACTION']._serialized_end=1439
-  _globals['_FILEACTION_METADATAENTRY']._serialized_start=1380
-  _globals['_FILEACTION_METADATAENTRY']._serialized_end=1439
-  _globals['_FILEHISTORY']._serialized_start=1442
-  _globals['_FILEHISTORY']._serialized_end=1675
+  _globals['_SEARCHEXTERNALMEDIAREQUEST'].fields_by_name['provider_id']._loaded_options = None
+  _globals['_SEARCHEXTERNALMEDIAREQUEST'].fields_by_name['provider_id']._serialized_options = b'\372B\tr\007\332\001\004\010\003\020x'
+  _globals['_SEARCHEXTERNALMEDIAREQUEST'].fields_by_name['query']._loaded_options = None
+  _globals['_SEARCHEXTERNALMEDIAREQUEST'].fields_by_name['query']._serialized_options = b'\372B\tr\007\332\001\004\010\002\020x'
+  _globals['_IMPORTEXTERNALMEDIAREQUEST'].fields_by_name['provider_id']._loaded_options = None
+  _globals['_IMPORTEXTERNALMEDIAREQUEST'].fields_by_name['provider_id']._serialized_options = b'\372B\tr\007\332\001\004\010\003\020x'
+  _globals['_IMPORTEXTERNALMEDIAREQUEST'].fields_by_name['url']._loaded_options = None
+  _globals['_IMPORTEXTERNALMEDIAREQUEST'].fields_by_name['url']._serialized_options = b'\372B\nr\010\332\001\005\010\010\020\320\017'
+  _globals['_FILESERVICE'].methods_by_name['Create']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['Create']._serialized_options = b'\202\323\344\223\002\025:\001*\"\020/api/filemanager'
+  _globals['_FILESERVICE'].methods_by_name['Update']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['Update']._serialized_options = b'\202\323\344\223\002\025:\001*\032\020/api/filemanager'
+  _globals['_FILESERVICE'].methods_by_name['Delete']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['Delete']._serialized_options = b'\202\323\344\223\002\027*\025/api/filemanager/{id}'
+  _globals['_FILESERVICE'].methods_by_name['Get']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['Get']._serialized_options = b'\202\323\344\223\002\027\022\025/api/filemanager/{id}'
+  _globals['_FILESERVICE'].methods_by_name['List']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['List']._serialized_options = b'\202\323\344\223\002\032:\001*\"\025/api/filemanager/list'
+  _globals['_FILESERVICE'].methods_by_name['BatchSave']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['BatchSave']._serialized_options = b'\202\323\344\223\002 :\001*\"\033/api/filemanager/batch-save'
+  _globals['_FILESERVICE'].methods_by_name['GetSignedUrl']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['GetSignedUrl']._serialized_options = b'\202\323\344\223\002$:\001*\"\037/api/filemanager/get-signed-url'
+  _globals['_FILESERVICE'].methods_by_name['DownloadFile']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['DownloadFile']._serialized_options = b'\202\323\344\223\002\033\022\031/api/filemanager/download'
+  _globals['_FILESERVICE'].methods_by_name['ListExternalMediaProviders']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['ListExternalMediaProviders']._serialized_options = b'\202\323\344\223\002+\022)/api/filemanager/external-media/providers'
+  _globals['_FILESERVICE'].methods_by_name['SearchExternalMedia']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['SearchExternalMedia']._serialized_options = b'\202\323\344\223\002+:\001*\"&/api/filemanager/external-media/search'
+  _globals['_FILESERVICE'].methods_by_name['ImportExternalMedia']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['ImportExternalMedia']._serialized_options = b'\202\323\344\223\002+:\001*\"&/api/filemanager/external-media/import'
+  _globals['_FILESERVICE'].methods_by_name['GetStorageUsage']._loaded_options = None
+  _globals['_FILESERVICE'].methods_by_name['GetStorageUsage']._serialized_options = b'\202\323\344\223\002 \022\036/api/filemanager/storage-usage'
+  _globals['_FILEAPPROVALSTATUS']._serialized_start=5238
+  _globals['_FILEAPPROVALSTATUS']._serialized_end=5400
+  _globals['_EXTERNALMEDIAPROVIDERSOURCETYPE']._serialized_start=5403
+  _globals['_EXTERNALMEDIAPROVIDERSOURCETYPE']._serialized_end=5590
+  _globals['_EXTERNALMEDIATYPE']._serialized_start=5592
+  _globals['_EXTERNALMEDIATYPE']._serialized_end=5710
+  _globals['_FILE']._serialized_start=303
+  _globals['_FILE']._serialized_end=1314
+  _globals['_FILEACTION']._serialized_start=1317
+  _globals['_FILEACTION']._serialized_end=1626
+  _globals['_FILEACTION_METADATAENTRY']._serialized_start=1567
+  _globals['_FILEACTION_METADATAENTRY']._serialized_end=1626
+  _globals['_FILEHISTORY']._serialized_start=1629
+  _globals['_FILEHISTORY']._serialized_end=1862
+  _globals['_CREATEREQUEST']._serialized_start=1864
+  _globals['_CREATEREQUEST']._serialized_end=1951
+  _globals['_CREATERESPONSE']._serialized_start=1953
+  _globals['_CREATERESPONSE']._serialized_end=2008
+  _globals['_UPDATEREQUEST']._serialized_start=2010
+  _globals['_UPDATEREQUEST']._serialized_end=2134
+  _globals['_UPDATERESPONSE']._serialized_start=2136
+  _globals['_UPDATERESPONSE']._serialized_end=2191
+  _globals['_DELETEREQUEST']._serialized_start=2193
+  _globals['_DELETEREQUEST']._serialized_end=2244
+  _globals['_DELETERESPONSE']._serialized_start=2246
+  _globals['_DELETERESPONSE']._serialized_end=2278
+  _globals['_GETREQUEST']._serialized_start=2280
+  _globals['_GETREQUEST']._serialized_end=2308
+  _globals['_GETRESPONSE']._serialized_start=2310
+  _globals['_GETRESPONSE']._serialized_end=2401
+  _globals['_LISTREQUEST']._serialized_start=2404
+  _globals['_LISTREQUEST']._serialized_end=2584
+  _globals['_LISTRESPONSE']._serialized_start=2586
+  _globals['_LISTRESPONSE']._serialized_end=2687
+  _globals['_BATCHSAVEREQUEST']._serialized_start=2689
+  _globals['_BATCHSAVEREQUEST']._serialized_end=2781
+  _globals['_BATCHSAVERESPONSE']._serialized_start=2783
+  _globals['_BATCHSAVERESPONSE']._serialized_end=2843
+  _globals['_GETSIGNEDURLREQUEST']._serialized_start=2845
+  _globals['_GETSIGNEDURLREQUEST']._serialized_end=2949
+  _globals['_SIGNEDURLRESULT']._serialized_start=2952
+  _globals['_SIGNEDURLRESULT']._serialized_end=3122
+  _globals['_GETSIGNEDURLRESPONSE']._serialized_start=3124
+  _globals['_GETSIGNEDURLRESPONSE']._serialized_end=3202
+  _globals['_DOWNLOADFILEREQUEST']._serialized_start=3204
+  _globals['_DOWNLOADFILEREQUEST']._serialized_end=3290
+  _globals['_DOWNLOADFILERESPONSE']._serialized_start=3292
+  _globals['_DOWNLOADFILERESPONSE']._serialized_end=3398
+  _globals['_EXTERNALMEDIAPROVIDER']._serialized_start=3401
+  _globals['_EXTERNALMEDIAPROVIDER']._serialized_end=3659
+  _globals['_EXTERNALMEDIAITEM']._serialized_start=3662
+  _globals['_EXTERNALMEDIAITEM']._serialized_end=4093
+  _globals['_GETSTORAGEUSAGEREQUEST']._serialized_start=4095
+  _globals['_GETSTORAGEUSAGEREQUEST']._serialized_end=4119
+  _globals['_GETSTORAGEUSAGERESPONSE']._serialized_start=4122
+  _globals['_GETSTORAGEUSAGERESPONSE']._serialized_end=4276
+  _globals['_LISTEXTERNALMEDIAPROVIDERSREQUEST']._serialized_start=4278
+  _globals['_LISTEXTERNALMEDIAPROVIDERSREQUEST']._serialized_end=4313
+  _globals['_LISTEXTERNALMEDIAPROVIDERSRESPONSE']._serialized_start=4315
+  _globals['_LISTEXTERNALMEDIAPROVIDERSRESPONSE']._serialized_end=4417
+  _globals['_SEARCHEXTERNALMEDIAREQUEST']._serialized_start=4420
+  _globals['_SEARCHEXTERNALMEDIAREQUEST']._serialized_end=4580
+  _globals['_SEARCHEXTERNALMEDIARESPONSE']._serialized_start=4583
+  _globals['_SEARCHEXTERNALMEDIARESPONSE']._serialized_end=4751
+  _globals['_IMPORTEXTERNALMEDIAREQUEST']._serialized_start=4754
+  _globals['_IMPORTEXTERNALMEDIAREQUEST']._serialized_end=5111
+  _globals['_IMPORTEXTERNALMEDIARESPONSE']._serialized_start=5113
+  _globals['_IMPORTEXTERNALMEDIARESPONSE']._serialized_end=5235
+  _globals['_FILESERVICE']._serialized_start=5713
+  _globals['_FILESERVICE']._serialized_end=7195
 # @@protoc_insertion_point(module_scope)

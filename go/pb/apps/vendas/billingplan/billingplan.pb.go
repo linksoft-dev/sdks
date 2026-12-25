@@ -10,6 +10,8 @@ import (
 	metadata "github.com/linksoft-dev/sdks/go/pb/common/metadata"
 	filter "github.com/linksoft-dev/sdks/go/pb/filter"
 	_ "github.com/linksoft-dev/sdks/go/pb/plugins/service"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -603,11 +605,491 @@ func (x *BillingPlan) GetAnexarBoleto() bool {
 	return false
 }
 
+type CreateBillingPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,1,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBillingPlanRequest) Reset() {
+	*x = CreateBillingPlanRequest{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBillingPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBillingPlanRequest) ProtoMessage() {}
+
+func (x *CreateBillingPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBillingPlanRequest.ProtoReflect.Descriptor instead.
+func (*CreateBillingPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *CreateBillingPlanRequest) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+type CreateBillingPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,1,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateBillingPlanResponse) Reset() {
+	*x = CreateBillingPlanResponse{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateBillingPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateBillingPlanResponse) ProtoMessage() {}
+
+func (x *CreateBillingPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateBillingPlanResponse.ProtoReflect.Descriptor instead.
+func (*CreateBillingPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CreateBillingPlanResponse) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+type UpdateBillingPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,2,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	UpdateMask    *metadata.FieldMask    `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBillingPlanRequest) Reset() {
+	*x = UpdateBillingPlanRequest{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBillingPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBillingPlanRequest) ProtoMessage() {}
+
+func (x *UpdateBillingPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBillingPlanRequest.ProtoReflect.Descriptor instead.
+func (*UpdateBillingPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *UpdateBillingPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateBillingPlanRequest) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+func (x *UpdateBillingPlanRequest) GetUpdateMask() *metadata.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+type UpdateBillingPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,1,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBillingPlanResponse) Reset() {
+	*x = UpdateBillingPlanResponse{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBillingPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBillingPlanResponse) ProtoMessage() {}
+
+func (x *UpdateBillingPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBillingPlanResponse.ProtoReflect.Descriptor instead.
+func (*UpdateBillingPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateBillingPlanResponse) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+type DeleteBillingPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hard          bool                   `protobuf:"varint,2,opt,name=hard,proto3" json:"hard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteBillingPlanRequest) Reset() {
+	*x = DeleteBillingPlanRequest{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteBillingPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteBillingPlanRequest) ProtoMessage() {}
+
+func (x *DeleteBillingPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteBillingPlanRequest.ProtoReflect.Descriptor instead.
+func (*DeleteBillingPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DeleteBillingPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteBillingPlanRequest) GetHard() bool {
+	if x != nil {
+		return x.Hard
+	}
+	return false
+}
+
+type DeleteBillingPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteBillingPlanResponse) Reset() {
+	*x = DeleteBillingPlanResponse{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteBillingPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteBillingPlanResponse) ProtoMessage() {}
+
+func (x *DeleteBillingPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteBillingPlanResponse.ProtoReflect.Descriptor instead.
+func (*DeleteBillingPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{6}
+}
+
+type GetBillingPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBillingPlanRequest) Reset() {
+	*x = GetBillingPlanRequest{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBillingPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBillingPlanRequest) ProtoMessage() {}
+
+func (x *GetBillingPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBillingPlanRequest.ProtoReflect.Descriptor instead.
+func (*GetBillingPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetBillingPlanRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetBillingPlanResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,1,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBillingPlanResponse) Reset() {
+	*x = GetBillingPlanResponse{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBillingPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBillingPlanResponse) ProtoMessage() {}
+
+func (x *GetBillingPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBillingPlanResponse.ProtoReflect.Descriptor instead.
+func (*GetBillingPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetBillingPlanResponse) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+type ListBillingPlanRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	BillingPlan   *BillingPlan           `protobuf:"bytes,3,opt,name=billing_plan,json=billingPlan,proto3" json:"billing_plan,omitempty"`
+	Filter        *filter.Filter         `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBillingPlanRequest) Reset() {
+	*x = ListBillingPlanRequest{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBillingPlanRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBillingPlanRequest) ProtoMessage() {}
+
+func (x *ListBillingPlanRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBillingPlanRequest.ProtoReflect.Descriptor instead.
+func (*ListBillingPlanRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *ListBillingPlanRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListBillingPlanRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListBillingPlanRequest) GetBillingPlan() *BillingPlan {
+	if x != nil {
+		return x.BillingPlan
+	}
+	return nil
+}
+
+func (x *ListBillingPlanRequest) GetFilter() *filter.Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+type ListBillingPlanResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	BillingPlanList []*BillingPlan         `protobuf:"bytes,1,rep,name=billing_plan_list,json=billingPlanList,proto3" json:"billing_plan_list,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *ListBillingPlanResponse) Reset() {
+	*x = ListBillingPlanResponse{}
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBillingPlanResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBillingPlanResponse) ProtoMessage() {}
+
+func (x *ListBillingPlanResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_billingplan_billingplan_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBillingPlanResponse.ProtoReflect.Descriptor instead.
+func (*ListBillingPlanResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListBillingPlanResponse) GetBillingPlanList() []*BillingPlan {
+	if x != nil {
+		return x.BillingPlanList
+	}
+	return nil
+}
+
 var File_apps_vendas_billingplan_billingplan_proto protoreflect.FileDescriptor
 
 const file_apps_vendas_billingplan_billingplan_proto_rawDesc = "" +
 	"\n" +
-	")apps/vendas/billingplan/billingplan.proto\x12\vbillingplan\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb2\n" +
+	")apps/vendas/billingplan/billingplan.proto\x12\vbillingplan\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb2\n" +
 	"\n" +
 	"\vBillingPlan\x129\n" +
 	"\n" +
@@ -650,7 +1132,33 @@ const file_apps_vendas_billingplan_billingplan_proto_rawDesc = "" +
 	"\x12sms_integration_id\x18\" \x01(\tR\x10smsIntegrationId\x12\"\n" +
 	"\rdias_de_envio\x18# \x03(\x05R\vdiasDeEnvio\x12=\n" +
 	"\fdestinatario\x18$ \x01(\x0e2\x19.billingplan.DestinatarioR\fdestinatario\x12#\n" +
-	"\ranexar_boleto\x18% \x01(\bR\fanexarBoleto:\x03\xc0>\x01*N\n" +
+	"\ranexar_boleto\x18% \x01(\bR\fanexarBoleto:\x03\xc0>\x01\"W\n" +
+	"\x18CreateBillingPlanRequest\x12;\n" +
+	"\fbilling_plan\x18\x01 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\"X\n" +
+	"\x19CreateBillingPlanResponse\x12;\n" +
+	"\fbilling_plan\x18\x01 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\"\x9d\x01\n" +
+	"\x18UpdateBillingPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12;\n" +
+	"\fbilling_plan\x18\x02 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\x124\n" +
+	"\vupdate_mask\x18\x03 \x01(\v2\x13.metadata.FieldMaskR\n" +
+	"updateMask\"X\n" +
+	"\x19UpdateBillingPlanResponse\x12;\n" +
+	"\fbilling_plan\x18\x01 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\">\n" +
+	"\x18DeleteBillingPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04hard\x18\x02 \x01(\bR\x04hard\"\x1b\n" +
+	"\x19DeleteBillingPlanResponse\"'\n" +
+	"\x15GetBillingPlanRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"U\n" +
+	"\x16GetBillingPlanResponse\x12;\n" +
+	"\fbilling_plan\x18\x01 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\"\x9c\x01\n" +
+	"\x16ListBillingPlanRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12;\n" +
+	"\fbilling_plan\x18\x03 \x01(\v2\x18.billingplan.BillingPlanR\vbillingPlan\x12\x1f\n" +
+	"\x06filter\x18\x04 \x01(\v2\a.FilterR\x06filter\"_\n" +
+	"\x17ListBillingPlanResponse\x12D\n" +
+	"\x11billing_plan_list\x18\x01 \x03(\v2\x18.billingplan.BillingPlanR\x0fbillingPlanList*N\n" +
 	"\bSituacao\x12\x18\n" +
 	"\x14SITUACAO_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eSITUACAO_ATIVO\x10\x01\x12\x14\n" +
@@ -672,7 +1180,13 @@ const file_apps_vendas_billingplan_billingplan_proto_rawDesc = "" +
 	"\x18DESTINATARIO_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16DESTINATARIO_DOCUMENTO\x10\x01\x12\x1f\n" +
 	"\x1bDESTINATARIO_TODOS_CONTATOS\x10\x02\x12\"\n" +
-	"\x1eDESTINATARIO_CONTATOS_COBRANCA\x10\x03B\xab\x01\n" +
+	"\x1eDESTINATARIO_CONTATOS_COBRANCA\x10\x032\xeb\x04\n" +
+	"\x12BillingPlanService\x12v\n" +
+	"\x06Create\x12%.billingplan.CreateBillingPlanRequest\x1a&.billingplan.CreateBillingPlanResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/billing-plans\x12{\n" +
+	"\x06Update\x12%.billingplan.UpdateBillingPlanRequest\x1a&.billingplan.UpdateBillingPlanResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\x1a\x17/api/billing-plans/{id}\x12x\n" +
+	"\x06Delete\x12%.billingplan.DeleteBillingPlanRequest\x1a&.billingplan.DeleteBillingPlanResponse\"\x1f\x82\xd3\xe4\x93\x02\x19*\x17/api/billing-plans/{id}\x12o\n" +
+	"\x03Get\x12\".billingplan.GetBillingPlanRequest\x1a#.billingplan.GetBillingPlanResponse\"\x1f\x82\xd3\xe4\x93\x02\x19\x12\x17/api/billing-plans/{id}\x12u\n" +
+	"\x04List\x12#.billingplan.ListBillingPlanRequest\x1a$.billingplan.ListBillingPlanResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/api/billing-plans/listB\xab\x01\n" +
 	"\x0fcom.billingplanB\x10BillingplanProtoP\x01Z:github.com/linksoft-dev/sdks/go/pb/apps/vendas/billingplan\xa2\x02\x03BXX\xaa\x02\vBillingplan\xca\x02\vBillingplan\xe2\x02\x17Billingplan\\GPBMetadata\xea\x02\vBillingplanb\x06proto3"
 
 var (
@@ -688,34 +1202,64 @@ func file_apps_vendas_billingplan_billingplan_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_vendas_billingplan_billingplan_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_apps_vendas_billingplan_billingplan_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_apps_vendas_billingplan_billingplan_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_apps_vendas_billingplan_billingplan_proto_goTypes = []any{
-	(Situacao)(0),                 // 0: billingplan.Situacao
-	(TipoGrupo)(0),                // 1: billingplan.TipoGrupo
-	(Agenda)(0),                   // 2: billingplan.Agenda
-	(Canal)(0),                    // 3: billingplan.Canal
-	(Destinatario)(0),             // 4: billingplan.Destinatario
-	(*BillingPlan)(nil),           // 5: billingplan.BillingPlan
-	(*timestamppb.Timestamp)(nil), // 6: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),  // 7: metadata.BasicFields
-	(*filter.Filter)(nil),         // 8: Filter
+	(Situacao)(0),                     // 0: billingplan.Situacao
+	(TipoGrupo)(0),                    // 1: billingplan.TipoGrupo
+	(Agenda)(0),                       // 2: billingplan.Agenda
+	(Canal)(0),                        // 3: billingplan.Canal
+	(Destinatario)(0),                 // 4: billingplan.Destinatario
+	(*BillingPlan)(nil),               // 5: billingplan.BillingPlan
+	(*CreateBillingPlanRequest)(nil),  // 6: billingplan.CreateBillingPlanRequest
+	(*CreateBillingPlanResponse)(nil), // 7: billingplan.CreateBillingPlanResponse
+	(*UpdateBillingPlanRequest)(nil),  // 8: billingplan.UpdateBillingPlanRequest
+	(*UpdateBillingPlanResponse)(nil), // 9: billingplan.UpdateBillingPlanResponse
+	(*DeleteBillingPlanRequest)(nil),  // 10: billingplan.DeleteBillingPlanRequest
+	(*DeleteBillingPlanResponse)(nil), // 11: billingplan.DeleteBillingPlanResponse
+	(*GetBillingPlanRequest)(nil),     // 12: billingplan.GetBillingPlanRequest
+	(*GetBillingPlanResponse)(nil),    // 13: billingplan.GetBillingPlanResponse
+	(*ListBillingPlanRequest)(nil),    // 14: billingplan.ListBillingPlanRequest
+	(*ListBillingPlanResponse)(nil),   // 15: billingplan.ListBillingPlanResponse
+	(*timestamppb.Timestamp)(nil),     // 16: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),      // 17: metadata.BasicFields
+	(*filter.Filter)(nil),             // 18: Filter
+	(*metadata.FieldMask)(nil),        // 19: metadata.FieldMask
 }
 var file_apps_vendas_billingplan_billingplan_proto_depIdxs = []int32{
-	6,  // 0: billingplan.BillingPlan.created_at:type_name -> google.protobuf.Timestamp
-	6,  // 1: billingplan.BillingPlan.updated_at:type_name -> google.protobuf.Timestamp
-	7,  // 2: billingplan.BillingPlan.fields:type_name -> metadata.BasicFields
+	16, // 0: billingplan.BillingPlan.created_at:type_name -> google.protobuf.Timestamp
+	16, // 1: billingplan.BillingPlan.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 2: billingplan.BillingPlan.fields:type_name -> metadata.BasicFields
 	0,  // 3: billingplan.BillingPlan.situacao:type_name -> billingplan.Situacao
 	1,  // 4: billingplan.BillingPlan.tipo_grupo:type_name -> billingplan.TipoGrupo
 	2,  // 5: billingplan.BillingPlan.agenda:type_name -> billingplan.Agenda
-	6,  // 6: billingplan.BillingPlan.cobrar_a_partir_de:type_name -> google.protobuf.Timestamp
+	16, // 6: billingplan.BillingPlan.cobrar_a_partir_de:type_name -> google.protobuf.Timestamp
 	3,  // 7: billingplan.BillingPlan.canais:type_name -> billingplan.Canal
-	8,  // 8: billingplan.BillingPlan.filtro:type_name -> Filter
+	18, // 8: billingplan.BillingPlan.filtro:type_name -> Filter
 	4,  // 9: billingplan.BillingPlan.destinatario:type_name -> billingplan.Destinatario
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	5,  // 10: billingplan.CreateBillingPlanRequest.billing_plan:type_name -> billingplan.BillingPlan
+	5,  // 11: billingplan.CreateBillingPlanResponse.billing_plan:type_name -> billingplan.BillingPlan
+	5,  // 12: billingplan.UpdateBillingPlanRequest.billing_plan:type_name -> billingplan.BillingPlan
+	19, // 13: billingplan.UpdateBillingPlanRequest.update_mask:type_name -> metadata.FieldMask
+	5,  // 14: billingplan.UpdateBillingPlanResponse.billing_plan:type_name -> billingplan.BillingPlan
+	5,  // 15: billingplan.GetBillingPlanResponse.billing_plan:type_name -> billingplan.BillingPlan
+	5,  // 16: billingplan.ListBillingPlanRequest.billing_plan:type_name -> billingplan.BillingPlan
+	18, // 17: billingplan.ListBillingPlanRequest.filter:type_name -> Filter
+	5,  // 18: billingplan.ListBillingPlanResponse.billing_plan_list:type_name -> billingplan.BillingPlan
+	6,  // 19: billingplan.BillingPlanService.Create:input_type -> billingplan.CreateBillingPlanRequest
+	8,  // 20: billingplan.BillingPlanService.Update:input_type -> billingplan.UpdateBillingPlanRequest
+	10, // 21: billingplan.BillingPlanService.Delete:input_type -> billingplan.DeleteBillingPlanRequest
+	12, // 22: billingplan.BillingPlanService.Get:input_type -> billingplan.GetBillingPlanRequest
+	14, // 23: billingplan.BillingPlanService.List:input_type -> billingplan.ListBillingPlanRequest
+	7,  // 24: billingplan.BillingPlanService.Create:output_type -> billingplan.CreateBillingPlanResponse
+	9,  // 25: billingplan.BillingPlanService.Update:output_type -> billingplan.UpdateBillingPlanResponse
+	11, // 26: billingplan.BillingPlanService.Delete:output_type -> billingplan.DeleteBillingPlanResponse
+	13, // 27: billingplan.BillingPlanService.Get:output_type -> billingplan.GetBillingPlanResponse
+	15, // 28: billingplan.BillingPlanService.List:output_type -> billingplan.ListBillingPlanResponse
+	24, // [24:29] is the sub-list for method output_type
+	19, // [19:24] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_billingplan_billingplan_proto_init() }
@@ -729,9 +1273,9 @@ func file_apps_vendas_billingplan_billingplan_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_billingplan_billingplan_proto_rawDesc), len(file_apps_vendas_billingplan_billingplan_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   1,
+			NumMessages:   11,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_apps_vendas_billingplan_billingplan_proto_goTypes,
 		DependencyIndexes: file_apps_vendas_billingplan_billingplan_proto_depIdxs,

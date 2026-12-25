@@ -6,7 +6,6 @@ from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as _service_pb2
 from linksoft_sdk.pb.filter import filter_pb2 as _filter_pb2
 from linksoft_sdk.pb.common.metadata import metadata_pb2 as _metadata_pb2
-from google.api import field_behavior_pb2 as _field_behavior_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -16,15 +15,24 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
 
+class PhysicalIntegration(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PHYSICAL_INTEGRATION_NONE: _ClassVar[PhysicalIntegration]
+    PHYSICAL_INTEGRATION_TEF: _ClassVar[PhysicalIntegration]
+    PHYSICAL_INTEGRATION_INFINITETAP: _ClassVar[PhysicalIntegration]
+
 class ModalidadeCartao(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     MODALIDADE_CARTAO_TRANSPARENTE: _ClassVar[ModalidadeCartao]
     MODALIDADE_CARTAO_REDIRECIONAMENTO: _ClassVar[ModalidadeCartao]
+PHYSICAL_INTEGRATION_NONE: PhysicalIntegration
+PHYSICAL_INTEGRATION_TEF: PhysicalIntegration
+PHYSICAL_INTEGRATION_INFINITETAP: PhysicalIntegration
 MODALIDADE_CARTAO_TRANSPARENTE: ModalidadeCartao
 MODALIDADE_CARTAO_REDIRECIONAMENTO: ModalidadeCartao
 
 class PaymentMethod(_message.Message):
-    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "tipo_pagamento", "nome", "padrao", "disponivel_checkout", "disponivel_venda", "usar_carteira_cashback", "lancar_contas_receber", "checkout_nome_tela", "adquirente_nome", "adquirente_cnpj", "adquirente_dias_recebimento_total", "tipo_moeda_baixa", "taxa_adm", "taxa_antecipacao", "taxa_valor_fixo", "juros", "valor_venda_maior_que", "parcelas", "integration", "antifraud_policy", "manual_review_policy", "caixa_id", "caixa_nome", "nao_movimenta_caixa", "nao_gera_comissao", "fields", "tabela_preco", "nao_verifica_limite_credito", "nao_emite_nfse_automatica", "nao_emite_nfce", "adquirente_id", "bandeira", "desconto_percentual", "ordem_exibicao")
+    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "tipo_pagamento", "nome", "padrao", "disponivel_checkout", "disponivel_venda", "usar_carteira_cashback", "lancar_contas_receber", "checkout_nome_tela", "adquirente_nome", "adquirente_cnpj", "adquirente_dias_recebimento_total", "tipo_moeda_baixa", "taxa_adm", "taxa_antecipacao", "taxa_valor_fixo", "juros", "valor_venda_maior_que", "parcelas", "integration", "antifraud_policy", "manual_review_policy", "caixa_id", "caixa_nome", "cash_account_on_sale", "nao_movimenta_caixa", "nao_gera_comissao", "fields", "tabela_preco", "nao_verifica_limite_credito", "nao_emite_nfse_automatica", "nao_emite_nfce", "adquirente_id", "bandeira", "desconto_percentual", "ordem_exibicao", "physical_integration")
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -53,6 +61,7 @@ class PaymentMethod(_message.Message):
     MANUAL_REVIEW_POLICY_FIELD_NUMBER: _ClassVar[int]
     CAIXA_ID_FIELD_NUMBER: _ClassVar[int]
     CAIXA_NOME_FIELD_NUMBER: _ClassVar[int]
+    CASH_ACCOUNT_ON_SALE_FIELD_NUMBER: _ClassVar[int]
     NAO_MOVIMENTA_CAIXA_FIELD_NUMBER: _ClassVar[int]
     NAO_GERA_COMISSAO_FIELD_NUMBER: _ClassVar[int]
     FIELDS_FIELD_NUMBER: _ClassVar[int]
@@ -64,6 +73,7 @@ class PaymentMethod(_message.Message):
     BANDEIRA_FIELD_NUMBER: _ClassVar[int]
     DESCONTO_PERCENTUAL_FIELD_NUMBER: _ClassVar[int]
     ORDEM_EXIBICAO_FIELD_NUMBER: _ClassVar[int]
+    PHYSICAL_INTEGRATION_FIELD_NUMBER: _ClassVar[int]
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     user_id: str
@@ -92,6 +102,7 @@ class PaymentMethod(_message.Message):
     manual_review_policy: ManualReviewPolicy
     caixa_id: str
     caixa_nome: str
+    cash_account_on_sale: bool
     nao_movimenta_caixa: bool
     nao_gera_comissao: bool
     fields: _metadata_pb2.BasicFields
@@ -103,7 +114,8 @@ class PaymentMethod(_message.Message):
     bandeira: str
     desconto_percentual: float
     ordem_exibicao: int
-    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., tipo_pagamento: _Optional[str] = ..., nome: _Optional[str] = ..., padrao: _Optional[bool] = ..., disponivel_checkout: _Optional[bool] = ..., disponivel_venda: _Optional[bool] = ..., usar_carteira_cashback: _Optional[bool] = ..., lancar_contas_receber: _Optional[bool] = ..., checkout_nome_tela: _Optional[str] = ..., adquirente_nome: _Optional[str] = ..., adquirente_cnpj: _Optional[str] = ..., adquirente_dias_recebimento_total: _Optional[int] = ..., tipo_moeda_baixa: _Optional[str] = ..., taxa_adm: _Optional[float] = ..., taxa_antecipacao: _Optional[float] = ..., taxa_valor_fixo: _Optional[float] = ..., juros: _Optional[float] = ..., valor_venda_maior_que: _Optional[float] = ..., parcelas: _Optional[_Iterable[_Union[Parcelas, _Mapping]]] = ..., integration: _Optional[_Union[Integration, _Mapping]] = ..., antifraud_policy: _Optional[_Union[FraudPolicy, _Mapping]] = ..., manual_review_policy: _Optional[_Union[ManualReviewPolicy, _Mapping]] = ..., caixa_id: _Optional[str] = ..., caixa_nome: _Optional[str] = ..., nao_movimenta_caixa: _Optional[bool] = ..., nao_gera_comissao: _Optional[bool] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., tabela_preco: _Optional[str] = ..., nao_verifica_limite_credito: _Optional[bool] = ..., nao_emite_nfse_automatica: _Optional[bool] = ..., nao_emite_nfce: _Optional[bool] = ..., adquirente_id: _Optional[str] = ..., bandeira: _Optional[str] = ..., desconto_percentual: _Optional[float] = ..., ordem_exibicao: _Optional[int] = ...) -> None: ...
+    physical_integration: PhysicalIntegration
+    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., tipo_pagamento: _Optional[str] = ..., nome: _Optional[str] = ..., padrao: _Optional[bool] = ..., disponivel_checkout: _Optional[bool] = ..., disponivel_venda: _Optional[bool] = ..., usar_carteira_cashback: _Optional[bool] = ..., lancar_contas_receber: _Optional[bool] = ..., checkout_nome_tela: _Optional[str] = ..., adquirente_nome: _Optional[str] = ..., adquirente_cnpj: _Optional[str] = ..., adquirente_dias_recebimento_total: _Optional[int] = ..., tipo_moeda_baixa: _Optional[str] = ..., taxa_adm: _Optional[float] = ..., taxa_antecipacao: _Optional[float] = ..., taxa_valor_fixo: _Optional[float] = ..., juros: _Optional[float] = ..., valor_venda_maior_que: _Optional[float] = ..., parcelas: _Optional[_Iterable[_Union[Parcelas, _Mapping]]] = ..., integration: _Optional[_Union[Integration, _Mapping]] = ..., antifraud_policy: _Optional[_Union[FraudPolicy, _Mapping]] = ..., manual_review_policy: _Optional[_Union[ManualReviewPolicy, _Mapping]] = ..., caixa_id: _Optional[str] = ..., caixa_nome: _Optional[str] = ..., cash_account_on_sale: _Optional[bool] = ..., nao_movimenta_caixa: _Optional[bool] = ..., nao_gera_comissao: _Optional[bool] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., tabela_preco: _Optional[str] = ..., nao_verifica_limite_credito: _Optional[bool] = ..., nao_emite_nfse_automatica: _Optional[bool] = ..., nao_emite_nfce: _Optional[bool] = ..., adquirente_id: _Optional[str] = ..., bandeira: _Optional[str] = ..., desconto_percentual: _Optional[float] = ..., ordem_exibicao: _Optional[int] = ..., physical_integration: _Optional[_Union[PhysicalIntegration, str]] = ...) -> None: ...
 
 class FraudIntegration(_message.Message):
     __slots__ = ("id", "name", "provider", "environment")

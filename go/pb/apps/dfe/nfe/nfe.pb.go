@@ -6286,11 +6286,12 @@ func (x *GerarDevolucaoNfeResponse) GetNfe() *Nfe {
 }
 
 type CancelaOuGeraDevolucaoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`         // id da Nf-e a serem processada
-	Motivo        string                 `protobuf:"bytes,2,opt,name=motivo,proto3" json:"motivo,omitempty"` // motivo do possível cancelamento
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	Id                string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                                                           // id da Nf-e a serem processada
+	Motivo            string                 `protobuf:"bytes,2,opt,name=motivo,proto3" json:"motivo,omitempty"`                                                   // motivo do possível cancelamento
+	SkipStockMovement bool                   `protobuf:"varint,3,opt,name=skip_stock_movement,json=skipStockMovement,proto3" json:"skip_stock_movement,omitempty"` // a devolução gerada não movimenta o estoque
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *CancelaOuGeraDevolucaoRequest) Reset() {
@@ -6335,6 +6336,13 @@ func (x *CancelaOuGeraDevolucaoRequest) GetMotivo() string {
 		return x.Motivo
 	}
 	return ""
+}
+
+func (x *CancelaOuGeraDevolucaoRequest) GetSkipStockMovement() bool {
+	if x != nil {
+		return x.SkipStockMovement
+	}
+	return false
 }
 
 type CancelaOuGeraDevolucaoResponse struct {
@@ -8781,110 +8789,6 @@ func (x *EnviaXmlsPeriodoResponse) GetQtdeNfse() int32 {
 	return 0
 }
 
-type GerarNFeReimpressaoRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
-	PessoaCpfCnpj string                 `protobuf:"bytes,2,opt,name=pessoaCpfCnpj,proto3" json:"pessoaCpfCnpj,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GerarNFeReimpressaoRequest) Reset() {
-	*x = GerarNFeReimpressaoRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[91]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GerarNFeReimpressaoRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GerarNFeReimpressaoRequest) ProtoMessage() {}
-
-func (x *GerarNFeReimpressaoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[91]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GerarNFeReimpressaoRequest.ProtoReflect.Descriptor instead.
-func (*GerarNFeReimpressaoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{91}
-}
-
-func (x *GerarNFeReimpressaoRequest) GetIds() []string {
-	if x != nil {
-		return x.Ids
-	}
-	return nil
-}
-
-func (x *GerarNFeReimpressaoRequest) GetPessoaCpfCnpj() string {
-	if x != nil {
-		return x.PessoaCpfCnpj
-	}
-	return ""
-}
-
-type GerarNFeReimpressaoResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Status        string                 `protobuf:"bytes,1,opt,name=status,proto3" json:"status,omitempty"`
-	Nfe           *Nfe                   `protobuf:"bytes,2,opt,name=nfe,proto3" json:"nfe,omitempty"` //NF-e de reimpressao de venda gerada
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GerarNFeReimpressaoResponse) Reset() {
-	*x = GerarNFeReimpressaoResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[92]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GerarNFeReimpressaoResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GerarNFeReimpressaoResponse) ProtoMessage() {}
-
-func (x *GerarNFeReimpressaoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[92]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GerarNFeReimpressaoResponse.ProtoReflect.Descriptor instead.
-func (*GerarNFeReimpressaoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{92}
-}
-
-func (x *GerarNFeReimpressaoResponse) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *GerarNFeReimpressaoResponse) GetNfe() *Nfe {
-	if x != nil {
-		return x.Nfe
-	}
-	return nil
-}
-
 type GetDownloadLinkXmlRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -8894,7 +8798,7 @@ type GetDownloadLinkXmlRequest struct {
 
 func (x *GetDownloadLinkXmlRequest) Reset() {
 	*x = GetDownloadLinkXmlRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[93]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8906,7 +8810,7 @@ func (x *GetDownloadLinkXmlRequest) String() string {
 func (*GetDownloadLinkXmlRequest) ProtoMessage() {}
 
 func (x *GetDownloadLinkXmlRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[93]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8919,7 +8823,7 @@ func (x *GetDownloadLinkXmlRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDownloadLinkXmlRequest.ProtoReflect.Descriptor instead.
 func (*GetDownloadLinkXmlRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{93}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *GetDownloadLinkXmlRequest) GetId() string {
@@ -8938,7 +8842,7 @@ type GetDownloadLinkXmlResponse struct {
 
 func (x *GetDownloadLinkXmlResponse) Reset() {
 	*x = GetDownloadLinkXmlResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[94]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8950,7 +8854,7 @@ func (x *GetDownloadLinkXmlResponse) String() string {
 func (*GetDownloadLinkXmlResponse) ProtoMessage() {}
 
 func (x *GetDownloadLinkXmlResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[94]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8963,7 +8867,7 @@ func (x *GetDownloadLinkXmlResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDownloadLinkXmlResponse.ProtoReflect.Descriptor instead.
 func (*GetDownloadLinkXmlResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{94}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *GetDownloadLinkXmlResponse) GetUrl() string {
@@ -8982,7 +8886,7 @@ type GetWsStatusRequest struct {
 
 func (x *GetWsStatusRequest) Reset() {
 	*x = GetWsStatusRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[95]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8994,7 +8898,7 @@ func (x *GetWsStatusRequest) String() string {
 func (*GetWsStatusRequest) ProtoMessage() {}
 
 func (x *GetWsStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[95]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9007,7 +8911,7 @@ func (x *GetWsStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWsStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetWsStatusRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{95}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *GetWsStatusRequest) GetTipo() string {
@@ -9026,7 +8930,7 @@ type GetWsStatusResponse struct {
 
 func (x *GetWsStatusResponse) Reset() {
 	*x = GetWsStatusResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[96]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9038,7 +8942,7 @@ func (x *GetWsStatusResponse) String() string {
 func (*GetWsStatusResponse) ProtoMessage() {}
 
 func (x *GetWsStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[96]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9051,7 +8955,7 @@ func (x *GetWsStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetWsStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetWsStatusResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{96}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *GetWsStatusResponse) GetOnline() bool {
@@ -9072,7 +8976,7 @@ type ReportRequest struct {
 
 func (x *ReportRequest) Reset() {
 	*x = ReportRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[97]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9084,7 +8988,7 @@ func (x *ReportRequest) String() string {
 func (*ReportRequest) ProtoMessage() {}
 
 func (x *ReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[97]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9097,7 +9001,7 @@ func (x *ReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportRequest.ProtoReflect.Descriptor instead.
 func (*ReportRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{97}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *ReportRequest) GetTipoRelatorio() string {
@@ -9130,7 +9034,7 @@ type ReportResponse struct {
 
 func (x *ReportResponse) Reset() {
 	*x = ReportResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[98]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9142,7 +9046,7 @@ func (x *ReportResponse) String() string {
 func (*ReportResponse) ProtoMessage() {}
 
 func (x *ReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[98]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9155,7 +9059,7 @@ func (x *ReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportResponse.ProtoReflect.Descriptor instead.
 func (*ReportResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{98}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *ReportResponse) GetResponse() *report.Response {
@@ -9178,7 +9082,7 @@ type CorrecaoMovimentacaoRequest struct {
 
 func (x *CorrecaoMovimentacaoRequest) Reset() {
 	*x = CorrecaoMovimentacaoRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[99]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9190,7 +9094,7 @@ func (x *CorrecaoMovimentacaoRequest) String() string {
 func (*CorrecaoMovimentacaoRequest) ProtoMessage() {}
 
 func (x *CorrecaoMovimentacaoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[99]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9203,7 +9107,7 @@ func (x *CorrecaoMovimentacaoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CorrecaoMovimentacaoRequest.ProtoReflect.Descriptor instead.
 func (*CorrecaoMovimentacaoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{99}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *CorrecaoMovimentacaoRequest) GetIds() []string {
@@ -9249,7 +9153,7 @@ type CorrecaoMovimentacaoResponse struct {
 
 func (x *CorrecaoMovimentacaoResponse) Reset() {
 	*x = CorrecaoMovimentacaoResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[100]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9261,7 +9165,7 @@ func (x *CorrecaoMovimentacaoResponse) String() string {
 func (*CorrecaoMovimentacaoResponse) ProtoMessage() {}
 
 func (x *CorrecaoMovimentacaoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[100]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9274,7 +9178,7 @@ func (x *CorrecaoMovimentacaoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CorrecaoMovimentacaoResponse.ProtoReflect.Descriptor instead.
 func (*CorrecaoMovimentacaoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{100}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{98}
 }
 
 type ExplainRejectionRequest struct {
@@ -9288,7 +9192,7 @@ type ExplainRejectionRequest struct {
 
 func (x *ExplainRejectionRequest) Reset() {
 	*x = ExplainRejectionRequest{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[101]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9300,7 +9204,7 @@ func (x *ExplainRejectionRequest) String() string {
 func (*ExplainRejectionRequest) ProtoMessage() {}
 
 func (x *ExplainRejectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[101]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9313,7 +9217,7 @@ func (x *ExplainRejectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainRejectionRequest.ProtoReflect.Descriptor instead.
 func (*ExplainRejectionRequest) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{101}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *ExplainRejectionRequest) GetId() string {
@@ -9348,7 +9252,7 @@ type ExplainRejectionResponse struct {
 
 func (x *ExplainRejectionResponse) Reset() {
 	*x = ExplainRejectionResponse{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[102]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9360,7 +9264,7 @@ func (x *ExplainRejectionResponse) String() string {
 func (*ExplainRejectionResponse) ProtoMessage() {}
 
 func (x *ExplainRejectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[102]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9373,7 +9277,7 @@ func (x *ExplainRejectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExplainRejectionResponse.ProtoReflect.Descriptor instead.
 func (*ExplainRejectionResponse) Descriptor() ([]byte, []int) {
-	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{102}
+	return file_apps_dfe_nfe_nfe_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *ExplainRejectionResponse) GetCstat() string {
@@ -9425,7 +9329,7 @@ type DanfeResponse_DanfeResponseList struct {
 
 func (x *DanfeResponse_DanfeResponseList) Reset() {
 	*x = DanfeResponse_DanfeResponseList{}
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[103]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9437,7 +9341,7 @@ func (x *DanfeResponse_DanfeResponseList) String() string {
 func (*DanfeResponse_DanfeResponseList) ProtoMessage() {}
 
 func (x *DanfeResponse_DanfeResponseList) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[103]
+	mi := &file_apps_dfe_nfe_nfe_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10192,10 +10096,11 @@ const file_apps_dfe_nfe_nfe_proto_rawDesc = "" +
 	"\fdevolucao_id\x18\x05 \x01(\tR\vdevolucaoId\x12?\n" +
 	"\x10tributacao_itens\x18\x06 \x01(\v2\x14.nfe.TributacaoItensR\x0ftributacaoItens\"7\n" +
 	"\x19GerarDevolucaoNfeResponse\x12\x1a\n" +
-	"\x03nfe\x18\x01 \x01(\v2\b.nfe.NfeR\x03nfe\"G\n" +
+	"\x03nfe\x18\x01 \x01(\v2\b.nfe.NfeR\x03nfe\"w\n" +
 	"\x1dCancelaOuGeraDevolucaoRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06motivo\x18\x02 \x01(\tR\x06motivo\"<\n" +
+	"\x06motivo\x18\x02 \x01(\tR\x06motivo\x12.\n" +
+	"\x13skip_stock_movement\x18\x03 \x01(\bR\x11skipStockMovement\"<\n" +
 	"\x1eCancelaOuGeraDevolucaoResponse\x12\x1a\n" +
 	"\x03nfe\x18\x01 \x01(\v2\b.nfe.NfeR\x03nfe\"S\n" +
 	"\x11AddProdutoRequest\x12\x14\n" +
@@ -10366,13 +10271,7 @@ const file_apps_dfe_nfe_nfe_proto_rawDesc = "" +
 	"\bqtdeNfce\x18\x03 \x01(\x05R\bqtdeNfce\x12&\n" +
 	"\x0eqtdeNfeEntrada\x18\x04 \x01(\x05R\x0eqtdeNfeEntrada\x12*\n" +
 	"\x10qtdeInutilizacao\x18\x05 \x01(\x05R\x10qtdeInutilizacao\x12\x1a\n" +
-	"\bqtdeNfse\x18\x06 \x01(\x05R\bqtdeNfse\"T\n" +
-	"\x1aGerarNFeReimpressaoRequest\x12\x10\n" +
-	"\x03ids\x18\x01 \x03(\tR\x03ids\x12$\n" +
-	"\rpessoaCpfCnpj\x18\x02 \x01(\tR\rpessoaCpfCnpj\"Q\n" +
-	"\x1bGerarNFeReimpressaoResponse\x12\x16\n" +
-	"\x06status\x18\x01 \x01(\tR\x06status\x12\x1a\n" +
-	"\x03nfe\x18\x02 \x01(\v2\b.nfe.NfeR\x03nfe\"+\n" +
+	"\bqtdeNfse\x18\x06 \x01(\x05R\bqtdeNfse\"+\n" +
 	"\x19GetDownloadLinkXmlRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\".\n" +
 	"\x1aGetDownloadLinkXmlResponse\x12\x10\n" +
@@ -10413,7 +10312,7 @@ const file_apps_dfe_nfe_nfe_proto_rawDesc = "" +
 	"\x16DANFE_TIPO_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eDANFE_TIPO_PDF\x10\x01\x12\x13\n" +
 	"\x0fDANFE_TIPO_HTML\x10\x02\x12\x15\n" +
-	"\x11DANFE_TIPO_REPORT\x10\x032\x87\x1f\n" +
+	"\x11DANFE_TIPO_REPORT\x10\x032\x87\x1e\n" +
 	"\n" +
 	"NfeService\x12V\n" +
 	"\tEmitirNfe\x12\x15.nfe.EmitirNfeRequest\x1a\x16.nfe.EmitirNfeResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/api/nfe/emitir\x12\x95\x01\n" +
@@ -10446,14 +10345,13 @@ const file_apps_dfe_nfe_nfe_proto_rawDesc = "" +
 	"\x16AlteracaoConjuntaItens\x12\".nfe.AlteracaoConjuntaItensRequest\x1a#.nfe.AlteracaoConjuntaItensResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/nfe/itens/alteracao-conjunta\x12g\n" +
 	"\rNfeImportaXml\x12\x19.nfe.NfeImportaXmlRequest\x1a\x1a.nfe.NfeImportaXmlResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/nfe/importa-xml\x12_\n" +
 	"\vNfeEnviaXml\x12\x17.nfe.NfeEnviaXmlRequest\x1a\x18.nfe.NfeEnviaXmlResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/nfe/envia-xml\x12w\n" +
-	"\x10EnviaXmlsPeriodo\x12\x1c.nfe.EnviaXmlsPeriodoRequest\x1a\x1d.nfe.EnviaXmlsPeriodoResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/nfe/envia-xmls-periodo\x12~\n" +
-	"\x13GerarNFeReimpressao\x12\x1f.nfe.GerarNFeReimpressaoRequest\x1a .nfe.GerarNFeReimpressaoResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/nfe/gera-reimpressao\x12I\n" +
+	"\x10EnviaXmlsPeriodo\x12\x1c.nfe.EnviaXmlsPeriodoRequest\x1a\x1d.nfe.EnviaXmlsPeriodoResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/nfe/envia-xmls-periodo\x12I\n" +
 	"\x05Danfe\x12\x11.nfe.DanfeRequest\x1a\x12.nfe.DanfeResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/api/nfe/danfe\x12~\n" +
 	"\x12GetDownloadLinkXml\x12\x1e.nfe.GetDownloadLinkXmlRequest\x1a\x1f.nfe.GetDownloadLinkXmlResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/nfe/download-link-xml/{id}\x12c\n" +
 	"\vGetWsStatus\x12\x17.nfe.GetWsStatusRequest\x1a\x18.nfe.GetWsStatusResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/nfe/ws-status/{tipo}\x12M\n" +
 	"\x06Report\x12\x12.nfe.ReportRequest\x1a\x13.nfe.ReportResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/api/nfe/report\x12\x86\x01\n" +
 	"\x14CorrecaoMovimentacao\x12 .nfe.CorrecaoMovimentacaoRequest\x1a!.nfe.CorrecaoMovimentacaoResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/nfe/correcao-movimentacao\x12~\n" +
-	"\x10ExplainRejection\x12\x1c.nfe.ExplainRejectionRequest\x1a\x1d.nfe.ExplainRejectionResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/nfe/{id}/ai/explain-rejection2\xad\x1f\n" +
+	"\x10ExplainRejection\x12\x1c.nfe.ExplainRejectionRequest\x1a\x1d.nfe.ExplainRejectionResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/nfe/{id}/ai/explain-rejection2\xac\x1e\n" +
 	"\vNfceService\x12W\n" +
 	"\tEmitirNfe\x12\x15.nfe.EmitirNfeRequest\x1a\x16.nfe.EmitirNfeResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/nfce/emitir\x12\x96\x01\n" +
 	"\x18ConsultaProtocoloByChave\x12$.nfe.ConsultaProtocoloByChaveRequest\x1a%.nfe.ConsultaProtocoloByChaveResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/nfce/consulta-protocolo-chave\x12_\n" +
@@ -10485,8 +10383,7 @@ const file_apps_dfe_nfe_nfe_proto_rawDesc = "" +
 	"\x16AlteracaoConjuntaItens\x12\".nfe.AlteracaoConjuntaItensRequest\x1a#.nfe.AlteracaoConjuntaItensResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/nfce/itens/alteracao-conjunta\x12h\n" +
 	"\rNfeImportaXml\x12\x19.nfe.NfeImportaXmlRequest\x1a\x1a.nfe.NfeImportaXmlResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/nfce/importa-xml\x12`\n" +
 	"\vNfeEnviaXml\x12\x17.nfe.NfeEnviaXmlRequest\x1a\x18.nfe.NfeEnviaXmlResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/nfce/envia-xml\x12x\n" +
-	"\x10EnviaXmlsPeriodo\x12\x1c.nfe.EnviaXmlsPeriodoRequest\x1a\x1d.nfe.EnviaXmlsPeriodoResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/nfce/envia-xmls-periodo\x12\x7f\n" +
-	"\x13GerarNFeReimpressao\x12\x1f.nfe.GerarNFeReimpressaoRequest\x1a .nfe.GerarNFeReimpressaoResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/nfce/gera-reimpressao\x12J\n" +
+	"\x10EnviaXmlsPeriodo\x12\x1c.nfe.EnviaXmlsPeriodoRequest\x1a\x1d.nfe.EnviaXmlsPeriodoResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/nfce/envia-xmls-periodo\x12J\n" +
 	"\x05Danfe\x12\x11.nfe.DanfeRequest\x1a\x12.nfe.DanfeResponse\"\x1a\x82\xd3\xe4\x93\x02\x14:\x01*\"\x0f/api/nfce/danfe\x12\x7f\n" +
 	"\x12GetDownloadLinkXml\x12\x1e.nfe.GetDownloadLinkXmlRequest\x1a\x1f.nfe.GetDownloadLinkXmlResponse\"(\x82\xd3\xe4\x93\x02\"\x12 /api/nfce/download-link-xml/{id}\x12d\n" +
 	"\vGetWsStatus\x12\x17.nfe.GetWsStatusRequest\x1a\x18.nfe.GetWsStatusResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/nfce/ws-status/{tipo}\x12N\n" +
@@ -10508,7 +10405,7 @@ func file_apps_dfe_nfe_nfe_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_dfe_nfe_nfe_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_apps_dfe_nfe_nfe_proto_msgTypes = make([]protoimpl.MessageInfo, 104)
+var file_apps_dfe_nfe_nfe_proto_msgTypes = make([]protoimpl.MessageInfo, 102)
 var file_apps_dfe_nfe_nfe_proto_goTypes = []any{
 	(Tipo)(0),                                // 0: nfe.Tipo
 	(DanfeTipo)(0),                           // 1: nfe.DanfeTipo
@@ -10603,101 +10500,99 @@ var file_apps_dfe_nfe_nfe_proto_goTypes = []any{
 	(*NfeEnviaXmlResponse)(nil),              // 90: nfe.NfeEnviaXmlResponse
 	(*EnviaXmlsPeriodoRequest)(nil),          // 91: nfe.EnviaXmlsPeriodoRequest
 	(*EnviaXmlsPeriodoResponse)(nil),         // 92: nfe.EnviaXmlsPeriodoResponse
-	(*GerarNFeReimpressaoRequest)(nil),       // 93: nfe.GerarNFeReimpressaoRequest
-	(*GerarNFeReimpressaoResponse)(nil),      // 94: nfe.GerarNFeReimpressaoResponse
-	(*GetDownloadLinkXmlRequest)(nil),        // 95: nfe.GetDownloadLinkXmlRequest
-	(*GetDownloadLinkXmlResponse)(nil),       // 96: nfe.GetDownloadLinkXmlResponse
-	(*GetWsStatusRequest)(nil),               // 97: nfe.GetWsStatusRequest
-	(*GetWsStatusResponse)(nil),              // 98: nfe.GetWsStatusResponse
-	(*ReportRequest)(nil),                    // 99: nfe.ReportRequest
-	(*ReportResponse)(nil),                   // 100: nfe.ReportResponse
-	(*CorrecaoMovimentacaoRequest)(nil),      // 101: nfe.CorrecaoMovimentacaoRequest
-	(*CorrecaoMovimentacaoResponse)(nil),     // 102: nfe.CorrecaoMovimentacaoResponse
-	(*ExplainRejectionRequest)(nil),          // 103: nfe.ExplainRejectionRequest
-	(*ExplainRejectionResponse)(nil),         // 104: nfe.ExplainRejectionResponse
-	(*DanfeResponse_DanfeResponseList)(nil),  // 105: nfe.DanfeResponse.DanfeResponseList
-	(*metadata.FieldMask)(nil),               // 106: metadata.FieldMask
-	(*timestamppb.Timestamp)(nil),            // 107: google.protobuf.Timestamp
-	(*filter.Filter)(nil),                    // 108: Filter
-	(*metadata.BasicFields)(nil),             // 109: metadata.BasicFields
-	(*emitente.Emitente)(nil),                // 110: dfe.Emitente
-	(*Totais)(nil),                           // 111: nfe.Totais
-	(*ImpostoIs)(nil),                        // 112: nfe.ImpostoIs
-	(*ImpostoIbsCbs)(nil),                    // 113: nfe.ImpostoIbsCbs
-	(*report.Response)(nil),                  // 114: report.Response
+	(*GetDownloadLinkXmlRequest)(nil),        // 93: nfe.GetDownloadLinkXmlRequest
+	(*GetDownloadLinkXmlResponse)(nil),       // 94: nfe.GetDownloadLinkXmlResponse
+	(*GetWsStatusRequest)(nil),               // 95: nfe.GetWsStatusRequest
+	(*GetWsStatusResponse)(nil),              // 96: nfe.GetWsStatusResponse
+	(*ReportRequest)(nil),                    // 97: nfe.ReportRequest
+	(*ReportResponse)(nil),                   // 98: nfe.ReportResponse
+	(*CorrecaoMovimentacaoRequest)(nil),      // 99: nfe.CorrecaoMovimentacaoRequest
+	(*CorrecaoMovimentacaoResponse)(nil),     // 100: nfe.CorrecaoMovimentacaoResponse
+	(*ExplainRejectionRequest)(nil),          // 101: nfe.ExplainRejectionRequest
+	(*ExplainRejectionResponse)(nil),         // 102: nfe.ExplainRejectionResponse
+	(*DanfeResponse_DanfeResponseList)(nil),  // 103: nfe.DanfeResponse.DanfeResponseList
+	(*metadata.FieldMask)(nil),               // 104: metadata.FieldMask
+	(*timestamppb.Timestamp)(nil),            // 105: google.protobuf.Timestamp
+	(*filter.Filter)(nil),                    // 106: Filter
+	(*metadata.BasicFields)(nil),             // 107: metadata.BasicFields
+	(*emitente.Emitente)(nil),                // 108: dfe.Emitente
+	(*Totais)(nil),                           // 109: nfe.Totais
+	(*ImpostoIs)(nil),                        // 110: nfe.ImpostoIs
+	(*ImpostoIbsCbs)(nil),                    // 111: nfe.ImpostoIbsCbs
+	(*report.Response)(nil),                  // 112: report.Response
 }
 var file_apps_dfe_nfe_nfe_proto_depIdxs = []int32{
 	12,  // 0: nfe.CreateNfeRequest.nfe:type_name -> nfe.Nfe
 	12,  // 1: nfe.CreateNfeResponse.nfe:type_name -> nfe.Nfe
 	12,  // 2: nfe.UpdateNfeRequest.nfe:type_name -> nfe.Nfe
-	106, // 3: nfe.UpdateNfeRequest.update_mask:type_name -> metadata.FieldMask
+	104, // 3: nfe.UpdateNfeRequest.update_mask:type_name -> metadata.FieldMask
 	12,  // 4: nfe.UpdateNfeResponse.nfe:type_name -> nfe.Nfe
 	12,  // 5: nfe.GetNfeResponse.nfe:type_name -> nfe.Nfe
-	107, // 6: nfe.ListNfeRequest.dataHoraEmissaoGte:type_name -> google.protobuf.Timestamp
-	107, // 7: nfe.ListNfeRequest.dataHoraEmissaoLte:type_name -> google.protobuf.Timestamp
-	107, // 8: nfe.ListNfeRequest.entradaDataHoraAceiteRejeicaoGte:type_name -> google.protobuf.Timestamp
-	107, // 9: nfe.ListNfeRequest.entradaDataHoraAceiteRejeicaoLte:type_name -> google.protobuf.Timestamp
-	108, // 10: nfe.ListNfeRequest.filter:type_name -> Filter
+	105, // 6: nfe.ListNfeRequest.dataHoraEmissaoGte:type_name -> google.protobuf.Timestamp
+	105, // 7: nfe.ListNfeRequest.dataHoraEmissaoLte:type_name -> google.protobuf.Timestamp
+	105, // 8: nfe.ListNfeRequest.entradaDataHoraAceiteRejeicaoGte:type_name -> google.protobuf.Timestamp
+	105, // 9: nfe.ListNfeRequest.entradaDataHoraAceiteRejeicaoLte:type_name -> google.protobuf.Timestamp
+	106, // 10: nfe.ListNfeRequest.filter:type_name -> Filter
 	0,   // 11: nfe.ListNfeRequest.tipos:type_name -> nfe.Tipo
 	12,  // 12: nfe.ListNfeResponse.nfeList:type_name -> nfe.Nfe
-	107, // 13: nfe.Nfe.created_at:type_name -> google.protobuf.Timestamp
-	107, // 14: nfe.Nfe.updated_at:type_name -> google.protobuf.Timestamp
-	109, // 15: nfe.Nfe.fields:type_name -> metadata.BasicFields
-	110, // 16: nfe.Nfe.emitente:type_name -> dfe.Emitente
+	105, // 13: nfe.Nfe.created_at:type_name -> google.protobuf.Timestamp
+	105, // 14: nfe.Nfe.updated_at:type_name -> google.protobuf.Timestamp
+	107, // 15: nfe.Nfe.fields:type_name -> metadata.BasicFields
+	108, // 16: nfe.Nfe.emitente:type_name -> dfe.Emitente
 	13,  // 17: nfe.Nfe.pessoa:type_name -> nfe.Pessoa
-	107, // 18: nfe.Nfe.entrada_data_hora_aceite_rejeicao:type_name -> google.protobuf.Timestamp
-	107, // 19: nfe.Nfe.data_hora_autorizacao:type_name -> google.protobuf.Timestamp
-	107, // 20: nfe.Nfe.data_hora_emissao:type_name -> google.protobuf.Timestamp
-	107, // 21: nfe.Nfe.data_hora_saida:type_name -> google.protobuf.Timestamp
-	107, // 22: nfe.Nfe.data_hora_cancelamento:type_name -> google.protobuf.Timestamp
-	107, // 23: nfe.Nfe.contingencia_data_hora:type_name -> google.protobuf.Timestamp
-	107, // 24: nfe.Nfe.contingencia_processada_em:type_name -> google.protobuf.Timestamp
+	105, // 18: nfe.Nfe.entrada_data_hora_aceite_rejeicao:type_name -> google.protobuf.Timestamp
+	105, // 19: nfe.Nfe.data_hora_autorizacao:type_name -> google.protobuf.Timestamp
+	105, // 20: nfe.Nfe.data_hora_emissao:type_name -> google.protobuf.Timestamp
+	105, // 21: nfe.Nfe.data_hora_saida:type_name -> google.protobuf.Timestamp
+	105, // 22: nfe.Nfe.data_hora_cancelamento:type_name -> google.protobuf.Timestamp
+	105, // 23: nfe.Nfe.contingencia_data_hora:type_name -> google.protobuf.Timestamp
+	105, // 24: nfe.Nfe.contingencia_processada_em:type_name -> google.protobuf.Timestamp
 	16,  // 25: nfe.Nfe.rejeicoes:type_name -> nfe.Rejeicao
 	17,  // 26: nfe.Nfe.transporte:type_name -> nfe.TranspDados
 	27,  // 27: nfe.Nfe.impostos:type_name -> nfe.Impostos
-	111, // 28: nfe.Nfe.totais:type_name -> nfe.Totais
+	109, // 28: nfe.Nfe.totais:type_name -> nfe.Totais
 	20,  // 29: nfe.Nfe.produtos:type_name -> nfe.ItemModel
 	22,  // 30: nfe.Nfe.pagamentos:type_name -> nfe.PagamentoModel
 	23,  // 31: nfe.Nfe.duplicatas:type_name -> nfe.DuplicataModel
 	25,  // 32: nfe.Nfe.volumes:type_name -> nfe.VolumesModel
 	26,  // 33: nfe.Nfe.referencias:type_name -> nfe.ReferenciaModel
 	24,  // 34: nfe.Nfe.eventos:type_name -> nfe.Evento
-	107, // 35: nfe.Nfe.entrada_data_hora_consulta_sefaz:type_name -> google.protobuf.Timestamp
+	105, // 35: nfe.Nfe.entrada_data_hora_consulta_sefaz:type_name -> google.protobuf.Timestamp
 	14,  // 36: nfe.Nfe.local_entrega:type_name -> nfe.Local
 	14,  // 37: nfe.Nfe.local_retirada:type_name -> nfe.Local
 	15,  // 38: nfe.Nfe.compra:type_name -> nfe.Compra
-	107, // 39: nfe.Rejeicao.dataHora:type_name -> google.protobuf.Timestamp
-	107, // 40: nfe.Rejeicao.dataHoraSituacaoDoc:type_name -> google.protobuf.Timestamp
-	107, // 41: nfe.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
-	107, // 42: nfe.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
-	107, // 43: nfe.ItemRastro.fabricacao:type_name -> google.protobuf.Timestamp
-	107, // 44: nfe.ItemRastro.validade:type_name -> google.protobuf.Timestamp
-	107, // 45: nfe.ItemModel.createdAt:type_name -> google.protobuf.Timestamp
-	107, // 46: nfe.ItemModel.updatedAt:type_name -> google.protobuf.Timestamp
+	105, // 39: nfe.Rejeicao.dataHora:type_name -> google.protobuf.Timestamp
+	105, // 40: nfe.Rejeicao.dataHoraSituacaoDoc:type_name -> google.protobuf.Timestamp
+	105, // 41: nfe.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
+	105, // 42: nfe.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
+	105, // 43: nfe.ItemRastro.fabricacao:type_name -> google.protobuf.Timestamp
+	105, // 44: nfe.ItemRastro.validade:type_name -> google.protobuf.Timestamp
+	105, // 45: nfe.ItemModel.createdAt:type_name -> google.protobuf.Timestamp
+	105, // 46: nfe.ItemModel.updatedAt:type_name -> google.protobuf.Timestamp
 	21,  // 47: nfe.ItemModel.posto:type_name -> nfe.PostoDados
 	27,  // 48: nfe.ItemModel.impostos:type_name -> nfe.Impostos
 	18,  // 49: nfe.ItemModel.batch:type_name -> nfe.BatchInfo
 	19,  // 50: nfe.ItemModel.rastro:type_name -> nfe.ItemRastro
-	107, // 51: nfe.PagamentoModel.createdAt:type_name -> google.protobuf.Timestamp
-	107, // 52: nfe.PagamentoModel.updatedAt:type_name -> google.protobuf.Timestamp
-	107, // 53: nfe.DuplicataModel.createdAt:type_name -> google.protobuf.Timestamp
-	107, // 54: nfe.DuplicataModel.updatedAt:type_name -> google.protobuf.Timestamp
-	107, // 55: nfe.DuplicataModel.vencimento:type_name -> google.protobuf.Timestamp
-	107, // 56: nfe.Evento.created_at:type_name -> google.protobuf.Timestamp
-	107, // 57: nfe.Evento.data_hora_evento:type_name -> google.protobuf.Timestamp
-	107, // 58: nfe.VolumesModel.createdAt:type_name -> google.protobuf.Timestamp
-	107, // 59: nfe.VolumesModel.updatedAt:type_name -> google.protobuf.Timestamp
-	107, // 60: nfe.ReferenciaModel.createdAt:type_name -> google.protobuf.Timestamp
-	107, // 61: nfe.ReferenciaModel.updatedAt:type_name -> google.protobuf.Timestamp
+	105, // 51: nfe.PagamentoModel.createdAt:type_name -> google.protobuf.Timestamp
+	105, // 52: nfe.PagamentoModel.updatedAt:type_name -> google.protobuf.Timestamp
+	105, // 53: nfe.DuplicataModel.createdAt:type_name -> google.protobuf.Timestamp
+	105, // 54: nfe.DuplicataModel.updatedAt:type_name -> google.protobuf.Timestamp
+	105, // 55: nfe.DuplicataModel.vencimento:type_name -> google.protobuf.Timestamp
+	105, // 56: nfe.Evento.created_at:type_name -> google.protobuf.Timestamp
+	105, // 57: nfe.Evento.data_hora_evento:type_name -> google.protobuf.Timestamp
+	105, // 58: nfe.VolumesModel.createdAt:type_name -> google.protobuf.Timestamp
+	105, // 59: nfe.VolumesModel.updatedAt:type_name -> google.protobuf.Timestamp
+	105, // 60: nfe.ReferenciaModel.createdAt:type_name -> google.protobuf.Timestamp
+	105, // 61: nfe.ReferenciaModel.updatedAt:type_name -> google.protobuf.Timestamp
 	28,  // 62: nfe.Impostos.icms:type_name -> nfe.ImpostoIcms
 	29,  // 63: nfe.Impostos.ipi:type_name -> nfe.ImpostoIpi
 	30,  // 64: nfe.Impostos.pis:type_name -> nfe.ImpostoPis
 	31,  // 65: nfe.Impostos.cofins:type_name -> nfe.ImpostoCofins
-	112, // 66: nfe.Impostos.is:type_name -> nfe.ImpostoIs
-	113, // 67: nfe.Impostos.ibsCbs:type_name -> nfe.ImpostoIbsCbs
+	110, // 66: nfe.Impostos.is:type_name -> nfe.ImpostoIs
+	111, // 67: nfe.Impostos.ibsCbs:type_name -> nfe.ImpostoIbsCbs
 	32,  // 68: nfe.Impostos.aliquotasNacionais:type_name -> nfe.AliquotasNacionais
 	35,  // 69: nfe.EmitirNfeRequest.nota:type_name -> nfe.NfeEmissao
-	107, // 70: nfe.NfeEmissao.data_hora_saida:type_name -> google.protobuf.Timestamp
+	105, // 70: nfe.NfeEmissao.data_hora_saida:type_name -> google.protobuf.Timestamp
 	13,  // 71: nfe.NfeEmissao.pessoa:type_name -> nfe.Pessoa
 	39,  // 72: nfe.NfeEmissao.volumes:type_name -> nfe.NfeEmissaoVolume
 	36,  // 73: nfe.NfeEmissao.produtos:type_name -> nfe.NfeEmissaoItem
@@ -10709,9 +10604,9 @@ var file_apps_dfe_nfe_nfe_proto_depIdxs = []int32{
 	15,  // 79: nfe.NfeEmissao.compra:type_name -> nfe.Compra
 	21,  // 80: nfe.NfeEmissaoItem.posto:type_name -> nfe.PostoDados
 	19,  // 81: nfe.NfeEmissaoItem.rastro:type_name -> nfe.ItemRastro
-	107, // 82: nfe.NfeEmissaoDuplicata.vencimento:type_name -> google.protobuf.Timestamp
-	107, // 83: nfe.EmitirNfeResponse.data_hora_emissao:type_name -> google.protobuf.Timestamp
-	107, // 84: nfe.EmitirNfeResponse.data_hora_autorizacao:type_name -> google.protobuf.Timestamp
+	105, // 82: nfe.NfeEmissaoDuplicata.vencimento:type_name -> google.protobuf.Timestamp
+	105, // 83: nfe.EmitirNfeResponse.data_hora_emissao:type_name -> google.protobuf.Timestamp
+	105, // 84: nfe.EmitirNfeResponse.data_hora_autorizacao:type_name -> google.protobuf.Timestamp
 	0,   // 85: nfe.ConsultaProtocoloByChaveRequest.tipo:type_name -> nfe.Tipo
 	12,  // 86: nfe.ConsultaProtocoloByChaveResponse.nfe:type_name -> nfe.Nfe
 	12,  // 87: nfe.CancelarNfeResponse.nfe:type_name -> nfe.Nfe
@@ -10754,166 +10649,161 @@ var file_apps_dfe_nfe_nfe_proto_depIdxs = []int32{
 	12,  // 124: nfe.DuplicaResponse.nfe:type_name -> nfe.Nfe
 	1,   // 125: nfe.DanfeRequest.danfe_tipo:type_name -> nfe.DanfeTipo
 	1,   // 126: nfe.DanfeResponse.danfe_tipo:type_name -> nfe.DanfeTipo
-	105, // 127: nfe.DanfeResponse.danfeResponseList:type_name -> nfe.DanfeResponse.DanfeResponseList
+	103, // 127: nfe.DanfeResponse.danfeResponseList:type_name -> nfe.DanfeResponse.DanfeResponseList
 	12,  // 128: nfe.NfeImportaXmlResponse.nfe:type_name -> nfe.Nfe
-	107, // 129: nfe.EnviaXmlsPeriodoRequest.dataInicial:type_name -> google.protobuf.Timestamp
-	107, // 130: nfe.EnviaXmlsPeriodoRequest.dataFinal:type_name -> google.protobuf.Timestamp
-	12,  // 131: nfe.GerarNFeReimpressaoResponse.nfe:type_name -> nfe.Nfe
-	10,  // 132: nfe.ReportRequest.list_request:type_name -> nfe.ListNfeRequest
-	114, // 133: nfe.ReportResponse.response:type_name -> report.Response
-	34,  // 134: nfe.NfeService.EmitirNfe:input_type -> nfe.EmitirNfeRequest
-	42,  // 135: nfe.NfeService.ConsultaProtocoloByChave:input_type -> nfe.ConsultaProtocoloByChaveRequest
-	44,  // 136: nfe.NfeService.CancelarNfe:input_type -> nfe.CancelarNfeRequest
-	46,  // 137: nfe.NfeService.GerarDevolucaoNfe:input_type -> nfe.GerarDevolucaoNfeRequest
-	48,  // 138: nfe.NfeService.CancelaOuGeraDevolucao:input_type -> nfe.CancelaOuGeraDevolucaoRequest
-	2,   // 139: nfe.NfeService.Create:input_type -> nfe.CreateNfeRequest
-	4,   // 140: nfe.NfeService.Update:input_type -> nfe.UpdateNfeRequest
-	6,   // 141: nfe.NfeService.Delete:input_type -> nfe.DeleteNfeRequest
-	8,   // 142: nfe.NfeService.Get:input_type -> nfe.GetNfeRequest
-	10,  // 143: nfe.NfeService.List:input_type -> nfe.ListNfeRequest
-	50,  // 144: nfe.NfeService.AddProduto:input_type -> nfe.AddProdutoRequest
-	55,  // 145: nfe.NfeService.UpdateProduto:input_type -> nfe.UpdateProdutoRequest
-	57,  // 146: nfe.NfeService.DeleteProduto:input_type -> nfe.DeleteProdutoRequest
-	59,  // 147: nfe.NfeService.AddPagamentos:input_type -> nfe.AddPagamentoRequest
-	61,  // 148: nfe.NfeService.UpdatePagamento:input_type -> nfe.UpdatePagamentoRequest
-	63,  // 149: nfe.NfeService.DeletePagamento:input_type -> nfe.DeletePagamentoRequest
-	65,  // 150: nfe.NfeService.AddReferencia:input_type -> nfe.AddReferenciaRequest
-	67,  // 151: nfe.NfeService.UpdateReferencia:input_type -> nfe.UpdateReferenciaRequest
-	69,  // 152: nfe.NfeService.DeleteReferencia:input_type -> nfe.DeleteReferenciaRequest
-	71,  // 153: nfe.NfeService.AddDuplicata:input_type -> nfe.AddDuplicataRequest
-	73,  // 154: nfe.NfeService.UpdateDuplicata:input_type -> nfe.UpdateDuplicataRequest
-	75,  // 155: nfe.NfeService.DeleteDuplicata:input_type -> nfe.DeleteDuplicataRequest
-	77,  // 156: nfe.NfeService.AddVolume:input_type -> nfe.AddVolumeRequest
-	79,  // 157: nfe.NfeService.UpdateVolume:input_type -> nfe.UpdateVolumeRequest
-	81,  // 158: nfe.NfeService.DeleteVolume:input_type -> nfe.DeleteVolumeRequest
-	83,  // 159: nfe.NfeService.Duplica:input_type -> nfe.DuplicaRequest
-	53,  // 160: nfe.NfeService.AlteracaoConjuntaItens:input_type -> nfe.AlteracaoConjuntaItensRequest
-	87,  // 161: nfe.NfeService.NfeImportaXml:input_type -> nfe.NfeImportaXmlRequest
-	89,  // 162: nfe.NfeService.NfeEnviaXml:input_type -> nfe.NfeEnviaXmlRequest
-	91,  // 163: nfe.NfeService.EnviaXmlsPeriodo:input_type -> nfe.EnviaXmlsPeriodoRequest
-	93,  // 164: nfe.NfeService.GerarNFeReimpressao:input_type -> nfe.GerarNFeReimpressaoRequest
-	85,  // 165: nfe.NfeService.Danfe:input_type -> nfe.DanfeRequest
-	95,  // 166: nfe.NfeService.GetDownloadLinkXml:input_type -> nfe.GetDownloadLinkXmlRequest
-	97,  // 167: nfe.NfeService.GetWsStatus:input_type -> nfe.GetWsStatusRequest
-	99,  // 168: nfe.NfeService.Report:input_type -> nfe.ReportRequest
-	101, // 169: nfe.NfeService.CorrecaoMovimentacao:input_type -> nfe.CorrecaoMovimentacaoRequest
-	103, // 170: nfe.NfeService.ExplainRejection:input_type -> nfe.ExplainRejectionRequest
-	34,  // 171: nfe.NfceService.EmitirNfe:input_type -> nfe.EmitirNfeRequest
-	42,  // 172: nfe.NfceService.ConsultaProtocoloByChave:input_type -> nfe.ConsultaProtocoloByChaveRequest
-	44,  // 173: nfe.NfceService.CancelarNfe:input_type -> nfe.CancelarNfeRequest
-	46,  // 174: nfe.NfceService.GerarDevolucaoNfe:input_type -> nfe.GerarDevolucaoNfeRequest
-	48,  // 175: nfe.NfceService.CancelaOuGeraDevolucao:input_type -> nfe.CancelaOuGeraDevolucaoRequest
-	2,   // 176: nfe.NfceService.Create:input_type -> nfe.CreateNfeRequest
-	4,   // 177: nfe.NfceService.Update:input_type -> nfe.UpdateNfeRequest
-	6,   // 178: nfe.NfceService.Delete:input_type -> nfe.DeleteNfeRequest
-	8,   // 179: nfe.NfceService.Get:input_type -> nfe.GetNfeRequest
-	10,  // 180: nfe.NfceService.List:input_type -> nfe.ListNfeRequest
-	50,  // 181: nfe.NfceService.AddProduto:input_type -> nfe.AddProdutoRequest
-	55,  // 182: nfe.NfceService.UpdateProduto:input_type -> nfe.UpdateProdutoRequest
-	57,  // 183: nfe.NfceService.DeleteProduto:input_type -> nfe.DeleteProdutoRequest
-	59,  // 184: nfe.NfceService.AddPagamentos:input_type -> nfe.AddPagamentoRequest
-	61,  // 185: nfe.NfceService.UpdatePagamento:input_type -> nfe.UpdatePagamentoRequest
-	63,  // 186: nfe.NfceService.DeletePagamento:input_type -> nfe.DeletePagamentoRequest
-	65,  // 187: nfe.NfceService.AddReferencia:input_type -> nfe.AddReferenciaRequest
-	67,  // 188: nfe.NfceService.UpdateReferencia:input_type -> nfe.UpdateReferenciaRequest
-	69,  // 189: nfe.NfceService.DeleteReferencia:input_type -> nfe.DeleteReferenciaRequest
-	71,  // 190: nfe.NfceService.AddDuplicata:input_type -> nfe.AddDuplicataRequest
-	73,  // 191: nfe.NfceService.UpdateDuplicata:input_type -> nfe.UpdateDuplicataRequest
-	75,  // 192: nfe.NfceService.DeleteDuplicata:input_type -> nfe.DeleteDuplicataRequest
-	77,  // 193: nfe.NfceService.AddVolume:input_type -> nfe.AddVolumeRequest
-	79,  // 194: nfe.NfceService.UpdateVolume:input_type -> nfe.UpdateVolumeRequest
-	81,  // 195: nfe.NfceService.DeleteVolume:input_type -> nfe.DeleteVolumeRequest
-	83,  // 196: nfe.NfceService.Duplica:input_type -> nfe.DuplicaRequest
-	53,  // 197: nfe.NfceService.AlteracaoConjuntaItens:input_type -> nfe.AlteracaoConjuntaItensRequest
-	87,  // 198: nfe.NfceService.NfeImportaXml:input_type -> nfe.NfeImportaXmlRequest
-	89,  // 199: nfe.NfceService.NfeEnviaXml:input_type -> nfe.NfeEnviaXmlRequest
-	91,  // 200: nfe.NfceService.EnviaXmlsPeriodo:input_type -> nfe.EnviaXmlsPeriodoRequest
-	93,  // 201: nfe.NfceService.GerarNFeReimpressao:input_type -> nfe.GerarNFeReimpressaoRequest
-	85,  // 202: nfe.NfceService.Danfe:input_type -> nfe.DanfeRequest
-	95,  // 203: nfe.NfceService.GetDownloadLinkXml:input_type -> nfe.GetDownloadLinkXmlRequest
-	97,  // 204: nfe.NfceService.GetWsStatus:input_type -> nfe.GetWsStatusRequest
-	99,  // 205: nfe.NfceService.Report:input_type -> nfe.ReportRequest
-	101, // 206: nfe.NfceService.CorrecaoMovimentacao:input_type -> nfe.CorrecaoMovimentacaoRequest
-	103, // 207: nfe.NfceService.ExplainRejection:input_type -> nfe.ExplainRejectionRequest
-	41,  // 208: nfe.NfeService.EmitirNfe:output_type -> nfe.EmitirNfeResponse
-	43,  // 209: nfe.NfeService.ConsultaProtocoloByChave:output_type -> nfe.ConsultaProtocoloByChaveResponse
-	45,  // 210: nfe.NfeService.CancelarNfe:output_type -> nfe.CancelarNfeResponse
-	47,  // 211: nfe.NfeService.GerarDevolucaoNfe:output_type -> nfe.GerarDevolucaoNfeResponse
-	49,  // 212: nfe.NfeService.CancelaOuGeraDevolucao:output_type -> nfe.CancelaOuGeraDevolucaoResponse
-	3,   // 213: nfe.NfeService.Create:output_type -> nfe.CreateNfeResponse
-	5,   // 214: nfe.NfeService.Update:output_type -> nfe.UpdateNfeResponse
-	7,   // 215: nfe.NfeService.Delete:output_type -> nfe.DeleteNfeResponse
-	9,   // 216: nfe.NfeService.Get:output_type -> nfe.GetNfeResponse
-	11,  // 217: nfe.NfeService.List:output_type -> nfe.ListNfeResponse
-	51,  // 218: nfe.NfeService.AddProduto:output_type -> nfe.AddProdutoResponse
-	56,  // 219: nfe.NfeService.UpdateProduto:output_type -> nfe.UpdateProdutoResponse
-	58,  // 220: nfe.NfeService.DeleteProduto:output_type -> nfe.DeleteProdutoResponse
-	60,  // 221: nfe.NfeService.AddPagamentos:output_type -> nfe.AddPagamentoResponse
-	62,  // 222: nfe.NfeService.UpdatePagamento:output_type -> nfe.UpdatePagamentoResponse
-	64,  // 223: nfe.NfeService.DeletePagamento:output_type -> nfe.DeletePagamentoResponse
-	66,  // 224: nfe.NfeService.AddReferencia:output_type -> nfe.AddReferenciaResponse
-	68,  // 225: nfe.NfeService.UpdateReferencia:output_type -> nfe.UpdateReferenciaResponse
-	70,  // 226: nfe.NfeService.DeleteReferencia:output_type -> nfe.DeleteReferenciaResponse
-	72,  // 227: nfe.NfeService.AddDuplicata:output_type -> nfe.AddDuplicataResponse
-	74,  // 228: nfe.NfeService.UpdateDuplicata:output_type -> nfe.UpdateDuplicataResponse
-	76,  // 229: nfe.NfeService.DeleteDuplicata:output_type -> nfe.DeleteDuplicataResponse
-	78,  // 230: nfe.NfeService.AddVolume:output_type -> nfe.AddVolumeResponse
-	80,  // 231: nfe.NfeService.UpdateVolume:output_type -> nfe.UpdateVolumeResponse
-	82,  // 232: nfe.NfeService.DeleteVolume:output_type -> nfe.DeleteVolumeResponse
-	84,  // 233: nfe.NfeService.Duplica:output_type -> nfe.DuplicaResponse
-	54,  // 234: nfe.NfeService.AlteracaoConjuntaItens:output_type -> nfe.AlteracaoConjuntaItensResponse
-	88,  // 235: nfe.NfeService.NfeImportaXml:output_type -> nfe.NfeImportaXmlResponse
-	90,  // 236: nfe.NfeService.NfeEnviaXml:output_type -> nfe.NfeEnviaXmlResponse
-	92,  // 237: nfe.NfeService.EnviaXmlsPeriodo:output_type -> nfe.EnviaXmlsPeriodoResponse
-	94,  // 238: nfe.NfeService.GerarNFeReimpressao:output_type -> nfe.GerarNFeReimpressaoResponse
-	86,  // 239: nfe.NfeService.Danfe:output_type -> nfe.DanfeResponse
-	96,  // 240: nfe.NfeService.GetDownloadLinkXml:output_type -> nfe.GetDownloadLinkXmlResponse
-	98,  // 241: nfe.NfeService.GetWsStatus:output_type -> nfe.GetWsStatusResponse
-	100, // 242: nfe.NfeService.Report:output_type -> nfe.ReportResponse
-	102, // 243: nfe.NfeService.CorrecaoMovimentacao:output_type -> nfe.CorrecaoMovimentacaoResponse
-	104, // 244: nfe.NfeService.ExplainRejection:output_type -> nfe.ExplainRejectionResponse
-	41,  // 245: nfe.NfceService.EmitirNfe:output_type -> nfe.EmitirNfeResponse
-	43,  // 246: nfe.NfceService.ConsultaProtocoloByChave:output_type -> nfe.ConsultaProtocoloByChaveResponse
-	45,  // 247: nfe.NfceService.CancelarNfe:output_type -> nfe.CancelarNfeResponse
-	47,  // 248: nfe.NfceService.GerarDevolucaoNfe:output_type -> nfe.GerarDevolucaoNfeResponse
-	49,  // 249: nfe.NfceService.CancelaOuGeraDevolucao:output_type -> nfe.CancelaOuGeraDevolucaoResponse
-	3,   // 250: nfe.NfceService.Create:output_type -> nfe.CreateNfeResponse
-	5,   // 251: nfe.NfceService.Update:output_type -> nfe.UpdateNfeResponse
-	7,   // 252: nfe.NfceService.Delete:output_type -> nfe.DeleteNfeResponse
-	9,   // 253: nfe.NfceService.Get:output_type -> nfe.GetNfeResponse
-	11,  // 254: nfe.NfceService.List:output_type -> nfe.ListNfeResponse
-	51,  // 255: nfe.NfceService.AddProduto:output_type -> nfe.AddProdutoResponse
-	56,  // 256: nfe.NfceService.UpdateProduto:output_type -> nfe.UpdateProdutoResponse
-	58,  // 257: nfe.NfceService.DeleteProduto:output_type -> nfe.DeleteProdutoResponse
-	60,  // 258: nfe.NfceService.AddPagamentos:output_type -> nfe.AddPagamentoResponse
-	62,  // 259: nfe.NfceService.UpdatePagamento:output_type -> nfe.UpdatePagamentoResponse
-	64,  // 260: nfe.NfceService.DeletePagamento:output_type -> nfe.DeletePagamentoResponse
-	66,  // 261: nfe.NfceService.AddReferencia:output_type -> nfe.AddReferenciaResponse
-	68,  // 262: nfe.NfceService.UpdateReferencia:output_type -> nfe.UpdateReferenciaResponse
-	70,  // 263: nfe.NfceService.DeleteReferencia:output_type -> nfe.DeleteReferenciaResponse
-	72,  // 264: nfe.NfceService.AddDuplicata:output_type -> nfe.AddDuplicataResponse
-	74,  // 265: nfe.NfceService.UpdateDuplicata:output_type -> nfe.UpdateDuplicataResponse
-	76,  // 266: nfe.NfceService.DeleteDuplicata:output_type -> nfe.DeleteDuplicataResponse
-	78,  // 267: nfe.NfceService.AddVolume:output_type -> nfe.AddVolumeResponse
-	80,  // 268: nfe.NfceService.UpdateVolume:output_type -> nfe.UpdateVolumeResponse
-	82,  // 269: nfe.NfceService.DeleteVolume:output_type -> nfe.DeleteVolumeResponse
-	84,  // 270: nfe.NfceService.Duplica:output_type -> nfe.DuplicaResponse
-	54,  // 271: nfe.NfceService.AlteracaoConjuntaItens:output_type -> nfe.AlteracaoConjuntaItensResponse
-	88,  // 272: nfe.NfceService.NfeImportaXml:output_type -> nfe.NfeImportaXmlResponse
-	90,  // 273: nfe.NfceService.NfeEnviaXml:output_type -> nfe.NfeEnviaXmlResponse
-	92,  // 274: nfe.NfceService.EnviaXmlsPeriodo:output_type -> nfe.EnviaXmlsPeriodoResponse
-	94,  // 275: nfe.NfceService.GerarNFeReimpressao:output_type -> nfe.GerarNFeReimpressaoResponse
-	86,  // 276: nfe.NfceService.Danfe:output_type -> nfe.DanfeResponse
-	96,  // 277: nfe.NfceService.GetDownloadLinkXml:output_type -> nfe.GetDownloadLinkXmlResponse
-	98,  // 278: nfe.NfceService.GetWsStatus:output_type -> nfe.GetWsStatusResponse
-	100, // 279: nfe.NfceService.Report:output_type -> nfe.ReportResponse
-	102, // 280: nfe.NfceService.CorrecaoMovimentacao:output_type -> nfe.CorrecaoMovimentacaoResponse
-	104, // 281: nfe.NfceService.ExplainRejection:output_type -> nfe.ExplainRejectionResponse
-	208, // [208:282] is the sub-list for method output_type
-	134, // [134:208] is the sub-list for method input_type
-	134, // [134:134] is the sub-list for extension type_name
-	134, // [134:134] is the sub-list for extension extendee
-	0,   // [0:134] is the sub-list for field type_name
+	105, // 129: nfe.EnviaXmlsPeriodoRequest.dataInicial:type_name -> google.protobuf.Timestamp
+	105, // 130: nfe.EnviaXmlsPeriodoRequest.dataFinal:type_name -> google.protobuf.Timestamp
+	10,  // 131: nfe.ReportRequest.list_request:type_name -> nfe.ListNfeRequest
+	112, // 132: nfe.ReportResponse.response:type_name -> report.Response
+	34,  // 133: nfe.NfeService.EmitirNfe:input_type -> nfe.EmitirNfeRequest
+	42,  // 134: nfe.NfeService.ConsultaProtocoloByChave:input_type -> nfe.ConsultaProtocoloByChaveRequest
+	44,  // 135: nfe.NfeService.CancelarNfe:input_type -> nfe.CancelarNfeRequest
+	46,  // 136: nfe.NfeService.GerarDevolucaoNfe:input_type -> nfe.GerarDevolucaoNfeRequest
+	48,  // 137: nfe.NfeService.CancelaOuGeraDevolucao:input_type -> nfe.CancelaOuGeraDevolucaoRequest
+	2,   // 138: nfe.NfeService.Create:input_type -> nfe.CreateNfeRequest
+	4,   // 139: nfe.NfeService.Update:input_type -> nfe.UpdateNfeRequest
+	6,   // 140: nfe.NfeService.Delete:input_type -> nfe.DeleteNfeRequest
+	8,   // 141: nfe.NfeService.Get:input_type -> nfe.GetNfeRequest
+	10,  // 142: nfe.NfeService.List:input_type -> nfe.ListNfeRequest
+	50,  // 143: nfe.NfeService.AddProduto:input_type -> nfe.AddProdutoRequest
+	55,  // 144: nfe.NfeService.UpdateProduto:input_type -> nfe.UpdateProdutoRequest
+	57,  // 145: nfe.NfeService.DeleteProduto:input_type -> nfe.DeleteProdutoRequest
+	59,  // 146: nfe.NfeService.AddPagamentos:input_type -> nfe.AddPagamentoRequest
+	61,  // 147: nfe.NfeService.UpdatePagamento:input_type -> nfe.UpdatePagamentoRequest
+	63,  // 148: nfe.NfeService.DeletePagamento:input_type -> nfe.DeletePagamentoRequest
+	65,  // 149: nfe.NfeService.AddReferencia:input_type -> nfe.AddReferenciaRequest
+	67,  // 150: nfe.NfeService.UpdateReferencia:input_type -> nfe.UpdateReferenciaRequest
+	69,  // 151: nfe.NfeService.DeleteReferencia:input_type -> nfe.DeleteReferenciaRequest
+	71,  // 152: nfe.NfeService.AddDuplicata:input_type -> nfe.AddDuplicataRequest
+	73,  // 153: nfe.NfeService.UpdateDuplicata:input_type -> nfe.UpdateDuplicataRequest
+	75,  // 154: nfe.NfeService.DeleteDuplicata:input_type -> nfe.DeleteDuplicataRequest
+	77,  // 155: nfe.NfeService.AddVolume:input_type -> nfe.AddVolumeRequest
+	79,  // 156: nfe.NfeService.UpdateVolume:input_type -> nfe.UpdateVolumeRequest
+	81,  // 157: nfe.NfeService.DeleteVolume:input_type -> nfe.DeleteVolumeRequest
+	83,  // 158: nfe.NfeService.Duplica:input_type -> nfe.DuplicaRequest
+	53,  // 159: nfe.NfeService.AlteracaoConjuntaItens:input_type -> nfe.AlteracaoConjuntaItensRequest
+	87,  // 160: nfe.NfeService.NfeImportaXml:input_type -> nfe.NfeImportaXmlRequest
+	89,  // 161: nfe.NfeService.NfeEnviaXml:input_type -> nfe.NfeEnviaXmlRequest
+	91,  // 162: nfe.NfeService.EnviaXmlsPeriodo:input_type -> nfe.EnviaXmlsPeriodoRequest
+	85,  // 163: nfe.NfeService.Danfe:input_type -> nfe.DanfeRequest
+	93,  // 164: nfe.NfeService.GetDownloadLinkXml:input_type -> nfe.GetDownloadLinkXmlRequest
+	95,  // 165: nfe.NfeService.GetWsStatus:input_type -> nfe.GetWsStatusRequest
+	97,  // 166: nfe.NfeService.Report:input_type -> nfe.ReportRequest
+	99,  // 167: nfe.NfeService.CorrecaoMovimentacao:input_type -> nfe.CorrecaoMovimentacaoRequest
+	101, // 168: nfe.NfeService.ExplainRejection:input_type -> nfe.ExplainRejectionRequest
+	34,  // 169: nfe.NfceService.EmitirNfe:input_type -> nfe.EmitirNfeRequest
+	42,  // 170: nfe.NfceService.ConsultaProtocoloByChave:input_type -> nfe.ConsultaProtocoloByChaveRequest
+	44,  // 171: nfe.NfceService.CancelarNfe:input_type -> nfe.CancelarNfeRequest
+	46,  // 172: nfe.NfceService.GerarDevolucaoNfe:input_type -> nfe.GerarDevolucaoNfeRequest
+	48,  // 173: nfe.NfceService.CancelaOuGeraDevolucao:input_type -> nfe.CancelaOuGeraDevolucaoRequest
+	2,   // 174: nfe.NfceService.Create:input_type -> nfe.CreateNfeRequest
+	4,   // 175: nfe.NfceService.Update:input_type -> nfe.UpdateNfeRequest
+	6,   // 176: nfe.NfceService.Delete:input_type -> nfe.DeleteNfeRequest
+	8,   // 177: nfe.NfceService.Get:input_type -> nfe.GetNfeRequest
+	10,  // 178: nfe.NfceService.List:input_type -> nfe.ListNfeRequest
+	50,  // 179: nfe.NfceService.AddProduto:input_type -> nfe.AddProdutoRequest
+	55,  // 180: nfe.NfceService.UpdateProduto:input_type -> nfe.UpdateProdutoRequest
+	57,  // 181: nfe.NfceService.DeleteProduto:input_type -> nfe.DeleteProdutoRequest
+	59,  // 182: nfe.NfceService.AddPagamentos:input_type -> nfe.AddPagamentoRequest
+	61,  // 183: nfe.NfceService.UpdatePagamento:input_type -> nfe.UpdatePagamentoRequest
+	63,  // 184: nfe.NfceService.DeletePagamento:input_type -> nfe.DeletePagamentoRequest
+	65,  // 185: nfe.NfceService.AddReferencia:input_type -> nfe.AddReferenciaRequest
+	67,  // 186: nfe.NfceService.UpdateReferencia:input_type -> nfe.UpdateReferenciaRequest
+	69,  // 187: nfe.NfceService.DeleteReferencia:input_type -> nfe.DeleteReferenciaRequest
+	71,  // 188: nfe.NfceService.AddDuplicata:input_type -> nfe.AddDuplicataRequest
+	73,  // 189: nfe.NfceService.UpdateDuplicata:input_type -> nfe.UpdateDuplicataRequest
+	75,  // 190: nfe.NfceService.DeleteDuplicata:input_type -> nfe.DeleteDuplicataRequest
+	77,  // 191: nfe.NfceService.AddVolume:input_type -> nfe.AddVolumeRequest
+	79,  // 192: nfe.NfceService.UpdateVolume:input_type -> nfe.UpdateVolumeRequest
+	81,  // 193: nfe.NfceService.DeleteVolume:input_type -> nfe.DeleteVolumeRequest
+	83,  // 194: nfe.NfceService.Duplica:input_type -> nfe.DuplicaRequest
+	53,  // 195: nfe.NfceService.AlteracaoConjuntaItens:input_type -> nfe.AlteracaoConjuntaItensRequest
+	87,  // 196: nfe.NfceService.NfeImportaXml:input_type -> nfe.NfeImportaXmlRequest
+	89,  // 197: nfe.NfceService.NfeEnviaXml:input_type -> nfe.NfeEnviaXmlRequest
+	91,  // 198: nfe.NfceService.EnviaXmlsPeriodo:input_type -> nfe.EnviaXmlsPeriodoRequest
+	85,  // 199: nfe.NfceService.Danfe:input_type -> nfe.DanfeRequest
+	93,  // 200: nfe.NfceService.GetDownloadLinkXml:input_type -> nfe.GetDownloadLinkXmlRequest
+	95,  // 201: nfe.NfceService.GetWsStatus:input_type -> nfe.GetWsStatusRequest
+	97,  // 202: nfe.NfceService.Report:input_type -> nfe.ReportRequest
+	99,  // 203: nfe.NfceService.CorrecaoMovimentacao:input_type -> nfe.CorrecaoMovimentacaoRequest
+	101, // 204: nfe.NfceService.ExplainRejection:input_type -> nfe.ExplainRejectionRequest
+	41,  // 205: nfe.NfeService.EmitirNfe:output_type -> nfe.EmitirNfeResponse
+	43,  // 206: nfe.NfeService.ConsultaProtocoloByChave:output_type -> nfe.ConsultaProtocoloByChaveResponse
+	45,  // 207: nfe.NfeService.CancelarNfe:output_type -> nfe.CancelarNfeResponse
+	47,  // 208: nfe.NfeService.GerarDevolucaoNfe:output_type -> nfe.GerarDevolucaoNfeResponse
+	49,  // 209: nfe.NfeService.CancelaOuGeraDevolucao:output_type -> nfe.CancelaOuGeraDevolucaoResponse
+	3,   // 210: nfe.NfeService.Create:output_type -> nfe.CreateNfeResponse
+	5,   // 211: nfe.NfeService.Update:output_type -> nfe.UpdateNfeResponse
+	7,   // 212: nfe.NfeService.Delete:output_type -> nfe.DeleteNfeResponse
+	9,   // 213: nfe.NfeService.Get:output_type -> nfe.GetNfeResponse
+	11,  // 214: nfe.NfeService.List:output_type -> nfe.ListNfeResponse
+	51,  // 215: nfe.NfeService.AddProduto:output_type -> nfe.AddProdutoResponse
+	56,  // 216: nfe.NfeService.UpdateProduto:output_type -> nfe.UpdateProdutoResponse
+	58,  // 217: nfe.NfeService.DeleteProduto:output_type -> nfe.DeleteProdutoResponse
+	60,  // 218: nfe.NfeService.AddPagamentos:output_type -> nfe.AddPagamentoResponse
+	62,  // 219: nfe.NfeService.UpdatePagamento:output_type -> nfe.UpdatePagamentoResponse
+	64,  // 220: nfe.NfeService.DeletePagamento:output_type -> nfe.DeletePagamentoResponse
+	66,  // 221: nfe.NfeService.AddReferencia:output_type -> nfe.AddReferenciaResponse
+	68,  // 222: nfe.NfeService.UpdateReferencia:output_type -> nfe.UpdateReferenciaResponse
+	70,  // 223: nfe.NfeService.DeleteReferencia:output_type -> nfe.DeleteReferenciaResponse
+	72,  // 224: nfe.NfeService.AddDuplicata:output_type -> nfe.AddDuplicataResponse
+	74,  // 225: nfe.NfeService.UpdateDuplicata:output_type -> nfe.UpdateDuplicataResponse
+	76,  // 226: nfe.NfeService.DeleteDuplicata:output_type -> nfe.DeleteDuplicataResponse
+	78,  // 227: nfe.NfeService.AddVolume:output_type -> nfe.AddVolumeResponse
+	80,  // 228: nfe.NfeService.UpdateVolume:output_type -> nfe.UpdateVolumeResponse
+	82,  // 229: nfe.NfeService.DeleteVolume:output_type -> nfe.DeleteVolumeResponse
+	84,  // 230: nfe.NfeService.Duplica:output_type -> nfe.DuplicaResponse
+	54,  // 231: nfe.NfeService.AlteracaoConjuntaItens:output_type -> nfe.AlteracaoConjuntaItensResponse
+	88,  // 232: nfe.NfeService.NfeImportaXml:output_type -> nfe.NfeImportaXmlResponse
+	90,  // 233: nfe.NfeService.NfeEnviaXml:output_type -> nfe.NfeEnviaXmlResponse
+	92,  // 234: nfe.NfeService.EnviaXmlsPeriodo:output_type -> nfe.EnviaXmlsPeriodoResponse
+	86,  // 235: nfe.NfeService.Danfe:output_type -> nfe.DanfeResponse
+	94,  // 236: nfe.NfeService.GetDownloadLinkXml:output_type -> nfe.GetDownloadLinkXmlResponse
+	96,  // 237: nfe.NfeService.GetWsStatus:output_type -> nfe.GetWsStatusResponse
+	98,  // 238: nfe.NfeService.Report:output_type -> nfe.ReportResponse
+	100, // 239: nfe.NfeService.CorrecaoMovimentacao:output_type -> nfe.CorrecaoMovimentacaoResponse
+	102, // 240: nfe.NfeService.ExplainRejection:output_type -> nfe.ExplainRejectionResponse
+	41,  // 241: nfe.NfceService.EmitirNfe:output_type -> nfe.EmitirNfeResponse
+	43,  // 242: nfe.NfceService.ConsultaProtocoloByChave:output_type -> nfe.ConsultaProtocoloByChaveResponse
+	45,  // 243: nfe.NfceService.CancelarNfe:output_type -> nfe.CancelarNfeResponse
+	47,  // 244: nfe.NfceService.GerarDevolucaoNfe:output_type -> nfe.GerarDevolucaoNfeResponse
+	49,  // 245: nfe.NfceService.CancelaOuGeraDevolucao:output_type -> nfe.CancelaOuGeraDevolucaoResponse
+	3,   // 246: nfe.NfceService.Create:output_type -> nfe.CreateNfeResponse
+	5,   // 247: nfe.NfceService.Update:output_type -> nfe.UpdateNfeResponse
+	7,   // 248: nfe.NfceService.Delete:output_type -> nfe.DeleteNfeResponse
+	9,   // 249: nfe.NfceService.Get:output_type -> nfe.GetNfeResponse
+	11,  // 250: nfe.NfceService.List:output_type -> nfe.ListNfeResponse
+	51,  // 251: nfe.NfceService.AddProduto:output_type -> nfe.AddProdutoResponse
+	56,  // 252: nfe.NfceService.UpdateProduto:output_type -> nfe.UpdateProdutoResponse
+	58,  // 253: nfe.NfceService.DeleteProduto:output_type -> nfe.DeleteProdutoResponse
+	60,  // 254: nfe.NfceService.AddPagamentos:output_type -> nfe.AddPagamentoResponse
+	62,  // 255: nfe.NfceService.UpdatePagamento:output_type -> nfe.UpdatePagamentoResponse
+	64,  // 256: nfe.NfceService.DeletePagamento:output_type -> nfe.DeletePagamentoResponse
+	66,  // 257: nfe.NfceService.AddReferencia:output_type -> nfe.AddReferenciaResponse
+	68,  // 258: nfe.NfceService.UpdateReferencia:output_type -> nfe.UpdateReferenciaResponse
+	70,  // 259: nfe.NfceService.DeleteReferencia:output_type -> nfe.DeleteReferenciaResponse
+	72,  // 260: nfe.NfceService.AddDuplicata:output_type -> nfe.AddDuplicataResponse
+	74,  // 261: nfe.NfceService.UpdateDuplicata:output_type -> nfe.UpdateDuplicataResponse
+	76,  // 262: nfe.NfceService.DeleteDuplicata:output_type -> nfe.DeleteDuplicataResponse
+	78,  // 263: nfe.NfceService.AddVolume:output_type -> nfe.AddVolumeResponse
+	80,  // 264: nfe.NfceService.UpdateVolume:output_type -> nfe.UpdateVolumeResponse
+	82,  // 265: nfe.NfceService.DeleteVolume:output_type -> nfe.DeleteVolumeResponse
+	84,  // 266: nfe.NfceService.Duplica:output_type -> nfe.DuplicaResponse
+	54,  // 267: nfe.NfceService.AlteracaoConjuntaItens:output_type -> nfe.AlteracaoConjuntaItensResponse
+	88,  // 268: nfe.NfceService.NfeImportaXml:output_type -> nfe.NfeImportaXmlResponse
+	90,  // 269: nfe.NfceService.NfeEnviaXml:output_type -> nfe.NfeEnviaXmlResponse
+	92,  // 270: nfe.NfceService.EnviaXmlsPeriodo:output_type -> nfe.EnviaXmlsPeriodoResponse
+	86,  // 271: nfe.NfceService.Danfe:output_type -> nfe.DanfeResponse
+	94,  // 272: nfe.NfceService.GetDownloadLinkXml:output_type -> nfe.GetDownloadLinkXmlResponse
+	96,  // 273: nfe.NfceService.GetWsStatus:output_type -> nfe.GetWsStatusResponse
+	98,  // 274: nfe.NfceService.Report:output_type -> nfe.ReportResponse
+	100, // 275: nfe.NfceService.CorrecaoMovimentacao:output_type -> nfe.CorrecaoMovimentacaoResponse
+	102, // 276: nfe.NfceService.ExplainRejection:output_type -> nfe.ExplainRejectionResponse
+	205, // [205:277] is the sub-list for method output_type
+	133, // [133:205] is the sub-list for method input_type
+	133, // [133:133] is the sub-list for extension type_name
+	133, // [133:133] is the sub-list for extension extendee
+	0,   // [0:133] is the sub-list for field type_name
 }
 
 func init() { file_apps_dfe_nfe_nfe_proto_init() }
@@ -10929,7 +10819,7 @@ func file_apps_dfe_nfe_nfe_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_dfe_nfe_nfe_proto_rawDesc), len(file_apps_dfe_nfe_nfe_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   104,
+			NumMessages:   102,
 			NumExtensions: 0,
 			NumServices:   2,
 		},

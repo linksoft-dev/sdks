@@ -2,3 +2,552 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from linksoft_sdk.pb.apps.filemanager import filemanager_pb2 as apps_dot_filemanager_dot_filemanager__pb2
+
+
+class FileServiceStub:
+    """Serviço FileManager com operações CRUD
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.Create = channel.unary_unary(
+                '/filemanager.FileService/Create',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.CreateRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.CreateResponse.FromString,
+                _registered_method=True)
+        self.Update = channel.unary_unary(
+                '/filemanager.FileService/Update',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.UpdateRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.UpdateResponse.FromString,
+                _registered_method=True)
+        self.Delete = channel.unary_unary(
+                '/filemanager.FileService/Delete',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.DeleteRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.DeleteResponse.FromString,
+                _registered_method=True)
+        self.Get = channel.unary_unary(
+                '/filemanager.FileService/Get',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetResponse.FromString,
+                _registered_method=True)
+        self.List = channel.unary_unary(
+                '/filemanager.FileService/List',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.ListRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ListResponse.FromString,
+                _registered_method=True)
+        self.BatchSave = channel.unary_unary(
+                '/filemanager.FileService/BatchSave',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.BatchSaveRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.BatchSaveResponse.FromString,
+                _registered_method=True)
+        self.GetSignedUrl = channel.unary_unary(
+                '/filemanager.FileService/GetSignedUrl',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlResponse.FromString,
+                _registered_method=True)
+        self.DownloadFile = channel.unary_unary(
+                '/filemanager.FileService/DownloadFile',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.DownloadFileRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.DownloadFileResponse.FromString,
+                _registered_method=True)
+        self.ListExternalMediaProviders = channel.unary_unary(
+                '/filemanager.FileService/ListExternalMediaProviders',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersResponse.FromString,
+                _registered_method=True)
+        self.SearchExternalMedia = channel.unary_unary(
+                '/filemanager.FileService/SearchExternalMedia',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaResponse.FromString,
+                _registered_method=True)
+        self.ImportExternalMedia = channel.unary_unary(
+                '/filemanager.FileService/ImportExternalMedia',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaResponse.FromString,
+                _registered_method=True)
+        self.GetStorageUsage = channel.unary_unary(
+                '/filemanager.FileService/GetStorageUsage',
+                request_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageRequest.SerializeToString,
+                response_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageResponse.FromString,
+                _registered_method=True)
+
+
+class FileServiceServicer:
+    """Serviço FileManager com operações CRUD
+    """
+
+    def Create(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Update(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Delete(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Get(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def List(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def BatchSave(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetSignedUrl(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DownloadFile(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListExternalMediaProviders(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SearchExternalMedia(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ImportExternalMedia(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetStorageUsage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_FileServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'Create': grpc.unary_unary_rpc_method_handler(
+                    servicer.Create,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.CreateRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.CreateResponse.SerializeToString,
+            ),
+            'Update': grpc.unary_unary_rpc_method_handler(
+                    servicer.Update,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.UpdateRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.UpdateResponse.SerializeToString,
+            ),
+            'Delete': grpc.unary_unary_rpc_method_handler(
+                    servicer.Delete,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.DeleteRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.DeleteResponse.SerializeToString,
+            ),
+            'Get': grpc.unary_unary_rpc_method_handler(
+                    servicer.Get,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetResponse.SerializeToString,
+            ),
+            'List': grpc.unary_unary_rpc_method_handler(
+                    servicer.List,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ListRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.ListResponse.SerializeToString,
+            ),
+            'BatchSave': grpc.unary_unary_rpc_method_handler(
+                    servicer.BatchSave,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.BatchSaveRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.BatchSaveResponse.SerializeToString,
+            ),
+            'GetSignedUrl': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetSignedUrl,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlResponse.SerializeToString,
+            ),
+            'DownloadFile': grpc.unary_unary_rpc_method_handler(
+                    servicer.DownloadFile,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.DownloadFileRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.DownloadFileResponse.SerializeToString,
+            ),
+            'ListExternalMediaProviders': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListExternalMediaProviders,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersResponse.SerializeToString,
+            ),
+            'SearchExternalMedia': grpc.unary_unary_rpc_method_handler(
+                    servicer.SearchExternalMedia,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaResponse.SerializeToString,
+            ),
+            'ImportExternalMedia': grpc.unary_unary_rpc_method_handler(
+                    servicer.ImportExternalMedia,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaResponse.SerializeToString,
+            ),
+            'GetStorageUsage': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetStorageUsage,
+                    request_deserializer=apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageRequest.FromString,
+                    response_serializer=apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'filemanager.FileService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('filemanager.FileService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class FileService:
+    """Serviço FileManager com operações CRUD
+    """
+
+    @staticmethod
+    def Create(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/Create',
+            apps_dot_filemanager_dot_filemanager__pb2.CreateRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.CreateResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Update(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/Update',
+            apps_dot_filemanager_dot_filemanager__pb2.UpdateRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.UpdateResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Delete(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/Delete',
+            apps_dot_filemanager_dot_filemanager__pb2.DeleteRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.DeleteResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Get(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/Get',
+            apps_dot_filemanager_dot_filemanager__pb2.GetRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.GetResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def List(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/List',
+            apps_dot_filemanager_dot_filemanager__pb2.ListRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.ListResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def BatchSave(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/BatchSave',
+            apps_dot_filemanager_dot_filemanager__pb2.BatchSaveRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.BatchSaveResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetSignedUrl(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/GetSignedUrl',
+            apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.GetSignedUrlResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DownloadFile(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/DownloadFile',
+            apps_dot_filemanager_dot_filemanager__pb2.DownloadFileRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.DownloadFileResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListExternalMediaProviders(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/ListExternalMediaProviders',
+            apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.ListExternalMediaProvidersResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SearchExternalMedia(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/SearchExternalMedia',
+            apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.SearchExternalMediaResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ImportExternalMedia(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/ImportExternalMedia',
+            apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.ImportExternalMediaResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetStorageUsage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/filemanager.FileService/GetStorageUsage',
+            apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageRequest.SerializeToString,
+            apps_dot_filemanager_dot_filemanager__pb2.GetStorageUsageResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

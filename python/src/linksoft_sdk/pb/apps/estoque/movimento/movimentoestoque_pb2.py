@@ -22,12 +22,13 @@ _runtime_version.ValidateProtobufRuntimeVersion(
 _sym_db = _symbol_database.Default()
 
 
+from linksoft_sdk.pb.plugins.validate import validate_pb2 as plugins_dot_validate_dot_validate__pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as plugins_dot_service_dot_service__pb2
 from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_dot_metadata__pb2
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n-apps/estoque/movimento/movimentoestoque.proto\x12\x10movimentoestoque\x1a\x1dplugins/service/service.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe8\x05\n\x10MovimentoEstoque\x12\x38\n\tcreatedAt\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x0e\n\x02id\x18\x02 \x01(\tR\x02id\x12-\n\x06\x66ields\x18\x03 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x16\n\x06userId\x18\x04 \x01(\tR\x06userId\x12\x1a\n\x08userName\x18\x05 \x01(\tR\x08userName\x12+\n\x0b\x65stoqueNome\x18\x06 \x01(\tB\t\xfa\x42\x06r\x04\x10\x01\x18<R\x0b\x65stoqueNome\x12\x1c\n\tprodutoId\x18\x07 \x01(\tR\tprodutoId\x12\x12\n\x04tipo\x18\x08 \x01(\tR\x04tipo\x12\x1e\n\nquantidade\x18\t \x01(\x01R\nquantidade\x12$\n\rvalorUnitario\x18\n \x01(\x01R\rvalorUnitario\x12\x16\n\x06origem\x18\x0b \x01(\tR\x06origem\x12\x1a\n\x08origemId\x18\x0c \x01(\tR\x08origemId\x12\"\n\x0corigemNumero\x18\r \x01(\tR\x0corigemNumero\x12\x10\n\x03obs\x18\x0e \x01(\tR\x03obs\x12\x1a\n\x08pessoaId\x18\x0f \x01(\tR\x08pessoaId\x12\x1e\n\npessoaNome\x18\x10 \x01(\tR\npessoaNome\x12 \n\x0bprodutoNome\x18\x11 \x01(\tR\x0bprodutoNome\x12\x1c\n\tqAnterior\x18\x12 \x01(\x01R\tqAnterior\x12\x16\n\x06qAtual\x18\x13 \x01(\x01R\x06qAtual\x12!\n\x0cvariation_id\x18\x14 \x01(\tR\x0bvariationId\x12#\n\rvariation_sku\x18\x15 \x01(\tR\x0cvariationSku\x12\x34\n\x16variation_display_name\x18\x16 \x01(\tR\x14variationDisplayName:\x06\xc0>\x01\xd0>\x01\x42!Z\x1f\x63omps/pb/apps/estoque/movimentob\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n-apps/estoque/movimento/movimentoestoque.proto\x12\x10movimentoestoque\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa6\x06\n\x10MovimentoEstoque\x12\x38\n\tcreatedAt\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x0e\n\x02id\x18\x02 \x01(\tR\x02id\x12-\n\x06\x66ields\x18\x03 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x16\n\x06userId\x18\x04 \x01(\tR\x06userId\x12\x1a\n\x08userName\x18\x05 \x01(\tR\x08userName\x12+\n\x0b\x65stoqueNome\x18\x06 \x01(\tB\t\xfa\x42\x06r\x04\x10\x01\x18<R\x0b\x65stoqueNome\x12\x1c\n\tprodutoId\x18\x07 \x01(\tR\tprodutoId\x12\x12\n\x04tipo\x18\x08 \x01(\tR\x04tipo\x12\x1e\n\nquantidade\x18\t \x01(\x01R\nquantidade\x12$\n\rvalorUnitario\x18\n \x01(\x01R\rvalorUnitario\x12\x16\n\x06origem\x18\x0b \x01(\tR\x06origem\x12\x1a\n\x08origemId\x18\x0c \x01(\tR\x08origemId\x12\"\n\x0corigemNumero\x18\r \x01(\tR\x0corigemNumero\x12\x10\n\x03obs\x18\x0e \x01(\tR\x03obs\x12\x1a\n\x08pessoaId\x18\x0f \x01(\tR\x08pessoaId\x12\x1e\n\npessoaNome\x18\x10 \x01(\tR\npessoaNome\x12 \n\x0bprodutoNome\x18\x11 \x01(\tR\x0bprodutoNome\x12\x1c\n\tqAnterior\x18\x12 \x01(\x01R\tqAnterior\x12\x16\n\x06qAtual\x18\x13 \x01(\x01R\x06qAtual\x12!\n\x0cvariation_id\x18\x14 \x01(\tR\x0bvariationId\x12#\n\rvariation_sku\x18\x15 \x01(\tR\x0cvariationSku\x12\x34\n\x16variation_display_name\x18\x16 \x01(\tR\x14variationDisplayName\x12\x19\n\x08\x62\x61tch_id\x18\x17 \x01(\tR\x07\x62\x61tchId\x12!\n\x0c\x62\x61tch_number\x18\x18 \x01(\tR\x0b\x62\x61tchNumber:\x06\xc0>\x01\xd0>\x01\x42!Z\x1f\x63omps/pb/apps/estoque/movimentob\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -39,6 +40,6 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_MOVIMENTOESTOQUE'].fields_by_name['estoqueNome']._serialized_options = b'\372B\006r\004\020\001\030<'
   _globals['_MOVIMENTOESTOQUE']._loaded_options = None
   _globals['_MOVIMENTOESTOQUE']._serialized_options = b'\300>\001\320>\001'
-  _globals['_MOVIMENTOESTOQUE']._serialized_start=164
-  _globals['_MOVIMENTOESTOQUE']._serialized_end=908
+  _globals['_MOVIMENTOESTOQUE']._serialized_start=197
+  _globals['_MOVIMENTOESTOQUE']._serialized_end=1003
 # @@protoc_insertion_point(module_scope)

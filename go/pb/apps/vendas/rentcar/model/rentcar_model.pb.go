@@ -8,6 +8,7 @@ package model
 
 import (
 	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -70,8 +71,13 @@ type Reservation struct {
 	ReturnHourMeter float64                `protobuf:"fixed64,30,opt,name=return_hour_meter,json=returnHourMeter,proto3" json:"return_hour_meter,omitempty"`
 	ReturnFuelLevel string                 `protobuf:"bytes,31,opt,name=return_fuel_level,json=returnFuelLevel,proto3" json:"return_fuel_level,omitempty"`
 	ReturnNotes     string                 `protobuf:"bytes,32,opt,name=return_notes,json=returnNotes,proto3" json:"return_notes,omitempty"`
-	// Valor cobrado pela locação do bem: o combinado ou, sem ele, o da tabela.
-	RentalAmount  float64 `protobuf:"fixed64,33,opt,name=rental_amount,json=rentalAmount,proto3" json:"rental_amount,omitempty"`
+	// Valor cobrado pela locação do bem: o combinado ou, sem ele, o da tabela. Zero quando a
+	// locação é cobrada pelo contrato.
+	RentalAmount float64 `protobuf:"fixed64,33,opt,name=rental_amount,json=rentalAmount,proto3" json:"rental_amount,omitempty"`
+	// Contrato que cobra a locação do bem em parcelas recorrentes (semanal ou mensal). Com ele,
+	// o valor do bem sai das parcelas do contrato e não do total da locação; extras e cobranças
+	// adicionais continuam na locação. A devolução ou o cancelamento da locação encerram o contrato.
+	ContractId    string `protobuf:"bytes,34,opt,name=contract_id,json=contractId,proto3" json:"contract_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -337,6 +343,13 @@ func (x *Reservation) GetRentalAmount() float64 {
 	return 0
 }
 
+func (x *Reservation) GetContractId() string {
+	if x != nil {
+		return x.ContractId
+	}
+	return ""
+}
+
 type Extra struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -509,7 +522,7 @@ var File_apps_vendas_rentcar_model_rentcar_model_proto protoreflect.FileDescript
 
 const file_apps_vendas_rentcar_model_rentcar_model_proto_rawDesc = "" +
 	"\n" +
-	"-apps/vendas/rentcar/model/rentcar_model.proto\x12\frentcarmodel\x1a\x1fplugins/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf3\f\n" +
+	"-apps/vendas/rentcar/model/rentcar_model.proto\x12\frentcarmodel\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x9a\r\n" +
 	"\vReservation\x126\n" +
 	"\x12reservation_number\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x182R\x11reservationNumber\x12%\n" +
 	"\treference\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x18dR\treference\x129\n" +
@@ -555,7 +568,9 @@ const file_apps_vendas_rentcar_model_rentcar_model_proto_rawDesc = "" +
 	"\x11return_hour_meter\x18\x1e \x01(\x01B\x04\xe2A\x01\x03R\x0freturnHourMeter\x127\n" +
 	"\x11return_fuel_level\x18\x1f \x01(\tB\v\xe2A\x01\x03\xfaB\x04r\x02\x18\x14R\x0freturnFuelLevel\x12/\n" +
 	"\freturn_notes\x18  \x01(\tB\f\xe2A\x01\x03\xfaB\x05r\x03\x18\xe8\aR\vreturnNotes\x12)\n" +
-	"\rrental_amount\x18! \x01(\x01B\x04\xe2A\x01\x03R\frentalAmount\"\xb5\x01\n" +
+	"\rrental_amount\x18! \x01(\x01B\x04\xe2A\x01\x03R\frentalAmount\x12%\n" +
+	"\vcontract_id\x18\" \x01(\tB\x04\xe2A\x01\x03R\n" +
+	"contractId\"\xb5\x01\n" +
 	"\x05Extra\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\x04name\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x18dR\x04name\x12*\n" +

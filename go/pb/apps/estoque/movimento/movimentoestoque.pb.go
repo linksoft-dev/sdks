@@ -9,6 +9,7 @@ package movimento
 import (
 	metadata "github.com/linksoft-dev/sdks/go/pb/common/metadata"
 	_ "github.com/linksoft-dev/sdks/go/pb/plugins/service"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -48,6 +49,8 @@ type MovimentoEstoque struct {
 	VariationId          string                 `protobuf:"bytes,20,opt,name=variation_id,json=variationId,proto3" json:"variation_id,omitempty"`                              // ID da variação movimentada
 	VariationSku         string                 `protobuf:"bytes,21,opt,name=variation_sku,json=variationSku,proto3" json:"variation_sku,omitempty"`                           // SKU da variação (denormalizado)
 	VariationDisplayName string                 `protobuf:"bytes,22,opt,name=variation_display_name,json=variationDisplayName,proto3" json:"variation_display_name,omitempty"` // Nome da variação (denormalizado)
+	BatchId              string                 `protobuf:"bytes,23,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`                                          // Lote movimentado
+	BatchNumber          string                 `protobuf:"bytes,24,opt,name=batch_number,json=batchNumber,proto3" json:"batch_number,omitempty"`                              // Número do lote (denormalizado)
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -236,11 +239,25 @@ func (x *MovimentoEstoque) GetVariationDisplayName() string {
 	return ""
 }
 
+func (x *MovimentoEstoque) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *MovimentoEstoque) GetBatchNumber() string {
+	if x != nil {
+		return x.BatchNumber
+	}
+	return ""
+}
+
 var File_apps_estoque_movimento_movimentoestoque_proto protoreflect.FileDescriptor
 
 const file_apps_estoque_movimento_movimentoestoque_proto_rawDesc = "" +
 	"\n" +
-	"-apps/estoque/movimento/movimentoestoque.proto\x12\x10movimentoestoque\x1a\x1dplugins/service/service.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe8\x05\n" +
+	"-apps/estoque/movimento/movimentoestoque.proto\x12\x10movimentoestoque\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa6\x06\n" +
 	"\x10MovimentoEstoque\x128\n" +
 	"\tcreatedAt\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x0e\n" +
 	"\x02id\x18\x02 \x01(\tR\x02id\x12-\n" +
@@ -268,7 +285,9 @@ const file_apps_estoque_movimento_movimentoestoque_proto_rawDesc = "" +
 	"\x06qAtual\x18\x13 \x01(\x01R\x06qAtual\x12!\n" +
 	"\fvariation_id\x18\x14 \x01(\tR\vvariationId\x12#\n" +
 	"\rvariation_sku\x18\x15 \x01(\tR\fvariationSku\x124\n" +
-	"\x16variation_display_name\x18\x16 \x01(\tR\x14variationDisplayName:\x06\xc0>\x01\xd0>\x01B\xc8\x01\n" +
+	"\x16variation_display_name\x18\x16 \x01(\tR\x14variationDisplayName\x12\x19\n" +
+	"\bbatch_id\x18\x17 \x01(\tR\abatchId\x12!\n" +
+	"\fbatch_number\x18\x18 \x01(\tR\vbatchNumber:\x06\xc0>\x01\xd0>\x01B\xc8\x01\n" +
 	"\x14com.movimentoestoqueB\x15MovimentoestoqueProtoP\x01Z9github.com/linksoft-dev/sdks/go/pb/apps/estoque/movimento\xa2\x02\x03MXX\xaa\x02\x10Movimentoestoque\xca\x02\x10Movimentoestoque\xe2\x02\x1cMovimentoestoque\\GPBMetadata\xea\x02\x10Movimentoestoqueb\x06proto3"
 
 var (

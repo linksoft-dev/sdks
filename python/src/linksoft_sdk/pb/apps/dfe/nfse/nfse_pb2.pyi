@@ -417,7 +417,7 @@ class MunicipioIncidencia(_message.Message):
     def __init__(self, uf: _Optional[str] = ..., codigo_municipio: _Optional[str] = ..., nome_municipio: _Optional[str] = ...) -> None: ...
 
 class Servico(_message.Message):
-    __slots__ = ("id", "codigo_servico", "codigo_tributacao_nacional", "codigo_nbs", "descricao_servico", "cnae", "servico_nome", "servico_id", "un", "valor_unitario", "quantidade", "total", "impostos", "desconto_condicional", "desconto_incondicional", "valor_liquido_nfse", "codigo_tributacao_municipal", "codigo_interno", "desconto_rateado")
+    __slots__ = ("id", "codigo_servico", "codigo_tributacao_nacional", "codigo_nbs", "descricao_servico", "cnae", "servico_nome", "servico_id", "un", "valor_unitario", "quantidade", "total", "impostos", "desconto_condicional", "desconto_incondicional", "valor_liquido_nfse", "codigo_tributacao_municipal", "codigo_interno", "desconto_rateado", "descricao_adicional")
     class Impostos(_message.Message):
         __slots__ = ("aliquota_iss", "valor_iss", "valor_csll", "valor_inss", "valor_pis", "valor_cofins", "valor_deducoes", "valor_ir", "iss_retido", "valor_iss_retido", "outras_retencoes", "base_calculo", "valor_cbs", "aliquota_cbs", "valor_ibs", "aliquota_ibs", "exigibilidade_iss", "numero_processo_suspensao")
         ALIQUOTA_ISS_FIELD_NUMBER: _ClassVar[int]
@@ -476,6 +476,7 @@ class Servico(_message.Message):
     CODIGO_TRIBUTACAO_MUNICIPAL_FIELD_NUMBER: _ClassVar[int]
     CODIGO_INTERNO_FIELD_NUMBER: _ClassVar[int]
     DESCONTO_RATEADO_FIELD_NUMBER: _ClassVar[int]
+    DESCRICAO_ADICIONAL_FIELD_NUMBER: _ClassVar[int]
     id: str
     codigo_servico: str
     codigo_tributacao_nacional: str
@@ -495,7 +496,8 @@ class Servico(_message.Message):
     codigo_tributacao_municipal: str
     codigo_interno: str
     desconto_rateado: float
-    def __init__(self, id: _Optional[str] = ..., codigo_servico: _Optional[str] = ..., codigo_tributacao_nacional: _Optional[str] = ..., codigo_nbs: _Optional[str] = ..., descricao_servico: _Optional[str] = ..., cnae: _Optional[str] = ..., servico_nome: _Optional[str] = ..., servico_id: _Optional[str] = ..., un: _Optional[str] = ..., valor_unitario: _Optional[float] = ..., quantidade: _Optional[float] = ..., total: _Optional[float] = ..., impostos: _Optional[_Union[Servico.Impostos, _Mapping]] = ..., desconto_condicional: _Optional[float] = ..., desconto_incondicional: _Optional[float] = ..., valor_liquido_nfse: _Optional[float] = ..., codigo_tributacao_municipal: _Optional[str] = ..., codigo_interno: _Optional[str] = ..., desconto_rateado: _Optional[float] = ...) -> None: ...
+    descricao_adicional: str
+    def __init__(self, id: _Optional[str] = ..., codigo_servico: _Optional[str] = ..., codigo_tributacao_nacional: _Optional[str] = ..., codigo_nbs: _Optional[str] = ..., descricao_servico: _Optional[str] = ..., cnae: _Optional[str] = ..., servico_nome: _Optional[str] = ..., servico_id: _Optional[str] = ..., un: _Optional[str] = ..., valor_unitario: _Optional[float] = ..., quantidade: _Optional[float] = ..., total: _Optional[float] = ..., impostos: _Optional[_Union[Servico.Impostos, _Mapping]] = ..., desconto_condicional: _Optional[float] = ..., desconto_incondicional: _Optional[float] = ..., valor_liquido_nfse: _Optional[float] = ..., codigo_tributacao_municipal: _Optional[str] = ..., codigo_interno: _Optional[str] = ..., desconto_rateado: _Optional[float] = ..., descricao_adicional: _Optional[str] = ...) -> None: ...
 
 class EventoNfse(_message.Message):
     __slots__ = ("id", "created_at", "user_id", "user_name", "tipo", "codigo", "descricao", "mensagem")

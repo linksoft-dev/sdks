@@ -49,7 +49,6 @@ const (
 	NfeService_NfeImportaXml_FullMethodName            = "/nfe.NfeService/NfeImportaXml"
 	NfeService_NfeEnviaXml_FullMethodName              = "/nfe.NfeService/NfeEnviaXml"
 	NfeService_EnviaXmlsPeriodo_FullMethodName         = "/nfe.NfeService/EnviaXmlsPeriodo"
-	NfeService_GerarNFeReimpressao_FullMethodName      = "/nfe.NfeService/GerarNFeReimpressao"
 	NfeService_Danfe_FullMethodName                    = "/nfe.NfeService/Danfe"
 	NfeService_GetDownloadLinkXml_FullMethodName       = "/nfe.NfeService/GetDownloadLinkXml"
 	NfeService_GetWsStatus_FullMethodName              = "/nfe.NfeService/GetWsStatus"
@@ -98,7 +97,6 @@ type NfeServiceClient interface {
 	NfeEnviaXml(ctx context.Context, in *NfeEnviaXmlRequest, opts ...grpc.CallOption) (*NfeEnviaXmlResponse, error)
 	// Envia todos os XML's encontrados dentro do período informado na request
 	EnviaXmlsPeriodo(ctx context.Context, in *EnviaXmlsPeriodoRequest, opts ...grpc.CallOption) (*EnviaXmlsPeriodoResponse, error)
-	GerarNFeReimpressao(ctx context.Context, in *GerarNFeReimpressaoRequest, opts ...grpc.CallOption) (*GerarNFeReimpressaoResponse, error)
 	Danfe(ctx context.Context, in *DanfeRequest, opts ...grpc.CallOption) (*DanfeResponse, error)
 	// GetDownloadLinkXml retorna um link para download do xml da nota fiscal
 	GetDownloadLinkXml(ctx context.Context, in *GetDownloadLinkXmlRequest, opts ...grpc.CallOption) (*GetDownloadLinkXmlResponse, error)
@@ -416,16 +414,6 @@ func (c *nfeServiceClient) EnviaXmlsPeriodo(ctx context.Context, in *EnviaXmlsPe
 	return out, nil
 }
 
-func (c *nfeServiceClient) GerarNFeReimpressao(ctx context.Context, in *GerarNFeReimpressaoRequest, opts ...grpc.CallOption) (*GerarNFeReimpressaoResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GerarNFeReimpressaoResponse)
-	err := c.cc.Invoke(ctx, NfeService_GerarNFeReimpressao_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *nfeServiceClient) Danfe(ctx context.Context, in *DanfeRequest, opts ...grpc.CallOption) (*DanfeResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DanfeResponse)
@@ -526,7 +514,6 @@ type NfeServiceServer interface {
 	NfeEnviaXml(context.Context, *NfeEnviaXmlRequest) (*NfeEnviaXmlResponse, error)
 	// Envia todos os XML's encontrados dentro do período informado na request
 	EnviaXmlsPeriodo(context.Context, *EnviaXmlsPeriodoRequest) (*EnviaXmlsPeriodoResponse, error)
-	GerarNFeReimpressao(context.Context, *GerarNFeReimpressaoRequest) (*GerarNFeReimpressaoResponse, error)
 	Danfe(context.Context, *DanfeRequest) (*DanfeResponse, error)
 	// GetDownloadLinkXml retorna um link para download do xml da nota fiscal
 	GetDownloadLinkXml(context.Context, *GetDownloadLinkXmlRequest) (*GetDownloadLinkXmlResponse, error)
@@ -633,9 +620,6 @@ func (UnimplementedNfeServiceServer) NfeEnviaXml(context.Context, *NfeEnviaXmlRe
 }
 func (UnimplementedNfeServiceServer) EnviaXmlsPeriodo(context.Context, *EnviaXmlsPeriodoRequest) (*EnviaXmlsPeriodoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnviaXmlsPeriodo not implemented")
-}
-func (UnimplementedNfeServiceServer) GerarNFeReimpressao(context.Context, *GerarNFeReimpressaoRequest) (*GerarNFeReimpressaoResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GerarNFeReimpressao not implemented")
 }
 func (UnimplementedNfeServiceServer) Danfe(context.Context, *DanfeRequest) (*DanfeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Danfe not implemented")
@@ -1216,24 +1200,6 @@ func _NfeService_EnviaXmlsPeriodo_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
-func _NfeService_GerarNFeReimpressao_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GerarNFeReimpressaoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(NfeServiceServer).GerarNFeReimpressao(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: NfeService_GerarNFeReimpressao_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(NfeServiceServer).GerarNFeReimpressao(ctx, req.(*GerarNFeReimpressaoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _NfeService_Danfe_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DanfeRequest)
 	if err := dec(in); err != nil {
@@ -1470,10 +1436,6 @@ var NfeService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _NfeService_EnviaXmlsPeriodo_Handler,
 		},
 		{
-			MethodName: "GerarNFeReimpressao",
-			Handler:    _NfeService_GerarNFeReimpressao_Handler,
-		},
-		{
 			MethodName: "Danfe",
 			Handler:    _NfeService_Danfe_Handler,
 		},
@@ -1533,7 +1495,6 @@ const (
 	NfceService_NfeImportaXml_FullMethodName            = "/nfe.NfceService/NfeImportaXml"
 	NfceService_NfeEnviaXml_FullMethodName              = "/nfe.NfceService/NfeEnviaXml"
 	NfceService_EnviaXmlsPeriodo_FullMethodName         = "/nfe.NfceService/EnviaXmlsPeriodo"
-	NfceService_GerarNFeReimpressao_FullMethodName      = "/nfe.NfceService/GerarNFeReimpressao"
 	NfceService_Danfe_FullMethodName                    = "/nfe.NfceService/Danfe"
 	NfceService_GetDownloadLinkXml_FullMethodName       = "/nfe.NfceService/GetDownloadLinkXml"
 	NfceService_GetWsStatus_FullMethodName              = "/nfe.NfceService/GetWsStatus"
@@ -1582,7 +1543,6 @@ type NfceServiceClient interface {
 	NfeEnviaXml(ctx context.Context, in *NfeEnviaXmlRequest, opts ...grpc.CallOption) (*NfeEnviaXmlResponse, error)
 	// Envia todos os XML's encontrados dentro do período informado na request
 	EnviaXmlsPeriodo(ctx context.Context, in *EnviaXmlsPeriodoRequest, opts ...grpc.CallOption) (*EnviaXmlsPeriodoResponse, error)
-	GerarNFeReimpressao(ctx context.Context, in *GerarNFeReimpressaoRequest, opts ...grpc.CallOption) (*GerarNFeReimpressaoResponse, error)
 	Danfe(ctx context.Context, in *DanfeRequest, opts ...grpc.CallOption) (*DanfeResponse, error)
 	// GetDownloadLinkXml retorna um link para download do xml da nota fiscal
 	GetDownloadLinkXml(ctx context.Context, in *GetDownloadLinkXmlRequest, opts ...grpc.CallOption) (*GetDownloadLinkXmlResponse, error)
@@ -1900,16 +1860,6 @@ func (c *nfceServiceClient) EnviaXmlsPeriodo(ctx context.Context, in *EnviaXmlsP
 	return out, nil
 }
 
-func (c *nfceServiceClient) GerarNFeReimpressao(ctx context.Context, in *GerarNFeReimpressaoRequest, opts ...grpc.CallOption) (*GerarNFeReimpressaoResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GerarNFeReimpressaoResponse)
-	err := c.cc.Invoke(ctx, NfceService_GerarNFeReimpressao_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *nfceServiceClient) Danfe(ctx context.Context, in *DanfeRequest, opts ...grpc.CallOption) (*DanfeResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(DanfeResponse)
@@ -2010,7 +1960,6 @@ type NfceServiceServer interface {
 	NfeEnviaXml(context.Context, *NfeEnviaXmlRequest) (*NfeEnviaXmlResponse, error)
 	// Envia todos os XML's encontrados dentro do período informado na request
 	EnviaXmlsPeriodo(context.Context, *EnviaXmlsPeriodoRequest) (*EnviaXmlsPeriodoResponse, error)
-	GerarNFeReimpressao(context.Context, *GerarNFeReimpressaoRequest) (*GerarNFeReimpressaoResponse, error)
 	Danfe(context.Context, *DanfeRequest) (*DanfeResponse, error)
 	// GetDownloadLinkXml retorna um link para download do xml da nota fiscal
 	GetDownloadLinkXml(context.Context, *GetDownloadLinkXmlRequest) (*GetDownloadLinkXmlResponse, error)
@@ -2117,9 +2066,6 @@ func (UnimplementedNfceServiceServer) NfeEnviaXml(context.Context, *NfeEnviaXmlR
 }
 func (UnimplementedNfceServiceServer) EnviaXmlsPeriodo(context.Context, *EnviaXmlsPeriodoRequest) (*EnviaXmlsPeriodoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method EnviaXmlsPeriodo not implemented")
-}
-func (UnimplementedNfceServiceServer) GerarNFeReimpressao(context.Context, *GerarNFeReimpressaoRequest) (*GerarNFeReimpressaoResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GerarNFeReimpressao not implemented")
 }
 func (UnimplementedNfceServiceServer) Danfe(context.Context, *DanfeRequest) (*DanfeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Danfe not implemented")
@@ -2700,24 +2646,6 @@ func _NfceService_EnviaXmlsPeriodo_Handler(srv interface{}, ctx context.Context,
 	return interceptor(ctx, in, info, handler)
 }
 
-func _NfceService_GerarNFeReimpressao_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GerarNFeReimpressaoRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(NfceServiceServer).GerarNFeReimpressao(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: NfceService_GerarNFeReimpressao_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(NfceServiceServer).GerarNFeReimpressao(ctx, req.(*GerarNFeReimpressaoRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _NfceService_Danfe_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(DanfeRequest)
 	if err := dec(in); err != nil {
@@ -2952,10 +2880,6 @@ var NfceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "EnviaXmlsPeriodo",
 			Handler:    _NfceService_EnviaXmlsPeriodo_Handler,
-		},
-		{
-			MethodName: "GerarNFeReimpressao",
-			Handler:    _NfceService_GerarNFeReimpressao_Handler,
 		},
 		{
 			MethodName: "Danfe",

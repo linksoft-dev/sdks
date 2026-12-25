@@ -119,6 +119,16 @@ class QuotesServiceStub:
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceResponse.FromString,
                 _registered_method=True)
+        self.AddPayment = channel.unary_unary(
+                '/quotes.QuotesService/AddPayment',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentResponse.FromString,
+                _registered_method=True)
+        self.DeletePayment = channel.unary_unary(
+                '/quotes.QuotesService/DeletePayment',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentResponse.FromString,
+                _registered_method=True)
         self.SendByEmail = channel.unary_unary(
                 '/quotes.QuotesService/SendByEmail',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendByEmailRequest.SerializeToString,
@@ -287,6 +297,20 @@ class QuotesServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def AddPayment(self, request, context):
+        """Define a forma de pagamento proposta no orçamento. Nada é recebido nem lançado no
+        financeiro; a venda gerada do orçamento nasce com o mesmo pagamento definido.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeletePayment(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def SendByEmail(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -438,6 +462,16 @@ def add_QuotesServiceServicer_to_server(servicer, server):
                     servicer.DeleteService,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceResponse.SerializeToString,
+            ),
+            'AddPayment': grpc.unary_unary_rpc_method_handler(
+                    servicer.AddPayment,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentResponse.SerializeToString,
+            ),
+            'DeletePayment': grpc.unary_unary_rpc_method_handler(
+                    servicer.DeletePayment,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentResponse.SerializeToString,
             ),
             'SendByEmail': grpc.unary_unary_rpc_method_handler(
                     servicer.SendByEmail,
@@ -1042,6 +1076,60 @@ class QuotesService:
             '/quotes.QuotesService/DeleteService',
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceRequest.SerializeToString,
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeleteServiceResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AddPayment(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/quotes.QuotesService/AddPayment',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.AddPaymentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DeletePayment(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/quotes.QuotesService/DeletePayment',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.DeletePaymentResponse.FromString,
             options,
             channel_credentials,
             insecure,

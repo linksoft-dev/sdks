@@ -1,6 +1,7 @@
 import datetime
 
 from google.api import annotations_pb2 as _annotations_pb2
+from google.protobuf import struct_pb2 as _struct_pb2
 from google.api import field_behavior_pb2 as _field_behavior_pb2
 from linksoft_sdk.pb.plugins.validate import validate_pb2 as _validate_pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as _service_pb2
@@ -111,6 +112,7 @@ class Origin(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ORIGIN_PDV_OFFLINE: _ClassVar[Origin]
     ORIGIN_PDV_MOBILE: _ClassVar[Origin]
     ORIGIN_PDV_DESKTOP: _ClassVar[Origin]
+    ORIGIN_PDV: _ClassVar[Origin]
 
 class AppType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
@@ -266,6 +268,7 @@ ORIGIN_GENERAL: Origin
 ORIGIN_PDV_OFFLINE: Origin
 ORIGIN_PDV_MOBILE: Origin
 ORIGIN_PDV_DESKTOP: Origin
+ORIGIN_PDV: Origin
 APP_TYPE_UNKNOWN: AppType
 APP_TYPE_DESKTOP_WINDOWS: AppType
 APP_TYPE_MOBILE_ANDROID: AppType
@@ -318,6 +321,18 @@ DELIVERY_METHOD_CORREIOS_SEDEX10: DeliveryMethod
 DELIVERY_METHOD_CUSTOM: DeliveryMethod
 BASE_APURACAO_DOCUMENTO: BaseApuracao
 BASE_APURACAO_PAGAMENTO: BaseApuracao
+
+class DashboardVendasRequest(_message.Message):
+    __slots__ = ("mes", "documento", "start_date", "end_date")
+    MES_FIELD_NUMBER: _ClassVar[int]
+    DOCUMENTO_FIELD_NUMBER: _ClassVar[int]
+    START_DATE_FIELD_NUMBER: _ClassVar[int]
+    END_DATE_FIELD_NUMBER: _ClassVar[int]
+    mes: str
+    documento: str
+    start_date: str
+    end_date: str
+    def __init__(self, mes: _Optional[str] = ..., documento: _Optional[str] = ..., start_date: _Optional[str] = ..., end_date: _Optional[str] = ...) -> None: ...
 
 class GetQuickProdutosRequest(_message.Message):
     __slots__ = ("dias", "limit")
@@ -452,6 +467,32 @@ class MarcarItemEntregueRequest(_message.Message):
 class MarcarItemEntregueResponse(_message.Message):
     __slots__ = ()
     def __init__(self) -> None: ...
+
+class WarrantyDashboardRequest(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class WarrantyDashboardMes(_message.Message):
+    __slots__ = ("anoMes", "itens", "valor")
+    ANOMES_FIELD_NUMBER: _ClassVar[int]
+    ITENS_FIELD_NUMBER: _ClassVar[int]
+    VALOR_FIELD_NUMBER: _ClassVar[int]
+    anoMes: str
+    itens: int
+    valor: float
+    def __init__(self, anoMes: _Optional[str] = ..., itens: _Optional[int] = ..., valor: _Optional[float] = ...) -> None: ...
+
+class WarrantyDashboardResponse(_message.Message):
+    __slots__ = ("totalItens", "totalPedidos", "valorTotal", "breakdownMensal")
+    TOTALITENS_FIELD_NUMBER: _ClassVar[int]
+    TOTALPEDIDOS_FIELD_NUMBER: _ClassVar[int]
+    VALORTOTAL_FIELD_NUMBER: _ClassVar[int]
+    BREAKDOWNMENSAL_FIELD_NUMBER: _ClassVar[int]
+    totalItens: int
+    totalPedidos: int
+    valorTotal: float
+    breakdownMensal: _containers.RepeatedCompositeFieldContainer[WarrantyDashboardMes]
+    def __init__(self, totalItens: _Optional[int] = ..., totalPedidos: _Optional[int] = ..., valorTotal: _Optional[float] = ..., breakdownMensal: _Optional[_Iterable[_Union[WarrantyDashboardMes, _Mapping]]] = ...) -> None: ...
 
 class CreatePedidoRequest(_message.Message):
     __slots__ = ("pedido",)
@@ -1102,6 +1143,116 @@ class CancelPaymentResponse(_message.Message):
     pedido: Pedido
     def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
 
+class ChangePaymentMethodRequest(_message.Message):
+    __slots__ = ("parent_id", "payment_id", "payment_method_id", "installments", "correct_cash", "value")
+    PARENT_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_METHOD_ID_FIELD_NUMBER: _ClassVar[int]
+    INSTALLMENTS_FIELD_NUMBER: _ClassVar[int]
+    CORRECT_CASH_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    parent_id: str
+    payment_id: str
+    payment_method_id: str
+    installments: int
+    correct_cash: bool
+    value: float
+    def __init__(self, parent_id: _Optional[str] = ..., payment_id: _Optional[str] = ..., payment_method_id: _Optional[str] = ..., installments: _Optional[int] = ..., correct_cash: _Optional[bool] = ..., value: _Optional[float] = ...) -> None: ...
+
+class ChangePaymentMethodResponse(_message.Message):
+    __slots__ = ("pedido",)
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
+
+class ChangePaymentDateRequest(_message.Message):
+    __slots__ = ("parent_id", "payment_id", "paid_at")
+    PARENT_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_ID_FIELD_NUMBER: _ClassVar[int]
+    PAID_AT_FIELD_NUMBER: _ClassVar[int]
+    parent_id: str
+    payment_id: str
+    paid_at: _timestamp_pb2.Timestamp
+    def __init__(self, parent_id: _Optional[str] = ..., payment_id: _Optional[str] = ..., paid_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class ChangePaymentDateResponse(_message.Message):
+    __slots__ = ("pedido",)
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
+
+class SuggestPaymentCorrectionRequest(_message.Message):
+    __slots__ = ("start", "end", "user_id", "operator_id", "from_payment_type", "targets")
+    START_FIELD_NUMBER: _ClassVar[int]
+    END_FIELD_NUMBER: _ClassVar[int]
+    USER_ID_FIELD_NUMBER: _ClassVar[int]
+    OPERATOR_ID_FIELD_NUMBER: _ClassVar[int]
+    FROM_PAYMENT_TYPE_FIELD_NUMBER: _ClassVar[int]
+    TARGETS_FIELD_NUMBER: _ClassVar[int]
+    start: _timestamp_pb2.Timestamp
+    end: _timestamp_pb2.Timestamp
+    user_id: str
+    operator_id: str
+    from_payment_type: str
+    targets: _containers.RepeatedCompositeFieldContainer[PaymentCorrectionTarget]
+    def __init__(self, start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., end: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., operator_id: _Optional[str] = ..., from_payment_type: _Optional[str] = ..., targets: _Optional[_Iterable[_Union[PaymentCorrectionTarget, _Mapping]]] = ...) -> None: ...
+
+class PaymentCorrectionTarget(_message.Message):
+    __slots__ = ("payment_method_id", "machine_total")
+    PAYMENT_METHOD_ID_FIELD_NUMBER: _ClassVar[int]
+    MACHINE_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    payment_method_id: str
+    machine_total: float
+    def __init__(self, payment_method_id: _Optional[str] = ..., machine_total: _Optional[float] = ...) -> None: ...
+
+class SuggestPaymentCorrectionResponse(_message.Message):
+    __slots__ = ("summaries", "items")
+    SUMMARIES_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    summaries: _containers.RepeatedCompositeFieldContainer[PaymentCorrectionSummary]
+    items: _containers.RepeatedCompositeFieldContainer[PaymentCorrectionItem]
+    def __init__(self, summaries: _Optional[_Iterable[_Union[PaymentCorrectionSummary, _Mapping]]] = ..., items: _Optional[_Iterable[_Union[PaymentCorrectionItem, _Mapping]]] = ...) -> None: ...
+
+class PaymentCorrectionSummary(_message.Message):
+    __slots__ = ("payment_method_id", "payment_method_name", "machine_total", "recorded", "to_move", "suggested")
+    PAYMENT_METHOD_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_METHOD_NAME_FIELD_NUMBER: _ClassVar[int]
+    MACHINE_TOTAL_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_FIELD_NUMBER: _ClassVar[int]
+    TO_MOVE_FIELD_NUMBER: _ClassVar[int]
+    SUGGESTED_FIELD_NUMBER: _ClassVar[int]
+    payment_method_id: str
+    payment_method_name: str
+    machine_total: float
+    recorded: float
+    to_move: float
+    suggested: float
+    def __init__(self, payment_method_id: _Optional[str] = ..., payment_method_name: _Optional[str] = ..., machine_total: _Optional[float] = ..., recorded: _Optional[float] = ..., to_move: _Optional[float] = ..., suggested: _Optional[float] = ...) -> None: ...
+
+class PaymentCorrectionItem(_message.Message):
+    __slots__ = ("pedido_id", "pedido_numero", "paid_at", "payment_id", "value", "from_payment_method_name", "payment_method_id", "payment_method_name", "user_name", "payment_value")
+    PEDIDO_ID_FIELD_NUMBER: _ClassVar[int]
+    PEDIDO_NUMERO_FIELD_NUMBER: _ClassVar[int]
+    PAID_AT_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_ID_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
+    FROM_PAYMENT_METHOD_NAME_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_METHOD_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_METHOD_NAME_FIELD_NUMBER: _ClassVar[int]
+    USER_NAME_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_VALUE_FIELD_NUMBER: _ClassVar[int]
+    pedido_id: str
+    pedido_numero: int
+    paid_at: _timestamp_pb2.Timestamp
+    payment_id: str
+    value: float
+    from_payment_method_name: str
+    payment_method_id: str
+    payment_method_name: str
+    user_name: str
+    payment_value: float
+    def __init__(self, pedido_id: _Optional[str] = ..., pedido_numero: _Optional[int] = ..., paid_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., payment_id: _Optional[str] = ..., value: _Optional[float] = ..., from_payment_method_name: _Optional[str] = ..., payment_method_id: _Optional[str] = ..., payment_method_name: _Optional[str] = ..., user_name: _Optional[str] = ..., payment_value: _Optional[float] = ...) -> None: ...
+
 class EffectuatePaymentsRequest(_message.Message):
     __slots__ = ("parent_id",)
     PARENT_ID_FIELD_NUMBER: _ClassVar[int]
@@ -1183,14 +1334,26 @@ class RecalcularComissaoRequest(_message.Message):
     def __init__(self, ids: _Optional[_Iterable[str]] = ..., sobrescrever_manuais: _Optional[bool] = ..., incluir_fechados: _Optional[bool] = ...) -> None: ...
 
 class RecalcularComissaoResponse(_message.Message):
-    __slots__ = ("pedidos", "recalculados", "ignorados")
+    __slots__ = ("pedidos", "recalculados", "ignorados", "notices")
     PEDIDOS_FIELD_NUMBER: _ClassVar[int]
     RECALCULADOS_FIELD_NUMBER: _ClassVar[int]
     IGNORADOS_FIELD_NUMBER: _ClassVar[int]
+    NOTICES_FIELD_NUMBER: _ClassVar[int]
     pedidos: _containers.RepeatedCompositeFieldContainer[Pedido]
     recalculados: int
     ignorados: int
-    def __init__(self, pedidos: _Optional[_Iterable[_Union[Pedido, _Mapping]]] = ..., recalculados: _Optional[int] = ..., ignorados: _Optional[int] = ...) -> None: ...
+    notices: _containers.RepeatedCompositeFieldContainer[CommissionRecalculationNotice]
+    def __init__(self, pedidos: _Optional[_Iterable[_Union[Pedido, _Mapping]]] = ..., recalculados: _Optional[int] = ..., ignorados: _Optional[int] = ..., notices: _Optional[_Iterable[_Union[CommissionRecalculationNotice, _Mapping]]] = ...) -> None: ...
+
+class CommissionRecalculationNotice(_message.Message):
+    __slots__ = ("order_id", "number", "reason")
+    ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    order_id: str
+    number: int
+    reason: str
+    def __init__(self, order_id: _Optional[str] = ..., number: _Optional[int] = ..., reason: _Optional[str] = ...) -> None: ...
 
 class RenumberRequest(_message.Message):
     __slots__ = ("start_number",)
@@ -1205,6 +1368,34 @@ class RenumberResponse(_message.Message):
     renumbered: int
     last_number: int
     def __init__(self, renumbered: _Optional[int] = ..., last_number: _Optional[int] = ...) -> None: ...
+
+class RecalculateItemCostRequest(_message.Message):
+    __slots__ = ("product_id", "date_from", "date_to", "apply")
+    PRODUCT_ID_FIELD_NUMBER: _ClassVar[int]
+    DATE_FROM_FIELD_NUMBER: _ClassVar[int]
+    DATE_TO_FIELD_NUMBER: _ClassVar[int]
+    APPLY_FIELD_NUMBER: _ClassVar[int]
+    product_id: str
+    date_from: str
+    date_to: str
+    apply: bool
+    def __init__(self, product_id: _Optional[str] = ..., date_from: _Optional[str] = ..., date_to: _Optional[str] = ..., apply: _Optional[bool] = ...) -> None: ...
+
+class RecalculateItemCostResponse(_message.Message):
+    __slots__ = ("orders", "quantity", "unit_cost", "recorded_cost", "new_cost", "applied")
+    ORDERS_FIELD_NUMBER: _ClassVar[int]
+    QUANTITY_FIELD_NUMBER: _ClassVar[int]
+    UNIT_COST_FIELD_NUMBER: _ClassVar[int]
+    RECORDED_COST_FIELD_NUMBER: _ClassVar[int]
+    NEW_COST_FIELD_NUMBER: _ClassVar[int]
+    APPLIED_FIELD_NUMBER: _ClassVar[int]
+    orders: int
+    quantity: float
+    unit_cost: float
+    recorded_cost: float
+    new_cost: float
+    applied: bool
+    def __init__(self, orders: _Optional[int] = ..., quantity: _Optional[float] = ..., unit_cost: _Optional[float] = ..., recorded_cost: _Optional[float] = ..., new_cost: _Optional[float] = ..., applied: _Optional[bool] = ...) -> None: ...
 
 class Billing(_message.Message):
     __slots__ = ("enabled", "billing_plan_id", "billing_plan_name", "next_billing_date", "billings_count", "last_billing_date", "send_whatsapp", "whatsapp_integration_id", "ignore_billing_plan", "auto_charge")
@@ -1351,7 +1542,7 @@ class SetAcompanhamentoResponse(_message.Message):
     def __init__(self, acompanhamento: _Optional[_Union[OrderAcompanhamento, _Mapping]] = ..., data_hora_entrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., situacao: _Optional[str] = ...) -> None: ...
 
 class Pedido(_message.Message):
-    __slots__ = ("createdAt", "updatedAt", "userId", "userName", "id", "account_id", "fields", "origem", "origemId", "tipo", "situacao", "tags", "tipoMoeda", "tipoMoedaCotacao", "tabelaPreco", "importadoEm", "pessoa", "vendedor", "numero", "dataHoraRegistro", "dataHoraFechamento", "previsaoEntrega", "previsaoEntregaDescricao", "dataHoraInicio", "dataHoraEntrega", "tempoDecorrido", "descontoValor", "acrescimoValor", "valorSubtotal", "valorTotalServico", "valorTotalProduto", "valorTotal", "valorTotalPago", "cashbackValor", "comissaoValor", "nfeNumero", "nfeUrlDanfe", "nfeChave", "nfeSerie", "nfeId", "nfeSituacao", "nfe_forma_emissao", "nfeDataHoraEmissao", "nfceNumero", "nfceUrlDanfe", "nfceUrlXml", "nfceSerie", "nfceChave", "nfceId", "nfceSituacao", "nfce_forma_emissao", "nfceDataHoraEmissao", "nfseUrlDanfe", "nfseChave", "nfseNumero", "nfseSituacao", "obs", "cancelamentoMotivo", "cancelamentoUsuarioId", "cancelamentoUsuarioNome", "cancelamentoDataHora", "produtos", "servicos", "pagamentos", "transactions_online", "mesclagemId", "pedidosVinculados", "descontoAplicado", "descontoAplicadosCaption", "cashbackAplicado", "cashbackAplicadosCaption", "licenciamento", "consiguinacao", "importado", "os", "otica", "farmacia", "partnership", "cuponsSorteios", "convertedBy", "rentCar", "contract", "files", "confirmation_receipt", "origin", "billing", "delivery", "checkout_payment_selection", "dfe", "consumption_control", "events", "diasGarantia", "dataFimGarantia", "warranty", "recompra_em", "recompra_ate", "recorrencias", "devolucao_id", "devolucao_numero", "webhooks", "external_reference", "acompanhamento", "cupomAplicado", "org_id", "org_nome", "divida", "validade", "validadeDescricao", "qr_code_documento", "agenda_event_id", "lembrete_cliente", "resposta_cliente", "posto_veiculo_id", "posto_placa", "posto_km", "posto_motorista_nome", "custom_fields", "device_info", "local_id", "sync_status", "last_synced_at", "posto_sem_encerrante_nota", "liberacao_pendente", "liberacao_recusada", "liberacao_necessaria", "customer_purchase")
+    __slots__ = ("createdAt", "updatedAt", "userId", "userName", "id", "account_id", "fields", "origem", "origemId", "tipo", "situacao", "tags", "tipoMoeda", "tipoMoedaCotacao", "tabelaPreco", "importadoEm", "pessoa", "vendedor", "numero", "dataHoraRegistro", "dataHoraFechamento", "previsaoEntrega", "previsaoEntregaDescricao", "availability_days", "dataHoraInicio", "dataHoraEntrega", "tempoDecorrido", "descontoValor", "acrescimoValor", "valorSubtotal", "valorTotalServico", "valorTotalProduto", "valorTotal", "valorTotalPago", "cashbackValor", "comissaoValor", "nfeNumero", "nfeUrlDanfe", "nfeChave", "nfeSerie", "nfeId", "nfeSituacao", "nfe_forma_emissao", "nfeDataHoraEmissao", "nfceNumero", "nfceUrlDanfe", "nfceUrlXml", "nfceSerie", "nfceChave", "nfceId", "nfceSituacao", "nfce_forma_emissao", "nfceDataHoraEmissao", "nfseUrlDanfe", "nfseChave", "nfseNumero", "nfseSituacao", "obs", "cancelamentoMotivo", "cancelamentoUsuarioId", "cancelamentoUsuarioNome", "cancelamentoDataHora", "produtos", "servicos", "pagamentos", "transactions_online", "mesclagemId", "pedidosVinculados", "descontoAplicado", "descontoAplicadosCaption", "cashbackAplicado", "cashbackAplicadosCaption", "licenciamento", "consiguinacao", "importado", "os", "otica", "farmacia", "partnership", "cuponsSorteios", "convertedBy", "rentCar", "contract", "files", "confirmation_receipt", "origin", "billing", "delivery", "checkout_payment_selection", "dfe", "consumption_control", "events", "diasGarantia", "dataFimGarantia", "warranty", "recompra_em", "recompra_ate", "recorrencias", "devolucao_id", "devolucao_numero", "webhooks", "external_reference", "acompanhamento", "cupomAplicado", "org_id", "org_nome", "divida", "late_charges_amount", "fees_amount", "net_received_amount", "late_charges_due", "validade", "validadeDescricao", "qr_code_documento", "agenda_event_id", "lembrete_cliente", "resposta_cliente", "posto_veiculo_id", "posto_placa", "posto_km", "posto_motorista_nome", "custom_fields", "device_info", "local_id", "sync_status", "last_synced_at", "posto_sem_encerrante_nota", "liberacao_pendente", "liberacao_recusada", "liberacao_necessaria", "customer_purchase", "delivery_schedule", "partial_nfes", "partial_nfces", "nfe_devolucao", "nfce_devolucao")
     class CustomFieldsEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1382,6 +1573,7 @@ class Pedido(_message.Message):
     DATAHORAFECHAMENTO_FIELD_NUMBER: _ClassVar[int]
     PREVISAOENTREGA_FIELD_NUMBER: _ClassVar[int]
     PREVISAOENTREGADESCRICAO_FIELD_NUMBER: _ClassVar[int]
+    AVAILABILITY_DAYS_FIELD_NUMBER: _ClassVar[int]
     DATAHORAINICIO_FIELD_NUMBER: _ClassVar[int]
     DATAHORAENTREGA_FIELD_NUMBER: _ClassVar[int]
     TEMPODECORRIDO_FIELD_NUMBER: _ClassVar[int]
@@ -1465,6 +1657,10 @@ class Pedido(_message.Message):
     ORG_ID_FIELD_NUMBER: _ClassVar[int]
     ORG_NOME_FIELD_NUMBER: _ClassVar[int]
     DIVIDA_FIELD_NUMBER: _ClassVar[int]
+    LATE_CHARGES_AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    FEES_AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    NET_RECEIVED_AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    LATE_CHARGES_DUE_FIELD_NUMBER: _ClassVar[int]
     VALIDADE_FIELD_NUMBER: _ClassVar[int]
     VALIDADEDESCRICAO_FIELD_NUMBER: _ClassVar[int]
     QR_CODE_DOCUMENTO_FIELD_NUMBER: _ClassVar[int]
@@ -1485,6 +1681,11 @@ class Pedido(_message.Message):
     LIBERACAO_RECUSADA_FIELD_NUMBER: _ClassVar[int]
     LIBERACAO_NECESSARIA_FIELD_NUMBER: _ClassVar[int]
     CUSTOMER_PURCHASE_FIELD_NUMBER: _ClassVar[int]
+    DELIVERY_SCHEDULE_FIELD_NUMBER: _ClassVar[int]
+    PARTIAL_NFES_FIELD_NUMBER: _ClassVar[int]
+    PARTIAL_NFCES_FIELD_NUMBER: _ClassVar[int]
+    NFE_DEVOLUCAO_FIELD_NUMBER: _ClassVar[int]
+    NFCE_DEVOLUCAO_FIELD_NUMBER: _ClassVar[int]
     createdAt: _timestamp_pb2.Timestamp
     updatedAt: _timestamp_pb2.Timestamp
     userId: str
@@ -1508,6 +1709,7 @@ class Pedido(_message.Message):
     dataHoraFechamento: _timestamp_pb2.Timestamp
     previsaoEntrega: _timestamp_pb2.Timestamp
     previsaoEntregaDescricao: str
+    availability_days: int
     dataHoraInicio: _timestamp_pb2.Timestamp
     dataHoraEntrega: _timestamp_pb2.Timestamp
     tempoDecorrido: str
@@ -1591,6 +1793,10 @@ class Pedido(_message.Message):
     org_id: str
     org_nome: str
     divida: float
+    late_charges_amount: float
+    fees_amount: float
+    net_received_amount: float
+    late_charges_due: float
     validade: _timestamp_pb2.Timestamp
     validadeDescricao: str
     qr_code_documento: QrCodeDocumento
@@ -1611,7 +1817,76 @@ class Pedido(_message.Message):
     liberacao_recusada: bool
     liberacao_necessaria: bool
     customer_purchase: CustomerPurchase
-    def __init__(self, createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., id: _Optional[str] = ..., account_id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., tipo: _Optional[str] = ..., situacao: _Optional[str] = ..., tags: _Optional[_Iterable[_Union[OrderTag, _Mapping]]] = ..., tipoMoeda: _Optional[str] = ..., tipoMoedaCotacao: _Optional[float] = ..., tabelaPreco: _Optional[str] = ..., importadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., pessoa: _Optional[_Union[Pessoa, _Mapping]] = ..., vendedor: _Optional[_Union[Pessoa, _Mapping]] = ..., numero: _Optional[int] = ..., dataHoraRegistro: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., dataHoraFechamento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., previsaoEntrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., previsaoEntregaDescricao: _Optional[str] = ..., dataHoraInicio: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., dataHoraEntrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tempoDecorrido: _Optional[str] = ..., descontoValor: _Optional[float] = ..., acrescimoValor: _Optional[float] = ..., valorSubtotal: _Optional[float] = ..., valorTotalServico: _Optional[float] = ..., valorTotalProduto: _Optional[float] = ..., valorTotal: _Optional[float] = ..., valorTotalPago: _Optional[float] = ..., cashbackValor: _Optional[float] = ..., comissaoValor: _Optional[float] = ..., nfeNumero: _Optional[int] = ..., nfeUrlDanfe: _Optional[str] = ..., nfeChave: _Optional[str] = ..., nfeSerie: _Optional[int] = ..., nfeId: _Optional[str] = ..., nfeSituacao: _Optional[str] = ..., nfe_forma_emissao: _Optional[str] = ..., nfeDataHoraEmissao: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfceNumero: _Optional[int] = ..., nfceUrlDanfe: _Optional[str] = ..., nfceUrlXml: _Optional[str] = ..., nfceSerie: _Optional[int] = ..., nfceChave: _Optional[str] = ..., nfceId: _Optional[str] = ..., nfceSituacao: _Optional[str] = ..., nfce_forma_emissao: _Optional[str] = ..., nfceDataHoraEmissao: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfseUrlDanfe: _Optional[str] = ..., nfseChave: _Optional[str] = ..., nfseNumero: _Optional[str] = ..., nfseSituacao: _Optional[str] = ..., obs: _Optional[str] = ..., cancelamentoMotivo: _Optional[str] = ..., cancelamentoUsuarioId: _Optional[str] = ..., cancelamentoUsuarioNome: _Optional[str] = ..., cancelamentoDataHora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., produtos: _Optional[_Iterable[_Union[Produto, _Mapping]]] = ..., servicos: _Optional[_Iterable[_Union[Servico, _Mapping]]] = ..., pagamentos: _Optional[_Iterable[_Union[Pagamento, _Mapping]]] = ..., transactions_online: _Optional[_Union[TransactionsOnline, _Mapping]] = ..., mesclagemId: _Optional[str] = ..., pedidosVinculados: _Optional[_Iterable[_Union[PedidoVinculado, _Mapping]]] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., descontoAplicadosCaption: _Optional[str] = ..., cashbackAplicado: _Optional[_Union[CashbackAplicadosModel, _Mapping]] = ..., cashbackAplicadosCaption: _Optional[str] = ..., licenciamento: _Optional[_Union[LicenciamentoModel, _Mapping]] = ..., consiguinacao: _Optional[bool] = ..., importado: _Optional[bool] = ..., os: _Optional[_Union[OrdemServico, _Mapping]] = ..., otica: _Optional[_Union[_pedido_otica_pb2.Otica, _Mapping]] = ..., farmacia: _Optional[_Union[_pedido_farmacia_pb2.Farmacia, _Mapping]] = ..., partnership: _Optional[_Union[Partnership, _Mapping]] = ..., cuponsSorteios: _Optional[_Iterable[_Union[CuponsSorteio, _Mapping]]] = ..., convertedBy: _Optional[str] = ..., rentCar: _Optional[_Union[_rentcar_model_pb2.Reservation, _Mapping]] = ..., contract: _Optional[_Union[Contract, _Mapping]] = ..., files: _Optional[_Iterable[_Union[_filemanager_pb2.File, _Mapping]]] = ..., confirmation_receipt: _Optional[_Union[ConfirmationOrderReceipt, _Mapping]] = ..., origin: _Optional[_Union[OriginInfo, _Mapping]] = ..., billing: _Optional[_Union[Billing, _Mapping]] = ..., delivery: _Optional[_Union[DeliveryInfo, _Mapping]] = ..., checkout_payment_selection: _Optional[_Union[CheckoutPaymentSelection, _Mapping]] = ..., dfe: _Optional[_Union[Dfe, _Mapping]] = ..., consumption_control: _Optional[_Union[_pedido_mesa_pb2.ConsumptionControl, _Mapping]] = ..., events: _Optional[_Iterable[_Union[_pedido_mesa_pb2.PedidoEvent, _Mapping]]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., warranty: _Optional[_Union[Warranty, _Mapping]] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recompra_ate: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recorrencias: _Optional[_Iterable[_Union[Pedido, _Mapping]]] = ..., devolucao_id: _Optional[str] = ..., devolucao_numero: _Optional[int] = ..., webhooks: _Optional[_Iterable[_Union[PedidoWebhook, _Mapping]]] = ..., external_reference: _Optional[str] = ..., acompanhamento: _Optional[_Union[OrderAcompanhamento, _Mapping]] = ..., cupomAplicado: _Optional[_Union[CupomAplicadoModel, _Mapping]] = ..., org_id: _Optional[str] = ..., org_nome: _Optional[str] = ..., divida: _Optional[float] = ..., validade: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., validadeDescricao: _Optional[str] = ..., qr_code_documento: _Optional[_Union[QrCodeDocumento, _Mapping]] = ..., agenda_event_id: _Optional[str] = ..., lembrete_cliente: _Optional[bool] = ..., resposta_cliente: _Optional[_Union[RespostaCliente, str]] = ..., posto_veiculo_id: _Optional[str] = ..., posto_placa: _Optional[str] = ..., posto_km: _Optional[float] = ..., posto_motorista_nome: _Optional[str] = ..., custom_fields: _Optional[_Mapping[str, str]] = ..., device_info: _Optional[_Union[DeviceInfo, _Mapping]] = ..., local_id: _Optional[str] = ..., sync_status: _Optional[_Union[SyncStatus, str]] = ..., last_synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., posto_sem_encerrante_nota: _Optional[bool] = ..., liberacao_pendente: _Optional[bool] = ..., liberacao_recusada: _Optional[bool] = ..., liberacao_necessaria: _Optional[bool] = ..., customer_purchase: _Optional[_Union[CustomerPurchase, _Mapping]] = ...) -> None: ...
+    delivery_schedule: _containers.RepeatedCompositeFieldContainer[ScheduledDelivery]
+    partial_nfes: _containers.RepeatedCompositeFieldContainer[PartialNfe]
+    partial_nfces: _containers.RepeatedCompositeFieldContainer[PartialNfe]
+    nfe_devolucao: Nfe
+    nfce_devolucao: Nfe
+    def __init__(self, createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., id: _Optional[str] = ..., account_id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., tipo: _Optional[str] = ..., situacao: _Optional[str] = ..., tags: _Optional[_Iterable[_Union[OrderTag, _Mapping]]] = ..., tipoMoeda: _Optional[str] = ..., tipoMoedaCotacao: _Optional[float] = ..., tabelaPreco: _Optional[str] = ..., importadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., pessoa: _Optional[_Union[Pessoa, _Mapping]] = ..., vendedor: _Optional[_Union[Pessoa, _Mapping]] = ..., numero: _Optional[int] = ..., dataHoraRegistro: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., dataHoraFechamento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., previsaoEntrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., previsaoEntregaDescricao: _Optional[str] = ..., availability_days: _Optional[int] = ..., dataHoraInicio: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., dataHoraEntrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tempoDecorrido: _Optional[str] = ..., descontoValor: _Optional[float] = ..., acrescimoValor: _Optional[float] = ..., valorSubtotal: _Optional[float] = ..., valorTotalServico: _Optional[float] = ..., valorTotalProduto: _Optional[float] = ..., valorTotal: _Optional[float] = ..., valorTotalPago: _Optional[float] = ..., cashbackValor: _Optional[float] = ..., comissaoValor: _Optional[float] = ..., nfeNumero: _Optional[int] = ..., nfeUrlDanfe: _Optional[str] = ..., nfeChave: _Optional[str] = ..., nfeSerie: _Optional[int] = ..., nfeId: _Optional[str] = ..., nfeSituacao: _Optional[str] = ..., nfe_forma_emissao: _Optional[str] = ..., nfeDataHoraEmissao: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfceNumero: _Optional[int] = ..., nfceUrlDanfe: _Optional[str] = ..., nfceUrlXml: _Optional[str] = ..., nfceSerie: _Optional[int] = ..., nfceChave: _Optional[str] = ..., nfceId: _Optional[str] = ..., nfceSituacao: _Optional[str] = ..., nfce_forma_emissao: _Optional[str] = ..., nfceDataHoraEmissao: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfseUrlDanfe: _Optional[str] = ..., nfseChave: _Optional[str] = ..., nfseNumero: _Optional[str] = ..., nfseSituacao: _Optional[str] = ..., obs: _Optional[str] = ..., cancelamentoMotivo: _Optional[str] = ..., cancelamentoUsuarioId: _Optional[str] = ..., cancelamentoUsuarioNome: _Optional[str] = ..., cancelamentoDataHora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., produtos: _Optional[_Iterable[_Union[Produto, _Mapping]]] = ..., servicos: _Optional[_Iterable[_Union[Servico, _Mapping]]] = ..., pagamentos: _Optional[_Iterable[_Union[Pagamento, _Mapping]]] = ..., transactions_online: _Optional[_Union[TransactionsOnline, _Mapping]] = ..., mesclagemId: _Optional[str] = ..., pedidosVinculados: _Optional[_Iterable[_Union[PedidoVinculado, _Mapping]]] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., descontoAplicadosCaption: _Optional[str] = ..., cashbackAplicado: _Optional[_Union[CashbackAplicadosModel, _Mapping]] = ..., cashbackAplicadosCaption: _Optional[str] = ..., licenciamento: _Optional[_Union[LicenciamentoModel, _Mapping]] = ..., consiguinacao: _Optional[bool] = ..., importado: _Optional[bool] = ..., os: _Optional[_Union[OrdemServico, _Mapping]] = ..., otica: _Optional[_Union[_pedido_otica_pb2.Otica, _Mapping]] = ..., farmacia: _Optional[_Union[_pedido_farmacia_pb2.Farmacia, _Mapping]] = ..., partnership: _Optional[_Union[Partnership, _Mapping]] = ..., cuponsSorteios: _Optional[_Iterable[_Union[CuponsSorteio, _Mapping]]] = ..., convertedBy: _Optional[str] = ..., rentCar: _Optional[_Union[_rentcar_model_pb2.Reservation, _Mapping]] = ..., contract: _Optional[_Union[Contract, _Mapping]] = ..., files: _Optional[_Iterable[_Union[_filemanager_pb2.File, _Mapping]]] = ..., confirmation_receipt: _Optional[_Union[ConfirmationOrderReceipt, _Mapping]] = ..., origin: _Optional[_Union[OriginInfo, _Mapping]] = ..., billing: _Optional[_Union[Billing, _Mapping]] = ..., delivery: _Optional[_Union[DeliveryInfo, _Mapping]] = ..., checkout_payment_selection: _Optional[_Union[CheckoutPaymentSelection, _Mapping]] = ..., dfe: _Optional[_Union[Dfe, _Mapping]] = ..., consumption_control: _Optional[_Union[_pedido_mesa_pb2.ConsumptionControl, _Mapping]] = ..., events: _Optional[_Iterable[_Union[_pedido_mesa_pb2.PedidoEvent, _Mapping]]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., warranty: _Optional[_Union[Warranty, _Mapping]] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recompra_ate: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., recorrencias: _Optional[_Iterable[_Union[Pedido, _Mapping]]] = ..., devolucao_id: _Optional[str] = ..., devolucao_numero: _Optional[int] = ..., webhooks: _Optional[_Iterable[_Union[PedidoWebhook, _Mapping]]] = ..., external_reference: _Optional[str] = ..., acompanhamento: _Optional[_Union[OrderAcompanhamento, _Mapping]] = ..., cupomAplicado: _Optional[_Union[CupomAplicadoModel, _Mapping]] = ..., org_id: _Optional[str] = ..., org_nome: _Optional[str] = ..., divida: _Optional[float] = ..., late_charges_amount: _Optional[float] = ..., fees_amount: _Optional[float] = ..., net_received_amount: _Optional[float] = ..., late_charges_due: _Optional[float] = ..., validade: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., validadeDescricao: _Optional[str] = ..., qr_code_documento: _Optional[_Union[QrCodeDocumento, _Mapping]] = ..., agenda_event_id: _Optional[str] = ..., lembrete_cliente: _Optional[bool] = ..., resposta_cliente: _Optional[_Union[RespostaCliente, str]] = ..., posto_veiculo_id: _Optional[str] = ..., posto_placa: _Optional[str] = ..., posto_km: _Optional[float] = ..., posto_motorista_nome: _Optional[str] = ..., custom_fields: _Optional[_Mapping[str, str]] = ..., device_info: _Optional[_Union[DeviceInfo, _Mapping]] = ..., local_id: _Optional[str] = ..., sync_status: _Optional[_Union[SyncStatus, str]] = ..., last_synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., posto_sem_encerrante_nota: _Optional[bool] = ..., liberacao_pendente: _Optional[bool] = ..., liberacao_recusada: _Optional[bool] = ..., liberacao_necessaria: _Optional[bool] = ..., customer_purchase: _Optional[_Union[CustomerPurchase, _Mapping]] = ..., delivery_schedule: _Optional[_Iterable[_Union[ScheduledDelivery, _Mapping]]] = ..., partial_nfes: _Optional[_Iterable[_Union[PartialNfe, _Mapping]]] = ..., partial_nfces: _Optional[_Iterable[_Union[PartialNfe, _Mapping]]] = ..., nfe_devolucao: _Optional[_Union[Nfe, _Mapping]] = ..., nfce_devolucao: _Optional[_Union[Nfe, _Mapping]] = ...) -> None: ...
+
+class ScheduledDelivery(_message.Message):
+    __slots__ = ("id", "date", "notes", "items")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    DATE_FIELD_NUMBER: _ClassVar[int]
+    NOTES_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    date: _timestamp_pb2.Timestamp
+    notes: str
+    items: _containers.RepeatedCompositeFieldContainer[ScheduledDeliveryItem]
+    def __init__(self, id: _Optional[str] = ..., date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., notes: _Optional[str] = ..., items: _Optional[_Iterable[_Union[ScheduledDeliveryItem, _Mapping]]] = ...) -> None: ...
+
+class ScheduledDeliveryItem(_message.Message):
+    __slots__ = ("item_id", "quantity")
+    ITEM_ID_FIELD_NUMBER: _ClassVar[int]
+    QUANTITY_FIELD_NUMBER: _ClassVar[int]
+    item_id: str
+    quantity: float
+    def __init__(self, item_id: _Optional[str] = ..., quantity: _Optional[float] = ...) -> None: ...
+
+class PartialNfe(_message.Message):
+    __slots__ = ("id", "number", "series", "key", "status", "danfe_url", "issued_at", "origin_id", "items")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    SERIES_FIELD_NUMBER: _ClassVar[int]
+    KEY_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    DANFE_URL_FIELD_NUMBER: _ClassVar[int]
+    ISSUED_AT_FIELD_NUMBER: _ClassVar[int]
+    ORIGIN_ID_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    number: int
+    series: int
+    key: str
+    status: str
+    danfe_url: str
+    issued_at: _timestamp_pb2.Timestamp
+    origin_id: str
+    items: _containers.RepeatedCompositeFieldContainer[PartialNfeItem]
+    def __init__(self, id: _Optional[str] = ..., number: _Optional[int] = ..., series: _Optional[int] = ..., key: _Optional[str] = ..., status: _Optional[str] = ..., danfe_url: _Optional[str] = ..., issued_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., origin_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[PartialNfeItem, _Mapping]]] = ...) -> None: ...
+
+class PartialNfeItem(_message.Message):
+    __slots__ = ("item_id", "quantity")
+    ITEM_ID_FIELD_NUMBER: _ClassVar[int]
+    QUANTITY_FIELD_NUMBER: _ClassVar[int]
+    item_id: str
+    quantity: float
+    def __init__(self, item_id: _Optional[str] = ..., quantity: _Optional[float] = ...) -> None: ...
+
+class SetDeliveryScheduleRequest(_message.Message):
+    __slots__ = ("id", "deliveries")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    DELIVERIES_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    deliveries: _containers.RepeatedCompositeFieldContainer[ScheduledDelivery]
+    def __init__(self, id: _Optional[str] = ..., deliveries: _Optional[_Iterable[_Union[ScheduledDelivery, _Mapping]]] = ...) -> None: ...
+
+class SetDeliveryScheduleResponse(_message.Message):
+    __slots__ = ("deliveries",)
+    DELIVERIES_FIELD_NUMBER: _ClassVar[int]
+    deliveries: _containers.RepeatedCompositeFieldContainer[ScheduledDelivery]
+    def __init__(self, deliveries: _Optional[_Iterable[_Union[ScheduledDelivery, _Mapping]]] = ...) -> None: ...
 
 class CustomerPurchase(_message.Message):
     __slots__ = ("commitment_number", "order_number", "contract_number")
@@ -1794,7 +2069,7 @@ class OrdemServico(_message.Message):
     def __init__(self, situacao: _Optional[str] = ..., numeroSerie: _Optional[str] = ..., chassi: _Optional[str] = ..., km: _Optional[str] = ..., tipoObjetoId: _Optional[str] = ..., tipoObjetoNome: _Optional[str] = ..., marcaId: _Optional[str] = ..., marcaNome: _Optional[str] = ..., modelo: _Optional[str] = ..., defeitoReclamado: _Optional[str] = ..., acessorios: _Optional[str] = ..., parecerTecnico: _Optional[str] = ..., responsavelTecnicoId: _Optional[str] = ..., responsavelTecnicoNome: _Optional[str] = ..., observacoes_internas: _Optional[str] = ..., garantidor_id: _Optional[str] = ..., garantidor_nome: _Optional[str] = ..., garantidor_senha: _Optional[str] = ..., nf_venda_numero: _Optional[str] = ..., certificado_garantia_numero: _Optional[str] = ..., data_compra: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., revendedor: _Optional[str] = ..., nf_entrada_numero: _Optional[str] = ..., nf_entrada_valor: _Optional[float] = ..., nf_entrada_emissor_id: _Optional[str] = ..., nf_entrada_emissor_nome: _Optional[str] = ..., os_terceiros_numero: _Optional[str] = ..., os_fabricante_numero: _Optional[str] = ..., os_terceiros_emissor_id: _Optional[str] = ..., os_terceiros_emissor_nome: _Optional[str] = ..., unidade: _Optional[str] = ..., setor_solicitante: _Optional[str] = ..., responsavel_local: _Optional[str] = ...) -> None: ...
 
 class Contract(_message.Message):
-    __slots__ = ("number", "type", "recurrence_type", "recurrence_increment", "recurrence_due_date", "status", "block_reason", "last_access", "recurrence_created_id", "recurrence_created_number", "start_date", "courtesy", "renewal_number", "grace_period_days", "auto_renew_disabled", "status_reason", "released_at", "trial_days", "previous_due_date", "released_until", "trial_ends_at", "full_period_total", "readjustment", "readjustment_applied", "due_date", "juros_mes_percentual", "multa_percentual", "services_change", "adjustments_this_cycle_only")
+    __slots__ = ("number", "type", "recurrence_type", "recurrence_increment", "recurrence_due_date", "status", "block_reason", "last_access", "recurrence_created_id", "recurrence_created_number", "start_date", "courtesy", "renewal_number", "grace_period_days", "auto_renew_disabled", "status_reason", "released_at", "trial_days", "previous_due_date", "released_until", "trial_ends_at", "full_period_total", "readjustment", "readjustment_applied", "due_date", "juros_mes_percentual", "multa_percentual", "services_change", "adjustments_this_cycle_only", "juros_dia_percentual", "juros_dia_valor", "multa_valor", "total_cycles", "canceled_at")
     class LastAccess(_message.Message):
         __slots__ = ("last_date", "user_name")
         LAST_DATE_FIELD_NUMBER: _ClassVar[int]
@@ -1831,6 +2106,11 @@ class Contract(_message.Message):
     MULTA_PERCENTUAL_FIELD_NUMBER: _ClassVar[int]
     SERVICES_CHANGE_FIELD_NUMBER: _ClassVar[int]
     ADJUSTMENTS_THIS_CYCLE_ONLY_FIELD_NUMBER: _ClassVar[int]
+    JUROS_DIA_PERCENTUAL_FIELD_NUMBER: _ClassVar[int]
+    JUROS_DIA_VALOR_FIELD_NUMBER: _ClassVar[int]
+    MULTA_VALOR_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_CYCLES_FIELD_NUMBER: _ClassVar[int]
+    CANCELED_AT_FIELD_NUMBER: _ClassVar[int]
     number: str
     type: ContractType
     recurrence_type: RecurrenceType
@@ -1860,7 +2140,12 @@ class Contract(_message.Message):
     multa_percentual: float
     services_change: ContractServicesChange
     adjustments_this_cycle_only: bool
-    def __init__(self, number: _Optional[str] = ..., type: _Optional[_Union[ContractType, str]] = ..., recurrence_type: _Optional[_Union[RecurrenceType, str]] = ..., recurrence_increment: _Optional[int] = ..., recurrence_due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[_Union[ContractStatus, str]] = ..., block_reason: _Optional[str] = ..., last_access: _Optional[_Union[Contract.LastAccess, _Mapping]] = ..., recurrence_created_id: _Optional[str] = ..., recurrence_created_number: _Optional[str] = ..., start_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., courtesy: _Optional[bool] = ..., renewal_number: _Optional[int] = ..., grace_period_days: _Optional[int] = ..., auto_renew_disabled: _Optional[bool] = ..., status_reason: _Optional[str] = ..., released_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., trial_days: _Optional[int] = ..., previous_due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., released_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., trial_ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., full_period_total: _Optional[float] = ..., readjustment: _Optional[_Union[ContractReadjustment, _Mapping]] = ..., readjustment_applied: _Optional[_Union[ContractReadjustmentApplied, _Mapping]] = ..., due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., juros_mes_percentual: _Optional[float] = ..., multa_percentual: _Optional[float] = ..., services_change: _Optional[_Union[ContractServicesChange, _Mapping]] = ..., adjustments_this_cycle_only: _Optional[bool] = ...) -> None: ...
+    juros_dia_percentual: float
+    juros_dia_valor: float
+    multa_valor: float
+    total_cycles: int
+    canceled_at: _timestamp_pb2.Timestamp
+    def __init__(self, number: _Optional[str] = ..., type: _Optional[_Union[ContractType, str]] = ..., recurrence_type: _Optional[_Union[RecurrenceType, str]] = ..., recurrence_increment: _Optional[int] = ..., recurrence_due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[_Union[ContractStatus, str]] = ..., block_reason: _Optional[str] = ..., last_access: _Optional[_Union[Contract.LastAccess, _Mapping]] = ..., recurrence_created_id: _Optional[str] = ..., recurrence_created_number: _Optional[str] = ..., start_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., courtesy: _Optional[bool] = ..., renewal_number: _Optional[int] = ..., grace_period_days: _Optional[int] = ..., auto_renew_disabled: _Optional[bool] = ..., status_reason: _Optional[str] = ..., released_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., trial_days: _Optional[int] = ..., previous_due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., released_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., trial_ends_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., full_period_total: _Optional[float] = ..., readjustment: _Optional[_Union[ContractReadjustment, _Mapping]] = ..., readjustment_applied: _Optional[_Union[ContractReadjustmentApplied, _Mapping]] = ..., due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., juros_mes_percentual: _Optional[float] = ..., multa_percentual: _Optional[float] = ..., services_change: _Optional[_Union[ContractServicesChange, _Mapping]] = ..., adjustments_this_cycle_only: _Optional[bool] = ..., juros_dia_percentual: _Optional[float] = ..., juros_dia_valor: _Optional[float] = ..., multa_valor: _Optional[float] = ..., total_cycles: _Optional[int] = ..., canceled_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ContractReadjustment(_message.Message):
     __slots__ = ("plan_id", "plan_name", "type", "value", "interval_months", "notice_days", "next_date", "notice_sent_for", "reminder_sent_for", "last_date", "notice_index")
@@ -1910,6 +2195,32 @@ class ContractServicesChange(_message.Message):
     recurrence_increment: int
     def __init__(self, servicos: _Optional[_Iterable[_Union[Servico, _Mapping]]] = ..., effective_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., previous_total: _Optional[float] = ..., new_total: _Optional[float] = ..., proportional: _Optional[float] = ..., changed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_name: _Optional[str] = ..., recurrence_type: _Optional[_Union[RecurrenceType, str]] = ..., recurrence_increment: _Optional[int] = ...) -> None: ...
 
+class ChangeContractServicesRequest(_message.Message):
+    __slots__ = ("id", "servicos", "simulate", "recurrence_type", "recurrence_increment", "cycle_discount", "cycle_max_installments")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    SERVICOS_FIELD_NUMBER: _ClassVar[int]
+    SIMULATE_FIELD_NUMBER: _ClassVar[int]
+    RECURRENCE_TYPE_FIELD_NUMBER: _ClassVar[int]
+    RECURRENCE_INCREMENT_FIELD_NUMBER: _ClassVar[int]
+    CYCLE_DISCOUNT_FIELD_NUMBER: _ClassVar[int]
+    CYCLE_MAX_INSTALLMENTS_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    servicos: _containers.RepeatedCompositeFieldContainer[Servico]
+    simulate: bool
+    recurrence_type: RecurrenceType
+    recurrence_increment: int
+    cycle_discount: float
+    cycle_max_installments: int
+    def __init__(self, id: _Optional[str] = ..., servicos: _Optional[_Iterable[_Union[Servico, _Mapping]]] = ..., simulate: _Optional[bool] = ..., recurrence_type: _Optional[_Union[RecurrenceType, str]] = ..., recurrence_increment: _Optional[int] = ..., cycle_discount: _Optional[float] = ..., cycle_max_installments: _Optional[int] = ...) -> None: ...
+
+class ChangeContractServicesResponse(_message.Message):
+    __slots__ = ("change", "next_id")
+    CHANGE_FIELD_NUMBER: _ClassVar[int]
+    NEXT_ID_FIELD_NUMBER: _ClassVar[int]
+    change: ContractServicesChange
+    next_id: str
+    def __init__(self, change: _Optional[_Union[ContractServicesChange, _Mapping]] = ..., next_id: _Optional[str] = ...) -> None: ...
+
 class ContractReadjustmentApplied(_message.Message):
     __slots__ = ("date", "description", "previous_total", "new_total", "plan_name")
     DATE_FIELD_NUMBER: _ClassVar[int]
@@ -1923,6 +2234,66 @@ class ContractReadjustmentApplied(_message.Message):
     new_total: float
     plan_name: str
     def __init__(self, date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., description: _Optional[str] = ..., previous_total: _Optional[float] = ..., new_total: _Optional[float] = ..., plan_name: _Optional[str] = ...) -> None: ...
+
+class ChangeContractStatusRequest(_message.Message):
+    __slots__ = ("id", "status", "reason")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    STATUS_FIELD_NUMBER: _ClassVar[int]
+    REASON_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    status: ContractStatus
+    reason: str
+    def __init__(self, id: _Optional[str] = ..., status: _Optional[_Union[ContractStatus, str]] = ..., reason: _Optional[str] = ...) -> None: ...
+
+class ChangeContractStatusResponse(_message.Message):
+    __slots__ = ("pedido",)
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
+
+class ReleaseCycleRequest(_message.Message):
+    __slots__ = ("id", "released", "released_until")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    RELEASED_FIELD_NUMBER: _ClassVar[int]
+    RELEASED_UNTIL_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    released: bool
+    released_until: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., released: _Optional[bool] = ..., released_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class ReleaseCycleResponse(_message.Message):
+    __slots__ = ("pedido",)
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
+
+class ExtendTrialRequest(_message.Message):
+    __slots__ = ("id",)
+    ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    def __init__(self, id: _Optional[str] = ...) -> None: ...
+
+class ExtendTrialResponse(_message.Message):
+    __slots__ = ("pedido", "trial_days")
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    TRIAL_DAYS_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    trial_days: int
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ..., trial_days: _Optional[int] = ...) -> None: ...
+
+class AdjustDueDateRequest(_message.Message):
+    __slots__ = ("id", "due_date")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    DUE_DATE_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    due_date: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., due_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class AdjustDueDateResponse(_message.Message):
+    __slots__ = ("pedido",)
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
 
 class BatchInfo(_message.Message):
     __slots__ = ("id", "batch_number", "expiration_date", "manufacturing_date", "quantity")
@@ -1947,7 +2318,7 @@ class SerialInfo(_message.Message):
     def __init__(self, ids: _Optional[_Iterable[str]] = ..., serial_numbers: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class Produto(_message.Message):
-    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "tipo", "nome", "descricao", "produtoId", "pedidoId", "pedidoProdutoId", "codigo", "un", "codigoAnp", "codigoAnpDescricao", "postoNumBico", "postoNumBomba", "postoNumTanque", "postoEncerranteInicial", "postoEncerranteFinal", "postoAbastecimentoIds", "postoFrentistaId", "postoFrentistaNome", "ncm", "obs", "vendedorId", "vendedorNome", "comissaoValor", "comissaoPercentual", "comprimento", "largura", "medida", "profundidade", "quantidade", "tabelaPreco", "valorUnitario", "diferencaValorVenda", "valorUnitarioOriginal", "custoUnitario", "lucroBrutoUnitario", "lucroLiquidoUnitario", "descontoValor", "descontoAplicado", "acrescimoValor", "valorSubtotal", "valorTotal", "ValorCompra", "descontoRateado", "pesoUnitario", "composto", "compostoString", "composicao", "color", "size", "referencia", "batch", "review_date", "variation_product_id", "serial", "diasGarantia", "dataFimGarantia", "comissao_manual", "comissao_por_unidade", "recompra_dias", "recompra_em", "classe_terapeutica", "tipo_receituario", "servico_nfse", "tipoGarantia", "comodato", "valor_reposicao", "stock_decrease_applied", "skip_stock_decrease", "producao", "imagemUrl", "precoPromocionalAplicado", "numero_item", "observacao", "locacao")
+    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "tipo", "nome", "descricao", "produtoId", "pedidoId", "pedidoProdutoId", "codigo", "un", "codigoAnp", "codigoAnpDescricao", "postoNumBico", "postoNumBomba", "postoNumTanque", "postoEncerranteInicial", "postoEncerranteFinal", "postoAbastecimentoIds", "postoFrentistaId", "postoFrentistaNome", "ncm", "obs", "vendedorId", "vendedorNome", "comissaoValor", "comissaoPercentual", "comprimento", "largura", "medida", "profundidade", "quantidade", "tabelaPreco", "valorUnitario", "diferencaValorVenda", "valorUnitarioOriginal", "custoUnitario", "lucroBrutoUnitario", "lucroLiquidoUnitario", "descontoValor", "descontoAplicado", "acrescimoValor", "valorSubtotal", "valorTotal", "ValorCompra", "descontoRateado", "pesoUnitario", "composto", "compostoString", "composicao", "color", "size", "referencia", "batch", "review_date", "variation_product_id", "serial", "diasGarantia", "dataFimGarantia", "comissao_manual", "comissao_por_unidade", "recompra_dias", "recompra_em", "classe_terapeutica", "tipo_receituario", "servico_nfse", "tipoGarantia", "comodato", "valor_reposicao", "stock_decrease_applied", "skip_stock_decrease", "producao", "imagemUrl", "precoPromocionalAplicado", "numero_item", "observacao", "availability", "backorder", "availability_days", "locacao")
     ID_FIELD_NUMBER: _ClassVar[int]
     CREATEDAT_FIELD_NUMBER: _ClassVar[int]
     UPDATEDAT_FIELD_NUMBER: _ClassVar[int]
@@ -2026,6 +2397,9 @@ class Produto(_message.Message):
     PRECOPROMOCIONALAPLICADO_FIELD_NUMBER: _ClassVar[int]
     NUMERO_ITEM_FIELD_NUMBER: _ClassVar[int]
     OBSERVACAO_FIELD_NUMBER: _ClassVar[int]
+    AVAILABILITY_FIELD_NUMBER: _ClassVar[int]
+    BACKORDER_FIELD_NUMBER: _ClassVar[int]
+    AVAILABILITY_DAYS_FIELD_NUMBER: _ClassVar[int]
     LOCACAO_FIELD_NUMBER: _ClassVar[int]
     id: str
     createdAt: _timestamp_pb2.Timestamp
@@ -2105,8 +2479,11 @@ class Produto(_message.Message):
     precoPromocionalAplicado: bool
     numero_item: int
     observacao: str
+    availability: str
+    backorder: bool
+    availability_days: int
     locacao: bool
-    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., tipo: _Optional[str] = ..., nome: _Optional[str] = ..., descricao: _Optional[str] = ..., produtoId: _Optional[str] = ..., pedidoId: _Optional[str] = ..., pedidoProdutoId: _Optional[str] = ..., codigo: _Optional[str] = ..., un: _Optional[str] = ..., codigoAnp: _Optional[str] = ..., codigoAnpDescricao: _Optional[str] = ..., postoNumBico: _Optional[str] = ..., postoNumBomba: _Optional[str] = ..., postoNumTanque: _Optional[str] = ..., postoEncerranteInicial: _Optional[float] = ..., postoEncerranteFinal: _Optional[float] = ..., postoAbastecimentoIds: _Optional[_Iterable[str]] = ..., postoFrentistaId: _Optional[str] = ..., postoFrentistaNome: _Optional[str] = ..., ncm: _Optional[str] = ..., obs: _Optional[str] = ..., vendedorId: _Optional[str] = ..., vendedorNome: _Optional[str] = ..., comissaoValor: _Optional[float] = ..., comissaoPercentual: _Optional[float] = ..., comprimento: _Optional[float] = ..., largura: _Optional[float] = ..., medida: _Optional[float] = ..., profundidade: _Optional[float] = ..., quantidade: _Optional[float] = ..., tabelaPreco: _Optional[str] = ..., valorUnitario: _Optional[float] = ..., diferencaValorVenda: _Optional[float] = ..., valorUnitarioOriginal: _Optional[float] = ..., custoUnitario: _Optional[float] = ..., lucroBrutoUnitario: _Optional[float] = ..., lucroLiquidoUnitario: _Optional[float] = ..., descontoValor: _Optional[float] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., acrescimoValor: _Optional[float] = ..., valorSubtotal: _Optional[float] = ..., valorTotal: _Optional[float] = ..., ValorCompra: _Optional[float] = ..., descontoRateado: _Optional[float] = ..., pesoUnitario: _Optional[float] = ..., composto: _Optional[bool] = ..., compostoString: _Optional[str] = ..., composicao: _Optional[_Iterable[_Union[Produto, _Mapping]]] = ..., color: _Optional[str] = ..., size: _Optional[str] = ..., referencia: _Optional[str] = ..., batch: _Optional[_Union[BatchInfo, _Mapping]] = ..., review_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., variation_product_id: _Optional[str] = ..., serial: _Optional[_Union[SerialInfo, _Mapping]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., comissao_manual: _Optional[bool] = ..., comissao_por_unidade: _Optional[float] = ..., recompra_dias: _Optional[int] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., classe_terapeutica: _Optional[int] = ..., tipo_receituario: _Optional[int] = ..., servico_nfse: _Optional[_Union[ProdutoServicoNfse, _Mapping]] = ..., tipoGarantia: _Optional[_Union[TipoGarantia, str]] = ..., comodato: _Optional[bool] = ..., valor_reposicao: _Optional[float] = ..., stock_decrease_applied: _Optional[bool] = ..., skip_stock_decrease: _Optional[bool] = ..., producao: _Optional[_Union[ItemProducao, _Mapping]] = ..., imagemUrl: _Optional[str] = ..., precoPromocionalAplicado: _Optional[bool] = ..., numero_item: _Optional[int] = ..., observacao: _Optional[str] = ..., locacao: _Optional[bool] = ...) -> None: ...
+    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., tipo: _Optional[str] = ..., nome: _Optional[str] = ..., descricao: _Optional[str] = ..., produtoId: _Optional[str] = ..., pedidoId: _Optional[str] = ..., pedidoProdutoId: _Optional[str] = ..., codigo: _Optional[str] = ..., un: _Optional[str] = ..., codigoAnp: _Optional[str] = ..., codigoAnpDescricao: _Optional[str] = ..., postoNumBico: _Optional[str] = ..., postoNumBomba: _Optional[str] = ..., postoNumTanque: _Optional[str] = ..., postoEncerranteInicial: _Optional[float] = ..., postoEncerranteFinal: _Optional[float] = ..., postoAbastecimentoIds: _Optional[_Iterable[str]] = ..., postoFrentistaId: _Optional[str] = ..., postoFrentistaNome: _Optional[str] = ..., ncm: _Optional[str] = ..., obs: _Optional[str] = ..., vendedorId: _Optional[str] = ..., vendedorNome: _Optional[str] = ..., comissaoValor: _Optional[float] = ..., comissaoPercentual: _Optional[float] = ..., comprimento: _Optional[float] = ..., largura: _Optional[float] = ..., medida: _Optional[float] = ..., profundidade: _Optional[float] = ..., quantidade: _Optional[float] = ..., tabelaPreco: _Optional[str] = ..., valorUnitario: _Optional[float] = ..., diferencaValorVenda: _Optional[float] = ..., valorUnitarioOriginal: _Optional[float] = ..., custoUnitario: _Optional[float] = ..., lucroBrutoUnitario: _Optional[float] = ..., lucroLiquidoUnitario: _Optional[float] = ..., descontoValor: _Optional[float] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., acrescimoValor: _Optional[float] = ..., valorSubtotal: _Optional[float] = ..., valorTotal: _Optional[float] = ..., ValorCompra: _Optional[float] = ..., descontoRateado: _Optional[float] = ..., pesoUnitario: _Optional[float] = ..., composto: _Optional[bool] = ..., compostoString: _Optional[str] = ..., composicao: _Optional[_Iterable[_Union[Produto, _Mapping]]] = ..., color: _Optional[str] = ..., size: _Optional[str] = ..., referencia: _Optional[str] = ..., batch: _Optional[_Union[BatchInfo, _Mapping]] = ..., review_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., variation_product_id: _Optional[str] = ..., serial: _Optional[_Union[SerialInfo, _Mapping]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., comissao_manual: _Optional[bool] = ..., comissao_por_unidade: _Optional[float] = ..., recompra_dias: _Optional[int] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., classe_terapeutica: _Optional[int] = ..., tipo_receituario: _Optional[int] = ..., servico_nfse: _Optional[_Union[ProdutoServicoNfse, _Mapping]] = ..., tipoGarantia: _Optional[_Union[TipoGarantia, str]] = ..., comodato: _Optional[bool] = ..., valor_reposicao: _Optional[float] = ..., stock_decrease_applied: _Optional[bool] = ..., skip_stock_decrease: _Optional[bool] = ..., producao: _Optional[_Union[ItemProducao, _Mapping]] = ..., imagemUrl: _Optional[str] = ..., precoPromocionalAplicado: _Optional[bool] = ..., numero_item: _Optional[int] = ..., observacao: _Optional[str] = ..., availability: _Optional[str] = ..., backorder: _Optional[bool] = ..., availability_days: _Optional[int] = ..., locacao: _Optional[bool] = ...) -> None: ...
 
 class ItemProducao(_message.Message):
     __slots__ = ("enviado", "dataHoraEnvio", "impressoraId", "impressoraNome", "impresso", "dataHoraImpressao", "erroImpressao", "entregue", "dataHoraEntrega")
@@ -2131,7 +2508,7 @@ class ItemProducao(_message.Message):
     def __init__(self, enviado: _Optional[bool] = ..., dataHoraEnvio: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., impressoraId: _Optional[str] = ..., impressoraNome: _Optional[str] = ..., impresso: _Optional[bool] = ..., dataHoraImpressao: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., erroImpressao: _Optional[str] = ..., entregue: _Optional[bool] = ..., dataHoraEntrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class Servico(_message.Message):
-    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "pedidoId", "servicoId", "servicoNome", "codigo", "un", "obs", "tecnicoId", "tecnicoNome", "comissaoValor", "comissaoPercentual", "repasseValor", "quantidade", "valorUnitario", "custo", "lucroBruto", "lucroLiquido", "descontoValor", "descontoAplicado", "descontoRateado", "acrescimoValor", "subtotal", "total", "compostoId", "is_recurring", "composto", "composicao", "diasGarantia", "dataFimGarantia", "comissao_manual", "categoria", "hora_inicio", "hora_fim", "numero_item", "observacao", "recompra_dias", "recompra_em", "preco_promocional_aplicado", "this_cycle_only")
+    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "pedidoId", "servicoId", "servicoNome", "codigo", "un", "obs", "tecnicoId", "tecnicoNome", "comissaoValor", "comissaoPercentual", "repasseValor", "quantidade", "valorUnitario", "custo", "lucroBruto", "lucroLiquido", "descontoValor", "descontoAplicado", "descontoRateado", "acrescimoValor", "subtotal", "total", "compostoId", "is_recurring", "composto", "composicao", "diasGarantia", "dataFimGarantia", "comissao_manual", "categoria", "hora_inicio", "hora_fim", "numero_item", "observacao", "recompra_dias", "recompra_em", "preco_promocional_aplicado", "this_cycle_only", "discount_until")
     ID_FIELD_NUMBER: _ClassVar[int]
     CREATEDAT_FIELD_NUMBER: _ClassVar[int]
     UPDATEDAT_FIELD_NUMBER: _ClassVar[int]
@@ -2175,6 +2552,7 @@ class Servico(_message.Message):
     RECOMPRA_EM_FIELD_NUMBER: _ClassVar[int]
     PRECO_PROMOCIONAL_APLICADO_FIELD_NUMBER: _ClassVar[int]
     THIS_CYCLE_ONLY_FIELD_NUMBER: _ClassVar[int]
+    DISCOUNT_UNTIL_FIELD_NUMBER: _ClassVar[int]
     id: str
     createdAt: _timestamp_pb2.Timestamp
     updatedAt: _timestamp_pb2.Timestamp
@@ -2218,7 +2596,8 @@ class Servico(_message.Message):
     recompra_em: _timestamp_pb2.Timestamp
     preco_promocional_aplicado: bool
     this_cycle_only: bool
-    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., pedidoId: _Optional[str] = ..., servicoId: _Optional[str] = ..., servicoNome: _Optional[str] = ..., codigo: _Optional[str] = ..., un: _Optional[str] = ..., obs: _Optional[str] = ..., tecnicoId: _Optional[str] = ..., tecnicoNome: _Optional[str] = ..., comissaoValor: _Optional[float] = ..., comissaoPercentual: _Optional[float] = ..., repasseValor: _Optional[float] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., custo: _Optional[float] = ..., lucroBruto: _Optional[float] = ..., lucroLiquido: _Optional[float] = ..., descontoValor: _Optional[float] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., descontoRateado: _Optional[float] = ..., acrescimoValor: _Optional[float] = ..., subtotal: _Optional[float] = ..., total: _Optional[float] = ..., compostoId: _Optional[str] = ..., is_recurring: _Optional[bool] = ..., composto: _Optional[bool] = ..., composicao: _Optional[_Iterable[_Union[ComposicaoServico, _Mapping]]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., comissao_manual: _Optional[bool] = ..., categoria: _Optional[_Union[ServicoCategoria, str]] = ..., hora_inicio: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., hora_fim: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., numero_item: _Optional[int] = ..., observacao: _Optional[str] = ..., recompra_dias: _Optional[int] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preco_promocional_aplicado: _Optional[bool] = ..., this_cycle_only: _Optional[bool] = ...) -> None: ...
+    discount_until: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., pedidoId: _Optional[str] = ..., servicoId: _Optional[str] = ..., servicoNome: _Optional[str] = ..., codigo: _Optional[str] = ..., un: _Optional[str] = ..., obs: _Optional[str] = ..., tecnicoId: _Optional[str] = ..., tecnicoNome: _Optional[str] = ..., comissaoValor: _Optional[float] = ..., comissaoPercentual: _Optional[float] = ..., repasseValor: _Optional[float] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., custo: _Optional[float] = ..., lucroBruto: _Optional[float] = ..., lucroLiquido: _Optional[float] = ..., descontoValor: _Optional[float] = ..., descontoAplicado: _Optional[_Union[DescontoAplicadosModel, _Mapping]] = ..., descontoRateado: _Optional[float] = ..., acrescimoValor: _Optional[float] = ..., subtotal: _Optional[float] = ..., total: _Optional[float] = ..., compostoId: _Optional[str] = ..., is_recurring: _Optional[bool] = ..., composto: _Optional[bool] = ..., composicao: _Optional[_Iterable[_Union[ComposicaoServico, _Mapping]]] = ..., diasGarantia: _Optional[float] = ..., dataFimGarantia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., comissao_manual: _Optional[bool] = ..., categoria: _Optional[_Union[ServicoCategoria, str]] = ..., hora_inicio: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., hora_fim: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., numero_item: _Optional[int] = ..., observacao: _Optional[str] = ..., recompra_dias: _Optional[int] = ..., recompra_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., preco_promocional_aplicado: _Optional[bool] = ..., this_cycle_only: _Optional[bool] = ..., discount_until: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ProdutoServicoNfse(_message.Message):
     __slots__ = ("codigo_servico_codigo", "codigo_servico_nome", "cnae_codigo", "codigo_nbs")
@@ -2255,7 +2634,7 @@ class ComposicaoServico(_message.Message):
     def __init__(self, id: _Optional[str] = ..., item_id: _Optional[str] = ..., tipo: _Optional[str] = ..., nome: _Optional[str] = ..., quantidade: _Optional[float] = ..., un: _Optional[str] = ..., valor_unitario: _Optional[float] = ..., total: _Optional[float] = ..., codigo: _Optional[str] = ...) -> None: ...
 
 class Pagamento(_message.Message):
-    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "situacao", "userUpdateId", "userUpdateNome", "formaPagamentoId", "formaPagamentoNome", "pagamentoOnlineId", "tipoPagamento", "usarCarteiraCashback", "avista", "valorPago", "valorLiquido", "cartaCreditoId", "cartaoComprovante", "cartaoCodigoAutorizacao", "cartaoRedeAdquirente", "cartaoRedeAdquirenteCnpj", "cartaoNomeCartaoAdministradora", "moedaTipoRecebimento", "moedaCotacao", "valorTipoMoeda", "adquirenteValorReceber", "adquirenteTaxaValor", "adquirenteTaxaPercentual", "adquirenteTaxaFixaValor", "caixaNome", "caixaId", "numeroParcelas", "parcelas", "dataHoraCancelamento", "motivoCancelamento", "transactionNumber", "transactionId", "origin", "descontoValor", "encargos_valor")
+    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "situacao", "userUpdateId", "userUpdateNome", "formaPagamentoId", "formaPagamentoNome", "pagamentoOnlineId", "tipoPagamento", "usarCarteiraCashback", "avista", "valorPago", "valorLiquido", "cartaCreditoId", "cartaoComprovante", "cartaoCodigoAutorizacao", "cartaoRedeAdquirente", "cartaoRedeAdquirenteCnpj", "cartaoNomeCartaoAdministradora", "moedaTipoRecebimento", "moedaCotacao", "valorTipoMoeda", "adquirenteValorReceber", "adquirenteTaxaValor", "adquirenteTaxaPercentual", "adquirenteTaxaFixaValor", "caixaNome", "caixaId", "numeroParcelas", "parcelas", "dataHoraCancelamento", "motivoCancelamento", "transactionNumber", "transactionId", "origin", "descontoValor", "encargos_valor", "counted")
     class paymentOrigin(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
         __slots__ = ()
         PAYMENT_ORIGIN_UNSPECIFIED: _ClassVar[Pagamento.paymentOrigin]
@@ -2304,6 +2683,7 @@ class Pagamento(_message.Message):
     ORIGIN_FIELD_NUMBER: _ClassVar[int]
     DESCONTOVALOR_FIELD_NUMBER: _ClassVar[int]
     ENCARGOS_VALOR_FIELD_NUMBER: _ClassVar[int]
+    COUNTED_FIELD_NUMBER: _ClassVar[int]
     id: str
     createdAt: _timestamp_pb2.Timestamp
     updatedAt: _timestamp_pb2.Timestamp
@@ -2344,7 +2724,8 @@ class Pagamento(_message.Message):
     origin: Pagamento.paymentOrigin
     descontoValor: float
     encargos_valor: float
-    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., situacao: _Optional[str] = ..., userUpdateId: _Optional[str] = ..., userUpdateNome: _Optional[str] = ..., formaPagamentoId: _Optional[str] = ..., formaPagamentoNome: _Optional[str] = ..., pagamentoOnlineId: _Optional[str] = ..., tipoPagamento: _Optional[str] = ..., usarCarteiraCashback: _Optional[bool] = ..., avista: _Optional[bool] = ..., valorPago: _Optional[float] = ..., valorLiquido: _Optional[float] = ..., cartaCreditoId: _Optional[str] = ..., cartaoComprovante: _Optional[str] = ..., cartaoCodigoAutorizacao: _Optional[str] = ..., cartaoRedeAdquirente: _Optional[str] = ..., cartaoRedeAdquirenteCnpj: _Optional[str] = ..., cartaoNomeCartaoAdministradora: _Optional[str] = ..., moedaTipoRecebimento: _Optional[str] = ..., moedaCotacao: _Optional[float] = ..., valorTipoMoeda: _Optional[float] = ..., adquirenteValorReceber: _Optional[float] = ..., adquirenteTaxaValor: _Optional[float] = ..., adquirenteTaxaPercentual: _Optional[float] = ..., adquirenteTaxaFixaValor: _Optional[float] = ..., caixaNome: _Optional[str] = ..., caixaId: _Optional[str] = ..., numeroParcelas: _Optional[int] = ..., parcelas: _Optional[_Iterable[_Union[Parcelas, _Mapping]]] = ..., dataHoraCancelamento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., motivoCancelamento: _Optional[str] = ..., transactionNumber: _Optional[str] = ..., transactionId: _Optional[str] = ..., origin: _Optional[_Union[Pagamento.paymentOrigin, str]] = ..., descontoValor: _Optional[float] = ..., encargos_valor: _Optional[float] = ...) -> None: ...
+    counted: bool
+    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., situacao: _Optional[str] = ..., userUpdateId: _Optional[str] = ..., userUpdateNome: _Optional[str] = ..., formaPagamentoId: _Optional[str] = ..., formaPagamentoNome: _Optional[str] = ..., pagamentoOnlineId: _Optional[str] = ..., tipoPagamento: _Optional[str] = ..., usarCarteiraCashback: _Optional[bool] = ..., avista: _Optional[bool] = ..., valorPago: _Optional[float] = ..., valorLiquido: _Optional[float] = ..., cartaCreditoId: _Optional[str] = ..., cartaoComprovante: _Optional[str] = ..., cartaoCodigoAutorizacao: _Optional[str] = ..., cartaoRedeAdquirente: _Optional[str] = ..., cartaoRedeAdquirenteCnpj: _Optional[str] = ..., cartaoNomeCartaoAdministradora: _Optional[str] = ..., moedaTipoRecebimento: _Optional[str] = ..., moedaCotacao: _Optional[float] = ..., valorTipoMoeda: _Optional[float] = ..., adquirenteValorReceber: _Optional[float] = ..., adquirenteTaxaValor: _Optional[float] = ..., adquirenteTaxaPercentual: _Optional[float] = ..., adquirenteTaxaFixaValor: _Optional[float] = ..., caixaNome: _Optional[str] = ..., caixaId: _Optional[str] = ..., numeroParcelas: _Optional[int] = ..., parcelas: _Optional[_Iterable[_Union[Parcelas, _Mapping]]] = ..., dataHoraCancelamento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., motivoCancelamento: _Optional[str] = ..., transactionNumber: _Optional[str] = ..., transactionId: _Optional[str] = ..., origin: _Optional[_Union[Pagamento.paymentOrigin, str]] = ..., descontoValor: _Optional[float] = ..., encargos_valor: _Optional[float] = ..., counted: _Optional[bool] = ...) -> None: ...
 
 class Parcelas(_message.Message):
     __slots__ = ("id", "parcela", "valor", "valorTipoMoeda", "taxaAdm", "taxaAdmValor", "taxaValorFixo", "taxaAntecipacao", "taxaAntecipacaoValor", "adquirenteValorReceber", "vencimento", "pedidoPagamento")
@@ -2375,7 +2756,7 @@ class Parcelas(_message.Message):
     def __init__(self, id: _Optional[str] = ..., parcela: _Optional[str] = ..., valor: _Optional[float] = ..., valorTipoMoeda: _Optional[float] = ..., taxaAdm: _Optional[float] = ..., taxaAdmValor: _Optional[float] = ..., taxaValorFixo: _Optional[float] = ..., taxaAntecipacao: _Optional[float] = ..., taxaAntecipacaoValor: _Optional[float] = ..., adquirenteValorReceber: _Optional[float] = ..., vencimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., pedidoPagamento: _Optional[_Union[Pagamento, _Mapping]] = ...) -> None: ...
 
 class Pessoa(_message.Message):
-    __slots__ = ("id", "revenda", "cpfCnpj", "ie", "nome", "nome2", "usuarioId", "usuarioNome", "comissao", "endId", "endNome", "endCep", "endEndereco", "endNumero", "endBairro", "endCidade", "endCidadeCodigo", "endUf", "endComplemento", "telefone", "email", "dataNascimento", "genero", "desconto_maximo", "inscricao_municipal", "avulso", "rg")
+    __slots__ = ("id", "revenda", "cpfCnpj", "ie", "nome", "nome2", "usuarioId", "usuarioNome", "comissao", "endId", "endNome", "endCep", "endEndereco", "endNumero", "endBairro", "endCidade", "endCidadeCodigo", "endUf", "endComplemento", "telefone", "email", "dataNascimento", "genero", "desconto_maximo", "inscricao_municipal", "avulso", "rg", "sale_invoice")
     ID_FIELD_NUMBER: _ClassVar[int]
     REVENDA_FIELD_NUMBER: _ClassVar[int]
     CPFCNPJ_FIELD_NUMBER: _ClassVar[int]
@@ -2403,6 +2784,7 @@ class Pessoa(_message.Message):
     INSCRICAO_MUNICIPAL_FIELD_NUMBER: _ClassVar[int]
     AVULSO_FIELD_NUMBER: _ClassVar[int]
     RG_FIELD_NUMBER: _ClassVar[int]
+    SALE_INVOICE_FIELD_NUMBER: _ClassVar[int]
     id: str
     revenda: bool
     cpfCnpj: str
@@ -2430,7 +2812,8 @@ class Pessoa(_message.Message):
     inscricao_municipal: str
     avulso: bool
     rg: str
-    def __init__(self, id: _Optional[str] = ..., revenda: _Optional[bool] = ..., cpfCnpj: _Optional[str] = ..., ie: _Optional[str] = ..., nome: _Optional[str] = ..., nome2: _Optional[str] = ..., usuarioId: _Optional[str] = ..., usuarioNome: _Optional[str] = ..., comissao: _Optional[float] = ..., endId: _Optional[str] = ..., endNome: _Optional[str] = ..., endCep: _Optional[str] = ..., endEndereco: _Optional[str] = ..., endNumero: _Optional[str] = ..., endBairro: _Optional[str] = ..., endCidade: _Optional[str] = ..., endCidadeCodigo: _Optional[str] = ..., endUf: _Optional[str] = ..., endComplemento: _Optional[str] = ..., telefone: _Optional[str] = ..., email: _Optional[str] = ..., dataNascimento: _Optional[str] = ..., genero: _Optional[str] = ..., desconto_maximo: _Optional[float] = ..., inscricao_municipal: _Optional[str] = ..., avulso: _Optional[bool] = ..., rg: _Optional[str] = ...) -> None: ...
+    sale_invoice: str
+    def __init__(self, id: _Optional[str] = ..., revenda: _Optional[bool] = ..., cpfCnpj: _Optional[str] = ..., ie: _Optional[str] = ..., nome: _Optional[str] = ..., nome2: _Optional[str] = ..., usuarioId: _Optional[str] = ..., usuarioNome: _Optional[str] = ..., comissao: _Optional[float] = ..., endId: _Optional[str] = ..., endNome: _Optional[str] = ..., endCep: _Optional[str] = ..., endEndereco: _Optional[str] = ..., endNumero: _Optional[str] = ..., endBairro: _Optional[str] = ..., endCidade: _Optional[str] = ..., endCidadeCodigo: _Optional[str] = ..., endUf: _Optional[str] = ..., endComplemento: _Optional[str] = ..., telefone: _Optional[str] = ..., email: _Optional[str] = ..., dataNascimento: _Optional[str] = ..., genero: _Optional[str] = ..., desconto_maximo: _Optional[float] = ..., inscricao_municipal: _Optional[str] = ..., avulso: _Optional[bool] = ..., rg: _Optional[str] = ..., sale_invoice: _Optional[str] = ...) -> None: ...
 
 class Dfe(_message.Message):
     __slots__ = ("nfe", "nfce", "nfse", "emissao_automatica")
@@ -2838,7 +3221,7 @@ class SimulaCobrancaResponse(_message.Message):
     def __init__(self, itens: _Optional[_Iterable[_Union[SimulaCobrancaItem, _Mapping]]] = ..., valor_total: _Optional[float] = ..., com_outro_plano: _Optional[int] = ..., sem_envio: _Optional[str] = ..., data: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class SimulaCobrancaItem(_message.Message):
-    __slots__ = ("documento_id", "tipo", "numero", "destinatario", "referencia", "valor", "envio", "destinatario_fantasia", "destinatario_documento")
+    __slots__ = ("documento_id", "tipo", "numero", "destinatario", "referencia", "valor", "envio", "destinatario_fantasia", "destinatario_documento", "emails", "telefones")
     DOCUMENTO_ID_FIELD_NUMBER: _ClassVar[int]
     TIPO_FIELD_NUMBER: _ClassVar[int]
     NUMERO_FIELD_NUMBER: _ClassVar[int]
@@ -2848,6 +3231,8 @@ class SimulaCobrancaItem(_message.Message):
     ENVIO_FIELD_NUMBER: _ClassVar[int]
     DESTINATARIO_FANTASIA_FIELD_NUMBER: _ClassVar[int]
     DESTINATARIO_DOCUMENTO_FIELD_NUMBER: _ClassVar[int]
+    EMAILS_FIELD_NUMBER: _ClassVar[int]
+    TELEFONES_FIELD_NUMBER: _ClassVar[int]
     documento_id: str
     tipo: str
     numero: int
@@ -2857,7 +3242,9 @@ class SimulaCobrancaItem(_message.Message):
     envio: int
     destinatario_fantasia: str
     destinatario_documento: str
-    def __init__(self, documento_id: _Optional[str] = ..., tipo: _Optional[str] = ..., numero: _Optional[int] = ..., destinatario: _Optional[str] = ..., referencia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., valor: _Optional[float] = ..., envio: _Optional[int] = ..., destinatario_fantasia: _Optional[str] = ..., destinatario_documento: _Optional[str] = ...) -> None: ...
+    emails: _containers.RepeatedScalarFieldContainer[str]
+    telefones: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, documento_id: _Optional[str] = ..., tipo: _Optional[str] = ..., numero: _Optional[int] = ..., destinatario: _Optional[str] = ..., referencia: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., valor: _Optional[float] = ..., envio: _Optional[int] = ..., destinatario_fantasia: _Optional[str] = ..., destinatario_documento: _Optional[str] = ..., emails: _Optional[_Iterable[str]] = ..., telefones: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class SendPaymentLinkResponse(_message.Message):
     __slots__ = ("pedidos", "whatsapp_web")
@@ -2866,6 +3253,32 @@ class SendPaymentLinkResponse(_message.Message):
     pedidos: _containers.RepeatedCompositeFieldContainer[Pedido]
     whatsapp_web: _containers.RepeatedCompositeFieldContainer[WhatsappWebEnvio]
     def __init__(self, pedidos: _Optional[_Iterable[_Union[Pedido, _Mapping]]] = ..., whatsapp_web: _Optional[_Iterable[_Union[WhatsappWebEnvio, _Mapping]]] = ...) -> None: ...
+
+class GenerateBoletosRequest(_message.Message):
+    __slots__ = ("ids", "payment_method_id")
+    IDS_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_METHOD_ID_FIELD_NUMBER: _ClassVar[int]
+    ids: _containers.RepeatedScalarFieldContainer[str]
+    payment_method_id: str
+    def __init__(self, ids: _Optional[_Iterable[str]] = ..., payment_method_id: _Optional[str] = ...) -> None: ...
+
+class GenerateBoletosResponse(_message.Message):
+    __slots__ = ("boletos",)
+    BOLETOS_FIELD_NUMBER: _ClassVar[int]
+    boletos: _containers.RepeatedCompositeFieldContainer[GeneratedBoleto]
+    def __init__(self, boletos: _Optional[_Iterable[_Union[GeneratedBoleto, _Mapping]]] = ...) -> None: ...
+
+class GeneratedBoleto(_message.Message):
+    __slots__ = ("id", "number", "url", "error")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NUMBER_FIELD_NUMBER: _ClassVar[int]
+    URL_FIELD_NUMBER: _ClassVar[int]
+    ERROR_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    number: int
+    url: str
+    error: str
+    def __init__(self, id: _Optional[str] = ..., number: _Optional[int] = ..., url: _Optional[str] = ..., error: _Optional[str] = ...) -> None: ...
 
 class WhatsappWebEnvio(_message.Message):
     __slots__ = ("numero", "mensagem")
@@ -2922,16 +3335,30 @@ class DeletePedidoVinculadoResponse(_message.Message):
     def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
 
 class EnviaNFeRequest(_message.Message):
-    __slots__ = ("ids", "tipo", "pessoaId", "apenas_gerar")
+    __slots__ = ("ids", "tipo", "pessoaId", "apenas_gerar", "items", "origin_id")
     IDS_FIELD_NUMBER: _ClassVar[int]
     TIPO_FIELD_NUMBER: _ClassVar[int]
     PESSOAID_FIELD_NUMBER: _ClassVar[int]
     APENAS_GERAR_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
+    ORIGIN_ID_FIELD_NUMBER: _ClassVar[int]
     ids: _containers.RepeatedScalarFieldContainer[str]
     tipo: str
     pessoaId: str
     apenas_gerar: bool
-    def __init__(self, ids: _Optional[_Iterable[str]] = ..., tipo: _Optional[str] = ..., pessoaId: _Optional[str] = ..., apenas_gerar: _Optional[bool] = ...) -> None: ...
+    items: _containers.RepeatedCompositeFieldContainer[EnviaNFeItem]
+    origin_id: str
+    def __init__(self, ids: _Optional[_Iterable[str]] = ..., tipo: _Optional[str] = ..., pessoaId: _Optional[str] = ..., apenas_gerar: _Optional[bool] = ..., items: _Optional[_Iterable[_Union[EnviaNFeItem, _Mapping]]] = ..., origin_id: _Optional[str] = ...) -> None: ...
+
+class EnviaNFeItem(_message.Message):
+    __slots__ = ("pedido_id", "item_id", "quantity")
+    PEDIDO_ID_FIELD_NUMBER: _ClassVar[int]
+    ITEM_ID_FIELD_NUMBER: _ClassVar[int]
+    QUANTITY_FIELD_NUMBER: _ClassVar[int]
+    pedido_id: str
+    item_id: str
+    quantity: float
+    def __init__(self, pedido_id: _Optional[str] = ..., item_id: _Optional[str] = ..., quantity: _Optional[float] = ...) -> None: ...
 
 class EnviaNFeResponse(_message.Message):
     __slots__ = ("pedido",)
@@ -3018,7 +3445,7 @@ class CorrecaoMovimentacaoResponse(_message.Message):
     def __init__(self) -> None: ...
 
 class DeliveryInfo(_message.Message):
-    __slots__ = ("delivery_method", "delivery_zone_id", "delivery_zone_name", "shipping_fee", "estimated_days", "estimated_delivery_date", "tracking_code", "tracking_url", "carrier_name", "carrier_service", "delivery_instructions", "status_history", "address", "pickup_location_id", "pickup_location_name", "pickup_scheduled_date", "carrier_person_id", "freight_mode", "vehicle_plate", "vehicle_uf", "vehicle_rntc")
+    __slots__ = ("delivery_method", "delivery_zone_id", "delivery_zone_name", "shipping_fee", "estimated_days", "estimated_delivery_date", "tracking_code", "tracking_url", "carrier_name", "carrier_service", "delivery_instructions", "status_history", "address", "pickup_location_id", "pickup_location_name", "pickup_scheduled_date", "carrier_person_id", "freight_mode", "vehicle_plate", "vehicle_uf", "vehicle_rntc", "gross_weight", "net_weight")
     DELIVERY_METHOD_FIELD_NUMBER: _ClassVar[int]
     DELIVERY_ZONE_ID_FIELD_NUMBER: _ClassVar[int]
     DELIVERY_ZONE_NAME_FIELD_NUMBER: _ClassVar[int]
@@ -3040,6 +3467,8 @@ class DeliveryInfo(_message.Message):
     VEHICLE_PLATE_FIELD_NUMBER: _ClassVar[int]
     VEHICLE_UF_FIELD_NUMBER: _ClassVar[int]
     VEHICLE_RNTC_FIELD_NUMBER: _ClassVar[int]
+    GROSS_WEIGHT_FIELD_NUMBER: _ClassVar[int]
+    NET_WEIGHT_FIELD_NUMBER: _ClassVar[int]
     delivery_method: DeliveryMethod
     delivery_zone_id: str
     delivery_zone_name: str
@@ -3061,7 +3490,9 @@ class DeliveryInfo(_message.Message):
     vehicle_plate: str
     vehicle_uf: str
     vehicle_rntc: str
-    def __init__(self, delivery_method: _Optional[_Union[DeliveryMethod, str]] = ..., delivery_zone_id: _Optional[str] = ..., delivery_zone_name: _Optional[str] = ..., shipping_fee: _Optional[float] = ..., estimated_days: _Optional[int] = ..., estimated_delivery_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tracking_code: _Optional[str] = ..., tracking_url: _Optional[str] = ..., carrier_name: _Optional[str] = ..., carrier_service: _Optional[str] = ..., delivery_instructions: _Optional[str] = ..., status_history: _Optional[_Iterable[_Union[DeliveryStatusHistory, _Mapping]]] = ..., address: _Optional[_Union[DeliveryAddress, _Mapping]] = ..., pickup_location_id: _Optional[str] = ..., pickup_location_name: _Optional[str] = ..., pickup_scheduled_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., carrier_person_id: _Optional[str] = ..., freight_mode: _Optional[str] = ..., vehicle_plate: _Optional[str] = ..., vehicle_uf: _Optional[str] = ..., vehicle_rntc: _Optional[str] = ...) -> None: ...
+    gross_weight: float
+    net_weight: float
+    def __init__(self, delivery_method: _Optional[_Union[DeliveryMethod, str]] = ..., delivery_zone_id: _Optional[str] = ..., delivery_zone_name: _Optional[str] = ..., shipping_fee: _Optional[float] = ..., estimated_days: _Optional[int] = ..., estimated_delivery_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., tracking_code: _Optional[str] = ..., tracking_url: _Optional[str] = ..., carrier_name: _Optional[str] = ..., carrier_service: _Optional[str] = ..., delivery_instructions: _Optional[str] = ..., status_history: _Optional[_Iterable[_Union[DeliveryStatusHistory, _Mapping]]] = ..., address: _Optional[_Union[DeliveryAddress, _Mapping]] = ..., pickup_location_id: _Optional[str] = ..., pickup_location_name: _Optional[str] = ..., pickup_scheduled_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., carrier_person_id: _Optional[str] = ..., freight_mode: _Optional[str] = ..., vehicle_plate: _Optional[str] = ..., vehicle_uf: _Optional[str] = ..., vehicle_rntc: _Optional[str] = ..., gross_weight: _Optional[float] = ..., net_weight: _Optional[float] = ...) -> None: ...
 
 class DeliveryStatusHistory(_message.Message):
     __slots__ = ("status", "description", "timestamp", "location")
@@ -3116,6 +3547,46 @@ class ReorderItemsResponse(_message.Message):
     PEDIDO_FIELD_NUMBER: _ClassVar[int]
     pedido: Pedido
     def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
+
+class DashboardGrupoRequest(_message.Message):
+    __slots__ = ("mes", "start_date", "end_date")
+    MES_FIELD_NUMBER: _ClassVar[int]
+    START_DATE_FIELD_NUMBER: _ClassVar[int]
+    END_DATE_FIELD_NUMBER: _ClassVar[int]
+    mes: str
+    start_date: str
+    end_date: str
+    def __init__(self, mes: _Optional[str] = ..., start_date: _Optional[str] = ..., end_date: _Optional[str] = ...) -> None: ...
+
+class ResumoVendasEmpresa(_message.Message):
+    __slots__ = ("org_id", "org_nome", "faturado", "pedidos_faturados", "pendente", "pedidos_pendentes", "cancelado", "ticket_medio")
+    ORG_ID_FIELD_NUMBER: _ClassVar[int]
+    ORG_NOME_FIELD_NUMBER: _ClassVar[int]
+    FATURADO_FIELD_NUMBER: _ClassVar[int]
+    PEDIDOS_FATURADOS_FIELD_NUMBER: _ClassVar[int]
+    PENDENTE_FIELD_NUMBER: _ClassVar[int]
+    PEDIDOS_PENDENTES_FIELD_NUMBER: _ClassVar[int]
+    CANCELADO_FIELD_NUMBER: _ClassVar[int]
+    TICKET_MEDIO_FIELD_NUMBER: _ClassVar[int]
+    org_id: str
+    org_nome: str
+    faturado: float
+    pedidos_faturados: int
+    pendente: float
+    pedidos_pendentes: int
+    cancelado: float
+    ticket_medio: float
+    def __init__(self, org_id: _Optional[str] = ..., org_nome: _Optional[str] = ..., faturado: _Optional[float] = ..., pedidos_faturados: _Optional[int] = ..., pendente: _Optional[float] = ..., pedidos_pendentes: _Optional[int] = ..., cancelado: _Optional[float] = ..., ticket_medio: _Optional[float] = ...) -> None: ...
+
+class DashboardGrupoResponse(_message.Message):
+    __slots__ = ("mes", "empresas", "total")
+    MES_FIELD_NUMBER: _ClassVar[int]
+    EMPRESAS_FIELD_NUMBER: _ClassVar[int]
+    TOTAL_FIELD_NUMBER: _ClassVar[int]
+    mes: str
+    empresas: _containers.RepeatedCompositeFieldContainer[ResumoVendasEmpresa]
+    total: ResumoVendasEmpresa
+    def __init__(self, mes: _Optional[str] = ..., empresas: _Optional[_Iterable[_Union[ResumoVendasEmpresa, _Mapping]]] = ..., total: _Optional[_Union[ResumoVendasEmpresa, _Mapping]] = ...) -> None: ...
 
 class DashboardOrcamentosRequest(_message.Message):
     __slots__ = ("to", "vendedor_id")
@@ -3259,16 +3730,18 @@ class ResumoVendasPorVendedorRequest(_message.Message):
     def __init__(self, seller_ids: _Optional[_Iterable[str]] = ..., faixas: _Optional[_Iterable[_Union[FaixaResumoVendas, _Mapping]]] = ..., types: _Optional[_Iterable[str]] = ..., base: _Optional[_Union[BaseApuracao, str]] = ...) -> None: ...
 
 class TotalVendasVendedor(_message.Message):
-    __slots__ = ("seller_id", "chave", "valor", "quantidade")
+    __slots__ = ("seller_id", "chave", "valor", "quantidade", "maior_valor")
     SELLER_ID_FIELD_NUMBER: _ClassVar[int]
     CHAVE_FIELD_NUMBER: _ClassVar[int]
     VALOR_FIELD_NUMBER: _ClassVar[int]
     QUANTIDADE_FIELD_NUMBER: _ClassVar[int]
+    MAIOR_VALOR_FIELD_NUMBER: _ClassVar[int]
     seller_id: str
     chave: str
     valor: float
     quantidade: int
-    def __init__(self, seller_id: _Optional[str] = ..., chave: _Optional[str] = ..., valor: _Optional[float] = ..., quantidade: _Optional[int] = ...) -> None: ...
+    maior_valor: float
+    def __init__(self, seller_id: _Optional[str] = ..., chave: _Optional[str] = ..., valor: _Optional[float] = ..., quantidade: _Optional[int] = ..., maior_valor: _Optional[float] = ...) -> None: ...
 
 class ResumoVendasPorVendedorResponse(_message.Message):
     __slots__ = ("totais",)

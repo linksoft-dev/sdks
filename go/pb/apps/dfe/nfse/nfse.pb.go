@@ -1817,8 +1817,10 @@ type Servico struct {
 	CodigoInterno string `protobuf:"bytes,18,opt,name=codigo_interno,json=codigoInterno,proto3" json:"codigo_interno,omitempty"`
 	// Parte do desconto geral da nota que cabe ao serviço; reduz a base do ISS do serviço
 	DescontoRateado float64 `protobuf:"fixed64,19,opt,name=desconto_rateado,json=descontoRateado,proto3" json:"desconto_rateado,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Texto livre que complementa o nome do serviço na descrição da nota
+	DescricaoAdicional string `protobuf:"bytes,20,opt,name=descricao_adicional,json=descricaoAdicional,proto3" json:"descricao_adicional,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *Servico) Reset() {
@@ -1982,6 +1984,13 @@ func (x *Servico) GetDescontoRateado() float64 {
 		return x.DescontoRateado
 	}
 	return 0
+}
+
+func (x *Servico) GetDescricaoAdicional() string {
+	if x != nil {
+		return x.DescricaoAdicional
+	}
+	return ""
 }
 
 // Evento registrado na NFSe (histórico de ações)
@@ -8403,7 +8412,7 @@ const file_apps_dfe_nfse_nfse_proto_rawDesc = "" +
 	"\x13MunicipioIncidencia\x12\x0e\n" +
 	"\x02uf\x18\x01 \x01(\tR\x02uf\x12)\n" +
 	"\x10codigo_municipio\x18\x02 \x01(\tR\x0fcodigoMunicipio\x12%\n" +
-	"\x0enome_municipio\x18\x03 \x01(\tR\rnomeMunicipio\"\x96\v\n" +
+	"\x0enome_municipio\x18\x03 \x01(\tR\rnomeMunicipio\"\xc7\v\n" +
 	"\aServico\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
 	"\x0ecodigo_servico\x18\x02 \x01(\tR\rcodigoServico\x12<\n" +
@@ -8428,7 +8437,8 @@ const file_apps_dfe_nfse_nfse_proto_rawDesc = "" +
 	"\x12valor_liquido_nfse\x18\x0e \x01(\x01R\x10valorLiquidoNfse\x12>\n" +
 	"\x1bcodigo_tributacao_municipal\x18\x11 \x01(\tR\x19codigoTributacaoMunicipal\x12%\n" +
 	"\x0ecodigo_interno\x18\x12 \x01(\tR\rcodigoInterno\x12/\n" +
-	"\x10desconto_rateado\x18\x13 \x01(\x01B\x04\xe2A\x01\x03R\x0fdescontoRateado\x1a\xa2\x05\n" +
+	"\x10desconto_rateado\x18\x13 \x01(\x01B\x04\xe2A\x01\x03R\x0fdescontoRateado\x12/\n" +
+	"\x13descricao_adicional\x18\x14 \x01(\tR\x12descricaoAdicional\x1a\xa2\x05\n" +
 	"\bImpostos\x12!\n" +
 	"\faliquota_iss\x18\x01 \x01(\x01R\valiquotaIss\x12\x1b\n" +
 	"\tvalor_iss\x18\x02 \x01(\x01R\bvalorIss\x12\x1d\n" +

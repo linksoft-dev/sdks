@@ -3,6 +3,7 @@
 import grpc
 
 from linksoft_sdk.pb.apps.vendas.pedido import pedido_pb2 as apps_dot_vendas_dot_pedido_dot_pedido__pb2
+from google.protobuf import struct_pb2 as google_dot_protobuf_dot_struct__pb2
 
 
 class PedidoServiceStub:
@@ -165,6 +166,21 @@ class PedidoServiceStub:
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CancelPaymentRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CancelPaymentResponse.FromString,
                 _registered_method=True)
+        self.ChangePaymentMethod = channel.unary_unary(
+                '/pedido.PedidoService/ChangePaymentMethod',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodResponse.FromString,
+                _registered_method=True)
+        self.ChangePaymentDate = channel.unary_unary(
+                '/pedido.PedidoService/ChangePaymentDate',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateResponse.FromString,
+                _registered_method=True)
+        self.SuggestPaymentCorrection = channel.unary_unary(
+                '/pedido.PedidoService/SuggestPaymentCorrection',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionResponse.FromString,
+                _registered_method=True)
         self.EffectuatePayments = channel.unary_unary(
                 '/pedido.PedidoService/EffectuatePayments',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EffectuatePaymentsRequest.SerializeToString,
@@ -209,6 +225,11 @@ class PedidoServiceStub:
                 '/pedido.PedidoService/EnviaNFe',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeResponse.FromString,
+                _registered_method=True)
+        self.SetDeliverySchedule = channel.unary_unary(
+                '/pedido.PedidoService/SetDeliverySchedule',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleResponse.FromString,
                 _registered_method=True)
         self.SincronizaNFe = channel.unary_unary(
                 '/pedido.PedidoService/SincronizaNFe',
@@ -275,6 +296,11 @@ class PedidoServiceStub:
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendReviewEmailRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendReviewEmailResponse.FromString,
                 _registered_method=True)
+        self.WarrantyDashboard = channel.unary_unary(
+                '/pedido.PedidoService/WarrantyDashboard',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardResponse.FromString,
+                _registered_method=True)
         self.RecalcularComissao = channel.unary_unary(
                 '/pedido.PedidoService/RecalcularComissao',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalcularComissaoRequest.SerializeToString,
@@ -284,6 +310,11 @@ class PedidoServiceStub:
                 '/pedido.PedidoService/Renumber',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberResponse.FromString,
+                _registered_method=True)
+        self.RecalculateItemCost = channel.unary_unary(
+                '/pedido.PedidoService/RecalculateItemCost',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostResponse.FromString,
                 _registered_method=True)
         self.EnviarProducao = channel.unary_unary(
                 '/pedido.PedidoService/EnviarProducao',
@@ -304,6 +335,16 @@ class PedidoServiceStub:
                 '/pedido.PedidoService/GetQuickProdutos',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosResponse.FromString,
+                _registered_method=True)
+        self.DashboardGrupo = channel.unary_unary(
+                '/pedido.PedidoService/DashboardGrupo',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoResponse.FromString,
+                _registered_method=True)
+        self.Dashboard = channel.unary_unary(
+                '/pedido.PedidoService/Dashboard',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardVendasRequest.SerializeToString,
+                response_deserializer=google_dot_protobuf_dot_struct__pb2.Struct.FromString,
                 _registered_method=True)
         self.ResumoVendasPorVendedor = channel.unary_unary(
                 '/pedido.PedidoService/ResumoVendasPorVendedor',
@@ -512,6 +553,31 @@ class PedidoServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ChangePaymentMethod(self, request, context):
+        """Troca a forma de um pagamento já recebido sem reabrir a venda: o contas a receber e a taxa
+        da forma antiga são cancelados e os da forma nova são lançados com a data da venda. A nota
+        fiscal já emitida não muda.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ChangePaymentDate(self, request, context):
+        """Passa um pagamento já recebido para outra data (a venda que ficou sem lançar no dia): o
+        lançamento no caixa e o contas a receber vão para a data informada.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SuggestPaymentCorrection(self, request, context):
+        """Sugere os pagamentos a trocar de forma para que os totais do período fiquem iguais aos do
+        relatório da maquininha. Não grava nada.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def EffectuatePayments(self, request, context):
         """Efetiva pagamentos com status LANCADO, realizando lancamentos financeiros e fechando o pedido
         """
@@ -566,6 +632,13 @@ class PedidoServiceServicer:
 
     def EnviaNFe(self, request, context):
         """Envia uma nota fiscal de acordo com as configurações de integração
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetDeliverySchedule(self, request, context):
+        """Grava as entregas programadas do documento: em que data sai cada parte dos itens.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -659,6 +732,13 @@ class PedidoServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def WarrantyDashboard(self, request, context):
+        """Agregado de garantia ativa para o widget de dashboard (sem listar pedidos)
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def RecalcularComissao(self, request, context):
         """Recalcula a comissao de todos os itens do pedido com base no percentual atual do vendedor/tecnico
         """
@@ -670,6 +750,14 @@ class PedidoServiceServicer:
         """Renumera todos os documentos do tipo em ordem de criação, a partir do número
         informado; o próximo documento criado continua depois do último. Recusado quando
         algum documento do tipo tem pagamento, nota fiscal ou já foi fechado.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RecalculateItemCost(self, request, context):
+        """Troca, nas vendas fechadas no período, o custo gravado nos itens do produto pelo custo que
+        ele tem hoje no cadastro, e recalcula o lucro desses itens. Sem apply, só devolve o que mudaria.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -700,6 +788,23 @@ class PedidoServiceServicer:
 
     def GetQuickProdutos(self, request, context):
         """Produtos para inserção rápida no PDV: mais vendidos e últimos lançados.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DashboardGrupo(self, request, context):
+        """Resumo de vendas de cada empresa do grupo no mês, com o total consolidado. É a visão
+        que o painel do grupo mostra: comparar as empresas e ver o conjunto.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Dashboard(self, request, context):
+        """Painel de vendas: faturado, pendente e cancelado dos últimos 12 meses e, no mês escolhido,
+        rankings, formas de pagamento, lucro, desconto, melhor dia, idade dos pendentes e conversão
+        de orçamentos, mais a curva ABC de clientes.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -867,6 +972,21 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CancelPaymentRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CancelPaymentResponse.SerializeToString,
             ),
+            'ChangePaymentMethod': grpc.unary_unary_rpc_method_handler(
+                    servicer.ChangePaymentMethod,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodResponse.SerializeToString,
+            ),
+            'ChangePaymentDate': grpc.unary_unary_rpc_method_handler(
+                    servicer.ChangePaymentDate,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateResponse.SerializeToString,
+            ),
+            'SuggestPaymentCorrection': grpc.unary_unary_rpc_method_handler(
+                    servicer.SuggestPaymentCorrection,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionResponse.SerializeToString,
+            ),
             'EffectuatePayments': grpc.unary_unary_rpc_method_handler(
                     servicer.EffectuatePayments,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EffectuatePaymentsRequest.FromString,
@@ -911,6 +1031,11 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     servicer.EnviaNFe,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeResponse.SerializeToString,
+            ),
+            'SetDeliverySchedule': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetDeliverySchedule,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleResponse.SerializeToString,
             ),
             'SincronizaNFe': grpc.unary_unary_rpc_method_handler(
                     servicer.SincronizaNFe,
@@ -977,6 +1102,11 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendReviewEmailRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendReviewEmailResponse.SerializeToString,
             ),
+            'WarrantyDashboard': grpc.unary_unary_rpc_method_handler(
+                    servicer.WarrantyDashboard,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardResponse.SerializeToString,
+            ),
             'RecalcularComissao': grpc.unary_unary_rpc_method_handler(
                     servicer.RecalcularComissao,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalcularComissaoRequest.FromString,
@@ -986,6 +1116,11 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     servicer.Renumber,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberResponse.SerializeToString,
+            ),
+            'RecalculateItemCost': grpc.unary_unary_rpc_method_handler(
+                    servicer.RecalculateItemCost,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostResponse.SerializeToString,
             ),
             'EnviarProducao': grpc.unary_unary_rpc_method_handler(
                     servicer.EnviarProducao,
@@ -1006,6 +1141,16 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     servicer.GetQuickProdutos,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosResponse.SerializeToString,
+            ),
+            'DashboardGrupo': grpc.unary_unary_rpc_method_handler(
+                    servicer.DashboardGrupo,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoResponse.SerializeToString,
+            ),
+            'Dashboard': grpc.unary_unary_rpc_method_handler(
+                    servicer.Dashboard,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardVendasRequest.FromString,
+                    response_serializer=google_dot_protobuf_dot_struct__pb2.Struct.SerializeToString,
             ),
             'ResumoVendasPorVendedor': grpc.unary_unary_rpc_method_handler(
                     servicer.ResumoVendasPorVendedor,
@@ -1835,6 +1980,87 @@ class PedidoService:
             _registered_method=True)
 
     @staticmethod
+    def ChangePaymentMethod(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/ChangePaymentMethod',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentMethodResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ChangePaymentDate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/ChangePaymentDate',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.ChangePaymentDateResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SuggestPaymentCorrection(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/SuggestPaymentCorrection',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.SuggestPaymentCorrectionResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
     def EffectuatePayments(request,
             target,
             options=(),
@@ -2067,6 +2293,33 @@ class PedidoService:
             '/pedido.PedidoService/EnviaNFe',
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeRequest.SerializeToString,
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.EnviaNFeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetDeliverySchedule(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/SetDeliverySchedule',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.SetDeliveryScheduleResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -2429,6 +2682,33 @@ class PedidoService:
             _registered_method=True)
 
     @staticmethod
+    def WarrantyDashboard(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/WarrantyDashboard',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.WarrantyDashboardResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
     def RecalcularComissao(request,
             target,
             options=(),
@@ -2472,6 +2752,33 @@ class PedidoService:
             '/pedido.PedidoService/Renumber',
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberRequest.SerializeToString,
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.RenumberResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RecalculateItemCost(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/RecalculateItemCost',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.RecalculateItemCostResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -2580,6 +2887,60 @@ class PedidoService:
             '/pedido.PedidoService/GetQuickProdutos',
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosRequest.SerializeToString,
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.GetQuickProdutosResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def DashboardGrupo(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/DashboardGrupo',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardGrupoResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Dashboard(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/Dashboard',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.DashboardVendasRequest.SerializeToString,
+            google_dot_protobuf_dot_struct__pb2.Struct.FromString,
             options,
             channel_credentials,
             insecure,

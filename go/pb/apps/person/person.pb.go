@@ -78,6 +78,116 @@ func (PersonStatus) EnumDescriptor() ([]byte, []int) {
 	return file_apps_person_person_proto_rawDescGZIP(), []int{0}
 }
 
+type Gender int32
+
+const (
+	Gender_GENDER_UNSPECIFIED Gender = 0
+	Gender_GENDER_MALE        Gender = 1
+	Gender_GENDER_FEMALE      Gender = 2
+)
+
+// Enum value maps for Gender.
+var (
+	Gender_name = map[int32]string{
+		0: "GENDER_UNSPECIFIED",
+		1: "GENDER_MALE",
+		2: "GENDER_FEMALE",
+	}
+	Gender_value = map[string]int32{
+		"GENDER_UNSPECIFIED": 0,
+		"GENDER_MALE":        1,
+		"GENDER_FEMALE":      2,
+	}
+)
+
+func (x Gender) Enum() *Gender {
+	p := new(Gender)
+	*p = x
+	return p
+}
+
+func (x Gender) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (Gender) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_person_person_proto_enumTypes[1].Descriptor()
+}
+
+func (Gender) Type() protoreflect.EnumType {
+	return &file_apps_person_person_proto_enumTypes[1]
+}
+
+func (x Gender) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use Gender.Descriptor instead.
+func (Gender) EnumDescriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{1}
+}
+
+type MaritalStatus int32
+
+const (
+	MaritalStatus_MARITAL_STATUS_UNSPECIFIED  MaritalStatus = 0
+	MaritalStatus_MARITAL_STATUS_SINGLE       MaritalStatus = 1 // solteiro
+	MaritalStatus_MARITAL_STATUS_MARRIED      MaritalStatus = 2 // casado
+	MaritalStatus_MARITAL_STATUS_DIVORCED     MaritalStatus = 3 // divorciado
+	MaritalStatus_MARITAL_STATUS_WIDOWED      MaritalStatus = 4 // viúvo
+	MaritalStatus_MARITAL_STATUS_SEPARATED    MaritalStatus = 5 // separado judicialmente
+	MaritalStatus_MARITAL_STATUS_STABLE_UNION MaritalStatus = 6 // em união estável
+)
+
+// Enum value maps for MaritalStatus.
+var (
+	MaritalStatus_name = map[int32]string{
+		0: "MARITAL_STATUS_UNSPECIFIED",
+		1: "MARITAL_STATUS_SINGLE",
+		2: "MARITAL_STATUS_MARRIED",
+		3: "MARITAL_STATUS_DIVORCED",
+		4: "MARITAL_STATUS_WIDOWED",
+		5: "MARITAL_STATUS_SEPARATED",
+		6: "MARITAL_STATUS_STABLE_UNION",
+	}
+	MaritalStatus_value = map[string]int32{
+		"MARITAL_STATUS_UNSPECIFIED":  0,
+		"MARITAL_STATUS_SINGLE":       1,
+		"MARITAL_STATUS_MARRIED":      2,
+		"MARITAL_STATUS_DIVORCED":     3,
+		"MARITAL_STATUS_WIDOWED":      4,
+		"MARITAL_STATUS_SEPARATED":    5,
+		"MARITAL_STATUS_STABLE_UNION": 6,
+	}
+)
+
+func (x MaritalStatus) Enum() *MaritalStatus {
+	p := new(MaritalStatus)
+	*p = x
+	return p
+}
+
+func (x MaritalStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (MaritalStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_person_person_proto_enumTypes[2].Descriptor()
+}
+
+func (MaritalStatus) Type() protoreflect.EnumType {
+	return &file_apps_person_person_proto_enumTypes[2]
+}
+
+func (x MaritalStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use MaritalStatus.Descriptor instead.
+func (MaritalStatus) EnumDescriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{2}
+}
+
 // Estágio do lead no funil
 type LeadStage int32
 
@@ -127,11 +237,11 @@ func (x LeadStage) String() string {
 }
 
 func (LeadStage) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_person_person_proto_enumTypes[1].Descriptor()
+	return file_apps_person_person_proto_enumTypes[3].Descriptor()
 }
 
 func (LeadStage) Type() protoreflect.EnumType {
-	return &file_apps_person_person_proto_enumTypes[1]
+	return &file_apps_person_person_proto_enumTypes[3]
 }
 
 func (x LeadStage) Number() protoreflect.EnumNumber {
@@ -140,7 +250,7 @@ func (x LeadStage) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LeadStage.Descriptor instead.
 func (LeadStage) EnumDescriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{1}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{3}
 }
 
 // Qualificação do lead
@@ -180,11 +290,11 @@ func (x LeadQualification) String() string {
 }
 
 func (LeadQualification) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_person_person_proto_enumTypes[2].Descriptor()
+	return file_apps_person_person_proto_enumTypes[4].Descriptor()
 }
 
 func (LeadQualification) Type() protoreflect.EnumType {
-	return &file_apps_person_person_proto_enumTypes[2]
+	return &file_apps_person_person_proto_enumTypes[4]
 }
 
 func (x LeadQualification) Number() protoreflect.EnumNumber {
@@ -193,7 +303,7 @@ func (x LeadQualification) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use LeadQualification.Descriptor instead.
 func (LeadQualification) EnumDescriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{2}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{4}
 }
 
 // Canal do contato usado na verificação.
@@ -230,11 +340,11 @@ func (x ContactChannel) String() string {
 }
 
 func (ContactChannel) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_person_person_proto_enumTypes[3].Descriptor()
+	return file_apps_person_person_proto_enumTypes[5].Descriptor()
 }
 
 func (ContactChannel) Type() protoreflect.EnumType {
-	return &file_apps_person_person_proto_enumTypes[3]
+	return &file_apps_person_person_proto_enumTypes[5]
 }
 
 func (x ContactChannel) Number() protoreflect.EnumNumber {
@@ -243,7 +353,7 @@ func (x ContactChannel) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ContactChannel.Descriptor instead.
 func (ContactChannel) EnumDescriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{3}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{5}
 }
 
 // Etiqueta da pessoa. value e o identificador real (ex.: "customer"); color e a
@@ -362,11 +472,19 @@ type Person struct {
 	ContractServiceId   string `protobuf:"bytes,61,opt,name=contract_service_id,json=contractServiceId,proto3" json:"contract_service_id,omitempty"`
 	ContractServiceName string `protobuf:"bytes,62,opt,name=contract_service_name,json=contractServiceName,proto3" json:"contract_service_name,omitempty"`
 	// Profissional: serviços que realiza, além dos das especialidades.
-	PerformedServices  []*PerformedService    `protobuf:"bytes,63,rep,name=performed_services,json=performedServices,proto3" json:"performed_services,omitempty"`
-	InscricaoMunicipal string                 `protobuf:"bytes,64,opt,name=inscricao_municipal,json=inscricaoMunicipal,proto3" json:"inscricao_municipal,omitempty"`
-	SaldoAtualizadoEm  *timestamppb.Timestamp `protobuf:"bytes,44,opt,name=saldo_atualizado_em,json=saldoAtualizadoEm,proto3" json:"saldo_atualizado_em,omitempty"` // Hora da última mudança do saldo devedor
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	PerformedServices  []*PerformedService `protobuf:"bytes,63,rep,name=performed_services,json=performedServices,proto3" json:"performed_services,omitempty"`
+	InscricaoMunicipal string              `protobuf:"bytes,64,opt,name=inscricao_municipal,json=inscricaoMunicipal,proto3" json:"inscricao_municipal,omitempty"`
+	// Pessoa física: sexo, nacionalidade ("brasileiro"), estado civil e profissão.
+	Gender        Gender        `protobuf:"varint,65,opt,name=gender,proto3,enum=person.Gender" json:"gender,omitempty"`
+	Nationality   string        `protobuf:"bytes,66,opt,name=nationality,proto3" json:"nationality,omitempty"`
+	MaritalStatus MaritalStatus `protobuf:"varint,67,opt,name=marital_status,json=maritalStatus,proto3,enum=person.MaritalStatus" json:"marital_status,omitempty"`
+	Profession    string        `protobuf:"bytes,68,opt,name=profession,proto3" json:"profession,omitempty"`
+	// Pessoa jurídica: dados do CNPJ e quadro de sócios.
+	Company           *Company               `protobuf:"bytes,69,opt,name=company,proto3" json:"company,omitempty"`
+	Attendant         *Attendant             `protobuf:"bytes,70,opt,name=attendant,proto3" json:"attendant,omitempty"`
+	SaldoAtualizadoEm *timestamppb.Timestamp `protobuf:"bytes,44,opt,name=saldo_atualizado_em,json=saldoAtualizadoEm,proto3" json:"saldo_atualizado_em,omitempty"` // Hora da última mudança do saldo devedor
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Person) Reset() {
@@ -721,11 +839,318 @@ func (x *Person) GetInscricaoMunicipal() string {
 	return ""
 }
 
+func (x *Person) GetGender() Gender {
+	if x != nil {
+		return x.Gender
+	}
+	return Gender_GENDER_UNSPECIFIED
+}
+
+func (x *Person) GetNationality() string {
+	if x != nil {
+		return x.Nationality
+	}
+	return ""
+}
+
+func (x *Person) GetMaritalStatus() MaritalStatus {
+	if x != nil {
+		return x.MaritalStatus
+	}
+	return MaritalStatus_MARITAL_STATUS_UNSPECIFIED
+}
+
+func (x *Person) GetProfession() string {
+	if x != nil {
+		return x.Profession
+	}
+	return ""
+}
+
+func (x *Person) GetCompany() *Company {
+	if x != nil {
+		return x.Company
+	}
+	return nil
+}
+
+func (x *Person) GetAttendant() *Attendant {
+	if x != nil {
+		return x.Attendant
+	}
+	return nil
+}
+
 func (x *Person) GetSaldoAtualizadoEm() *timestamppb.Timestamp {
 	if x != nil {
 		return x.SaldoAtualizadoEm
 	}
 	return nil
+}
+
+// Dados da pessoa jurídica no CNPJ.
+type Company struct {
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	LegalNature         string                 `protobuf:"bytes,1,opt,name=legal_nature,json=legalNature,proto3" json:"legal_nature,omitempty"` // natureza jurídica
+	Size                string                 `protobuf:"bytes,2,opt,name=size,proto3" json:"size,omitempty"`                                  // porte
+	ShareCapital        float64                `protobuf:"fixed64,3,opt,name=share_capital,json=shareCapital,proto3" json:"share_capital,omitempty"`
+	OpeningDate         *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=opening_date,json=openingDate,proto3" json:"opening_date,omitempty"`
+	RegistrationStatus  string                 `protobuf:"bytes,5,opt,name=registration_status,json=registrationStatus,proto3" json:"registration_status,omitempty"` // situação cadastral
+	MainActivity        *Cnae                  `protobuf:"bytes,6,opt,name=main_activity,json=mainActivity,proto3" json:"main_activity,omitempty"`
+	SecondaryActivities []*Cnae                `protobuf:"bytes,7,rep,name=secondary_activities,json=secondaryActivities,proto3" json:"secondary_activities,omitempty"`
+	Partners            []*Partner             `protobuf:"bytes,8,rep,name=partners,proto3" json:"partners,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
+}
+
+func (x *Company) Reset() {
+	*x = Company{}
+	mi := &file_apps_person_person_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Company) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Company) ProtoMessage() {}
+
+func (x *Company) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Company.ProtoReflect.Descriptor instead.
+func (*Company) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *Company) GetLegalNature() string {
+	if x != nil {
+		return x.LegalNature
+	}
+	return ""
+}
+
+func (x *Company) GetSize() string {
+	if x != nil {
+		return x.Size
+	}
+	return ""
+}
+
+func (x *Company) GetShareCapital() float64 {
+	if x != nil {
+		return x.ShareCapital
+	}
+	return 0
+}
+
+func (x *Company) GetOpeningDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.OpeningDate
+	}
+	return nil
+}
+
+func (x *Company) GetRegistrationStatus() string {
+	if x != nil {
+		return x.RegistrationStatus
+	}
+	return ""
+}
+
+func (x *Company) GetMainActivity() *Cnae {
+	if x != nil {
+		return x.MainActivity
+	}
+	return nil
+}
+
+func (x *Company) GetSecondaryActivities() []*Cnae {
+	if x != nil {
+		return x.SecondaryActivities
+	}
+	return nil
+}
+
+func (x *Company) GetPartners() []*Partner {
+	if x != nil {
+		return x.Partners
+	}
+	return nil
+}
+
+type Cnae struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Description   string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Cnae) Reset() {
+	*x = Cnae{}
+	mi := &file_apps_person_person_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Cnae) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Cnae) ProtoMessage() {}
+
+func (x *Cnae) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Cnae.ProtoReflect.Descriptor instead.
+func (*Cnae) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *Cnae) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *Cnae) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+// Integrante do quadro de sócios.
+type Partner struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	// Qualificação no quadro de sócios: "Sócio-Administrador", "Sócio".
+	Qualification string `protobuf:"bytes,3,opt,name=qualification,proto3" json:"qualification,omitempty"`
+	// CPF.
+	Document string `protobuf:"bytes,4,opt,name=document,proto3" json:"document,omitempty"`
+	// Representa a empresa nos contratos.
+	Representative bool          `protobuf:"varint,5,opt,name=representative,proto3" json:"representative,omitempty"`
+	Gender         Gender        `protobuf:"varint,6,opt,name=gender,proto3,enum=person.Gender" json:"gender,omitempty"`
+	Nationality    string        `protobuf:"bytes,7,opt,name=nationality,proto3" json:"nationality,omitempty"`
+	MaritalStatus  MaritalStatus `protobuf:"varint,8,opt,name=marital_status,json=maritalStatus,proto3,enum=person.MaritalStatus" json:"marital_status,omitempty"`
+	Profession     string        `protobuf:"bytes,9,opt,name=profession,proto3" json:"profession,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *Partner) Reset() {
+	*x = Partner{}
+	mi := &file_apps_person_person_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Partner) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Partner) ProtoMessage() {}
+
+func (x *Partner) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Partner.ProtoReflect.Descriptor instead.
+func (*Partner) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *Partner) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Partner) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Partner) GetQualification() string {
+	if x != nil {
+		return x.Qualification
+	}
+	return ""
+}
+
+func (x *Partner) GetDocument() string {
+	if x != nil {
+		return x.Document
+	}
+	return ""
+}
+
+func (x *Partner) GetRepresentative() bool {
+	if x != nil {
+		return x.Representative
+	}
+	return false
+}
+
+func (x *Partner) GetGender() Gender {
+	if x != nil {
+		return x.Gender
+	}
+	return Gender_GENDER_UNSPECIFIED
+}
+
+func (x *Partner) GetNationality() string {
+	if x != nil {
+		return x.Nationality
+	}
+	return ""
+}
+
+func (x *Partner) GetMaritalStatus() MaritalStatus {
+	if x != nil {
+		return x.MaritalStatus
+	}
+	return MaritalStatus_MARITAL_STATUS_UNSPECIFIED
+}
+
+func (x *Partner) GetProfession() string {
+	if x != nil {
+		return x.Profession
+	}
+	return ""
 }
 
 // Especialidade do profissional, do cadastro de especialidades.
@@ -739,7 +1164,7 @@ type Specialty struct {
 
 func (x *Specialty) Reset() {
 	*x = Specialty{}
-	mi := &file_apps_person_person_proto_msgTypes[2]
+	mi := &file_apps_person_person_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -751,7 +1176,7 @@ func (x *Specialty) String() string {
 func (*Specialty) ProtoMessage() {}
 
 func (x *Specialty) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[2]
+	mi := &file_apps_person_person_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -764,7 +1189,7 @@ func (x *Specialty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Specialty.ProtoReflect.Descriptor instead.
 func (*Specialty) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{2}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Specialty) GetId() string {
@@ -792,7 +1217,7 @@ type PerformedService struct {
 
 func (x *PerformedService) Reset() {
 	*x = PerformedService{}
-	mi := &file_apps_person_person_proto_msgTypes[3]
+	mi := &file_apps_person_person_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -804,7 +1229,7 @@ func (x *PerformedService) String() string {
 func (*PerformedService) ProtoMessage() {}
 
 func (x *PerformedService) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[3]
+	mi := &file_apps_person_person_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -817,7 +1242,7 @@ func (x *PerformedService) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PerformedService.ProtoReflect.Descriptor instead.
 func (*PerformedService) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{3}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *PerformedService) GetId() string {
@@ -848,7 +1273,7 @@ type Carrier struct {
 
 func (x *Carrier) Reset() {
 	*x = Carrier{}
-	mi := &file_apps_person_person_proto_msgTypes[4]
+	mi := &file_apps_person_person_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -860,7 +1285,7 @@ func (x *Carrier) String() string {
 func (*Carrier) ProtoMessage() {}
 
 func (x *Carrier) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[4]
+	mi := &file_apps_person_person_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -873,7 +1298,7 @@ func (x *Carrier) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Carrier.ProtoReflect.Descriptor instead.
 func (*Carrier) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{4}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Carrier) GetProviderCode() string {
@@ -915,7 +1340,7 @@ type CarrierVehicle struct {
 
 func (x *CarrierVehicle) Reset() {
 	*x = CarrierVehicle{}
-	mi := &file_apps_person_person_proto_msgTypes[5]
+	mi := &file_apps_person_person_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -927,7 +1352,7 @@ func (x *CarrierVehicle) String() string {
 func (*CarrierVehicle) ProtoMessage() {}
 
 func (x *CarrierVehicle) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[5]
+	mi := &file_apps_person_person_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -940,7 +1365,7 @@ func (x *CarrierVehicle) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CarrierVehicle.ProtoReflect.Descriptor instead.
 func (*CarrierVehicle) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{5}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CarrierVehicle) GetPlate() string {
@@ -990,7 +1415,7 @@ type Lead struct {
 
 func (x *Lead) Reset() {
 	*x = Lead{}
-	mi := &file_apps_person_person_proto_msgTypes[6]
+	mi := &file_apps_person_person_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1002,7 +1427,7 @@ func (x *Lead) String() string {
 func (*Lead) ProtoMessage() {}
 
 func (x *Lead) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[6]
+	mi := &file_apps_person_person_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1015,7 +1440,7 @@ func (x *Lead) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Lead.ProtoReflect.Descriptor instead.
 func (*Lead) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{6}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *Lead) GetSource() string {
@@ -1156,7 +1581,7 @@ type Address struct {
 
 func (x *Address) Reset() {
 	*x = Address{}
-	mi := &file_apps_person_person_proto_msgTypes[7]
+	mi := &file_apps_person_person_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1168,7 +1593,7 @@ func (x *Address) String() string {
 func (*Address) ProtoMessage() {}
 
 func (x *Address) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[7]
+	mi := &file_apps_person_person_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1181,7 +1606,7 @@ func (x *Address) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Address.ProtoReflect.Descriptor instead.
 func (*Address) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{7}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Address) GetId() string {
@@ -1265,7 +1690,7 @@ type SendContactVerificationRequest struct {
 
 func (x *SendContactVerificationRequest) Reset() {
 	*x = SendContactVerificationRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[8]
+	mi := &file_apps_person_person_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1277,7 +1702,7 @@ func (x *SendContactVerificationRequest) String() string {
 func (*SendContactVerificationRequest) ProtoMessage() {}
 
 func (x *SendContactVerificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[8]
+	mi := &file_apps_person_person_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1290,7 +1715,7 @@ func (x *SendContactVerificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendContactVerificationRequest.ProtoReflect.Descriptor instead.
 func (*SendContactVerificationRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{8}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *SendContactVerificationRequest) GetPersonId() string {
@@ -1326,7 +1751,7 @@ type SendContactVerificationResponse struct {
 
 func (x *SendContactVerificationResponse) Reset() {
 	*x = SendContactVerificationResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[9]
+	mi := &file_apps_person_person_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1338,7 +1763,7 @@ func (x *SendContactVerificationResponse) String() string {
 func (*SendContactVerificationResponse) ProtoMessage() {}
 
 func (x *SendContactVerificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[9]
+	mi := &file_apps_person_person_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1351,7 +1776,7 @@ func (x *SendContactVerificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendContactVerificationResponse.ProtoReflect.Descriptor instead.
 func (*SendContactVerificationResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{9}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *SendContactVerificationResponse) GetMsg() string {
@@ -1379,7 +1804,7 @@ type ConfirmContactVerificationRequest struct {
 
 func (x *ConfirmContactVerificationRequest) Reset() {
 	*x = ConfirmContactVerificationRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[10]
+	mi := &file_apps_person_person_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1391,7 +1816,7 @@ func (x *ConfirmContactVerificationRequest) String() string {
 func (*ConfirmContactVerificationRequest) ProtoMessage() {}
 
 func (x *ConfirmContactVerificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[10]
+	mi := &file_apps_person_person_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1404,7 +1829,7 @@ func (x *ConfirmContactVerificationRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use ConfirmContactVerificationRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmContactVerificationRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{10}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ConfirmContactVerificationRequest) GetPersonId() string {
@@ -1438,7 +1863,7 @@ type ConfirmContactVerificationResponse struct {
 
 func (x *ConfirmContactVerificationResponse) Reset() {
 	*x = ConfirmContactVerificationResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[11]
+	mi := &file_apps_person_person_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1450,7 +1875,7 @@ func (x *ConfirmContactVerificationResponse) String() string {
 func (*ConfirmContactVerificationResponse) ProtoMessage() {}
 
 func (x *ConfirmContactVerificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[11]
+	mi := &file_apps_person_person_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1463,7 +1888,7 @@ func (x *ConfirmContactVerificationResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use ConfirmContactVerificationResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmContactVerificationResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{11}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ConfirmContactVerificationResponse) GetMsg() string {
@@ -1491,7 +1916,7 @@ type VouchContactRequest struct {
 
 func (x *VouchContactRequest) Reset() {
 	*x = VouchContactRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[12]
+	mi := &file_apps_person_person_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1503,7 +1928,7 @@ func (x *VouchContactRequest) String() string {
 func (*VouchContactRequest) ProtoMessage() {}
 
 func (x *VouchContactRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[12]
+	mi := &file_apps_person_person_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1516,7 +1941,7 @@ func (x *VouchContactRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VouchContactRequest.ProtoReflect.Descriptor instead.
 func (*VouchContactRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{12}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *VouchContactRequest) GetPersonId() string {
@@ -1550,7 +1975,7 @@ type VouchContactResponse struct {
 
 func (x *VouchContactResponse) Reset() {
 	*x = VouchContactResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[13]
+	mi := &file_apps_person_person_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1562,7 +1987,7 @@ func (x *VouchContactResponse) String() string {
 func (*VouchContactResponse) ProtoMessage() {}
 
 func (x *VouchContactResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[13]
+	mi := &file_apps_person_person_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1575,7 +2000,7 @@ func (x *VouchContactResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VouchContactResponse.ProtoReflect.Descriptor instead.
 func (*VouchContactResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{13}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *VouchContactResponse) GetMsg() string {
@@ -1615,13 +2040,15 @@ type Contact struct {
 	VerificationChannel string `protobuf:"bytes,13,opt,name=verification_channel,json=verificationChannel,proto3" json:"verification_channel,omitempty"`
 	// Recebe as cobranças enviadas à pessoa
 	ReceivesBilling bool `protobuf:"varint,14,opt,name=receives_billing,json=receivesBilling,proto3" json:"receives_billing,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Recebe pelo WhatsApp, no telefone do contato, a NF-e e a NFC-e autorizadas para a pessoa
+	ReceivesInvoiceWhatsapp bool `protobuf:"varint,16,opt,name=receives_invoice_whatsapp,json=receivesInvoiceWhatsapp,proto3" json:"receives_invoice_whatsapp,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *Contact) Reset() {
 	*x = Contact{}
-	mi := &file_apps_person_person_proto_msgTypes[14]
+	mi := &file_apps_person_person_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1633,7 +2060,7 @@ func (x *Contact) String() string {
 func (*Contact) ProtoMessage() {}
 
 func (x *Contact) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[14]
+	mi := &file_apps_person_person_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1646,7 +2073,7 @@ func (x *Contact) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Contact.ProtoReflect.Descriptor instead.
 func (*Contact) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{14}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Contact) GetId() string {
@@ -1747,6 +2174,13 @@ func (x *Contact) GetReceivesBilling() bool {
 	return false
 }
 
+func (x *Contact) GetReceivesInvoiceWhatsapp() bool {
+	if x != nil {
+		return x.ReceivesInvoiceWhatsapp
+	}
+	return false
+}
+
 // Registro de quem garantiu um contato pela equipe.
 type ContactVouch struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1759,7 +2193,7 @@ type ContactVouch struct {
 
 func (x *ContactVouch) Reset() {
 	*x = ContactVouch{}
-	mi := &file_apps_person_person_proto_msgTypes[15]
+	mi := &file_apps_person_person_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1771,7 +2205,7 @@ func (x *ContactVouch) String() string {
 func (*ContactVouch) ProtoMessage() {}
 
 func (x *ContactVouch) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[15]
+	mi := &file_apps_person_person_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1784,7 +2218,7 @@ func (x *ContactVouch) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContactVouch.ProtoReflect.Descriptor instead.
 func (*ContactVouch) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{15}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ContactVouch) GetAt() *timestamppb.Timestamp {
@@ -1819,7 +2253,7 @@ type Dependent struct {
 
 func (x *Dependent) Reset() {
 	*x = Dependent{}
-	mi := &file_apps_person_person_proto_msgTypes[16]
+	mi := &file_apps_person_person_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1831,7 +2265,7 @@ func (x *Dependent) String() string {
 func (*Dependent) ProtoMessage() {}
 
 func (x *Dependent) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[16]
+	mi := &file_apps_person_person_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1844,7 +2278,7 @@ func (x *Dependent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dependent.ProtoReflect.Descriptor instead.
 func (*Dependent) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{16}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *Dependent) GetId() string {
@@ -1875,14 +2309,31 @@ type Vendedor struct {
 	LimiteVariacaoPrecoMax float32                `protobuf:"fixed32,3,opt,name=limite_variacao_preco_max,json=limiteVariacaoPrecoMax,proto3" json:"limite_variacao_preco_max,omitempty"` // Maximum unit price variation limit compared to stock price
 	DescontoMaximo         float32                `protobuf:"fixed32,5,opt,name=desconto_maximo,json=descontoMaximo,proto3" json:"desconto_maximo,omitempty"`                             // Maximum discount percentage allowed for this salesperson; empty falls back to the company limit
 	// Maquininhas de cartão do vendedor: a identificação do terminal que a adquirente informa na venda.
-	Maquininhas   []string `protobuf:"bytes,6,rep,name=maquininhas,proto3" json:"maquininhas,omitempty"`
+	Maquininhas []string `protobuf:"bytes,6,rep,name=maquininhas,proto3" json:"maquininhas,omitempty"`
+	// Código do vendedor no PDV, de 4 a 6 números. Só é informado ao gravar; nunca volta na consulta.
+	PdvCode string `protobuf:"bytes,7,opt,name=pdv_code,json=pdvCode,proto3" json:"pdv_code,omitempty"`
+	// Código do cartão ou crachá lido no leitor do PDV. Só é informado ao gravar; nunca volta na consulta.
+	Card string `protobuf:"bytes,8,opt,name=card,proto3" json:"card,omitempty"`
+	// Indica se há código gravado.
+	HasPdvCode bool `protobuf:"varint,9,opt,name=has_pdv_code,json=hasPdvCode,proto3" json:"has_pdv_code,omitempty"`
+	// Indica se há cartão gravado.
+	HasCard bool `protobuf:"varint,10,opt,name=has_card,json=hasCard,proto3" json:"has_card,omitempty"`
+	// Apaga o código gravado.
+	ClearPdvCode bool `protobuf:"varint,11,opt,name=clear_pdv_code,json=clearPdvCode,proto3" json:"clear_pdv_code,omitempty"`
+	// Apaga o cartão gravado.
+	ClearCard   bool   `protobuf:"varint,12,opt,name=clear_card,json=clearCard,proto3" json:"clear_card,omitempty"`
+	PdvCodeHash string `protobuf:"bytes,13,opt,name=pdv_code_hash,json=pdvCodeHash,proto3" json:"pdv_code_hash,omitempty"`
+	CardHash    string `protobuf:"bytes,14,opt,name=card_hash,json=cardHash,proto3" json:"card_hash,omitempty"`
+	// Vendedor que não recebe comissão: continua podendo ser o vendedor de uma venda, mas ela não
+	// gera comissão para ele.
+	NoCommission  bool `protobuf:"varint,15,opt,name=no_commission,json=noCommission,proto3" json:"no_commission,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Vendedor) Reset() {
 	*x = Vendedor{}
-	mi := &file_apps_person_person_proto_msgTypes[17]
+	mi := &file_apps_person_person_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1894,7 +2345,7 @@ func (x *Vendedor) String() string {
 func (*Vendedor) ProtoMessage() {}
 
 func (x *Vendedor) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[17]
+	mi := &file_apps_person_person_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1907,7 +2358,7 @@ func (x *Vendedor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Vendedor.ProtoReflect.Descriptor instead.
 func (*Vendedor) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{17}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Vendedor) GetComissao() float32 {
@@ -1945,6 +2396,149 @@ func (x *Vendedor) GetMaquininhas() []string {
 	return nil
 }
 
+func (x *Vendedor) GetPdvCode() string {
+	if x != nil {
+		return x.PdvCode
+	}
+	return ""
+}
+
+func (x *Vendedor) GetCard() string {
+	if x != nil {
+		return x.Card
+	}
+	return ""
+}
+
+func (x *Vendedor) GetHasPdvCode() bool {
+	if x != nil {
+		return x.HasPdvCode
+	}
+	return false
+}
+
+func (x *Vendedor) GetHasCard() bool {
+	if x != nil {
+		return x.HasCard
+	}
+	return false
+}
+
+func (x *Vendedor) GetClearPdvCode() bool {
+	if x != nil {
+		return x.ClearPdvCode
+	}
+	return false
+}
+
+func (x *Vendedor) GetClearCard() bool {
+	if x != nil {
+		return x.ClearCard
+	}
+	return false
+}
+
+func (x *Vendedor) GetPdvCodeHash() string {
+	if x != nil {
+		return x.PdvCodeHash
+	}
+	return ""
+}
+
+func (x *Vendedor) GetCardHash() string {
+	if x != nil {
+		return x.CardHash
+	}
+	return ""
+}
+
+func (x *Vendedor) GetNoCommission() bool {
+	if x != nil {
+		return x.NoCommission
+	}
+	return false
+}
+
+// Frentista do posto: a pessoa é frentista quando tem a etiqueta "attendant".
+type Attendant struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Active bool                   `protobuf:"varint,1,opt,name=active,proto3" json:"active,omitempty"`
+	// Identificação que a automação da pista informa quando o frentista se identifica na bomba.
+	AutomationId string `protobuf:"bytes,2,opt,name=automation_id,json=automationId,proto3" json:"automation_id,omitempty"`
+	Obs          string `protobuf:"bytes,3,opt,name=obs,proto3" json:"obs,omitempty"`
+	// Última alteração do frentista ou do código dele.
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// Identificador do frentista no cadastro anterior, que continua valendo para quem já o conhecia.
+	LegacyId      string `protobuf:"bytes,5,opt,name=legacy_id,json=legacyId,proto3" json:"legacy_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Attendant) Reset() {
+	*x = Attendant{}
+	mi := &file_apps_person_person_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Attendant) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Attendant) ProtoMessage() {}
+
+func (x *Attendant) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Attendant.ProtoReflect.Descriptor instead.
+func (*Attendant) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *Attendant) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *Attendant) GetAutomationId() string {
+	if x != nil {
+		return x.AutomationId
+	}
+	return ""
+}
+
+func (x *Attendant) GetObs() string {
+	if x != nil {
+		return x.Obs
+	}
+	return ""
+}
+
+func (x *Attendant) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *Attendant) GetLegacyId() string {
+	if x != nil {
+		return x.LegacyId
+	}
+	return ""
+}
+
 type Cliente struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	VendedorId        string                 `protobuf:"bytes,1,opt,name=vendedor_id,json=vendedorId,proto3" json:"vendedor_id,omitempty"`                        // Seller linked to this client
@@ -1952,13 +2546,15 @@ type Cliente struct {
 	LimiteCredito     float32                `protobuf:"fixed32,3,opt,name=limite_credito,json=limiteCredito,proto3" json:"limite_credito,omitempty"`             // Credit limit
 	SaldoDevedor      float32                `protobuf:"fixed32,4,opt,name=saldo_devedor,json=saldoDevedor,proto3" json:"saldo_devedor,omitempty"`                // Outstanding balance
 	CreditoDisponivel float32                `protobuf:"fixed32,5,opt,name=credito_disponivel,json=creditoDisponivel,proto3" json:"credito_disponivel,omitempty"` // Available credit
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Nota fiscal das vendas do cliente: "nfe" ou "nfce" fixa o tipo; vazio, o tipo é escolhido na venda.
+	SaleInvoice   string `protobuf:"bytes,6,opt,name=sale_invoice,json=saleInvoice,proto3" json:"sale_invoice,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Cliente) Reset() {
 	*x = Cliente{}
-	mi := &file_apps_person_person_proto_msgTypes[18]
+	mi := &file_apps_person_person_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1970,7 +2566,7 @@ func (x *Cliente) String() string {
 func (*Cliente) ProtoMessage() {}
 
 func (x *Cliente) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[18]
+	mi := &file_apps_person_person_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1983,7 +2579,7 @@ func (x *Cliente) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Cliente.ProtoReflect.Descriptor instead.
 func (*Cliente) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{18}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Cliente) GetVendedorId() string {
@@ -2021,6 +2617,13 @@ func (x *Cliente) GetCreditoDisponivel() float32 {
 	return 0
 }
 
+func (x *Cliente) GetSaleInvoice() string {
+	if x != nil {
+		return x.SaleInvoice
+	}
+	return ""
+}
+
 type Driver struct {
 	state             protoimpl.MessageState `protogen:"open.v1"`
 	LicenseNumber     string                 `protobuf:"bytes,1,opt,name=license_number,json=licenseNumber,proto3" json:"license_number,omitempty"`
@@ -2032,7 +2635,7 @@ type Driver struct {
 
 func (x *Driver) Reset() {
 	*x = Driver{}
-	mi := &file_apps_person_person_proto_msgTypes[19]
+	mi := &file_apps_person_person_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2044,7 +2647,7 @@ func (x *Driver) String() string {
 func (*Driver) ProtoMessage() {}
 
 func (x *Driver) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[19]
+	mi := &file_apps_person_person_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2057,7 +2660,7 @@ func (x *Driver) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Driver.ProtoReflect.Descriptor instead.
 func (*Driver) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{19}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *Driver) GetLicenseNumber() string {
@@ -2091,7 +2694,7 @@ type CreateRequest struct {
 
 func (x *CreateRequest) Reset() {
 	*x = CreateRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[20]
+	mi := &file_apps_person_person_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2103,7 +2706,7 @@ func (x *CreateRequest) String() string {
 func (*CreateRequest) ProtoMessage() {}
 
 func (x *CreateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[20]
+	mi := &file_apps_person_person_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2116,7 +2719,7 @@ func (x *CreateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRequest.ProtoReflect.Descriptor instead.
 func (*CreateRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{20}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CreateRequest) GetPerson() *Person {
@@ -2135,7 +2738,7 @@ type CreateResponse struct {
 
 func (x *CreateResponse) Reset() {
 	*x = CreateResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[21]
+	mi := &file_apps_person_person_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2147,7 +2750,7 @@ func (x *CreateResponse) String() string {
 func (*CreateResponse) ProtoMessage() {}
 
 func (x *CreateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[21]
+	mi := &file_apps_person_person_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2160,7 +2763,7 @@ func (x *CreateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateResponse.ProtoReflect.Descriptor instead.
 func (*CreateResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{21}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *CreateResponse) GetPerson() *Person {
@@ -2182,7 +2785,7 @@ type UpdateRequest struct {
 
 func (x *UpdateRequest) Reset() {
 	*x = UpdateRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[22]
+	mi := &file_apps_person_person_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2194,7 +2797,7 @@ func (x *UpdateRequest) String() string {
 func (*UpdateRequest) ProtoMessage() {}
 
 func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[22]
+	mi := &file_apps_person_person_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2207,7 +2810,7 @@ func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{22}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *UpdateRequest) GetId() string {
@@ -2241,7 +2844,7 @@ type UpdateResponse struct {
 
 func (x *UpdateResponse) Reset() {
 	*x = UpdateResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[23]
+	mi := &file_apps_person_person_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2253,7 +2856,7 @@ func (x *UpdateResponse) String() string {
 func (*UpdateResponse) ProtoMessage() {}
 
 func (x *UpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[23]
+	mi := &file_apps_person_person_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2266,7 +2869,7 @@ func (x *UpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateResponse.ProtoReflect.Descriptor instead.
 func (*UpdateResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{23}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UpdateResponse) GetPerson() *Person {
@@ -2287,7 +2890,7 @@ type DeleteRequest struct {
 
 func (x *DeleteRequest) Reset() {
 	*x = DeleteRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[24]
+	mi := &file_apps_person_person_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2299,7 +2902,7 @@ func (x *DeleteRequest) String() string {
 func (*DeleteRequest) ProtoMessage() {}
 
 func (x *DeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[24]
+	mi := &file_apps_person_person_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2312,7 +2915,7 @@ func (x *DeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{24}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DeleteRequest) GetId() string {
@@ -2339,7 +2942,7 @@ type DeleteResponse struct {
 
 func (x *DeleteResponse) Reset() {
 	*x = DeleteResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[25]
+	mi := &file_apps_person_person_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2351,7 +2954,7 @@ func (x *DeleteResponse) String() string {
 func (*DeleteResponse) ProtoMessage() {}
 
 func (x *DeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[25]
+	mi := &file_apps_person_person_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2364,7 +2967,7 @@ func (x *DeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteResponse.ProtoReflect.Descriptor instead.
 func (*DeleteResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{25}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteResponse) GetId() string {
@@ -2391,7 +2994,7 @@ type GetRequest struct {
 
 func (x *GetRequest) Reset() {
 	*x = GetRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[26]
+	mi := &file_apps_person_person_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2403,7 +3006,7 @@ func (x *GetRequest) String() string {
 func (*GetRequest) ProtoMessage() {}
 
 func (x *GetRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[26]
+	mi := &file_apps_person_person_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2416,7 +3019,7 @@ func (x *GetRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRequest.ProtoReflect.Descriptor instead.
 func (*GetRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{26}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *GetRequest) GetId() string {
@@ -2436,7 +3039,7 @@ type GetResponse struct {
 
 func (x *GetResponse) Reset() {
 	*x = GetResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[27]
+	mi := &file_apps_person_person_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2448,7 +3051,7 @@ func (x *GetResponse) String() string {
 func (*GetResponse) ProtoMessage() {}
 
 func (x *GetResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[27]
+	mi := &file_apps_person_person_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2461,7 +3064,7 @@ func (x *GetResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetResponse.ProtoReflect.Descriptor instead.
 func (*GetResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{27}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *GetResponse) GetPerson() *Person {
@@ -2506,7 +3109,7 @@ type ListRequest struct {
 
 func (x *ListRequest) Reset() {
 	*x = ListRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[28]
+	mi := &file_apps_person_person_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2518,7 +3121,7 @@ func (x *ListRequest) String() string {
 func (*ListRequest) ProtoMessage() {}
 
 func (x *ListRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[28]
+	mi := &file_apps_person_person_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2531,7 +3134,7 @@ func (x *ListRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
 func (*ListRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{28}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListRequest) GetIds() []string {
@@ -2712,7 +3315,7 @@ type ListResponse struct {
 
 func (x *ListResponse) Reset() {
 	*x = ListResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[29]
+	mi := &file_apps_person_person_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2724,7 +3327,7 @@ func (x *ListResponse) String() string {
 func (*ListResponse) ProtoMessage() {}
 
 func (x *ListResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[29]
+	mi := &file_apps_person_person_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2737,7 +3340,7 @@ func (x *ListResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListResponse.ProtoReflect.Descriptor instead.
 func (*ListResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{29}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *ListResponse) GetPersonList() []*Person {
@@ -2767,7 +3370,7 @@ type ImportRequest struct {
 
 func (x *ImportRequest) Reset() {
 	*x = ImportRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[30]
+	mi := &file_apps_person_person_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2779,7 +3382,7 @@ func (x *ImportRequest) String() string {
 func (*ImportRequest) ProtoMessage() {}
 
 func (x *ImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[30]
+	mi := &file_apps_person_person_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2792,7 +3395,7 @@ func (x *ImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportRequest.ProtoReflect.Descriptor instead.
 func (*ImportRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{30}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *ImportRequest) GetPersons() []*Person {
@@ -2843,7 +3446,7 @@ type ImportResponse struct {
 
 func (x *ImportResponse) Reset() {
 	*x = ImportResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[31]
+	mi := &file_apps_person_person_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2855,7 +3458,7 @@ func (x *ImportResponse) String() string {
 func (*ImportResponse) ProtoMessage() {}
 
 func (x *ImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[31]
+	mi := &file_apps_person_person_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2868,7 +3471,7 @@ func (x *ImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportResponse.ProtoReflect.Descriptor instead.
 func (*ImportResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{31}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *ImportResponse) GetResult() string {
@@ -2917,7 +3520,7 @@ type ReportRequest struct {
 
 func (x *ReportRequest) Reset() {
 	*x = ReportRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[32]
+	mi := &file_apps_person_person_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2929,7 +3532,7 @@ func (x *ReportRequest) String() string {
 func (*ReportRequest) ProtoMessage() {}
 
 func (x *ReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[32]
+	mi := &file_apps_person_person_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2942,7 +3545,7 @@ func (x *ReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportRequest.ProtoReflect.Descriptor instead.
 func (*ReportRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{32}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *ReportRequest) GetTipoRelatorio() string {
@@ -2975,7 +3578,7 @@ type ReportResponse struct {
 
 func (x *ReportResponse) Reset() {
 	*x = ReportResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[33]
+	mi := &file_apps_person_person_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2987,7 +3590,7 @@ func (x *ReportResponse) String() string {
 func (*ReportResponse) ProtoMessage() {}
 
 func (x *ReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[33]
+	mi := &file_apps_person_person_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3000,7 +3603,7 @@ func (x *ReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportResponse.ProtoReflect.Descriptor instead.
 func (*ReportResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{33}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *ReportResponse) GetResponse() *report.Response {
@@ -3024,7 +3627,7 @@ type ExportPersonsRequest struct {
 
 func (x *ExportPersonsRequest) Reset() {
 	*x = ExportPersonsRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[34]
+	mi := &file_apps_person_person_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3036,7 +3639,7 @@ func (x *ExportPersonsRequest) String() string {
 func (*ExportPersonsRequest) ProtoMessage() {}
 
 func (x *ExportPersonsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[34]
+	mi := &file_apps_person_person_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3049,7 +3652,7 @@ func (x *ExportPersonsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPersonsRequest.ProtoReflect.Descriptor instead.
 func (*ExportPersonsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{34}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *ExportPersonsRequest) GetFormat() exports.ExportFormat {
@@ -3096,7 +3699,7 @@ type ExportPersonsResponse struct {
 
 func (x *ExportPersonsResponse) Reset() {
 	*x = ExportPersonsResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[35]
+	mi := &file_apps_person_person_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3108,7 +3711,7 @@ func (x *ExportPersonsResponse) String() string {
 func (*ExportPersonsResponse) ProtoMessage() {}
 
 func (x *ExportPersonsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[35]
+	mi := &file_apps_person_person_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3121,7 +3724,7 @@ func (x *ExportPersonsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportPersonsResponse.ProtoReflect.Descriptor instead.
 func (*ExportPersonsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{35}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *ExportPersonsResponse) GetExport() *exports.ExportResponse {
@@ -3140,7 +3743,7 @@ type BatchUpdateFilter struct {
 
 func (x *BatchUpdateFilter) Reset() {
 	*x = BatchUpdateFilter{}
-	mi := &file_apps_person_person_proto_msgTypes[36]
+	mi := &file_apps_person_person_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3152,7 +3755,7 @@ func (x *BatchUpdateFilter) String() string {
 func (*BatchUpdateFilter) ProtoMessage() {}
 
 func (x *BatchUpdateFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[36]
+	mi := &file_apps_person_person_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3165,7 +3768,7 @@ func (x *BatchUpdateFilter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateFilter.ProtoReflect.Descriptor instead.
 func (*BatchUpdateFilter) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{36}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *BatchUpdateFilter) GetIds() []string {
@@ -3185,7 +3788,7 @@ type BatchUpdateSeller struct {
 
 func (x *BatchUpdateSeller) Reset() {
 	*x = BatchUpdateSeller{}
-	mi := &file_apps_person_person_proto_msgTypes[37]
+	mi := &file_apps_person_person_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3197,7 +3800,7 @@ func (x *BatchUpdateSeller) String() string {
 func (*BatchUpdateSeller) ProtoMessage() {}
 
 func (x *BatchUpdateSeller) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[37]
+	mi := &file_apps_person_person_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3210,7 +3813,7 @@ func (x *BatchUpdateSeller) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateSeller.ProtoReflect.Descriptor instead.
 func (*BatchUpdateSeller) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{37}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *BatchUpdateSeller) GetId() string {
@@ -3237,7 +3840,7 @@ type BatchUpdateRequest struct {
 
 func (x *BatchUpdateRequest) Reset() {
 	*x = BatchUpdateRequest{}
-	mi := &file_apps_person_person_proto_msgTypes[38]
+	mi := &file_apps_person_person_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3249,7 +3852,7 @@ func (x *BatchUpdateRequest) String() string {
 func (*BatchUpdateRequest) ProtoMessage() {}
 
 func (x *BatchUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[38]
+	mi := &file_apps_person_person_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3262,7 +3865,7 @@ func (x *BatchUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateRequest.ProtoReflect.Descriptor instead.
 func (*BatchUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{38}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *BatchUpdateRequest) GetFilter() *BatchUpdateFilter {
@@ -3289,7 +3892,7 @@ type BatchUpdateResponse struct {
 
 func (x *BatchUpdateResponse) Reset() {
 	*x = BatchUpdateResponse{}
-	mi := &file_apps_person_person_proto_msgTypes[39]
+	mi := &file_apps_person_person_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3301,7 +3904,7 @@ func (x *BatchUpdateResponse) String() string {
 func (*BatchUpdateResponse) ProtoMessage() {}
 
 func (x *BatchUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_person_person_proto_msgTypes[39]
+	mi := &file_apps_person_person_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3314,7 +3917,7 @@ func (x *BatchUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchUpdateResponse.ProtoReflect.Descriptor instead.
 func (*BatchUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_apps_person_person_proto_rawDescGZIP(), []int{39}
+	return file_apps_person_person_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *BatchUpdateResponse) GetUpdatedCount() int32 {
@@ -3331,6 +3934,103 @@ func (x *BatchUpdateResponse) GetStatus() string {
 	return ""
 }
 
+type IdentifySellerRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Código digitado ou código lido do cartão.
+	Credential    string `protobuf:"bytes,1,opt,name=credential,proto3" json:"credential,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IdentifySellerRequest) Reset() {
+	*x = IdentifySellerRequest{}
+	mi := &file_apps_person_person_proto_msgTypes[44]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IdentifySellerRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IdentifySellerRequest) ProtoMessage() {}
+
+func (x *IdentifySellerRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[44]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IdentifySellerRequest.ProtoReflect.Descriptor instead.
+func (*IdentifySellerRequest) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{44}
+}
+
+func (x *IdentifySellerRequest) GetCredential() string {
+	if x != nil {
+		return x.Credential
+	}
+	return ""
+}
+
+type IdentifySellerResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PersonId      string                 `protobuf:"bytes,1,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	PersonName    string                 `protobuf:"bytes,2,opt,name=person_name,json=personName,proto3" json:"person_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *IdentifySellerResponse) Reset() {
+	*x = IdentifySellerResponse{}
+	mi := &file_apps_person_person_proto_msgTypes[45]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *IdentifySellerResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*IdentifySellerResponse) ProtoMessage() {}
+
+func (x *IdentifySellerResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_person_person_proto_msgTypes[45]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use IdentifySellerResponse.ProtoReflect.Descriptor instead.
+func (*IdentifySellerResponse) Descriptor() ([]byte, []int) {
+	return file_apps_person_person_proto_rawDescGZIP(), []int{45}
+}
+
+func (x *IdentifySellerResponse) GetPersonId() string {
+	if x != nil {
+		return x.PersonId
+	}
+	return ""
+}
+
+func (x *IdentifySellerResponse) GetPersonName() string {
+	if x != nil {
+		return x.PersonName
+	}
+	return ""
+}
+
 var File_apps_person_person_proto protoreflect.FileDescriptor
 
 const file_apps_person_person_proto_rawDesc = "" +
@@ -3338,7 +4038,7 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x18apps/person/person.proto\x12\x06person\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18apps/report/report.proto\x1a\x15exports/exports.proto\"7\n" +
 	"\tPersonTag\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
-	"\x05color\x18\x02 \x01(\tR\x05color\"\xd3\x10\n" +
+	"\x05color\x18\x02 \x01(\tR\x05color\"\xd7\x12\n" +
 	"\x06Person\x12?\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12?\n" +
@@ -3395,14 +4095,46 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x13contract_service_id\x18= \x01(\tR\x11contractServiceId\x122\n" +
 	"\x15contract_service_name\x18> \x01(\tR\x13contractServiceName\x12G\n" +
 	"\x12performed_services\x18? \x03(\v2\x18.person.PerformedServiceR\x11performedServices\x12/\n" +
-	"\x13inscricao_municipal\x18@ \x01(\tR\x12inscricaoMunicipal\x12P\n" +
+	"\x13inscricao_municipal\x18@ \x01(\tR\x12inscricaoMunicipal\x12&\n" +
+	"\x06gender\x18A \x01(\x0e2\x0e.person.GenderR\x06gender\x12 \n" +
+	"\vnationality\x18B \x01(\tR\vnationality\x12<\n" +
+	"\x0emarital_status\x18C \x01(\x0e2\x15.person.MaritalStatusR\rmaritalStatus\x12\x1e\n" +
+	"\n" +
+	"profession\x18D \x01(\tR\n" +
+	"profession\x12)\n" +
+	"\acompany\x18E \x01(\v2\x0f.person.CompanyR\acompany\x12/\n" +
+	"\tattendant\x18F \x01(\v2\x11.person.AttendantR\tattendant\x12P\n" +
 	"\x13saldo_atualizado_em\x18, \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x11saldoAtualizadoEm\x1a6\n" +
 	"\bIesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
 	"\x11CustomFieldsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\x03\xc0>\x01J\x04\b\x18\x10\x19R\vpartnership\"/\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\x03\xc0>\x01J\x04\b\x18\x10\x19R\vpartnership\"\xf6\x02\n" +
+	"\aCompany\x12!\n" +
+	"\flegal_nature\x18\x01 \x01(\tR\vlegalNature\x12\x12\n" +
+	"\x04size\x18\x02 \x01(\tR\x04size\x12#\n" +
+	"\rshare_capital\x18\x03 \x01(\x01R\fshareCapital\x12=\n" +
+	"\fopening_date\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\vopeningDate\x12/\n" +
+	"\x13registration_status\x18\x05 \x01(\tR\x12registrationStatus\x121\n" +
+	"\rmain_activity\x18\x06 \x01(\v2\f.person.CnaeR\fmainActivity\x12?\n" +
+	"\x14secondary_activities\x18\a \x03(\v2\f.person.CnaeR\x13secondaryActivities\x12+\n" +
+	"\bpartners\x18\b \x03(\v2\x0f.person.PartnerR\bpartners\"<\n" +
+	"\x04Cnae\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12 \n" +
+	"\vdescription\x18\x02 \x01(\tR\vdescription\"\xbf\x02\n" +
+	"\aPartner\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12$\n" +
+	"\rqualification\x18\x03 \x01(\tR\rqualification\x12\x1a\n" +
+	"\bdocument\x18\x04 \x01(\tR\bdocument\x12&\n" +
+	"\x0erepresentative\x18\x05 \x01(\bR\x0erepresentative\x12&\n" +
+	"\x06gender\x18\x06 \x01(\x0e2\x0e.person.GenderR\x06gender\x12 \n" +
+	"\vnationality\x18\a \x01(\tR\vnationality\x12<\n" +
+	"\x0emarital_status\x18\b \x01(\x0e2\x15.person.MaritalStatusR\rmaritalStatus\x12\x1e\n" +
+	"\n" +
+	"profession\x18\t \x01(\tR\n" +
+	"profession\"/\n" +
 	"\tSpecialty\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\"6\n" +
@@ -3474,7 +4206,7 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\achannel\x18\x03 \x01(\x0e2\x16.person.ContactChannelR\achannel\"S\n" +
 	"\x14VouchContactResponse\x12\x10\n" +
 	"\x03msg\x18\x01 \x01(\tR\x03msg\x12)\n" +
-	"\acontact\x18\x02 \x01(\v2\x0f.person.ContactR\acontact\"\xbc\x04\n" +
+	"\acontact\x18\x02 \x01(\v2\x0f.person.ContactR\acontact\"\xf8\x04\n" +
 	"\aContact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
@@ -3493,7 +4225,8 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"phoneVouch\x12+\n" +
 	"\x11verification_code\x18\f \x01(\tR\x10verificationCode\x121\n" +
 	"\x14verification_channel\x18\r \x01(\tR\x13verificationChannel\x12)\n" +
-	"\x10receives_billing\x18\x0e \x01(\bR\x0freceivesBillingJ\x04\b\x0f\x10\x10\"p\n" +
+	"\x10receives_billing\x18\x0e \x01(\bR\x0freceivesBilling\x12:\n" +
+	"\x19receives_invoice_whatsapp\x18\x10 \x01(\bR\x17receivesInvoiceWhatsappJ\x04\b\x0f\x10\x10\"p\n" +
 	"\fContactVouch\x12*\n" +
 	"\x02at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x02at\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x1b\n" +
@@ -3502,20 +4235,40 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tperson_id\x18\x02 \x01(\tR\bpersonId\x12\x1f\n" +
 	"\vperson_name\x18\x03 \x01(\tR\n" +
-	"personName\"\x81\x02\n" +
+	"personName\"\xc2\x04\n" +
 	"\bVendedor\x12\x1a\n" +
 	"\bcomissao\x18\x01 \x01(\x02R\bcomissao\x129\n" +
 	"\x19limite_variacao_preco_min\x18\x02 \x01(\x02R\x16limiteVariacaoPrecoMin\x129\n" +
 	"\x19limite_variacao_preco_max\x18\x03 \x01(\x02R\x16limiteVariacaoPrecoMax\x12'\n" +
 	"\x0fdesconto_maximo\x18\x05 \x01(\x02R\x0edescontoMaximo\x12 \n" +
-	"\vmaquininhas\x18\x06 \x03(\tR\vmaquininhasJ\x04\b\x04\x10\x05R\x12nao_lanca_comissao\"\xca\x01\n" +
+	"\vmaquininhas\x18\x06 \x03(\tR\vmaquininhas\x12\"\n" +
+	"\bpdv_code\x18\a \x01(\tB\a\xfaB\x04r\x02\x18\x06R\apdvCode\x12\x1b\n" +
+	"\x04card\x18\b \x01(\tB\a\xfaB\x04r\x02\x18xR\x04card\x12&\n" +
+	"\fhas_pdv_code\x18\t \x01(\bB\x04\xe2A\x01\x03R\n" +
+	"hasPdvCode\x12\x1f\n" +
+	"\bhas_card\x18\n" +
+	" \x01(\bB\x04\xe2A\x01\x03R\ahasCard\x12$\n" +
+	"\x0eclear_pdv_code\x18\v \x01(\bR\fclearPdvCode\x12\x1d\n" +
+	"\n" +
+	"clear_card\x18\f \x01(\bR\tclearCard\x12(\n" +
+	"\rpdv_code_hash\x18\r \x01(\tB\x04\xe2A\x01\x03R\vpdvCodeHash\x12!\n" +
+	"\tcard_hash\x18\x0e \x01(\tB\x04\xe2A\x01\x03R\bcardHash\x12#\n" +
+	"\rno_commission\x18\x0f \x01(\bR\fnoCommissionJ\x04\b\x04\x10\x05R\x12nao_lanca_comissao\"\xd1\x01\n" +
+	"\tAttendant\x12\x16\n" +
+	"\x06active\x18\x01 \x01(\bR\x06active\x12,\n" +
+	"\rautomation_id\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x18<R\fautomationId\x12\x1a\n" +
+	"\x03obs\x18\x03 \x01(\tB\b\xfaB\x05r\x03\x18\xf4\x03R\x03obs\x12?\n" +
+	"\n" +
+	"updated_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tupdatedAt\x12!\n" +
+	"\tlegacy_id\x18\x05 \x01(\tB\x04\xe2A\x01\x03R\blegacyId\"\xed\x01\n" +
 	"\aCliente\x12\x1f\n" +
 	"\vvendedor_id\x18\x01 \x01(\tR\n" +
 	"vendedorId\x12#\n" +
 	"\rvendedor_nome\x18\x02 \x01(\tR\fvendedorNome\x12%\n" +
 	"\x0elimite_credito\x18\x03 \x01(\x02R\rlimiteCredito\x12#\n" +
 	"\rsaldo_devedor\x18\x04 \x01(\x02R\fsaldoDevedor\x12-\n" +
-	"\x12credito_disponivel\x18\x05 \x01(\x02R\x11creditoDisponivel\"\xb5\x01\n" +
+	"\x12credito_disponivel\x18\x05 \x01(\x02R\x11creditoDisponivel\x12!\n" +
+	"\fsale_invoice\x18\x06 \x01(\tR\vsaleInvoice\"\xb5\x01\n" +
 	"\x06Driver\x12%\n" +
 	"\x0elicense_number\x18\x01 \x01(\tR\rlicenseNumber\x12I\n" +
 	"\x12license_expiration\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x11licenseExpiration\x129\n" +
@@ -3616,11 +4369,31 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x06seller\x18\x02 \x01(\v2\x19.person.BatchUpdateSellerR\x06seller\"R\n" +
 	"\x13BatchUpdateResponse\x12#\n" +
 	"\rupdated_count\x18\x01 \x01(\x05R\fupdatedCount\x12\x16\n" +
-	"\x06status\x18\x02 \x01(\tR\x06status*c\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\"7\n" +
+	"\x15IdentifySellerRequest\x12\x1e\n" +
+	"\n" +
+	"credential\x18\x01 \x01(\tR\n" +
+	"credential\"V\n" +
+	"\x16IdentifySellerResponse\x12\x1b\n" +
+	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x1f\n" +
+	"\vperson_name\x18\x02 \x01(\tR\n" +
+	"personName*c\n" +
 	"\fPersonStatus\x12\x1d\n" +
 	"\x19PERSON_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14PERSON_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
-	"\x16PERSON_STATUS_INACTIVE\x10\x02*\xcd\x01\n" +
+	"\x16PERSON_STATUS_INACTIVE\x10\x02*D\n" +
+	"\x06Gender\x12\x16\n" +
+	"\x12GENDER_UNSPECIFIED\x10\x00\x12\x0f\n" +
+	"\vGENDER_MALE\x10\x01\x12\x11\n" +
+	"\rGENDER_FEMALE\x10\x02*\xde\x01\n" +
+	"\rMaritalStatus\x12\x1e\n" +
+	"\x1aMARITAL_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
+	"\x15MARITAL_STATUS_SINGLE\x10\x01\x12\x1a\n" +
+	"\x16MARITAL_STATUS_MARRIED\x10\x02\x12\x1b\n" +
+	"\x17MARITAL_STATUS_DIVORCED\x10\x03\x12\x1a\n" +
+	"\x16MARITAL_STATUS_WIDOWED\x10\x04\x12\x1c\n" +
+	"\x18MARITAL_STATUS_SEPARATED\x10\x05\x12\x1f\n" +
+	"\x1bMARITAL_STATUS_STABLE_UNION\x10\x06*\xcd\x01\n" +
 	"\tLeadStage\x12\x1a\n" +
 	"\x16LEAD_STAGE_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eLEAD_STAGE_NEW\x10\x01\x12\x18\n" +
@@ -3638,7 +4411,8 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x0eContactChannel\x12\x1f\n" +
 	"\x1bCONTACT_CHANNEL_UNSPECIFIED\x10\x00\x12\x19\n" +
 	"\x15CONTACT_CHANNEL_EMAIL\x10\x01\x12\x19\n" +
-	"\x15CONTACT_CHANNEL_PHONE\x10\x022\xec\t\n" +
+	"\x15CONTACT_CHANNEL_PHONE\x10\x022\xea\n" +
+	"\n" +
 	"\rPersonService\x12P\n" +
 	"\x06Create\x12\x15.person.CreateRequest\x1a\x16.person.CreateResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/api/pessoas\x12P\n" +
 	"\x06Update\x12\x15.person.UpdateRequest\x1a\x16.person.UpdateResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\x1a\f/api/pessoas\x12R\n" +
@@ -3651,7 +4425,8 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x17SendContactVerification\x12&.person.SendContactVerificationRequest\x1a'.person.SendContactVerificationResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/pessoas/contatos/verificacao/envia\x12\xaa\x01\n" +
 	"\x1aConfirmContactVerification\x12).person.ConfirmContactVerificationRequest\x1a*.person.ConfirmContactVerificationResponse\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/pessoas/contatos/verificacao/confirma\x12r\n" +
 	"\fVouchContact\x12\x1b.person.VouchContactRequest\x1a\x1c.person.VouchContactResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/pessoas/contatos/atesta\x12l\n" +
-	"\vBatchUpdate\x12\x1a.person.BatchUpdateRequest\x1a\x1b.person.BatchUpdateResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/pessoas/batch-updateB\x81\x01\n" +
+	"\vBatchUpdate\x12\x1a.person.BatchUpdateRequest\x1a\x1b.person.BatchUpdateResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/pessoas/batch-update\x12|\n" +
+	"\x0eIdentifySeller\x12\x1d.person.IdentifySellerRequest\x1a\x1e.person.IdentifySellerResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/pessoas/vendedor/identificaB\x81\x01\n" +
 	"\n" +
 	"com.personB\vPersonProtoP\x01Z.github.com/linksoft-dev/sdks/go/pb/apps/person\xa2\x02\x03PXX\xaa\x02\x06Person\xca\x02\x06Person\xe2\x02\x12Person\\GPBMetadata\xea\x02\x06Personb\x06proto3"
 
@@ -3667,146 +4442,167 @@ func file_apps_person_person_proto_rawDescGZIP() []byte {
 	return file_apps_person_person_proto_rawDescData
 }
 
-var file_apps_person_person_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_apps_person_person_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
+var file_apps_person_person_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
+var file_apps_person_person_proto_msgTypes = make([]protoimpl.MessageInfo, 48)
 var file_apps_person_person_proto_goTypes = []any{
 	(PersonStatus)(0),                          // 0: person.PersonStatus
-	(LeadStage)(0),                             // 1: person.LeadStage
-	(LeadQualification)(0),                     // 2: person.LeadQualification
-	(ContactChannel)(0),                        // 3: person.ContactChannel
-	(*PersonTag)(nil),                          // 4: person.PersonTag
-	(*Person)(nil),                             // 5: person.Person
-	(*Specialty)(nil),                          // 6: person.Specialty
-	(*PerformedService)(nil),                   // 7: person.PerformedService
-	(*Carrier)(nil),                            // 8: person.Carrier
-	(*CarrierVehicle)(nil),                     // 9: person.CarrierVehicle
-	(*Lead)(nil),                               // 10: person.Lead
-	(*Address)(nil),                            // 11: person.Address
-	(*SendContactVerificationRequest)(nil),     // 12: person.SendContactVerificationRequest
-	(*SendContactVerificationResponse)(nil),    // 13: person.SendContactVerificationResponse
-	(*ConfirmContactVerificationRequest)(nil),  // 14: person.ConfirmContactVerificationRequest
-	(*ConfirmContactVerificationResponse)(nil), // 15: person.ConfirmContactVerificationResponse
-	(*VouchContactRequest)(nil),                // 16: person.VouchContactRequest
-	(*VouchContactResponse)(nil),               // 17: person.VouchContactResponse
-	(*Contact)(nil),                            // 18: person.Contact
-	(*ContactVouch)(nil),                       // 19: person.ContactVouch
-	(*Dependent)(nil),                          // 20: person.Dependent
-	(*Vendedor)(nil),                           // 21: person.Vendedor
-	(*Cliente)(nil),                            // 22: person.Cliente
-	(*Driver)(nil),                             // 23: person.Driver
-	(*CreateRequest)(nil),                      // 24: person.CreateRequest
-	(*CreateResponse)(nil),                     // 25: person.CreateResponse
-	(*UpdateRequest)(nil),                      // 26: person.UpdateRequest
-	(*UpdateResponse)(nil),                     // 27: person.UpdateResponse
-	(*DeleteRequest)(nil),                      // 28: person.DeleteRequest
-	(*DeleteResponse)(nil),                     // 29: person.DeleteResponse
-	(*GetRequest)(nil),                         // 30: person.GetRequest
-	(*GetResponse)(nil),                        // 31: person.GetResponse
-	(*ListRequest)(nil),                        // 32: person.ListRequest
-	(*ListResponse)(nil),                       // 33: person.ListResponse
-	(*ImportRequest)(nil),                      // 34: person.ImportRequest
-	(*ImportResponse)(nil),                     // 35: person.ImportResponse
-	(*ReportRequest)(nil),                      // 36: person.ReportRequest
-	(*ReportResponse)(nil),                     // 37: person.ReportResponse
-	(*ExportPersonsRequest)(nil),               // 38: person.ExportPersonsRequest
-	(*ExportPersonsResponse)(nil),              // 39: person.ExportPersonsResponse
-	(*BatchUpdateFilter)(nil),                  // 40: person.BatchUpdateFilter
-	(*BatchUpdateSeller)(nil),                  // 41: person.BatchUpdateSeller
-	(*BatchUpdateRequest)(nil),                 // 42: person.BatchUpdateRequest
-	(*BatchUpdateResponse)(nil),                // 43: person.BatchUpdateResponse
-	nil,                                        // 44: person.Person.IesEntry
-	nil,                                        // 45: person.Person.CustomFieldsEntry
-	(*timestamppb.Timestamp)(nil),              // 46: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),               // 47: metadata.BasicFields
-	(*metadata.FieldMask)(nil),                 // 48: metadata.FieldMask
-	(*filter.Filter)(nil),                      // 49: Filter
-	(*report.Response)(nil),                    // 50: report.Response
-	(exports.ExportFormat)(0),                  // 51: exports.ExportFormat
-	(*exports.ExportResponse)(nil),             // 52: exports.ExportResponse
+	(Gender)(0),                                // 1: person.Gender
+	(MaritalStatus)(0),                         // 2: person.MaritalStatus
+	(LeadStage)(0),                             // 3: person.LeadStage
+	(LeadQualification)(0),                     // 4: person.LeadQualification
+	(ContactChannel)(0),                        // 5: person.ContactChannel
+	(*PersonTag)(nil),                          // 6: person.PersonTag
+	(*Person)(nil),                             // 7: person.Person
+	(*Company)(nil),                            // 8: person.Company
+	(*Cnae)(nil),                               // 9: person.Cnae
+	(*Partner)(nil),                            // 10: person.Partner
+	(*Specialty)(nil),                          // 11: person.Specialty
+	(*PerformedService)(nil),                   // 12: person.PerformedService
+	(*Carrier)(nil),                            // 13: person.Carrier
+	(*CarrierVehicle)(nil),                     // 14: person.CarrierVehicle
+	(*Lead)(nil),                               // 15: person.Lead
+	(*Address)(nil),                            // 16: person.Address
+	(*SendContactVerificationRequest)(nil),     // 17: person.SendContactVerificationRequest
+	(*SendContactVerificationResponse)(nil),    // 18: person.SendContactVerificationResponse
+	(*ConfirmContactVerificationRequest)(nil),  // 19: person.ConfirmContactVerificationRequest
+	(*ConfirmContactVerificationResponse)(nil), // 20: person.ConfirmContactVerificationResponse
+	(*VouchContactRequest)(nil),                // 21: person.VouchContactRequest
+	(*VouchContactResponse)(nil),               // 22: person.VouchContactResponse
+	(*Contact)(nil),                            // 23: person.Contact
+	(*ContactVouch)(nil),                       // 24: person.ContactVouch
+	(*Dependent)(nil),                          // 25: person.Dependent
+	(*Vendedor)(nil),                           // 26: person.Vendedor
+	(*Attendant)(nil),                          // 27: person.Attendant
+	(*Cliente)(nil),                            // 28: person.Cliente
+	(*Driver)(nil),                             // 29: person.Driver
+	(*CreateRequest)(nil),                      // 30: person.CreateRequest
+	(*CreateResponse)(nil),                     // 31: person.CreateResponse
+	(*UpdateRequest)(nil),                      // 32: person.UpdateRequest
+	(*UpdateResponse)(nil),                     // 33: person.UpdateResponse
+	(*DeleteRequest)(nil),                      // 34: person.DeleteRequest
+	(*DeleteResponse)(nil),                     // 35: person.DeleteResponse
+	(*GetRequest)(nil),                         // 36: person.GetRequest
+	(*GetResponse)(nil),                        // 37: person.GetResponse
+	(*ListRequest)(nil),                        // 38: person.ListRequest
+	(*ListResponse)(nil),                       // 39: person.ListResponse
+	(*ImportRequest)(nil),                      // 40: person.ImportRequest
+	(*ImportResponse)(nil),                     // 41: person.ImportResponse
+	(*ReportRequest)(nil),                      // 42: person.ReportRequest
+	(*ReportResponse)(nil),                     // 43: person.ReportResponse
+	(*ExportPersonsRequest)(nil),               // 44: person.ExportPersonsRequest
+	(*ExportPersonsResponse)(nil),              // 45: person.ExportPersonsResponse
+	(*BatchUpdateFilter)(nil),                  // 46: person.BatchUpdateFilter
+	(*BatchUpdateSeller)(nil),                  // 47: person.BatchUpdateSeller
+	(*BatchUpdateRequest)(nil),                 // 48: person.BatchUpdateRequest
+	(*BatchUpdateResponse)(nil),                // 49: person.BatchUpdateResponse
+	(*IdentifySellerRequest)(nil),              // 50: person.IdentifySellerRequest
+	(*IdentifySellerResponse)(nil),             // 51: person.IdentifySellerResponse
+	nil,                                        // 52: person.Person.IesEntry
+	nil,                                        // 53: person.Person.CustomFieldsEntry
+	(*timestamppb.Timestamp)(nil),              // 54: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),               // 55: metadata.BasicFields
+	(*metadata.FieldMask)(nil),                 // 56: metadata.FieldMask
+	(*filter.Filter)(nil),                      // 57: Filter
+	(*report.Response)(nil),                    // 58: report.Response
+	(exports.ExportFormat)(0),                  // 59: exports.ExportFormat
+	(*exports.ExportResponse)(nil),             // 60: exports.ExportResponse
 }
 var file_apps_person_person_proto_depIdxs = []int32{
-	46, // 0: person.Person.created_at:type_name -> google.protobuf.Timestamp
-	46, // 1: person.Person.updated_at:type_name -> google.protobuf.Timestamp
+	54, // 0: person.Person.created_at:type_name -> google.protobuf.Timestamp
+	54, // 1: person.Person.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 2: person.Person.status:type_name -> person.PersonStatus
-	4,  // 3: person.Person.tags:type_name -> person.PersonTag
-	46, // 4: person.Person.nascimento:type_name -> google.protobuf.Timestamp
-	11, // 5: person.Person.address:type_name -> person.Address
-	44, // 6: person.Person.ies:type_name -> person.Person.IesEntry
-	18, // 7: person.Person.contacts:type_name -> person.Contact
-	20, // 8: person.Person.dependents:type_name -> person.Dependent
-	22, // 9: person.Person.cliente:type_name -> person.Cliente
-	21, // 10: person.Person.vendedor:type_name -> person.Vendedor
-	23, // 11: person.Person.driver:type_name -> person.Driver
-	10, // 12: person.Person.lead:type_name -> person.Lead
-	8,  // 13: person.Person.carrier:type_name -> person.Carrier
-	47, // 14: person.Person.fields:type_name -> metadata.BasicFields
-	45, // 15: person.Person.custom_fields:type_name -> person.Person.CustomFieldsEntry
-	6,  // 16: person.Person.specialties:type_name -> person.Specialty
-	7,  // 17: person.Person.performed_services:type_name -> person.PerformedService
-	46, // 18: person.Person.saldo_atualizado_em:type_name -> google.protobuf.Timestamp
-	9,  // 19: person.Carrier.vehicles:type_name -> person.CarrierVehicle
-	1,  // 20: person.Lead.stage:type_name -> person.LeadStage
-	2,  // 21: person.Lead.qualification:type_name -> person.LeadQualification
-	46, // 22: person.Lead.expected_close_date:type_name -> google.protobuf.Timestamp
-	46, // 23: person.Lead.converted_at:type_name -> google.protobuf.Timestamp
-	3,  // 24: person.SendContactVerificationRequest.channel:type_name -> person.ContactChannel
-	18, // 25: person.ConfirmContactVerificationResponse.contact:type_name -> person.Contact
-	3,  // 26: person.VouchContactRequest.channel:type_name -> person.ContactChannel
-	18, // 27: person.VouchContactResponse.contact:type_name -> person.Contact
-	46, // 28: person.Contact.email_verified_at:type_name -> google.protobuf.Timestamp
-	46, // 29: person.Contact.phone_verified_at:type_name -> google.protobuf.Timestamp
-	19, // 30: person.Contact.email_vouch:type_name -> person.ContactVouch
-	19, // 31: person.Contact.phone_vouch:type_name -> person.ContactVouch
-	46, // 32: person.ContactVouch.at:type_name -> google.protobuf.Timestamp
-	46, // 33: person.Driver.license_expiration:type_name -> google.protobuf.Timestamp
-	46, // 34: person.Driver.birth_date:type_name -> google.protobuf.Timestamp
-	5,  // 35: person.CreateRequest.person:type_name -> person.Person
-	5,  // 36: person.CreateResponse.person:type_name -> person.Person
-	5,  // 37: person.UpdateRequest.person:type_name -> person.Person
-	48, // 38: person.UpdateRequest.update_mask:type_name -> metadata.FieldMask
-	5,  // 39: person.UpdateResponse.person:type_name -> person.Person
-	5,  // 40: person.GetResponse.person:type_name -> person.Person
-	46, // 41: person.ListRequest.created_at_gte:type_name -> google.protobuf.Timestamp
-	46, // 42: person.ListRequest.created_at_lte:type_name -> google.protobuf.Timestamp
-	49, // 43: person.ListRequest.filter:type_name -> Filter
-	5,  // 44: person.ListResponse.person_list:type_name -> person.Person
-	5,  // 45: person.ImportRequest.persons:type_name -> person.Person
-	32, // 46: person.ReportRequest.list_request:type_name -> person.ListRequest
-	50, // 47: person.ReportResponse.response:type_name -> report.Response
-	51, // 48: person.ExportPersonsRequest.format:type_name -> exports.ExportFormat
-	49, // 49: person.ExportPersonsRequest.filter:type_name -> Filter
-	52, // 50: person.ExportPersonsResponse.export:type_name -> exports.ExportResponse
-	40, // 51: person.BatchUpdateRequest.filter:type_name -> person.BatchUpdateFilter
-	41, // 52: person.BatchUpdateRequest.seller:type_name -> person.BatchUpdateSeller
-	24, // 53: person.PersonService.Create:input_type -> person.CreateRequest
-	26, // 54: person.PersonService.Update:input_type -> person.UpdateRequest
-	28, // 55: person.PersonService.Delete:input_type -> person.DeleteRequest
-	30, // 56: person.PersonService.Get:input_type -> person.GetRequest
-	32, // 57: person.PersonService.List:input_type -> person.ListRequest
-	34, // 58: person.PersonService.Import:input_type -> person.ImportRequest
-	36, // 59: person.PersonService.Report:input_type -> person.ReportRequest
-	38, // 60: person.PersonService.Export:input_type -> person.ExportPersonsRequest
-	12, // 61: person.PersonService.SendContactVerification:input_type -> person.SendContactVerificationRequest
-	14, // 62: person.PersonService.ConfirmContactVerification:input_type -> person.ConfirmContactVerificationRequest
-	16, // 63: person.PersonService.VouchContact:input_type -> person.VouchContactRequest
-	42, // 64: person.PersonService.BatchUpdate:input_type -> person.BatchUpdateRequest
-	25, // 65: person.PersonService.Create:output_type -> person.CreateResponse
-	27, // 66: person.PersonService.Update:output_type -> person.UpdateResponse
-	29, // 67: person.PersonService.Delete:output_type -> person.DeleteResponse
-	31, // 68: person.PersonService.Get:output_type -> person.GetResponse
-	33, // 69: person.PersonService.List:output_type -> person.ListResponse
-	35, // 70: person.PersonService.Import:output_type -> person.ImportResponse
-	37, // 71: person.PersonService.Report:output_type -> person.ReportResponse
-	39, // 72: person.PersonService.Export:output_type -> person.ExportPersonsResponse
-	13, // 73: person.PersonService.SendContactVerification:output_type -> person.SendContactVerificationResponse
-	15, // 74: person.PersonService.ConfirmContactVerification:output_type -> person.ConfirmContactVerificationResponse
-	17, // 75: person.PersonService.VouchContact:output_type -> person.VouchContactResponse
-	43, // 76: person.PersonService.BatchUpdate:output_type -> person.BatchUpdateResponse
-	65, // [65:77] is the sub-list for method output_type
-	53, // [53:65] is the sub-list for method input_type
-	53, // [53:53] is the sub-list for extension type_name
-	53, // [53:53] is the sub-list for extension extendee
-	0,  // [0:53] is the sub-list for field type_name
+	6,  // 3: person.Person.tags:type_name -> person.PersonTag
+	54, // 4: person.Person.nascimento:type_name -> google.protobuf.Timestamp
+	16, // 5: person.Person.address:type_name -> person.Address
+	52, // 6: person.Person.ies:type_name -> person.Person.IesEntry
+	23, // 7: person.Person.contacts:type_name -> person.Contact
+	25, // 8: person.Person.dependents:type_name -> person.Dependent
+	28, // 9: person.Person.cliente:type_name -> person.Cliente
+	26, // 10: person.Person.vendedor:type_name -> person.Vendedor
+	29, // 11: person.Person.driver:type_name -> person.Driver
+	15, // 12: person.Person.lead:type_name -> person.Lead
+	13, // 13: person.Person.carrier:type_name -> person.Carrier
+	55, // 14: person.Person.fields:type_name -> metadata.BasicFields
+	53, // 15: person.Person.custom_fields:type_name -> person.Person.CustomFieldsEntry
+	11, // 16: person.Person.specialties:type_name -> person.Specialty
+	12, // 17: person.Person.performed_services:type_name -> person.PerformedService
+	1,  // 18: person.Person.gender:type_name -> person.Gender
+	2,  // 19: person.Person.marital_status:type_name -> person.MaritalStatus
+	8,  // 20: person.Person.company:type_name -> person.Company
+	27, // 21: person.Person.attendant:type_name -> person.Attendant
+	54, // 22: person.Person.saldo_atualizado_em:type_name -> google.protobuf.Timestamp
+	54, // 23: person.Company.opening_date:type_name -> google.protobuf.Timestamp
+	9,  // 24: person.Company.main_activity:type_name -> person.Cnae
+	9,  // 25: person.Company.secondary_activities:type_name -> person.Cnae
+	10, // 26: person.Company.partners:type_name -> person.Partner
+	1,  // 27: person.Partner.gender:type_name -> person.Gender
+	2,  // 28: person.Partner.marital_status:type_name -> person.MaritalStatus
+	14, // 29: person.Carrier.vehicles:type_name -> person.CarrierVehicle
+	3,  // 30: person.Lead.stage:type_name -> person.LeadStage
+	4,  // 31: person.Lead.qualification:type_name -> person.LeadQualification
+	54, // 32: person.Lead.expected_close_date:type_name -> google.protobuf.Timestamp
+	54, // 33: person.Lead.converted_at:type_name -> google.protobuf.Timestamp
+	5,  // 34: person.SendContactVerificationRequest.channel:type_name -> person.ContactChannel
+	23, // 35: person.ConfirmContactVerificationResponse.contact:type_name -> person.Contact
+	5,  // 36: person.VouchContactRequest.channel:type_name -> person.ContactChannel
+	23, // 37: person.VouchContactResponse.contact:type_name -> person.Contact
+	54, // 38: person.Contact.email_verified_at:type_name -> google.protobuf.Timestamp
+	54, // 39: person.Contact.phone_verified_at:type_name -> google.protobuf.Timestamp
+	24, // 40: person.Contact.email_vouch:type_name -> person.ContactVouch
+	24, // 41: person.Contact.phone_vouch:type_name -> person.ContactVouch
+	54, // 42: person.ContactVouch.at:type_name -> google.protobuf.Timestamp
+	54, // 43: person.Attendant.updated_at:type_name -> google.protobuf.Timestamp
+	54, // 44: person.Driver.license_expiration:type_name -> google.protobuf.Timestamp
+	54, // 45: person.Driver.birth_date:type_name -> google.protobuf.Timestamp
+	7,  // 46: person.CreateRequest.person:type_name -> person.Person
+	7,  // 47: person.CreateResponse.person:type_name -> person.Person
+	7,  // 48: person.UpdateRequest.person:type_name -> person.Person
+	56, // 49: person.UpdateRequest.update_mask:type_name -> metadata.FieldMask
+	7,  // 50: person.UpdateResponse.person:type_name -> person.Person
+	7,  // 51: person.GetResponse.person:type_name -> person.Person
+	54, // 52: person.ListRequest.created_at_gte:type_name -> google.protobuf.Timestamp
+	54, // 53: person.ListRequest.created_at_lte:type_name -> google.protobuf.Timestamp
+	57, // 54: person.ListRequest.filter:type_name -> Filter
+	7,  // 55: person.ListResponse.person_list:type_name -> person.Person
+	7,  // 56: person.ImportRequest.persons:type_name -> person.Person
+	38, // 57: person.ReportRequest.list_request:type_name -> person.ListRequest
+	58, // 58: person.ReportResponse.response:type_name -> report.Response
+	59, // 59: person.ExportPersonsRequest.format:type_name -> exports.ExportFormat
+	57, // 60: person.ExportPersonsRequest.filter:type_name -> Filter
+	60, // 61: person.ExportPersonsResponse.export:type_name -> exports.ExportResponse
+	46, // 62: person.BatchUpdateRequest.filter:type_name -> person.BatchUpdateFilter
+	47, // 63: person.BatchUpdateRequest.seller:type_name -> person.BatchUpdateSeller
+	30, // 64: person.PersonService.Create:input_type -> person.CreateRequest
+	32, // 65: person.PersonService.Update:input_type -> person.UpdateRequest
+	34, // 66: person.PersonService.Delete:input_type -> person.DeleteRequest
+	36, // 67: person.PersonService.Get:input_type -> person.GetRequest
+	38, // 68: person.PersonService.List:input_type -> person.ListRequest
+	40, // 69: person.PersonService.Import:input_type -> person.ImportRequest
+	42, // 70: person.PersonService.Report:input_type -> person.ReportRequest
+	44, // 71: person.PersonService.Export:input_type -> person.ExportPersonsRequest
+	17, // 72: person.PersonService.SendContactVerification:input_type -> person.SendContactVerificationRequest
+	19, // 73: person.PersonService.ConfirmContactVerification:input_type -> person.ConfirmContactVerificationRequest
+	21, // 74: person.PersonService.VouchContact:input_type -> person.VouchContactRequest
+	48, // 75: person.PersonService.BatchUpdate:input_type -> person.BatchUpdateRequest
+	50, // 76: person.PersonService.IdentifySeller:input_type -> person.IdentifySellerRequest
+	31, // 77: person.PersonService.Create:output_type -> person.CreateResponse
+	33, // 78: person.PersonService.Update:output_type -> person.UpdateResponse
+	35, // 79: person.PersonService.Delete:output_type -> person.DeleteResponse
+	37, // 80: person.PersonService.Get:output_type -> person.GetResponse
+	39, // 81: person.PersonService.List:output_type -> person.ListResponse
+	41, // 82: person.PersonService.Import:output_type -> person.ImportResponse
+	43, // 83: person.PersonService.Report:output_type -> person.ReportResponse
+	45, // 84: person.PersonService.Export:output_type -> person.ExportPersonsResponse
+	18, // 85: person.PersonService.SendContactVerification:output_type -> person.SendContactVerificationResponse
+	20, // 86: person.PersonService.ConfirmContactVerification:output_type -> person.ConfirmContactVerificationResponse
+	22, // 87: person.PersonService.VouchContact:output_type -> person.VouchContactResponse
+	49, // 88: person.PersonService.BatchUpdate:output_type -> person.BatchUpdateResponse
+	51, // 89: person.PersonService.IdentifySeller:output_type -> person.IdentifySellerResponse
+	77, // [77:90] is the sub-list for method output_type
+	64, // [64:77] is the sub-list for method input_type
+	64, // [64:64] is the sub-list for extension type_name
+	64, // [64:64] is the sub-list for extension extendee
+	0,  // [0:64] is the sub-list for field type_name
 }
 
 func init() { file_apps_person_person_proto_init() }
@@ -3819,8 +4615,8 @@ func file_apps_person_person_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_person_person_proto_rawDesc), len(file_apps_person_person_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   42,
+			NumEnums:      6,
+			NumMessages:   48,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -1,5 +1,7 @@
 import datetime
 
+from google.api import annotations_pb2 as _annotations_pb2
+from linksoft_sdk.pb.plugins.validate import validate_pb2 as _validate_pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as _service_pb2
 from linksoft_sdk.pb.filter import filter_pb2 as _filter_pb2
 from linksoft_sdk.pb.common.metadata import metadata_pb2 as _metadata_pb2
@@ -131,3 +133,73 @@ class BillingPlan(_message.Message):
     destinatario: Destinatario
     anexar_boleto: bool
     def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., name: _Optional[str] = ..., start_days: _Optional[int] = ..., interval_days: _Optional[int] = ..., max_billings: _Optional[int] = ..., situacao: _Optional[_Union[Situacao, str]] = ..., tipo_documento: _Optional[str] = ..., tipo_grupo: _Optional[_Union[TipoGrupo, str]] = ..., grupo_id: _Optional[str] = ..., grupo_nome: _Optional[str] = ..., pessoa_id: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., agenda: _Optional[_Union[Agenda, str]] = ..., dias_do_mes: _Optional[_Iterable[int]] = ..., cobrar_a_partir_de: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., canais: _Optional[_Iterable[_Union[Canal, str]]] = ..., email_integration_id: _Optional[str] = ..., whatsapp_integration_id: _Optional[str] = ..., dias_limite: _Optional[int] = ..., pular_fim_de_semana: _Optional[bool] = ..., pular_feriados: _Optional[bool] = ..., hora: _Optional[int] = ..., filtro: _Optional[_Union[_filter_pb2.Filter, _Mapping]] = ..., anexos: _Optional[_Iterable[str]] = ..., sms_integration_id: _Optional[str] = ..., dias_de_envio: _Optional[_Iterable[int]] = ..., destinatario: _Optional[_Union[Destinatario, str]] = ..., anexar_boleto: _Optional[bool] = ...) -> None: ...
+
+class CreateBillingPlanRequest(_message.Message):
+    __slots__ = ("billing_plan",)
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    billing_plan: BillingPlan
+    def __init__(self, billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ...) -> None: ...
+
+class CreateBillingPlanResponse(_message.Message):
+    __slots__ = ("billing_plan",)
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    billing_plan: BillingPlan
+    def __init__(self, billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ...) -> None: ...
+
+class UpdateBillingPlanRequest(_message.Message):
+    __slots__ = ("id", "billing_plan", "update_mask")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    UPDATE_MASK_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    billing_plan: BillingPlan
+    update_mask: _metadata_pb2.FieldMask
+    def __init__(self, id: _Optional[str] = ..., billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ..., update_mask: _Optional[_Union[_metadata_pb2.FieldMask, _Mapping]] = ...) -> None: ...
+
+class UpdateBillingPlanResponse(_message.Message):
+    __slots__ = ("billing_plan",)
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    billing_plan: BillingPlan
+    def __init__(self, billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ...) -> None: ...
+
+class DeleteBillingPlanRequest(_message.Message):
+    __slots__ = ("id", "hard")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    HARD_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    hard: bool
+    def __init__(self, id: _Optional[str] = ..., hard: _Optional[bool] = ...) -> None: ...
+
+class DeleteBillingPlanResponse(_message.Message):
+    __slots__ = ()
+    def __init__(self) -> None: ...
+
+class GetBillingPlanRequest(_message.Message):
+    __slots__ = ("id",)
+    ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    def __init__(self, id: _Optional[str] = ...) -> None: ...
+
+class GetBillingPlanResponse(_message.Message):
+    __slots__ = ("billing_plan",)
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    billing_plan: BillingPlan
+    def __init__(self, billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ...) -> None: ...
+
+class ListBillingPlanRequest(_message.Message):
+    __slots__ = ("ids", "name", "billing_plan", "filter")
+    IDS_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    BILLING_PLAN_FIELD_NUMBER: _ClassVar[int]
+    FILTER_FIELD_NUMBER: _ClassVar[int]
+    ids: _containers.RepeatedScalarFieldContainer[str]
+    name: str
+    billing_plan: BillingPlan
+    filter: _filter_pb2.Filter
+    def __init__(self, ids: _Optional[_Iterable[str]] = ..., name: _Optional[str] = ..., billing_plan: _Optional[_Union[BillingPlan, _Mapping]] = ..., filter: _Optional[_Union[_filter_pb2.Filter, _Mapping]] = ...) -> None: ...
+
+class ListBillingPlanResponse(_message.Message):
+    __slots__ = ("billing_plan_list",)
+    BILLING_PLAN_LIST_FIELD_NUMBER: _ClassVar[int]
+    billing_plan_list: _containers.RepeatedCompositeFieldContainer[BillingPlan]
+    def __init__(self, billing_plan_list: _Optional[_Iterable[_Union[BillingPlan, _Mapping]]] = ...) -> None: ...

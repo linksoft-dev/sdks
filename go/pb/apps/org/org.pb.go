@@ -7,6 +7,7 @@
 package org
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -741,7 +742,7 @@ var File_apps_org_org_proto protoreflect.FileDescriptor
 
 const file_apps_org_org_proto_rawDesc = "" +
 	"\n" +
-	"\x12apps/org/org.proto\x12\x03org\x1a\x1fgoogle/protobuf/timestamp.proto\"\xaf\x03\n" +
+	"\x12apps/org/org.proto\x12\x03org\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\"\xaf\x03\n" +
 	"\x10WhiteLabelConfig\x12\x1f\n" +
 	"\vsystem_name\x18\x01 \x01(\tR\n" +
 	"systemName\x12\x19\n" +

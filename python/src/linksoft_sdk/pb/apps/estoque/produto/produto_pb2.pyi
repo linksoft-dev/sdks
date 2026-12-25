@@ -38,6 +38,12 @@ class ProductMediaType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PRODUCT_MEDIA_TYPE_IMAGE: _ClassVar[ProductMediaType]
     PRODUCT_MEDIA_TYPE_VIDEO: _ClassVar[ProductMediaType]
 
+class ControlType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CONTROL_TYPE_CONSUMABLE: _ClassVar[ControlType]
+    CONTROL_TYPE_RETURNABLE: _ClassVar[ControlType]
+    CONTROL_TYPE_PPE: _ClassVar[ControlType]
+
 class Rentabilidade(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     RENTABILIDADE_DEFAULT: _ClassVar[Rentabilidade]
@@ -66,6 +72,9 @@ NEGATIVE_STOCK_RULE_BLOCK_NEGATIVE_MOVEMENT: NegativeStockRule
 PRODUCT_MEDIA_TYPE_UNSPECIFIED: ProductMediaType
 PRODUCT_MEDIA_TYPE_IMAGE: ProductMediaType
 PRODUCT_MEDIA_TYPE_VIDEO: ProductMediaType
+CONTROL_TYPE_CONSUMABLE: ControlType
+CONTROL_TYPE_RETURNABLE: ControlType
+CONTROL_TYPE_PPE: ControlType
 RENTABILIDADE_DEFAULT: Rentabilidade
 RENTABILIDADE_ABAIXO_DO_CUSTO: Rentabilidade
 RENTABILIDADE_SEM_MARGEM: Rentabilidade
@@ -218,14 +227,7 @@ class ProdutoTag(_message.Message):
     def __init__(self, value: _Optional[str] = ..., color: _Optional[str] = ...) -> None: ...
 
 class Produto(_message.Message):
-    __slots__ = ("fields", "id", "importadoEm", "situacao", "nome", "primary_media", "media", "un", "unTrib", "fatorConversaoUnidade", "isFracionavel", "descricao", "aplicacao", "codigoProduto", "codigoBarra", "codigoReferencia", "codes", "fabricanteId", "fabricanteNome", "tributacaoId", "tributacaoNome", "tributacaoRevendaId", "tributacaoRevendaNome", "fator_conversao_monofasico", "fator_conversao_proporcional", "categoriaId", "categoriaNome", "segmentoId", "segmentoNome", "ncm", "cest", "pesoBruto", "pesoLiquido", "valorUnitario", "precoVendaAprazo", "precoVendaAtacado", "historicoPreco", "precoComposicao", "quantidadeMinima", "quantidadeMaxima", "quantidadeMinimaVenda", "quantidadeVendaMultiplo", "quantidadeEmbalagem", "bloquearEstoqueNegativo", "negative_stok_rules", "diasGarantiaEmpresa", "diasGarantia", "descricaoAdicionalVenda", "composto", "composicao", "rendimento", "tags", "estoques", "estoquesList", "localizacoes", "consultaQuantidade", "quantidadeEstoqueTotal", "quantidadeImportar", "produtoEspecifico", "precoUltimaCompra", "custoManual", "precoCusto", "custoMedio", "custoIcms", "custoIpi", "custoFrete", "custoOutrasDespesas", "custoDiferencaAliquota", "margemLucro", "margem_icms", "margem_ipi", "margem_comissao", "custo_comissao", "margem_outras_despesas", "margem_custo", "margem_lucro_aprazo", "margem_desconto_atacado", "codigoAnp", "codigoAnpDescricao", "percentualGlp", "percentualGasNaturalNacional", "percentualGasNaturalImportado", "grade", "promocao", "ecommerce", "has_batch_control", "parent_product_id", "parent_product_name", "variation", "variations", "comissao", "comissao_valor", "recompra_dias", "recompra_por_quantidade", "classe_terapeutica", "registro_ms", "lista_portaria_344", "tipo_receituario", "unidade_sngpc", "principio_ativo", "concentracao", "forma_farmaceutica", "pmc", "motivo_isencao_anvisa", "servico_nfse", "impressoraId", "impressoraNome", "grupoProducao", "naoImprimirProducao", "insumo", "composicaoFixa", "dadosFiscais", "diasValidade", "has_serial_control", "vehicle", "comodato", "createdAt", "updatedAt", "userId", "userName", "type", "description", "estoqueAtualizadoEm")
-    class EstoquesEntry(_message.Message):
-        __slots__ = ("key", "value")
-        KEY_FIELD_NUMBER: _ClassVar[int]
-        VALUE_FIELD_NUMBER: _ClassVar[int]
-        key: str
-        value: Estoque
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[Estoque, _Mapping]] = ...) -> None: ...
+    __slots__ = ("fields", "id", "importadoEm", "situacao", "nome", "primary_media", "media", "un", "unTrib", "fatorConversaoUnidade", "isFracionavel", "descricao", "aplicacao", "codigoProduto", "codigoBarra", "codigoReferencia", "codes", "fabricanteId", "fabricanteNome", "tributacaoId", "tributacaoNome", "tributacaoRevendaId", "tributacaoRevendaNome", "fator_conversao_monofasico", "fator_conversao_proporcional", "categoriaId", "categoriaNome", "segmentoId", "segmentoNome", "ncm", "cest", "pesoBruto", "pesoLiquido", "valorUnitario", "precoVendaAprazo", "precoVendaAtacado", "historicoPreco", "precoComposicao", "quantidadeMinima", "quantidadeMaxima", "quantidadeMinimaVenda", "quantidadeVendaMultiplo", "quantidadeEmbalagem", "bloquearEstoqueNegativo", "negative_stok_rules", "diasGarantiaEmpresa", "diasGarantia", "descricaoAdicionalVenda", "composto", "composicao", "rendimento", "tags", "estoques", "estoquesList", "localizacoes", "consultaQuantidade", "quantidadeEstoqueTotal", "quantidadeImportar", "produtoEspecifico", "precoUltimaCompra", "custoManual", "precoCusto", "custoMedio", "custoIcms", "custoIpi", "custoFrete", "custoOutrasDespesas", "custoDiferencaAliquota", "margemLucro", "margem_icms", "margem_ipi", "margem_comissao", "custo_comissao", "margem_outras_despesas", "margem_custo", "margem_lucro_aprazo", "margem_desconto_atacado", "codigoAnp", "codigoAnpDescricao", "percentualGlp", "percentualGasNaturalNacional", "percentualGasNaturalImportado", "grade", "promocao", "ecommerce", "has_batch_control", "parent_product_id", "parent_product_name", "variation", "variations", "comissao", "comissao_valor", "recompra_dias", "recompra_por_quantidade", "lead_time_days", "sale_stage_id", "classe_terapeutica", "registro_ms", "lista_portaria_344", "tipo_receituario", "unidade_sngpc", "principio_ativo", "concentracao", "forma_farmaceutica", "pmc", "motivo_isencao_anvisa", "servico_nfse", "control_type", "return_days", "requires_approval", "impressoraId", "impressoraNome", "grupoProducao", "naoImprimirProducao", "insumo", "composicaoFixa", "dadosFiscais", "diasValidade", "has_serial_control", "vehicle", "comodato", "createdAt", "updatedAt", "userId", "userName", "type", "description", "estoqueAtualizadoEm")
     class Ecommerce(_message.Message):
         __slots__ = ("slug", "availability", "featured", "short_description", "full_description", "tags", "keywords", "meta_title", "meta_description", "display_order", "video_url", "highlights", "hide_price", "hide_price_message", "promotional_price")
         SLUG_FIELD_NUMBER: _ClassVar[int]
@@ -259,13 +261,6 @@ class Produto(_message.Message):
         hide_price_message: str
         promotional_price: float
         def __init__(self, slug: _Optional[str] = ..., availability: _Optional[_Union[EcommerceAvailability, str]] = ..., featured: _Optional[bool] = ..., short_description: _Optional[str] = ..., full_description: _Optional[str] = ..., tags: _Optional[_Iterable[str]] = ..., keywords: _Optional[_Iterable[str]] = ..., meta_title: _Optional[str] = ..., meta_description: _Optional[str] = ..., display_order: _Optional[int] = ..., video_url: _Optional[str] = ..., highlights: _Optional[_Iterable[_Union[Produto.ProductHighlight, _Mapping]]] = ..., hide_price: _Optional[bool] = ..., hide_price_message: _Optional[str] = ..., promotional_price: _Optional[float] = ...) -> None: ...
-    class VariationsEntry(_message.Message):
-        __slots__ = ("key", "value")
-        KEY_FIELD_NUMBER: _ClassVar[int]
-        VALUE_FIELD_NUMBER: _ClassVar[int]
-        key: str
-        value: Produto.ProductVariation
-        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[Produto.ProductVariation, _Mapping]] = ...) -> None: ...
     class DadosFiscais(_message.Message):
         __slots__ = ("icmsOrigem", "icmsReducaoBase", "ipiAliquota", "icmsStMargemValorAdicional", "icmsStAliquota", "icmsStReducaoBase")
         ICMSORIGEM_FIELD_NUMBER: _ClassVar[int]
@@ -359,6 +354,20 @@ class Produto(_message.Message):
         title: str
         description: str
         def __init__(self, icon: _Optional[str] = ..., title: _Optional[str] = ..., description: _Optional[str] = ...) -> None: ...
+    class EstoquesEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: Estoque
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[Estoque, _Mapping]] = ...) -> None: ...
+    class VariationsEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: Produto.ProductVariation
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[_Union[Produto.ProductVariation, _Mapping]] = ...) -> None: ...
     FIELDS_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
     IMPORTADOEM_FIELD_NUMBER: _ClassVar[int]
@@ -453,6 +462,8 @@ class Produto(_message.Message):
     COMISSAO_VALOR_FIELD_NUMBER: _ClassVar[int]
     RECOMPRA_DIAS_FIELD_NUMBER: _ClassVar[int]
     RECOMPRA_POR_QUANTIDADE_FIELD_NUMBER: _ClassVar[int]
+    LEAD_TIME_DAYS_FIELD_NUMBER: _ClassVar[int]
+    SALE_STAGE_ID_FIELD_NUMBER: _ClassVar[int]
     CLASSE_TERAPEUTICA_FIELD_NUMBER: _ClassVar[int]
     REGISTRO_MS_FIELD_NUMBER: _ClassVar[int]
     LISTA_PORTARIA_344_FIELD_NUMBER: _ClassVar[int]
@@ -464,6 +475,9 @@ class Produto(_message.Message):
     PMC_FIELD_NUMBER: _ClassVar[int]
     MOTIVO_ISENCAO_ANVISA_FIELD_NUMBER: _ClassVar[int]
     SERVICO_NFSE_FIELD_NUMBER: _ClassVar[int]
+    CONTROL_TYPE_FIELD_NUMBER: _ClassVar[int]
+    RETURN_DAYS_FIELD_NUMBER: _ClassVar[int]
+    REQUIRES_APPROVAL_FIELD_NUMBER: _ClassVar[int]
     IMPRESSORAID_FIELD_NUMBER: _ClassVar[int]
     IMPRESSORANOME_FIELD_NUMBER: _ClassVar[int]
     GRUPOPRODUCAO_FIELD_NUMBER: _ClassVar[int]
@@ -576,6 +590,8 @@ class Produto(_message.Message):
     comissao_valor: float
     recompra_dias: int
     recompra_por_quantidade: bool
+    lead_time_days: int
+    sale_stage_id: str
     classe_terapeutica: int
     registro_ms: str
     lista_portaria_344: str
@@ -587,6 +603,9 @@ class Produto(_message.Message):
     pmc: float
     motivo_isencao_anvisa: str
     servico_nfse: ServicoNfse
+    control_type: ControlType
+    return_days: int
+    requires_approval: bool
     impressoraId: str
     impressoraNome: str
     grupoProducao: str
@@ -605,7 +624,7 @@ class Produto(_message.Message):
     type: str
     description: str
     estoqueAtualizadoEm: _timestamp_pb2.Timestamp
-    def __init__(self, fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., id: _Optional[str] = ..., importadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., situacao: _Optional[str] = ..., nome: _Optional[str] = ..., primary_media: _Optional[_Union[ProductMedia, _Mapping]] = ..., media: _Optional[_Iterable[_Union[ProductMedia, _Mapping]]] = ..., un: _Optional[str] = ..., unTrib: _Optional[str] = ..., fatorConversaoUnidade: _Optional[float] = ..., isFracionavel: _Optional[bool] = ..., descricao: _Optional[str] = ..., aplicacao: _Optional[str] = ..., codigoProduto: _Optional[str] = ..., codigoBarra: _Optional[str] = ..., codigoReferencia: _Optional[str] = ..., codes: _Optional[_Iterable[str]] = ..., fabricanteId: _Optional[str] = ..., fabricanteNome: _Optional[str] = ..., tributacaoId: _Optional[str] = ..., tributacaoNome: _Optional[str] = ..., tributacaoRevendaId: _Optional[str] = ..., tributacaoRevendaNome: _Optional[str] = ..., fator_conversao_monofasico: _Optional[float] = ..., fator_conversao_proporcional: _Optional[float] = ..., categoriaId: _Optional[str] = ..., categoriaNome: _Optional[str] = ..., segmentoId: _Optional[str] = ..., segmentoNome: _Optional[str] = ..., ncm: _Optional[str] = ..., cest: _Optional[str] = ..., pesoBruto: _Optional[float] = ..., pesoLiquido: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., precoVendaAprazo: _Optional[float] = ..., precoVendaAtacado: _Optional[float] = ..., historicoPreco: _Optional[_Iterable[_Union[HistoricoPreco, _Mapping]]] = ..., precoComposicao: _Optional[float] = ..., quantidadeMinima: _Optional[float] = ..., quantidadeMaxima: _Optional[float] = ..., quantidadeMinimaVenda: _Optional[float] = ..., quantidadeVendaMultiplo: _Optional[float] = ..., quantidadeEmbalagem: _Optional[int] = ..., bloquearEstoqueNegativo: _Optional[bool] = ..., negative_stok_rules: _Optional[_Union[NegativeStockRule, str]] = ..., diasGarantiaEmpresa: _Optional[float] = ..., diasGarantia: _Optional[float] = ..., descricaoAdicionalVenda: _Optional[bool] = ..., composto: _Optional[bool] = ..., composicao: _Optional[_Iterable[_Union[Composicao, _Mapping]]] = ..., rendimento: _Optional[float] = ..., tags: _Optional[_Iterable[_Union[ProdutoTag, _Mapping]]] = ..., estoques: _Optional[_Mapping[str, Estoque]] = ..., estoquesList: _Optional[_Iterable[_Union[Estoque, _Mapping]]] = ..., localizacoes: _Optional[_Iterable[_Union[ProdutoLocalizacao, _Mapping]]] = ..., consultaQuantidade: _Optional[float] = ..., quantidadeEstoqueTotal: _Optional[float] = ..., quantidadeImportar: _Optional[float] = ..., produtoEspecifico: _Optional[str] = ..., precoUltimaCompra: _Optional[float] = ..., custoManual: _Optional[bool] = ..., precoCusto: _Optional[float] = ..., custoMedio: _Optional[float] = ..., custoIcms: _Optional[float] = ..., custoIpi: _Optional[float] = ..., custoFrete: _Optional[float] = ..., custoOutrasDespesas: _Optional[float] = ..., custoDiferencaAliquota: _Optional[float] = ..., margemLucro: _Optional[float] = ..., margem_icms: _Optional[float] = ..., margem_ipi: _Optional[float] = ..., margem_comissao: _Optional[float] = ..., custo_comissao: _Optional[float] = ..., margem_outras_despesas: _Optional[float] = ..., margem_custo: _Optional[float] = ..., margem_lucro_aprazo: _Optional[float] = ..., margem_desconto_atacado: _Optional[float] = ..., codigoAnp: _Optional[str] = ..., codigoAnpDescricao: _Optional[str] = ..., percentualGlp: _Optional[float] = ..., percentualGasNaturalNacional: _Optional[float] = ..., percentualGasNaturalImportado: _Optional[float] = ..., grade: _Optional[_Iterable[_Union[Grade, _Mapping]]] = ..., promocao: _Optional[str] = ..., ecommerce: _Optional[_Union[Produto.Ecommerce, _Mapping]] = ..., has_batch_control: _Optional[bool] = ..., parent_product_id: _Optional[str] = ..., parent_product_name: _Optional[str] = ..., variation: _Optional[_Union[Produto.ProductVariationMeta, _Mapping]] = ..., variations: _Optional[_Mapping[str, Produto.ProductVariation]] = ..., comissao: _Optional[float] = ..., comissao_valor: _Optional[float] = ..., recompra_dias: _Optional[int] = ..., recompra_por_quantidade: _Optional[bool] = ..., classe_terapeutica: _Optional[int] = ..., registro_ms: _Optional[str] = ..., lista_portaria_344: _Optional[str] = ..., tipo_receituario: _Optional[int] = ..., unidade_sngpc: _Optional[int] = ..., principio_ativo: _Optional[str] = ..., concentracao: _Optional[str] = ..., forma_farmaceutica: _Optional[str] = ..., pmc: _Optional[float] = ..., motivo_isencao_anvisa: _Optional[str] = ..., servico_nfse: _Optional[_Union[ServicoNfse, _Mapping]] = ..., impressoraId: _Optional[str] = ..., impressoraNome: _Optional[str] = ..., grupoProducao: _Optional[str] = ..., naoImprimirProducao: _Optional[bool] = ..., insumo: _Optional[bool] = ..., composicaoFixa: _Optional[bool] = ..., dadosFiscais: _Optional[_Union[Produto.DadosFiscais, _Mapping]] = ..., diasValidade: _Optional[int] = ..., has_serial_control: _Optional[bool] = ..., vehicle: _Optional[_Union[_vehicle_pb2.VehicleData, _Mapping]] = ..., comodato: _Optional[bool] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., type: _Optional[str] = ..., description: _Optional[str] = ..., estoqueAtualizadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    def __init__(self, fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., id: _Optional[str] = ..., importadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., situacao: _Optional[str] = ..., nome: _Optional[str] = ..., primary_media: _Optional[_Union[ProductMedia, _Mapping]] = ..., media: _Optional[_Iterable[_Union[ProductMedia, _Mapping]]] = ..., un: _Optional[str] = ..., unTrib: _Optional[str] = ..., fatorConversaoUnidade: _Optional[float] = ..., isFracionavel: _Optional[bool] = ..., descricao: _Optional[str] = ..., aplicacao: _Optional[str] = ..., codigoProduto: _Optional[str] = ..., codigoBarra: _Optional[str] = ..., codigoReferencia: _Optional[str] = ..., codes: _Optional[_Iterable[str]] = ..., fabricanteId: _Optional[str] = ..., fabricanteNome: _Optional[str] = ..., tributacaoId: _Optional[str] = ..., tributacaoNome: _Optional[str] = ..., tributacaoRevendaId: _Optional[str] = ..., tributacaoRevendaNome: _Optional[str] = ..., fator_conversao_monofasico: _Optional[float] = ..., fator_conversao_proporcional: _Optional[float] = ..., categoriaId: _Optional[str] = ..., categoriaNome: _Optional[str] = ..., segmentoId: _Optional[str] = ..., segmentoNome: _Optional[str] = ..., ncm: _Optional[str] = ..., cest: _Optional[str] = ..., pesoBruto: _Optional[float] = ..., pesoLiquido: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., precoVendaAprazo: _Optional[float] = ..., precoVendaAtacado: _Optional[float] = ..., historicoPreco: _Optional[_Iterable[_Union[HistoricoPreco, _Mapping]]] = ..., precoComposicao: _Optional[float] = ..., quantidadeMinima: _Optional[float] = ..., quantidadeMaxima: _Optional[float] = ..., quantidadeMinimaVenda: _Optional[float] = ..., quantidadeVendaMultiplo: _Optional[float] = ..., quantidadeEmbalagem: _Optional[int] = ..., bloquearEstoqueNegativo: _Optional[bool] = ..., negative_stok_rules: _Optional[_Union[NegativeStockRule, str]] = ..., diasGarantiaEmpresa: _Optional[float] = ..., diasGarantia: _Optional[float] = ..., descricaoAdicionalVenda: _Optional[bool] = ..., composto: _Optional[bool] = ..., composicao: _Optional[_Iterable[_Union[Composicao, _Mapping]]] = ..., rendimento: _Optional[float] = ..., tags: _Optional[_Iterable[_Union[ProdutoTag, _Mapping]]] = ..., estoques: _Optional[_Mapping[str, Estoque]] = ..., estoquesList: _Optional[_Iterable[_Union[Estoque, _Mapping]]] = ..., localizacoes: _Optional[_Iterable[_Union[ProdutoLocalizacao, _Mapping]]] = ..., consultaQuantidade: _Optional[float] = ..., quantidadeEstoqueTotal: _Optional[float] = ..., quantidadeImportar: _Optional[float] = ..., produtoEspecifico: _Optional[str] = ..., precoUltimaCompra: _Optional[float] = ..., custoManual: _Optional[bool] = ..., precoCusto: _Optional[float] = ..., custoMedio: _Optional[float] = ..., custoIcms: _Optional[float] = ..., custoIpi: _Optional[float] = ..., custoFrete: _Optional[float] = ..., custoOutrasDespesas: _Optional[float] = ..., custoDiferencaAliquota: _Optional[float] = ..., margemLucro: _Optional[float] = ..., margem_icms: _Optional[float] = ..., margem_ipi: _Optional[float] = ..., margem_comissao: _Optional[float] = ..., custo_comissao: _Optional[float] = ..., margem_outras_despesas: _Optional[float] = ..., margem_custo: _Optional[float] = ..., margem_lucro_aprazo: _Optional[float] = ..., margem_desconto_atacado: _Optional[float] = ..., codigoAnp: _Optional[str] = ..., codigoAnpDescricao: _Optional[str] = ..., percentualGlp: _Optional[float] = ..., percentualGasNaturalNacional: _Optional[float] = ..., percentualGasNaturalImportado: _Optional[float] = ..., grade: _Optional[_Iterable[_Union[Grade, _Mapping]]] = ..., promocao: _Optional[str] = ..., ecommerce: _Optional[_Union[Produto.Ecommerce, _Mapping]] = ..., has_batch_control: _Optional[bool] = ..., parent_product_id: _Optional[str] = ..., parent_product_name: _Optional[str] = ..., variation: _Optional[_Union[Produto.ProductVariationMeta, _Mapping]] = ..., variations: _Optional[_Mapping[str, Produto.ProductVariation]] = ..., comissao: _Optional[float] = ..., comissao_valor: _Optional[float] = ..., recompra_dias: _Optional[int] = ..., recompra_por_quantidade: _Optional[bool] = ..., lead_time_days: _Optional[int] = ..., sale_stage_id: _Optional[str] = ..., classe_terapeutica: _Optional[int] = ..., registro_ms: _Optional[str] = ..., lista_portaria_344: _Optional[str] = ..., tipo_receituario: _Optional[int] = ..., unidade_sngpc: _Optional[int] = ..., principio_ativo: _Optional[str] = ..., concentracao: _Optional[str] = ..., forma_farmaceutica: _Optional[str] = ..., pmc: _Optional[float] = ..., motivo_isencao_anvisa: _Optional[str] = ..., servico_nfse: _Optional[_Union[ServicoNfse, _Mapping]] = ..., control_type: _Optional[_Union[ControlType, str]] = ..., return_days: _Optional[int] = ..., requires_approval: _Optional[bool] = ..., impressoraId: _Optional[str] = ..., impressoraNome: _Optional[str] = ..., grupoProducao: _Optional[str] = ..., naoImprimirProducao: _Optional[bool] = ..., insumo: _Optional[bool] = ..., composicaoFixa: _Optional[bool] = ..., dadosFiscais: _Optional[_Union[Produto.DadosFiscais, _Mapping]] = ..., diasValidade: _Optional[int] = ..., has_serial_control: _Optional[bool] = ..., vehicle: _Optional[_Union[_vehicle_pb2.VehicleData, _Mapping]] = ..., comodato: _Optional[bool] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., type: _Optional[str] = ..., description: _Optional[str] = ..., estoqueAtualizadoEm: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ProductMedia(_message.Message):
     __slots__ = ("id", "created_at", "updated_at", "media_type", "url", "file_id", "display_name", "file_extension", "attribute_key", "attribute_value")
@@ -678,20 +697,22 @@ class ProdutoLocalizacao(_message.Message):
     def __init__(self, estoque_nome: _Optional[str] = ..., localizacao: _Optional[str] = ...) -> None: ...
 
 class Estoque(_message.Message):
-    __slots__ = ("estoque_id", "estoque_nome", "quantidade", "createdAt", "updatedAt", "id")
+    __slots__ = ("estoque_id", "estoque_nome", "quantidade", "createdAt", "updatedAt", "id", "reserved")
     ESTOQUE_ID_FIELD_NUMBER: _ClassVar[int]
     ESTOQUE_NOME_FIELD_NUMBER: _ClassVar[int]
     QUANTIDADE_FIELD_NUMBER: _ClassVar[int]
     CREATEDAT_FIELD_NUMBER: _ClassVar[int]
     UPDATEDAT_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
+    RESERVED_FIELD_NUMBER: _ClassVar[int]
     estoque_id: str
     estoque_nome: str
     quantidade: float
     createdAt: _timestamp_pb2.Timestamp
     updatedAt: _timestamp_pb2.Timestamp
     id: str
-    def __init__(self, estoque_id: _Optional[str] = ..., estoque_nome: _Optional[str] = ..., quantidade: _Optional[float] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., id: _Optional[str] = ...) -> None: ...
+    reserved: float
+    def __init__(self, estoque_id: _Optional[str] = ..., estoque_nome: _Optional[str] = ..., quantidade: _Optional[float] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., id: _Optional[str] = ..., reserved: _Optional[float] = ...) -> None: ...
 
 class Grade(_message.Message):
     __slots__ = ("id", "color", "size", "qtd")
@@ -1072,7 +1093,7 @@ class SerialInfo(_message.Message):
     def __init__(self, ids: _Optional[_Iterable[str]] = ..., serial_numbers: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class InputMovimentoEstoque(_message.Message):
-    __slots__ = ("estoqueNome", "produtoId", "tipo", "quantidade", "valorUnitario", "origem", "origemId", "origemNumero", "obs", "pessoaId", "pessoaNome", "batch", "variation_product_id", "serial", "comodato", "atualiza_custo", "data_movimento")
+    __slots__ = ("estoqueNome", "produtoId", "tipo", "quantidade", "valorUnitario", "origem", "origemId", "origemNumero", "obs", "pessoaId", "pessoaNome", "batch", "variation_product_id", "serial", "comodato", "atualiza_custo", "data_movimento", "release_reserved")
     ESTOQUENOME_FIELD_NUMBER: _ClassVar[int]
     PRODUTOID_FIELD_NUMBER: _ClassVar[int]
     TIPO_FIELD_NUMBER: _ClassVar[int]
@@ -1090,6 +1111,7 @@ class InputMovimentoEstoque(_message.Message):
     COMODATO_FIELD_NUMBER: _ClassVar[int]
     ATUALIZA_CUSTO_FIELD_NUMBER: _ClassVar[int]
     DATA_MOVIMENTO_FIELD_NUMBER: _ClassVar[int]
+    RELEASE_RESERVED_FIELD_NUMBER: _ClassVar[int]
     estoqueNome: str
     produtoId: str
     tipo: str
@@ -1107,7 +1129,8 @@ class InputMovimentoEstoque(_message.Message):
     comodato: bool
     atualiza_custo: bool
     data_movimento: _timestamp_pb2.Timestamp
-    def __init__(self, estoqueNome: _Optional[str] = ..., produtoId: _Optional[str] = ..., tipo: _Optional[str] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., origemNumero: _Optional[str] = ..., obs: _Optional[str] = ..., pessoaId: _Optional[str] = ..., pessoaNome: _Optional[str] = ..., batch: _Optional[_Union[BatchInfo, _Mapping]] = ..., variation_product_id: _Optional[str] = ..., serial: _Optional[_Union[SerialInfo, _Mapping]] = ..., comodato: _Optional[bool] = ..., atualiza_custo: _Optional[bool] = ..., data_movimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    release_reserved: float
+    def __init__(self, estoqueNome: _Optional[str] = ..., produtoId: _Optional[str] = ..., tipo: _Optional[str] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., origemNumero: _Optional[str] = ..., obs: _Optional[str] = ..., pessoaId: _Optional[str] = ..., pessoaNome: _Optional[str] = ..., batch: _Optional[_Union[BatchInfo, _Mapping]] = ..., variation_product_id: _Optional[str] = ..., serial: _Optional[_Union[SerialInfo, _Mapping]] = ..., comodato: _Optional[bool] = ..., atualiza_custo: _Optional[bool] = ..., data_movimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., release_reserved: _Optional[float] = ...) -> None: ...
 
 class AddMediaRequest(_message.Message):
     __slots__ = ("produto_id", "media")

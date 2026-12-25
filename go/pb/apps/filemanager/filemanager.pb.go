@@ -7,7 +7,12 @@
 package filemanager
 
 import (
+	integrations "github.com/linksoft-dev/sdks/go/pb/apps/integrations"
+	metadata "github.com/linksoft-dev/sdks/go/pb/common/metadata"
+	filter "github.com/linksoft-dev/sdks/go/pb/filter"
 	_ "github.com/linksoft-dev/sdks/go/pb/plugins/service"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -76,6 +81,104 @@ func (x FileApprovalStatus) Number() protoreflect.EnumNumber {
 // Deprecated: Use FileApprovalStatus.Descriptor instead.
 func (FileApprovalStatus) EnumDescriptor() ([]byte, []int) {
 	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{0}
+}
+
+type ExternalMediaProviderSourceType int32
+
+const (
+	ExternalMediaProviderSourceType_EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED ExternalMediaProviderSourceType = 0
+	ExternalMediaProviderSourceType_EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_NATIVE      ExternalMediaProviderSourceType = 1
+	ExternalMediaProviderSourceType_EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_INTEGRATION ExternalMediaProviderSourceType = 2
+)
+
+// Enum value maps for ExternalMediaProviderSourceType.
+var (
+	ExternalMediaProviderSourceType_name = map[int32]string{
+		0: "EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED",
+		1: "EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_NATIVE",
+		2: "EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_INTEGRATION",
+	}
+	ExternalMediaProviderSourceType_value = map[string]int32{
+		"EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED": 0,
+		"EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_NATIVE":      1,
+		"EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_INTEGRATION": 2,
+	}
+)
+
+func (x ExternalMediaProviderSourceType) Enum() *ExternalMediaProviderSourceType {
+	p := new(ExternalMediaProviderSourceType)
+	*p = x
+	return p
+}
+
+func (x ExternalMediaProviderSourceType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ExternalMediaProviderSourceType) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_filemanager_filemanager_proto_enumTypes[1].Descriptor()
+}
+
+func (ExternalMediaProviderSourceType) Type() protoreflect.EnumType {
+	return &file_apps_filemanager_filemanager_proto_enumTypes[1]
+}
+
+func (x ExternalMediaProviderSourceType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ExternalMediaProviderSourceType.Descriptor instead.
+func (ExternalMediaProviderSourceType) EnumDescriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{1}
+}
+
+type ExternalMediaType int32
+
+const (
+	ExternalMediaType_EXTERNAL_MEDIA_TYPE_UNSPECIFIED ExternalMediaType = 0
+	ExternalMediaType_EXTERNAL_MEDIA_TYPE_IMAGE       ExternalMediaType = 1
+	ExternalMediaType_EXTERNAL_MEDIA_TYPE_VIDEO       ExternalMediaType = 2
+)
+
+// Enum value maps for ExternalMediaType.
+var (
+	ExternalMediaType_name = map[int32]string{
+		0: "EXTERNAL_MEDIA_TYPE_UNSPECIFIED",
+		1: "EXTERNAL_MEDIA_TYPE_IMAGE",
+		2: "EXTERNAL_MEDIA_TYPE_VIDEO",
+	}
+	ExternalMediaType_value = map[string]int32{
+		"EXTERNAL_MEDIA_TYPE_UNSPECIFIED": 0,
+		"EXTERNAL_MEDIA_TYPE_IMAGE":       1,
+		"EXTERNAL_MEDIA_TYPE_VIDEO":       2,
+	}
+)
+
+func (x ExternalMediaType) Enum() *ExternalMediaType {
+	p := new(ExternalMediaType)
+	*p = x
+	return p
+}
+
+func (x ExternalMediaType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ExternalMediaType) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_filemanager_filemanager_proto_enumTypes[2].Descriptor()
+}
+
+func (ExternalMediaType) Type() protoreflect.EnumType {
+	return &file_apps_filemanager_filemanager_proto_enumTypes[2]
+}
+
+func (x ExternalMediaType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ExternalMediaType.Descriptor instead.
+func (ExternalMediaType) EnumDescriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{2}
 }
 
 // Dados do File
@@ -517,11 +620,1657 @@ func (x *FileHistory) GetAction() string {
 	return ""
 }
 
+// Request e Response para criação de File
+type CreateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *File                  `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	SkipUpload    bool                   `protobuf:"varint,2,opt,name=skip_upload,json=skipUpload,proto3" json:"skip_upload,omitempty"` // Se true, não faz upload para a nuvem, apenas cria a referência (útil para migrações onde o arquivo já existe)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateRequest) Reset() {
+	*x = CreateRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateRequest) ProtoMessage() {}
+
+func (x *CreateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateRequest.ProtoReflect.Descriptor instead.
+func (*CreateRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CreateRequest) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *CreateRequest) GetSkipUpload() bool {
+	if x != nil {
+		return x.SkipUpload
+	}
+	return false
+}
+
+type CreateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *File                  `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateResponse) Reset() {
+	*x = CreateResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateResponse) ProtoMessage() {}
+
+func (x *CreateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateResponse.ProtoReflect.Descriptor instead.
+func (*CreateResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CreateResponse) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+// Request e Response para atualização de File
+type UpdateRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"` // ID do arquivo a ser atualizado
+	File          *File                  `protobuf:"bytes,2,opt,name=file,proto3" json:"file,omitempty"`
+	UpdateMask    *metadata.FieldMask    `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateRequest) Reset() {
+	*x = UpdateRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateRequest) ProtoMessage() {}
+
+func (x *UpdateRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateRequest.ProtoReflect.Descriptor instead.
+func (*UpdateRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UpdateRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateRequest) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *UpdateRequest) GetUpdateMask() *metadata.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+// Request e Response para atualização de File
+type UpdateResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *File                  `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateResponse) Reset() {
+	*x = UpdateResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateResponse) ProtoMessage() {}
+
+func (x *UpdateResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateResponse.ProtoReflect.Descriptor instead.
+func (*UpdateResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *UpdateResponse) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+// Request e Response para exclusão de File
+type DeleteRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hard          bool                   `protobuf:"varint,2,opt,name=hard,proto3" json:"hard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteRequest) Reset() {
+	*x = DeleteRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteRequest) ProtoMessage() {}
+
+func (x *DeleteRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteRequest.ProtoReflect.Descriptor instead.
+func (*DeleteRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DeleteRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteRequest) GetHard() bool {
+	if x != nil {
+		return x.Hard
+	}
+	return false
+}
+
+type DeleteResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteResponse) Reset() {
+	*x = DeleteResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteResponse) ProtoMessage() {}
+
+func (x *DeleteResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteResponse.ProtoReflect.Descriptor instead.
+func (*DeleteResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *DeleteResponse) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// Request para obter um File por ID
+type GetRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetRequest) Reset() {
+	*x = GetRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetRequest) ProtoMessage() {}
+
+func (x *GetRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetRequest.ProtoReflect.Descriptor instead.
+func (*GetRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+// Request para obter um File por ID
+type GetResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *File                  `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	Base64Content string                 `protobuf:"bytes,2,opt,name=base64_content,json=base64Content,proto3" json:"base64_content,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetResponse) Reset() {
+	*x = GetResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetResponse) ProtoMessage() {}
+
+func (x *GetResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetResponse.ProtoReflect.Descriptor instead.
+func (*GetResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetResponse) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *GetResponse) GetBase64Content() string {
+	if x != nil {
+		return x.Base64Content
+	}
+	return ""
+}
+
+// Request e Response para listagem de Files
+type ListRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Ids           []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	PageSize      uint32                 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	Filter        *filter.Filter         `protobuf:"bytes,5,opt,name=filter,proto3" json:"filter,omitempty"`
+	FileIds       []string               `protobuf:"bytes,6,rep,name=file_ids,json=fileIds,proto3" json:"file_ids,omitempty"`
+	WithLink      bool                   `protobuf:"varint,7,opt,name=with_link,json=withLink,proto3" json:"with_link,omitempty"` // Se true, gera URL pública e assinada do bucket para cada arquivo
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRequest) Reset() {
+	*x = ListRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRequest) ProtoMessage() {}
+
+func (x *ListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRequest.ProtoReflect.Descriptor instead.
+func (*ListRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ListRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListRequest) GetFilter() *filter.Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+func (x *ListRequest) GetFileIds() []string {
+	if x != nil {
+		return x.FileIds
+	}
+	return nil
+}
+
+func (x *ListRequest) GetWithLink() bool {
+	if x != nil {
+		return x.WithLink
+	}
+	return false
+}
+
+type ListResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	FileList      []*File                `protobuf:"bytes,1,rep,name=fileList,proto3" json:"fileList,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListResponse) Reset() {
+	*x = ListResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListResponse) ProtoMessage() {}
+
+func (x *ListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListResponse.ProtoReflect.Descriptor instead.
+func (*ListResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListResponse) GetFileList() []*File {
+	if x != nil {
+		return x.FileList
+	}
+	return nil
+}
+
+func (x *ListResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+// Request e Response para BatchSave (salva múltiplos arquivos de uma vez)
+type BatchSaveRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Files         []*File                `protobuf:"bytes,1,rep,name=files,proto3" json:"files,omitempty"`
+	SkipUpload    bool                   `protobuf:"varint,2,opt,name=skip_upload,json=skipUpload,proto3" json:"skip_upload,omitempty"` // Se true, não faz upload para a nuvem, apenas cria a referência (útil para migrações onde o arquivo já existe)
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchSaveRequest) Reset() {
+	*x = BatchSaveRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchSaveRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchSaveRequest) ProtoMessage() {}
+
+func (x *BatchSaveRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchSaveRequest.ProtoReflect.Descriptor instead.
+func (*BatchSaveRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *BatchSaveRequest) GetFiles() []*File {
+	if x != nil {
+		return x.Files
+	}
+	return nil
+}
+
+func (x *BatchSaveRequest) GetSkipUpload() bool {
+	if x != nil {
+		return x.SkipUpload
+	}
+	return false
+}
+
+type BatchSaveResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Files         []*File                `protobuf:"bytes,1,rep,name=files,proto3" json:"files,omitempty"` // Resultado de cada arquivo salvo
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchSaveResponse) Reset() {
+	*x = BatchSaveResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchSaveResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchSaveResponse) ProtoMessage() {}
+
+func (x *BatchSaveResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchSaveResponse.ProtoReflect.Descriptor instead.
+func (*BatchSaveResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *BatchSaveResponse) GetFiles() []*File {
+	if x != nil {
+		return x.Files
+	}
+	return nil
+}
+
+// Request e Response para obter URL assinada do arquivo (suporta múltiplos IDs/links)
+type GetSignedUrlRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Ids   []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`     // IDs dos arquivos (opcional se links forem fornecidos)
+	Links []string               `protobuf:"bytes,2,rep,name=links,proto3" json:"links,omitempty"` // Links completos do filemanager (ex: /api/orgId/filemanager/download/hash) ou apenas os hashes
+	// Link de arquivo restrito para um serviço baixar fora do navegador, sem o cabeçalho. Só vale
+	// na chamada do próprio sistema.
+	ServiceDownload bool `protobuf:"varint,3,opt,name=service_download,json=serviceDownload,proto3" json:"service_download,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *GetSignedUrlRequest) Reset() {
+	*x = GetSignedUrlRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSignedUrlRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSignedUrlRequest) ProtoMessage() {}
+
+func (x *GetSignedUrlRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSignedUrlRequest.ProtoReflect.Descriptor instead.
+func (*GetSignedUrlRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *GetSignedUrlRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *GetSignedUrlRequest) GetLinks() []string {
+	if x != nil {
+		return x.Links
+	}
+	return nil
+}
+
+func (x *GetSignedUrlRequest) GetServiceDownload() bool {
+	if x != nil {
+		return x.ServiceDownload
+	}
+	return false
+}
+
+type SignedUrlResult struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	SignedUrl string                 `protobuf:"bytes,1,opt,name=signed_url,json=signedUrl,proto3" json:"signed_url,omitempty"` // URL assinada do cloud storage
+	FileId    string                 `protobuf:"bytes,2,opt,name=file_id,json=fileId,proto3" json:"file_id,omitempty"`          // ID do arquivo
+	// Hash do arquivo (mesmo extraído do link recebido no request).
+	// Permite o consumidor parear `link → signed_url` por hash em vez de
+	// assumir ordem posicional do array, evitando bugs intermitentes
+	// quando o banco devolve em ordem diferente da enviada.
+	FileHash string `protobuf:"bytes,3,opt,name=file_hash,json=fileHash,proto3" json:"file_hash,omitempty"`
+	// Arquivo restrito: o link só abre com este cabeçalho, com este valor, e vale cerca de 30 segundos.
+	HeaderName    string `protobuf:"bytes,4,opt,name=header_name,json=headerName,proto3" json:"header_name,omitempty"`
+	HeaderValue   string `protobuf:"bytes,5,opt,name=header_value,json=headerValue,proto3" json:"header_value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SignedUrlResult) Reset() {
+	*x = SignedUrlResult{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SignedUrlResult) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SignedUrlResult) ProtoMessage() {}
+
+func (x *SignedUrlResult) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SignedUrlResult.ProtoReflect.Descriptor instead.
+func (*SignedUrlResult) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SignedUrlResult) GetSignedUrl() string {
+	if x != nil {
+		return x.SignedUrl
+	}
+	return ""
+}
+
+func (x *SignedUrlResult) GetFileId() string {
+	if x != nil {
+		return x.FileId
+	}
+	return ""
+}
+
+func (x *SignedUrlResult) GetFileHash() string {
+	if x != nil {
+		return x.FileHash
+	}
+	return ""
+}
+
+func (x *SignedUrlResult) GetHeaderName() string {
+	if x != nil {
+		return x.HeaderName
+	}
+	return ""
+}
+
+func (x *SignedUrlResult) GetHeaderValue() string {
+	if x != nil {
+		return x.HeaderValue
+	}
+	return ""
+}
+
+type GetSignedUrlResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Results       []*SignedUrlResult     `protobuf:"bytes,1,rep,name=results,proto3" json:"results,omitempty"` // Lista de URLs assinadas
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetSignedUrlResponse) Reset() {
+	*x = GetSignedUrlResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetSignedUrlResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetSignedUrlResponse) ProtoMessage() {}
+
+func (x *GetSignedUrlResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetSignedUrlResponse.ProtoReflect.Descriptor instead.
+func (*GetSignedUrlResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *GetSignedUrlResponse) GetResults() []*SignedUrlResult {
+	if x != nil {
+		return x.Results
+	}
+	return nil
+}
+
+// Request e Response para download de arquivo
+type DownloadFileRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`                             // ID do arquivo
+	FileHash      string                 `protobuf:"bytes,2,opt,name=file_hash,json=fileHash,proto3" json:"file_hash,omitempty"` // Hash do arquivo
+	Path          string                 `protobuf:"bytes,3,opt,name=path,proto3" json:"path,omitempty"`                         // Path do arquivo
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadFileRequest) Reset() {
+	*x = DownloadFileRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadFileRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadFileRequest) ProtoMessage() {}
+
+func (x *DownloadFileRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadFileRequest.ProtoReflect.Descriptor instead.
+func (*DownloadFileRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *DownloadFileRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DownloadFileRequest) GetFileHash() string {
+	if x != nil {
+		return x.FileHash
+	}
+	return ""
+}
+
+func (x *DownloadFileRequest) GetPath() string {
+	if x != nil {
+		return x.Path
+	}
+	return ""
+}
+
+type DownloadFileResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []byte                 `protobuf:"bytes,1,opt,name=data,proto3" json:"data,omitempty"`                                  // Conteúdo do arquivo em bytes
+	FileName      string                 `protobuf:"bytes,2,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`          // Nome do arquivo
+	ContentType   string                 `protobuf:"bytes,3,opt,name=content_type,json=contentType,proto3" json:"content_type,omitempty"` // Tipo MIME do arquivo
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DownloadFileResponse) Reset() {
+	*x = DownloadFileResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DownloadFileResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DownloadFileResponse) ProtoMessage() {}
+
+func (x *DownloadFileResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DownloadFileResponse.ProtoReflect.Descriptor instead.
+func (*DownloadFileResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *DownloadFileResponse) GetData() []byte {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+func (x *DownloadFileResponse) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *DownloadFileResponse) GetContentType() string {
+	if x != nil {
+		return x.ContentType
+	}
+	return ""
+}
+
+type ExternalMediaProvider struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Id            string                          `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                          `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Provider      integrations.Provider           `protobuf:"varint,3,opt,name=provider,proto3,enum=integrations.Provider" json:"provider,omitempty"`
+	SourceType    ExternalMediaProviderSourceType `protobuf:"varint,4,opt,name=source_type,json=sourceType,proto3,enum=filemanager.ExternalMediaProviderSourceType" json:"source_type,omitempty"`
+	IntegrationId string                          `protobuf:"bytes,5,opt,name=integration_id,json=integrationId,proto3" json:"integration_id,omitempty"`
+	HelpText      string                          `protobuf:"bytes,6,opt,name=help_text,json=helpText,proto3" json:"help_text,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalMediaProvider) Reset() {
+	*x = ExternalMediaProvider{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalMediaProvider) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalMediaProvider) ProtoMessage() {}
+
+func (x *ExternalMediaProvider) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalMediaProvider.ProtoReflect.Descriptor instead.
+func (*ExternalMediaProvider) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *ExternalMediaProvider) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ExternalMediaProvider) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ExternalMediaProvider) GetProvider() integrations.Provider {
+	if x != nil {
+		return x.Provider
+	}
+	return integrations.Provider(0)
+}
+
+func (x *ExternalMediaProvider) GetSourceType() ExternalMediaProviderSourceType {
+	if x != nil {
+		return x.SourceType
+	}
+	return ExternalMediaProviderSourceType_EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED
+}
+
+func (x *ExternalMediaProvider) GetIntegrationId() string {
+	if x != nil {
+		return x.IntegrationId
+	}
+	return ""
+}
+
+func (x *ExternalMediaProvider) GetHelpText() string {
+	if x != nil {
+		return x.HelpText
+	}
+	return ""
+}
+
+type ExternalMediaItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ProviderId    string                 `protobuf:"bytes,2,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	MediaType     ExternalMediaType      `protobuf:"varint,3,opt,name=media_type,json=mediaType,proto3,enum=filemanager.ExternalMediaType" json:"media_type,omitempty"`
+	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	Description   string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	Url           string                 `protobuf:"bytes,6,opt,name=url,proto3" json:"url,omitempty"`
+	ThumbnailUrl  string                 `protobuf:"bytes,7,opt,name=thumbnail_url,json=thumbnailUrl,proto3" json:"thumbnail_url,omitempty"`
+	SourcePageUrl string                 `protobuf:"bytes,8,opt,name=source_page_url,json=sourcePageUrl,proto3" json:"source_page_url,omitempty"`
+	AuthorName    string                 `protobuf:"bytes,9,opt,name=author_name,json=authorName,proto3" json:"author_name,omitempty"`
+	AuthorUrl     string                 `protobuf:"bytes,10,opt,name=author_url,json=authorUrl,proto3" json:"author_url,omitempty"`
+	Width         int32                  `protobuf:"varint,11,opt,name=width,proto3" json:"width,omitempty"`
+	Height        int32                  `protobuf:"varint,12,opt,name=height,proto3" json:"height,omitempty"`
+	FileExtension string                 `protobuf:"bytes,13,opt,name=file_extension,json=fileExtension,proto3" json:"file_extension,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ExternalMediaItem) Reset() {
+	*x = ExternalMediaItem{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[21]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ExternalMediaItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ExternalMediaItem) ProtoMessage() {}
+
+func (x *ExternalMediaItem) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[21]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ExternalMediaItem.ProtoReflect.Descriptor instead.
+func (*ExternalMediaItem) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{21}
+}
+
+func (x *ExternalMediaItem) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetMediaType() ExternalMediaType {
+	if x != nil {
+		return x.MediaType
+	}
+	return ExternalMediaType_EXTERNAL_MEDIA_TYPE_UNSPECIFIED
+}
+
+func (x *ExternalMediaItem) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetThumbnailUrl() string {
+	if x != nil {
+		return x.ThumbnailUrl
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetSourcePageUrl() string {
+	if x != nil {
+		return x.SourcePageUrl
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetAuthorName() string {
+	if x != nil {
+		return x.AuthorName
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetAuthorUrl() string {
+	if x != nil {
+		return x.AuthorUrl
+	}
+	return ""
+}
+
+func (x *ExternalMediaItem) GetWidth() int32 {
+	if x != nil {
+		return x.Width
+	}
+	return 0
+}
+
+func (x *ExternalMediaItem) GetHeight() int32 {
+	if x != nil {
+		return x.Height
+	}
+	return 0
+}
+
+func (x *ExternalMediaItem) GetFileExtension() string {
+	if x != nil {
+		return x.FileExtension
+	}
+	return ""
+}
+
+type GetStorageUsageRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageUsageRequest) Reset() {
+	*x = GetStorageUsageRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[22]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageUsageRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageUsageRequest) ProtoMessage() {}
+
+func (x *GetStorageUsageRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[22]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageUsageRequest.ProtoReflect.Descriptor instead.
+func (*GetStorageUsageRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{22}
+}
+
+// Uso de armazenamento da organização frente ao limite do plano.
+type GetStorageUsageResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Plan          string                 `protobuf:"bytes,1,opt,name=plan,proto3" json:"plan,omitempty"`
+	UsedBytes     int64                  `protobuf:"varint,2,opt,name=used_bytes,json=usedBytes,proto3" json:"used_bytes,omitempty"`
+	MaxTotalBytes int64                  `protobuf:"varint,3,opt,name=max_total_bytes,json=maxTotalBytes,proto3" json:"max_total_bytes,omitempty"`
+	MaxFileBytes  int64                  `protobuf:"varint,4,opt,name=max_file_bytes,json=maxFileBytes,proto3" json:"max_file_bytes,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetStorageUsageResponse) Reset() {
+	*x = GetStorageUsageResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[23]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetStorageUsageResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetStorageUsageResponse) ProtoMessage() {}
+
+func (x *GetStorageUsageResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[23]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetStorageUsageResponse.ProtoReflect.Descriptor instead.
+func (*GetStorageUsageResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{23}
+}
+
+func (x *GetStorageUsageResponse) GetPlan() string {
+	if x != nil {
+		return x.Plan
+	}
+	return ""
+}
+
+func (x *GetStorageUsageResponse) GetUsedBytes() int64 {
+	if x != nil {
+		return x.UsedBytes
+	}
+	return 0
+}
+
+func (x *GetStorageUsageResponse) GetMaxTotalBytes() int64 {
+	if x != nil {
+		return x.MaxTotalBytes
+	}
+	return 0
+}
+
+func (x *GetStorageUsageResponse) GetMaxFileBytes() int64 {
+	if x != nil {
+		return x.MaxFileBytes
+	}
+	return 0
+}
+
+type ListExternalMediaProvidersRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListExternalMediaProvidersRequest) Reset() {
+	*x = ListExternalMediaProvidersRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[24]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListExternalMediaProvidersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListExternalMediaProvidersRequest) ProtoMessage() {}
+
+func (x *ListExternalMediaProvidersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[24]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListExternalMediaProvidersRequest.ProtoReflect.Descriptor instead.
+func (*ListExternalMediaProvidersRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{24}
+}
+
+type ListExternalMediaProvidersResponse struct {
+	state         protoimpl.MessageState   `protogen:"open.v1"`
+	Providers     []*ExternalMediaProvider `protobuf:"bytes,1,rep,name=providers,proto3" json:"providers,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListExternalMediaProvidersResponse) Reset() {
+	*x = ListExternalMediaProvidersResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListExternalMediaProvidersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListExternalMediaProvidersResponse) ProtoMessage() {}
+
+func (x *ListExternalMediaProvidersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListExternalMediaProvidersResponse.ProtoReflect.Descriptor instead.
+func (*ListExternalMediaProvidersResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *ListExternalMediaProvidersResponse) GetProviders() []*ExternalMediaProvider {
+	if x != nil {
+		return x.Providers
+	}
+	return nil
+}
+
+type SearchExternalMediaRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProviderId    string                 `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	Query         string                 `protobuf:"bytes,2,opt,name=query,proto3" json:"query,omitempty"`
+	Page          uint32                 `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      uint32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchExternalMediaRequest) Reset() {
+	*x = SearchExternalMediaRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchExternalMediaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchExternalMediaRequest) ProtoMessage() {}
+
+func (x *SearchExternalMediaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchExternalMediaRequest.ProtoReflect.Descriptor instead.
+func (*SearchExternalMediaRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *SearchExternalMediaRequest) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+func (x *SearchExternalMediaRequest) GetQuery() string {
+	if x != nil {
+		return x.Query
+	}
+	return ""
+}
+
+func (x *SearchExternalMediaRequest) GetPage() uint32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SearchExternalMediaRequest) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type SearchExternalMediaResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*ExternalMediaItem   `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Page          uint32                 `protobuf:"varint,2,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      uint32                 `protobuf:"varint,3,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	HasNextPage   bool                   `protobuf:"varint,4,opt,name=has_next_page,json=hasNextPage,proto3" json:"has_next_page,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SearchExternalMediaResponse) Reset() {
+	*x = SearchExternalMediaResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SearchExternalMediaResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SearchExternalMediaResponse) ProtoMessage() {}
+
+func (x *SearchExternalMediaResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SearchExternalMediaResponse.ProtoReflect.Descriptor instead.
+func (*SearchExternalMediaResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *SearchExternalMediaResponse) GetItems() []*ExternalMediaItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *SearchExternalMediaResponse) GetPage() uint32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *SearchExternalMediaResponse) GetPageSize() uint32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *SearchExternalMediaResponse) GetHasNextPage() bool {
+	if x != nil {
+		return x.HasNextPage
+	}
+	return false
+}
+
+type ImportExternalMediaRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ProviderId    string                 `protobuf:"bytes,1,opt,name=provider_id,json=providerId,proto3" json:"provider_id,omitempty"`
+	Url           string                 `protobuf:"bytes,2,opt,name=url,proto3" json:"url,omitempty"`
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	FileName      string                 `protobuf:"bytes,4,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	PathTable     string                 `protobuf:"bytes,5,opt,name=path_table,json=pathTable,proto3" json:"path_table,omitempty"`
+	SourcePageUrl string                 `protobuf:"bytes,6,opt,name=source_page_url,json=sourcePageUrl,proto3" json:"source_page_url,omitempty"`
+	AuthorName    string                 `protobuf:"bytes,7,opt,name=author_name,json=authorName,proto3" json:"author_name,omitempty"`
+	AuthorUrl     string                 `protobuf:"bytes,8,opt,name=author_url,json=authorUrl,proto3" json:"author_url,omitempty"`
+	MediaType     ExternalMediaType      `protobuf:"varint,9,opt,name=media_type,json=mediaType,proto3,enum=filemanager.ExternalMediaType" json:"media_type,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportExternalMediaRequest) Reset() {
+	*x = ImportExternalMediaRequest{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportExternalMediaRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportExternalMediaRequest) ProtoMessage() {}
+
+func (x *ImportExternalMediaRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportExternalMediaRequest.ProtoReflect.Descriptor instead.
+func (*ImportExternalMediaRequest) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *ImportExternalMediaRequest) GetProviderId() string {
+	if x != nil {
+		return x.ProviderId
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetFileName() string {
+	if x != nil {
+		return x.FileName
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetPathTable() string {
+	if x != nil {
+		return x.PathTable
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetSourcePageUrl() string {
+	if x != nil {
+		return x.SourcePageUrl
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetAuthorName() string {
+	if x != nil {
+		return x.AuthorName
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetAuthorUrl() string {
+	if x != nil {
+		return x.AuthorUrl
+	}
+	return ""
+}
+
+func (x *ImportExternalMediaRequest) GetMediaType() ExternalMediaType {
+	if x != nil {
+		return x.MediaType
+	}
+	return ExternalMediaType_EXTERNAL_MEDIA_TYPE_UNSPECIFIED
+}
+
+type ImportExternalMediaResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	File          *File                  `protobuf:"bytes,1,opt,name=file,proto3" json:"file,omitempty"`
+	Media         *ExternalMediaItem     `protobuf:"bytes,2,opt,name=media,proto3" json:"media,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ImportExternalMediaResponse) Reset() {
+	*x = ImportExternalMediaResponse{}
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ImportExternalMediaResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ImportExternalMediaResponse) ProtoMessage() {}
+
+func (x *ImportExternalMediaResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_filemanager_filemanager_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ImportExternalMediaResponse.ProtoReflect.Descriptor instead.
+func (*ImportExternalMediaResponse) Descriptor() ([]byte, []int) {
+	return file_apps_filemanager_filemanager_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *ImportExternalMediaResponse) GetFile() *File {
+	if x != nil {
+		return x.File
+	}
+	return nil
+}
+
+func (x *ImportExternalMediaResponse) GetMedia() *ExternalMediaItem {
+	if x != nil {
+		return x.Media
+	}
+	return nil
+}
+
 var File_apps_filemanager_filemanager_proto protoreflect.FileDescriptor
 
 const file_apps_filemanager_filemanager_proto_rawDesc = "" +
 	"\n" +
-	"\"apps/filemanager/filemanager.proto\x12\vfilemanager\x1a\x1dplugins/service/service.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xf3\a\n" +
+	"\"apps/filemanager/filemanager.proto\x12\vfilemanager\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$apps/integrations/integrations.proto\"\xf3\a\n" +
 	"\x04File\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
 	"\n" +
@@ -580,12 +2329,163 @@ const file_apps_filemanager_filemanager_proto_rawDesc = "" +
 	"created_by\x18\x04 \x01(\tR\tcreatedBy\x12\x1d\n" +
 	"\n" +
 	"updated_by\x18\x05 \x01(\tR\tupdatedBy\x12\x16\n" +
-	"\x06action\x18\x06 \x01(\tR\x06action*\xa2\x01\n" +
+	"\x06action\x18\x06 \x01(\tR\x06action\"W\n" +
+	"\rCreateRequest\x12%\n" +
+	"\x04file\x18\x01 \x01(\v2\x11.filemanager.FileR\x04file\x12\x1f\n" +
+	"\vskip_upload\x18\x02 \x01(\bR\n" +
+	"skipUpload\"7\n" +
+	"\x0eCreateResponse\x12%\n" +
+	"\x04file\x18\x01 \x01(\v2\x11.filemanager.FileR\x04file\"|\n" +
+	"\rUpdateRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12%\n" +
+	"\x04file\x18\x02 \x01(\v2\x11.filemanager.FileR\x04file\x124\n" +
+	"\vupdate_mask\x18\x03 \x01(\v2\x13.metadata.FieldMaskR\n" +
+	"updateMask\"7\n" +
+	"\x0eUpdateResponse\x12%\n" +
+	"\x04file\x18\x01 \x01(\v2\x11.filemanager.FileR\x04file\"3\n" +
+	"\rDeleteRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04hard\x18\x02 \x01(\bR\x04hard\" \n" +
+	"\x0eDeleteResponse\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n" +
+	"\n" +
+	"GetRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"[\n" +
+	"\vGetResponse\x12%\n" +
+	"\x04file\x18\x01 \x01(\v2\x11.filemanager.FileR\x04file\x12%\n" +
+	"\x0ebase64_content\x18\x02 \x01(\tR\rbase64Content\"\xb4\x01\n" +
+	"\vListRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1b\n" +
+	"\tpage_size\x18\x02 \x01(\rR\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tR\tpageToken\x12\x1f\n" +
+	"\x06filter\x18\x05 \x01(\v2\a.FilterR\x06filter\x12\x19\n" +
+	"\bfile_ids\x18\x06 \x03(\tR\afileIds\x12\x1b\n" +
+	"\twith_link\x18\a \x01(\bR\bwithLink\"e\n" +
+	"\fListResponse\x12-\n" +
+	"\bfileList\x18\x01 \x03(\v2\x11.filemanager.FileR\bfileList\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\\\n" +
+	"\x10BatchSaveRequest\x12'\n" +
+	"\x05files\x18\x01 \x03(\v2\x11.filemanager.FileR\x05files\x12\x1f\n" +
+	"\vskip_upload\x18\x02 \x01(\bR\n" +
+	"skipUpload\"<\n" +
+	"\x11BatchSaveResponse\x12'\n" +
+	"\x05files\x18\x01 \x03(\v2\x11.filemanager.FileR\x05files\"h\n" +
+	"\x13GetSignedUrlRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x14\n" +
+	"\x05links\x18\x02 \x03(\tR\x05links\x12)\n" +
+	"\x10service_download\x18\x03 \x01(\bR\x0fserviceDownload\"\xaa\x01\n" +
+	"\x0fSignedUrlResult\x12\x1d\n" +
+	"\n" +
+	"signed_url\x18\x01 \x01(\tR\tsignedUrl\x12\x17\n" +
+	"\afile_id\x18\x02 \x01(\tR\x06fileId\x12\x1b\n" +
+	"\tfile_hash\x18\x03 \x01(\tR\bfileHash\x12\x1f\n" +
+	"\vheader_name\x18\x04 \x01(\tR\n" +
+	"headerName\x12!\n" +
+	"\fheader_value\x18\x05 \x01(\tR\vheaderValue\"N\n" +
+	"\x14GetSignedUrlResponse\x126\n" +
+	"\aresults\x18\x01 \x03(\v2\x1c.filemanager.SignedUrlResultR\aresults\"V\n" +
+	"\x13DownloadFileRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\tfile_hash\x18\x02 \x01(\tR\bfileHash\x12\x12\n" +
+	"\x04path\x18\x03 \x01(\tR\x04path\"j\n" +
+	"\x14DownloadFileResponse\x12\x12\n" +
+	"\x04data\x18\x01 \x01(\fR\x04data\x12\x1b\n" +
+	"\tfile_name\x18\x02 \x01(\tR\bfileName\x12!\n" +
+	"\fcontent_type\x18\x03 \x01(\tR\vcontentType\"\x82\x02\n" +
+	"\x15ExternalMediaProvider\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x122\n" +
+	"\bprovider\x18\x03 \x01(\x0e2\x16.integrations.ProviderR\bprovider\x12M\n" +
+	"\vsource_type\x18\x04 \x01(\x0e2,.filemanager.ExternalMediaProviderSourceTypeR\n" +
+	"sourceType\x12%\n" +
+	"\x0eintegration_id\x18\x05 \x01(\tR\rintegrationId\x12\x1b\n" +
+	"\thelp_text\x18\x06 \x01(\tR\bhelpText\"\xaf\x03\n" +
+	"\x11ExternalMediaItem\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vprovider_id\x18\x02 \x01(\tR\n" +
+	"providerId\x12=\n" +
+	"\n" +
+	"media_type\x18\x03 \x01(\x0e2\x1e.filemanager.ExternalMediaTypeR\tmediaType\x12\x14\n" +
+	"\x05title\x18\x04 \x01(\tR\x05title\x12 \n" +
+	"\vdescription\x18\x05 \x01(\tR\vdescription\x12\x10\n" +
+	"\x03url\x18\x06 \x01(\tR\x03url\x12#\n" +
+	"\rthumbnail_url\x18\a \x01(\tR\fthumbnailUrl\x12&\n" +
+	"\x0fsource_page_url\x18\b \x01(\tR\rsourcePageUrl\x12\x1f\n" +
+	"\vauthor_name\x18\t \x01(\tR\n" +
+	"authorName\x12\x1d\n" +
+	"\n" +
+	"author_url\x18\n" +
+	" \x01(\tR\tauthorUrl\x12\x14\n" +
+	"\x05width\x18\v \x01(\x05R\x05width\x12\x16\n" +
+	"\x06height\x18\f \x01(\x05R\x06height\x12%\n" +
+	"\x0efile_extension\x18\r \x01(\tR\rfileExtension\"\x18\n" +
+	"\x16GetStorageUsageRequest\"\x9a\x01\n" +
+	"\x17GetStorageUsageResponse\x12\x12\n" +
+	"\x04plan\x18\x01 \x01(\tR\x04plan\x12\x1d\n" +
+	"\n" +
+	"used_bytes\x18\x02 \x01(\x03R\tusedBytes\x12&\n" +
+	"\x0fmax_total_bytes\x18\x03 \x01(\x03R\rmaxTotalBytes\x12$\n" +
+	"\x0emax_file_bytes\x18\x04 \x01(\x03R\fmaxFileBytes\"#\n" +
+	"!ListExternalMediaProvidersRequest\"f\n" +
+	"\"ListExternalMediaProvidersResponse\x12@\n" +
+	"\tproviders\x18\x01 \x03(\v2\".filemanager.ExternalMediaProviderR\tproviders\"\xa0\x01\n" +
+	"\x1aSearchExternalMediaRequest\x12-\n" +
+	"\vprovider_id\x18\x01 \x01(\tB\f\xfaB\tr\a\xda\x01\x04\b\x03\x10xR\n" +
+	"providerId\x12\"\n" +
+	"\x05query\x18\x02 \x01(\tB\f\xfaB\tr\a\xda\x01\x04\b\x02\x10xR\x05query\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\rR\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\rR\bpageSize\"\xa8\x01\n" +
+	"\x1bSearchExternalMediaResponse\x124\n" +
+	"\x05items\x18\x01 \x03(\v2\x1e.filemanager.ExternalMediaItemR\x05items\x12\x12\n" +
+	"\x04page\x18\x02 \x01(\rR\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x03 \x01(\rR\bpageSize\x12\"\n" +
+	"\rhas_next_page\x18\x04 \x01(\bR\vhasNextPage\"\xe5\x02\n" +
+	"\x1aImportExternalMediaRequest\x12-\n" +
+	"\vprovider_id\x18\x01 \x01(\tB\f\xfaB\tr\a\xda\x01\x04\b\x03\x10xR\n" +
+	"providerId\x12\x1f\n" +
+	"\x03url\x18\x02 \x01(\tB\r\xfaB\n" +
+	"r\b\xda\x01\x05\b\b\x10\xd0\x0fR\x03url\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x1b\n" +
+	"\tfile_name\x18\x04 \x01(\tR\bfileName\x12\x1d\n" +
+	"\n" +
+	"path_table\x18\x05 \x01(\tR\tpathTable\x12&\n" +
+	"\x0fsource_page_url\x18\x06 \x01(\tR\rsourcePageUrl\x12\x1f\n" +
+	"\vauthor_name\x18\a \x01(\tR\n" +
+	"authorName\x12\x1d\n" +
+	"\n" +
+	"author_url\x18\b \x01(\tR\tauthorUrl\x12=\n" +
+	"\n" +
+	"media_type\x18\t \x01(\x0e2\x1e.filemanager.ExternalMediaTypeR\tmediaType\"z\n" +
+	"\x1bImportExternalMediaResponse\x12%\n" +
+	"\x04file\x18\x01 \x01(\v2\x11.filemanager.FileR\x04file\x124\n" +
+	"\x05media\x18\x02 \x01(\v2\x1e.filemanager.ExternalMediaItemR\x05media*\xa2\x01\n" +
 	"\x12FileApprovalStatus\x12$\n" +
 	" FILE_APPROVAL_STATUS_UNSPECIFIED\x10\x00\x12 \n" +
 	"\x1cFILE_APPROVAL_STATUS_PENDING\x10\x01\x12!\n" +
 	"\x1dFILE_APPROVAL_STATUS_APPROVED\x10\x02\x12!\n" +
-	"\x1dFILE_APPROVAL_STATUS_REJECTED\x10\x03B\xa4\x01\n" +
+	"\x1dFILE_APPROVAL_STATUS_REJECTED\x10\x03*\xbb\x01\n" +
+	"\x1fExternalMediaProviderSourceType\x123\n" +
+	"/EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_UNSPECIFIED\x10\x00\x12.\n" +
+	"*EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_NATIVE\x10\x01\x123\n" +
+	"/EXTERNAL_MEDIA_PROVIDER_SOURCE_TYPE_INTEGRATION\x10\x02*v\n" +
+	"\x11ExternalMediaType\x12#\n" +
+	"\x1fEXTERNAL_MEDIA_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19EXTERNAL_MEDIA_TYPE_IMAGE\x10\x01\x12\x1d\n" +
+	"\x19EXTERNAL_MEDIA_TYPE_VIDEO\x10\x022\xca\v\n" +
+	"\vFileService\x12^\n" +
+	"\x06Create\x12\x1a.filemanager.CreateRequest\x1a\x1b.filemanager.CreateResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\"\x10/api/filemanager\x12^\n" +
+	"\x06Update\x12\x1a.filemanager.UpdateRequest\x1a\x1b.filemanager.UpdateResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/filemanager\x12`\n" +
+	"\x06Delete\x12\x1a.filemanager.DeleteRequest\x1a\x1b.filemanager.DeleteResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/api/filemanager/{id}\x12W\n" +
+	"\x03Get\x12\x17.filemanager.GetRequest\x1a\x18.filemanager.GetResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/api/filemanager/{id}\x12]\n" +
+	"\x04List\x12\x18.filemanager.ListRequest\x1a\x19.filemanager.ListResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/filemanager/list\x12r\n" +
+	"\tBatchSave\x12\x1d.filemanager.BatchSaveRequest\x1a\x1e.filemanager.BatchSaveResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/filemanager/batch-save\x12\x7f\n" +
+	"\fGetSignedUrl\x12 .filemanager.GetSignedUrlRequest\x1a!.filemanager.GetSignedUrlResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/filemanager/get-signed-url\x12v\n" +
+	"\fDownloadFile\x12 .filemanager.DownloadFileRequest\x1a!.filemanager.DownloadFileResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/filemanager/download\x12\xb0\x01\n" +
+	"\x1aListExternalMediaProviders\x12..filemanager.ListExternalMediaProvidersRequest\x1a/.filemanager.ListExternalMediaProvidersResponse\"1\x82\xd3\xe4\x93\x02+\x12)/api/filemanager/external-media/providers\x12\x9b\x01\n" +
+	"\x13SearchExternalMedia\x12'.filemanager.SearchExternalMediaRequest\x1a(.filemanager.SearchExternalMediaResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/filemanager/external-media/search\x12\x9b\x01\n" +
+	"\x13ImportExternalMedia\x12'.filemanager.ImportExternalMediaRequest\x1a(.filemanager.ImportExternalMediaResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/filemanager/external-media/import\x12\x84\x01\n" +
+	"\x0fGetStorageUsage\x12#.filemanager.GetStorageUsageRequest\x1a$.filemanager.GetStorageUsageResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/filemanager/storage-usageB\xa4\x01\n" +
 	"\x0fcom.filemanagerB\x10FilemanagerProtoP\x01Z3github.com/linksoft-dev/sdks/go/pb/apps/filemanager\xa2\x02\x03FXX\xaa\x02\vFilemanager\xca\x02\vFilemanager\xe2\x02\x17Filemanager\\GPBMetadata\xea\x02\vFilemanagerb\x06proto3"
 
 var (
@@ -600,31 +2500,106 @@ func file_apps_filemanager_filemanager_proto_rawDescGZIP() []byte {
 	return file_apps_filemanager_filemanager_proto_rawDescData
 }
 
-var file_apps_filemanager_filemanager_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_apps_filemanager_filemanager_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_apps_filemanager_filemanager_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_apps_filemanager_filemanager_proto_msgTypes = make([]protoimpl.MessageInfo, 31)
 var file_apps_filemanager_filemanager_proto_goTypes = []any{
-	(FileApprovalStatus)(0),       // 0: filemanager.FileApprovalStatus
-	(*File)(nil),                  // 1: filemanager.File
-	(*FileAction)(nil),            // 2: filemanager.FileAction
-	(*FileHistory)(nil),           // 3: filemanager.FileHistory
-	nil,                           // 4: filemanager.FileAction.MetadataEntry
-	(*timestamppb.Timestamp)(nil), // 5: google.protobuf.Timestamp
+	(FileApprovalStatus)(0),                    // 0: filemanager.FileApprovalStatus
+	(ExternalMediaProviderSourceType)(0),       // 1: filemanager.ExternalMediaProviderSourceType
+	(ExternalMediaType)(0),                     // 2: filemanager.ExternalMediaType
+	(*File)(nil),                               // 3: filemanager.File
+	(*FileAction)(nil),                         // 4: filemanager.FileAction
+	(*FileHistory)(nil),                        // 5: filemanager.FileHistory
+	(*CreateRequest)(nil),                      // 6: filemanager.CreateRequest
+	(*CreateResponse)(nil),                     // 7: filemanager.CreateResponse
+	(*UpdateRequest)(nil),                      // 8: filemanager.UpdateRequest
+	(*UpdateResponse)(nil),                     // 9: filemanager.UpdateResponse
+	(*DeleteRequest)(nil),                      // 10: filemanager.DeleteRequest
+	(*DeleteResponse)(nil),                     // 11: filemanager.DeleteResponse
+	(*GetRequest)(nil),                         // 12: filemanager.GetRequest
+	(*GetResponse)(nil),                        // 13: filemanager.GetResponse
+	(*ListRequest)(nil),                        // 14: filemanager.ListRequest
+	(*ListResponse)(nil),                       // 15: filemanager.ListResponse
+	(*BatchSaveRequest)(nil),                   // 16: filemanager.BatchSaveRequest
+	(*BatchSaveResponse)(nil),                  // 17: filemanager.BatchSaveResponse
+	(*GetSignedUrlRequest)(nil),                // 18: filemanager.GetSignedUrlRequest
+	(*SignedUrlResult)(nil),                    // 19: filemanager.SignedUrlResult
+	(*GetSignedUrlResponse)(nil),               // 20: filemanager.GetSignedUrlResponse
+	(*DownloadFileRequest)(nil),                // 21: filemanager.DownloadFileRequest
+	(*DownloadFileResponse)(nil),               // 22: filemanager.DownloadFileResponse
+	(*ExternalMediaProvider)(nil),              // 23: filemanager.ExternalMediaProvider
+	(*ExternalMediaItem)(nil),                  // 24: filemanager.ExternalMediaItem
+	(*GetStorageUsageRequest)(nil),             // 25: filemanager.GetStorageUsageRequest
+	(*GetStorageUsageResponse)(nil),            // 26: filemanager.GetStorageUsageResponse
+	(*ListExternalMediaProvidersRequest)(nil),  // 27: filemanager.ListExternalMediaProvidersRequest
+	(*ListExternalMediaProvidersResponse)(nil), // 28: filemanager.ListExternalMediaProvidersResponse
+	(*SearchExternalMediaRequest)(nil),         // 29: filemanager.SearchExternalMediaRequest
+	(*SearchExternalMediaResponse)(nil),        // 30: filemanager.SearchExternalMediaResponse
+	(*ImportExternalMediaRequest)(nil),         // 31: filemanager.ImportExternalMediaRequest
+	(*ImportExternalMediaResponse)(nil),        // 32: filemanager.ImportExternalMediaResponse
+	nil,                                        // 33: filemanager.FileAction.MetadataEntry
+	(*timestamppb.Timestamp)(nil),              // 34: google.protobuf.Timestamp
+	(*metadata.FieldMask)(nil),                 // 35: metadata.FieldMask
+	(*filter.Filter)(nil),                      // 36: Filter
+	(integrations.Provider)(0),                 // 37: integrations.Provider
 }
 var file_apps_filemanager_filemanager_proto_depIdxs = []int32{
-	5, // 0: filemanager.File.created_at:type_name -> google.protobuf.Timestamp
-	5, // 1: filemanager.File.updated_at:type_name -> google.protobuf.Timestamp
-	3, // 2: filemanager.File.history:type_name -> filemanager.FileHistory
-	2, // 3: filemanager.File.actions:type_name -> filemanager.FileAction
-	0, // 4: filemanager.File.approval_status:type_name -> filemanager.FileApprovalStatus
-	5, // 5: filemanager.FileAction.timestamp:type_name -> google.protobuf.Timestamp
-	4, // 6: filemanager.FileAction.metadata:type_name -> filemanager.FileAction.MetadataEntry
-	5, // 7: filemanager.FileHistory.created_at:type_name -> google.protobuf.Timestamp
-	5, // 8: filemanager.FileHistory.updated_at:type_name -> google.protobuf.Timestamp
-	9, // [9:9] is the sub-list for method output_type
-	9, // [9:9] is the sub-list for method input_type
-	9, // [9:9] is the sub-list for extension type_name
-	9, // [9:9] is the sub-list for extension extendee
-	0, // [0:9] is the sub-list for field type_name
+	34, // 0: filemanager.File.created_at:type_name -> google.protobuf.Timestamp
+	34, // 1: filemanager.File.updated_at:type_name -> google.protobuf.Timestamp
+	5,  // 2: filemanager.File.history:type_name -> filemanager.FileHistory
+	4,  // 3: filemanager.File.actions:type_name -> filemanager.FileAction
+	0,  // 4: filemanager.File.approval_status:type_name -> filemanager.FileApprovalStatus
+	34, // 5: filemanager.FileAction.timestamp:type_name -> google.protobuf.Timestamp
+	33, // 6: filemanager.FileAction.metadata:type_name -> filemanager.FileAction.MetadataEntry
+	34, // 7: filemanager.FileHistory.created_at:type_name -> google.protobuf.Timestamp
+	34, // 8: filemanager.FileHistory.updated_at:type_name -> google.protobuf.Timestamp
+	3,  // 9: filemanager.CreateRequest.file:type_name -> filemanager.File
+	3,  // 10: filemanager.CreateResponse.file:type_name -> filemanager.File
+	3,  // 11: filemanager.UpdateRequest.file:type_name -> filemanager.File
+	35, // 12: filemanager.UpdateRequest.update_mask:type_name -> metadata.FieldMask
+	3,  // 13: filemanager.UpdateResponse.file:type_name -> filemanager.File
+	3,  // 14: filemanager.GetResponse.file:type_name -> filemanager.File
+	36, // 15: filemanager.ListRequest.filter:type_name -> Filter
+	3,  // 16: filemanager.ListResponse.fileList:type_name -> filemanager.File
+	3,  // 17: filemanager.BatchSaveRequest.files:type_name -> filemanager.File
+	3,  // 18: filemanager.BatchSaveResponse.files:type_name -> filemanager.File
+	19, // 19: filemanager.GetSignedUrlResponse.results:type_name -> filemanager.SignedUrlResult
+	37, // 20: filemanager.ExternalMediaProvider.provider:type_name -> integrations.Provider
+	1,  // 21: filemanager.ExternalMediaProvider.source_type:type_name -> filemanager.ExternalMediaProviderSourceType
+	2,  // 22: filemanager.ExternalMediaItem.media_type:type_name -> filemanager.ExternalMediaType
+	23, // 23: filemanager.ListExternalMediaProvidersResponse.providers:type_name -> filemanager.ExternalMediaProvider
+	24, // 24: filemanager.SearchExternalMediaResponse.items:type_name -> filemanager.ExternalMediaItem
+	2,  // 25: filemanager.ImportExternalMediaRequest.media_type:type_name -> filemanager.ExternalMediaType
+	3,  // 26: filemanager.ImportExternalMediaResponse.file:type_name -> filemanager.File
+	24, // 27: filemanager.ImportExternalMediaResponse.media:type_name -> filemanager.ExternalMediaItem
+	6,  // 28: filemanager.FileService.Create:input_type -> filemanager.CreateRequest
+	8,  // 29: filemanager.FileService.Update:input_type -> filemanager.UpdateRequest
+	10, // 30: filemanager.FileService.Delete:input_type -> filemanager.DeleteRequest
+	12, // 31: filemanager.FileService.Get:input_type -> filemanager.GetRequest
+	14, // 32: filemanager.FileService.List:input_type -> filemanager.ListRequest
+	16, // 33: filemanager.FileService.BatchSave:input_type -> filemanager.BatchSaveRequest
+	18, // 34: filemanager.FileService.GetSignedUrl:input_type -> filemanager.GetSignedUrlRequest
+	21, // 35: filemanager.FileService.DownloadFile:input_type -> filemanager.DownloadFileRequest
+	27, // 36: filemanager.FileService.ListExternalMediaProviders:input_type -> filemanager.ListExternalMediaProvidersRequest
+	29, // 37: filemanager.FileService.SearchExternalMedia:input_type -> filemanager.SearchExternalMediaRequest
+	31, // 38: filemanager.FileService.ImportExternalMedia:input_type -> filemanager.ImportExternalMediaRequest
+	25, // 39: filemanager.FileService.GetStorageUsage:input_type -> filemanager.GetStorageUsageRequest
+	7,  // 40: filemanager.FileService.Create:output_type -> filemanager.CreateResponse
+	9,  // 41: filemanager.FileService.Update:output_type -> filemanager.UpdateResponse
+	11, // 42: filemanager.FileService.Delete:output_type -> filemanager.DeleteResponse
+	13, // 43: filemanager.FileService.Get:output_type -> filemanager.GetResponse
+	15, // 44: filemanager.FileService.List:output_type -> filemanager.ListResponse
+	17, // 45: filemanager.FileService.BatchSave:output_type -> filemanager.BatchSaveResponse
+	20, // 46: filemanager.FileService.GetSignedUrl:output_type -> filemanager.GetSignedUrlResponse
+	22, // 47: filemanager.FileService.DownloadFile:output_type -> filemanager.DownloadFileResponse
+	28, // 48: filemanager.FileService.ListExternalMediaProviders:output_type -> filemanager.ListExternalMediaProvidersResponse
+	30, // 49: filemanager.FileService.SearchExternalMedia:output_type -> filemanager.SearchExternalMediaResponse
+	32, // 50: filemanager.FileService.ImportExternalMedia:output_type -> filemanager.ImportExternalMediaResponse
+	26, // 51: filemanager.FileService.GetStorageUsage:output_type -> filemanager.GetStorageUsageResponse
+	40, // [40:52] is the sub-list for method output_type
+	28, // [28:40] is the sub-list for method input_type
+	28, // [28:28] is the sub-list for extension type_name
+	28, // [28:28] is the sub-list for extension extendee
+	0,  // [0:28] is the sub-list for field type_name
 }
 
 func init() { file_apps_filemanager_filemanager_proto_init() }
@@ -637,10 +2612,10 @@ func file_apps_filemanager_filemanager_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_filemanager_filemanager_proto_rawDesc), len(file_apps_filemanager_filemanager_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   4,
+			NumEnums:      3,
+			NumMessages:   31,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_apps_filemanager_filemanager_proto_goTypes,
 		DependencyIndexes: file_apps_filemanager_filemanager_proto_depIdxs,

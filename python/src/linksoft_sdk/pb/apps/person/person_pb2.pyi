@@ -24,6 +24,22 @@ class PersonStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PERSON_STATUS_ACTIVE: _ClassVar[PersonStatus]
     PERSON_STATUS_INACTIVE: _ClassVar[PersonStatus]
 
+class Gender(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    GENDER_UNSPECIFIED: _ClassVar[Gender]
+    GENDER_MALE: _ClassVar[Gender]
+    GENDER_FEMALE: _ClassVar[Gender]
+
+class MaritalStatus(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    MARITAL_STATUS_UNSPECIFIED: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_SINGLE: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_MARRIED: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_DIVORCED: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_WIDOWED: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_SEPARATED: _ClassVar[MaritalStatus]
+    MARITAL_STATUS_STABLE_UNION: _ClassVar[MaritalStatus]
+
 class LeadStage(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     LEAD_STAGE_UNSPECIFIED: _ClassVar[LeadStage]
@@ -50,6 +66,16 @@ class ContactChannel(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
 PERSON_STATUS_UNSPECIFIED: PersonStatus
 PERSON_STATUS_ACTIVE: PersonStatus
 PERSON_STATUS_INACTIVE: PersonStatus
+GENDER_UNSPECIFIED: Gender
+GENDER_MALE: Gender
+GENDER_FEMALE: Gender
+MARITAL_STATUS_UNSPECIFIED: MaritalStatus
+MARITAL_STATUS_SINGLE: MaritalStatus
+MARITAL_STATUS_MARRIED: MaritalStatus
+MARITAL_STATUS_DIVORCED: MaritalStatus
+MARITAL_STATUS_WIDOWED: MaritalStatus
+MARITAL_STATUS_SEPARATED: MaritalStatus
+MARITAL_STATUS_STABLE_UNION: MaritalStatus
 LEAD_STAGE_UNSPECIFIED: LeadStage
 LEAD_STAGE_NEW: LeadStage
 LEAD_STAGE_CONTACTED: LeadStage
@@ -75,7 +101,7 @@ class PersonTag(_message.Message):
     def __init__(self, value: _Optional[str] = ..., color: _Optional[str] = ...) -> None: ...
 
 class Person(_message.Message):
-    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "resale", "status", "tags", "name", "name2", "cpf_cnpj", "codigo", "pai", "mae", "nascimento", "ident", "ident_free", "obs", "address", "ies", "contacts", "dependents", "cliente", "vendedor", "grupo_id", "grupo_nome", "usuario_id", "usuario_nome", "driver", "lead", "carrier", "specialty", "registration_number", "require_valid_carteirinha", "fields", "photo_url", "show_in_portal", "authorization_payment_minutes", "authorization_requires_schedule", "custom_fields", "specialties", "portal_benefits", "contract_service_id", "contract_service_name", "performed_services", "inscricao_municipal", "saldo_atualizado_em")
+    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "resale", "status", "tags", "name", "name2", "cpf_cnpj", "codigo", "pai", "mae", "nascimento", "ident", "ident_free", "obs", "address", "ies", "contacts", "dependents", "cliente", "vendedor", "grupo_id", "grupo_nome", "usuario_id", "usuario_nome", "driver", "lead", "carrier", "specialty", "registration_number", "require_valid_carteirinha", "fields", "photo_url", "show_in_portal", "authorization_payment_minutes", "authorization_requires_schedule", "custom_fields", "specialties", "portal_benefits", "contract_service_id", "contract_service_name", "performed_services", "inscricao_municipal", "gender", "nationality", "marital_status", "profession", "company", "attendant", "saldo_atualizado_em")
     class IesEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -136,6 +162,12 @@ class Person(_message.Message):
     CONTRACT_SERVICE_NAME_FIELD_NUMBER: _ClassVar[int]
     PERFORMED_SERVICES_FIELD_NUMBER: _ClassVar[int]
     INSCRICAO_MUNICIPAL_FIELD_NUMBER: _ClassVar[int]
+    GENDER_FIELD_NUMBER: _ClassVar[int]
+    NATIONALITY_FIELD_NUMBER: _ClassVar[int]
+    MARITAL_STATUS_FIELD_NUMBER: _ClassVar[int]
+    PROFESSION_FIELD_NUMBER: _ClassVar[int]
+    COMPANY_FIELD_NUMBER: _ClassVar[int]
+    ATTENDANT_FIELD_NUMBER: _ClassVar[int]
     SALDO_ATUALIZADO_EM_FIELD_NUMBER: _ClassVar[int]
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
@@ -183,8 +215,64 @@ class Person(_message.Message):
     contract_service_name: str
     performed_services: _containers.RepeatedCompositeFieldContainer[PerformedService]
     inscricao_municipal: str
+    gender: Gender
+    nationality: str
+    marital_status: MaritalStatus
+    profession: str
+    company: Company
+    attendant: Attendant
     saldo_atualizado_em: _timestamp_pb2.Timestamp
-    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., resale: _Optional[bool] = ..., status: _Optional[_Union[PersonStatus, str]] = ..., tags: _Optional[_Iterable[_Union[PersonTag, _Mapping]]] = ..., name: _Optional[str] = ..., name2: _Optional[str] = ..., cpf_cnpj: _Optional[str] = ..., codigo: _Optional[str] = ..., pai: _Optional[str] = ..., mae: _Optional[str] = ..., nascimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ident: _Optional[str] = ..., ident_free: _Optional[bool] = ..., obs: _Optional[str] = ..., address: _Optional[_Iterable[_Union[Address, _Mapping]]] = ..., ies: _Optional[_Mapping[str, str]] = ..., contacts: _Optional[_Iterable[_Union[Contact, _Mapping]]] = ..., dependents: _Optional[_Iterable[_Union[Dependent, _Mapping]]] = ..., cliente: _Optional[_Union[Cliente, _Mapping]] = ..., vendedor: _Optional[_Union[Vendedor, _Mapping]] = ..., grupo_id: _Optional[str] = ..., grupo_nome: _Optional[str] = ..., usuario_id: _Optional[str] = ..., usuario_nome: _Optional[str] = ..., driver: _Optional[_Union[Driver, _Mapping]] = ..., lead: _Optional[_Union[Lead, _Mapping]] = ..., carrier: _Optional[_Union[Carrier, _Mapping]] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., require_valid_carteirinha: _Optional[bool] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., photo_url: _Optional[str] = ..., show_in_portal: _Optional[bool] = ..., authorization_payment_minutes: _Optional[int] = ..., authorization_requires_schedule: _Optional[bool] = ..., custom_fields: _Optional[_Mapping[str, str]] = ..., specialties: _Optional[_Iterable[_Union[Specialty, _Mapping]]] = ..., portal_benefits: _Optional[str] = ..., contract_service_id: _Optional[str] = ..., contract_service_name: _Optional[str] = ..., performed_services: _Optional[_Iterable[_Union[PerformedService, _Mapping]]] = ..., inscricao_municipal: _Optional[str] = ..., saldo_atualizado_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., resale: _Optional[bool] = ..., status: _Optional[_Union[PersonStatus, str]] = ..., tags: _Optional[_Iterable[_Union[PersonTag, _Mapping]]] = ..., name: _Optional[str] = ..., name2: _Optional[str] = ..., cpf_cnpj: _Optional[str] = ..., codigo: _Optional[str] = ..., pai: _Optional[str] = ..., mae: _Optional[str] = ..., nascimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., ident: _Optional[str] = ..., ident_free: _Optional[bool] = ..., obs: _Optional[str] = ..., address: _Optional[_Iterable[_Union[Address, _Mapping]]] = ..., ies: _Optional[_Mapping[str, str]] = ..., contacts: _Optional[_Iterable[_Union[Contact, _Mapping]]] = ..., dependents: _Optional[_Iterable[_Union[Dependent, _Mapping]]] = ..., cliente: _Optional[_Union[Cliente, _Mapping]] = ..., vendedor: _Optional[_Union[Vendedor, _Mapping]] = ..., grupo_id: _Optional[str] = ..., grupo_nome: _Optional[str] = ..., usuario_id: _Optional[str] = ..., usuario_nome: _Optional[str] = ..., driver: _Optional[_Union[Driver, _Mapping]] = ..., lead: _Optional[_Union[Lead, _Mapping]] = ..., carrier: _Optional[_Union[Carrier, _Mapping]] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., require_valid_carteirinha: _Optional[bool] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., photo_url: _Optional[str] = ..., show_in_portal: _Optional[bool] = ..., authorization_payment_minutes: _Optional[int] = ..., authorization_requires_schedule: _Optional[bool] = ..., custom_fields: _Optional[_Mapping[str, str]] = ..., specialties: _Optional[_Iterable[_Union[Specialty, _Mapping]]] = ..., portal_benefits: _Optional[str] = ..., contract_service_id: _Optional[str] = ..., contract_service_name: _Optional[str] = ..., performed_services: _Optional[_Iterable[_Union[PerformedService, _Mapping]]] = ..., inscricao_municipal: _Optional[str] = ..., gender: _Optional[_Union[Gender, str]] = ..., nationality: _Optional[str] = ..., marital_status: _Optional[_Union[MaritalStatus, str]] = ..., profession: _Optional[str] = ..., company: _Optional[_Union[Company, _Mapping]] = ..., attendant: _Optional[_Union[Attendant, _Mapping]] = ..., saldo_atualizado_em: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+
+class Company(_message.Message):
+    __slots__ = ("legal_nature", "size", "share_capital", "opening_date", "registration_status", "main_activity", "secondary_activities", "partners")
+    LEGAL_NATURE_FIELD_NUMBER: _ClassVar[int]
+    SIZE_FIELD_NUMBER: _ClassVar[int]
+    SHARE_CAPITAL_FIELD_NUMBER: _ClassVar[int]
+    OPENING_DATE_FIELD_NUMBER: _ClassVar[int]
+    REGISTRATION_STATUS_FIELD_NUMBER: _ClassVar[int]
+    MAIN_ACTIVITY_FIELD_NUMBER: _ClassVar[int]
+    SECONDARY_ACTIVITIES_FIELD_NUMBER: _ClassVar[int]
+    PARTNERS_FIELD_NUMBER: _ClassVar[int]
+    legal_nature: str
+    size: str
+    share_capital: float
+    opening_date: _timestamp_pb2.Timestamp
+    registration_status: str
+    main_activity: Cnae
+    secondary_activities: _containers.RepeatedCompositeFieldContainer[Cnae]
+    partners: _containers.RepeatedCompositeFieldContainer[Partner]
+    def __init__(self, legal_nature: _Optional[str] = ..., size: _Optional[str] = ..., share_capital: _Optional[float] = ..., opening_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., registration_status: _Optional[str] = ..., main_activity: _Optional[_Union[Cnae, _Mapping]] = ..., secondary_activities: _Optional[_Iterable[_Union[Cnae, _Mapping]]] = ..., partners: _Optional[_Iterable[_Union[Partner, _Mapping]]] = ...) -> None: ...
+
+class Cnae(_message.Message):
+    __slots__ = ("code", "description")
+    CODE_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    code: str
+    description: str
+    def __init__(self, code: _Optional[str] = ..., description: _Optional[str] = ...) -> None: ...
+
+class Partner(_message.Message):
+    __slots__ = ("id", "name", "qualification", "document", "representative", "gender", "nationality", "marital_status", "profession")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    NAME_FIELD_NUMBER: _ClassVar[int]
+    QUALIFICATION_FIELD_NUMBER: _ClassVar[int]
+    DOCUMENT_FIELD_NUMBER: _ClassVar[int]
+    REPRESENTATIVE_FIELD_NUMBER: _ClassVar[int]
+    GENDER_FIELD_NUMBER: _ClassVar[int]
+    NATIONALITY_FIELD_NUMBER: _ClassVar[int]
+    MARITAL_STATUS_FIELD_NUMBER: _ClassVar[int]
+    PROFESSION_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    name: str
+    qualification: str
+    document: str
+    representative: bool
+    gender: Gender
+    nationality: str
+    marital_status: MaritalStatus
+    profession: str
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., qualification: _Optional[str] = ..., document: _Optional[str] = ..., representative: _Optional[bool] = ..., gender: _Optional[_Union[Gender, str]] = ..., nationality: _Optional[str] = ..., marital_status: _Optional[_Union[MaritalStatus, str]] = ..., profession: _Optional[str] = ...) -> None: ...
 
 class Specialty(_message.Message):
     __slots__ = ("id", "name")
@@ -341,7 +429,7 @@ class VouchContactResponse(_message.Message):
     def __init__(self, msg: _Optional[str] = ..., contact: _Optional[_Union[Contact, _Mapping]] = ...) -> None: ...
 
 class Contact(_message.Message):
-    __slots__ = ("id", "name", "email", "phone", "by_whats_app", "by_sms", "by_email", "email_verified_at", "phone_verified_at", "email_vouch", "phone_vouch", "verification_code", "verification_channel", "receives_billing")
+    __slots__ = ("id", "name", "email", "phone", "by_whats_app", "by_sms", "by_email", "email_verified_at", "phone_verified_at", "email_vouch", "phone_vouch", "verification_code", "verification_channel", "receives_billing", "receives_invoice_whatsapp")
     ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     EMAIL_FIELD_NUMBER: _ClassVar[int]
@@ -356,6 +444,7 @@ class Contact(_message.Message):
     VERIFICATION_CODE_FIELD_NUMBER: _ClassVar[int]
     VERIFICATION_CHANNEL_FIELD_NUMBER: _ClassVar[int]
     RECEIVES_BILLING_FIELD_NUMBER: _ClassVar[int]
+    RECEIVES_INVOICE_WHATSAPP_FIELD_NUMBER: _ClassVar[int]
     id: str
     name: str
     email: str
@@ -370,7 +459,8 @@ class Contact(_message.Message):
     verification_code: str
     verification_channel: str
     receives_billing: bool
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., phone: _Optional[str] = ..., by_whats_app: _Optional[bool] = ..., by_sms: _Optional[bool] = ..., by_email: _Optional[bool] = ..., email_verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., phone_verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., email_vouch: _Optional[_Union[ContactVouch, _Mapping]] = ..., phone_vouch: _Optional[_Union[ContactVouch, _Mapping]] = ..., verification_code: _Optional[str] = ..., verification_channel: _Optional[str] = ..., receives_billing: _Optional[bool] = ...) -> None: ...
+    receives_invoice_whatsapp: bool
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., phone: _Optional[str] = ..., by_whats_app: _Optional[bool] = ..., by_sms: _Optional[bool] = ..., by_email: _Optional[bool] = ..., email_verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., phone_verified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., email_vouch: _Optional[_Union[ContactVouch, _Mapping]] = ..., phone_vouch: _Optional[_Union[ContactVouch, _Mapping]] = ..., verification_code: _Optional[str] = ..., verification_channel: _Optional[str] = ..., receives_billing: _Optional[bool] = ..., receives_invoice_whatsapp: _Optional[bool] = ...) -> None: ...
 
 class ContactVouch(_message.Message):
     __slots__ = ("at", "user_id", "user_name")
@@ -393,32 +483,66 @@ class Dependent(_message.Message):
     def __init__(self, id: _Optional[str] = ..., person_id: _Optional[str] = ..., person_name: _Optional[str] = ...) -> None: ...
 
 class Vendedor(_message.Message):
-    __slots__ = ("comissao", "limite_variacao_preco_min", "limite_variacao_preco_max", "desconto_maximo", "maquininhas")
+    __slots__ = ("comissao", "limite_variacao_preco_min", "limite_variacao_preco_max", "desconto_maximo", "maquininhas", "pdv_code", "card", "has_pdv_code", "has_card", "clear_pdv_code", "clear_card", "pdv_code_hash", "card_hash", "no_commission")
     COMISSAO_FIELD_NUMBER: _ClassVar[int]
     LIMITE_VARIACAO_PRECO_MIN_FIELD_NUMBER: _ClassVar[int]
     LIMITE_VARIACAO_PRECO_MAX_FIELD_NUMBER: _ClassVar[int]
     DESCONTO_MAXIMO_FIELD_NUMBER: _ClassVar[int]
     MAQUININHAS_FIELD_NUMBER: _ClassVar[int]
+    PDV_CODE_FIELD_NUMBER: _ClassVar[int]
+    CARD_FIELD_NUMBER: _ClassVar[int]
+    HAS_PDV_CODE_FIELD_NUMBER: _ClassVar[int]
+    HAS_CARD_FIELD_NUMBER: _ClassVar[int]
+    CLEAR_PDV_CODE_FIELD_NUMBER: _ClassVar[int]
+    CLEAR_CARD_FIELD_NUMBER: _ClassVar[int]
+    PDV_CODE_HASH_FIELD_NUMBER: _ClassVar[int]
+    CARD_HASH_FIELD_NUMBER: _ClassVar[int]
+    NO_COMMISSION_FIELD_NUMBER: _ClassVar[int]
     comissao: float
     limite_variacao_preco_min: float
     limite_variacao_preco_max: float
     desconto_maximo: float
     maquininhas: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, comissao: _Optional[float] = ..., limite_variacao_preco_min: _Optional[float] = ..., limite_variacao_preco_max: _Optional[float] = ..., desconto_maximo: _Optional[float] = ..., maquininhas: _Optional[_Iterable[str]] = ...) -> None: ...
+    pdv_code: str
+    card: str
+    has_pdv_code: bool
+    has_card: bool
+    clear_pdv_code: bool
+    clear_card: bool
+    pdv_code_hash: str
+    card_hash: str
+    no_commission: bool
+    def __init__(self, comissao: _Optional[float] = ..., limite_variacao_preco_min: _Optional[float] = ..., limite_variacao_preco_max: _Optional[float] = ..., desconto_maximo: _Optional[float] = ..., maquininhas: _Optional[_Iterable[str]] = ..., pdv_code: _Optional[str] = ..., card: _Optional[str] = ..., has_pdv_code: _Optional[bool] = ..., has_card: _Optional[bool] = ..., clear_pdv_code: _Optional[bool] = ..., clear_card: _Optional[bool] = ..., pdv_code_hash: _Optional[str] = ..., card_hash: _Optional[str] = ..., no_commission: _Optional[bool] = ...) -> None: ...
+
+class Attendant(_message.Message):
+    __slots__ = ("active", "automation_id", "obs", "updated_at", "legacy_id")
+    ACTIVE_FIELD_NUMBER: _ClassVar[int]
+    AUTOMATION_ID_FIELD_NUMBER: _ClassVar[int]
+    OBS_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
+    LEGACY_ID_FIELD_NUMBER: _ClassVar[int]
+    active: bool
+    automation_id: str
+    obs: str
+    updated_at: _timestamp_pb2.Timestamp
+    legacy_id: str
+    def __init__(self, active: _Optional[bool] = ..., automation_id: _Optional[str] = ..., obs: _Optional[str] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., legacy_id: _Optional[str] = ...) -> None: ...
 
 class Cliente(_message.Message):
-    __slots__ = ("vendedor_id", "vendedor_nome", "limite_credito", "saldo_devedor", "credito_disponivel")
+    __slots__ = ("vendedor_id", "vendedor_nome", "limite_credito", "saldo_devedor", "credito_disponivel", "sale_invoice")
     VENDEDOR_ID_FIELD_NUMBER: _ClassVar[int]
     VENDEDOR_NOME_FIELD_NUMBER: _ClassVar[int]
     LIMITE_CREDITO_FIELD_NUMBER: _ClassVar[int]
     SALDO_DEVEDOR_FIELD_NUMBER: _ClassVar[int]
     CREDITO_DISPONIVEL_FIELD_NUMBER: _ClassVar[int]
+    SALE_INVOICE_FIELD_NUMBER: _ClassVar[int]
     vendedor_id: str
     vendedor_nome: str
     limite_credito: float
     saldo_devedor: float
     credito_disponivel: float
-    def __init__(self, vendedor_id: _Optional[str] = ..., vendedor_nome: _Optional[str] = ..., limite_credito: _Optional[float] = ..., saldo_devedor: _Optional[float] = ..., credito_disponivel: _Optional[float] = ...) -> None: ...
+    sale_invoice: str
+    def __init__(self, vendedor_id: _Optional[str] = ..., vendedor_nome: _Optional[str] = ..., limite_credito: _Optional[float] = ..., saldo_devedor: _Optional[float] = ..., credito_disponivel: _Optional[float] = ..., sale_invoice: _Optional[str] = ...) -> None: ...
 
 class Driver(_message.Message):
     __slots__ = ("license_number", "license_expiration", "birth_date")
@@ -639,3 +763,17 @@ class BatchUpdateResponse(_message.Message):
     updated_count: int
     status: str
     def __init__(self, updated_count: _Optional[int] = ..., status: _Optional[str] = ...) -> None: ...
+
+class IdentifySellerRequest(_message.Message):
+    __slots__ = ("credential",)
+    CREDENTIAL_FIELD_NUMBER: _ClassVar[int]
+    credential: str
+    def __init__(self, credential: _Optional[str] = ...) -> None: ...
+
+class IdentifySellerResponse(_message.Message):
+    __slots__ = ("person_id", "person_name")
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    PERSON_NAME_FIELD_NUMBER: _ClassVar[int]
+    person_id: str
+    person_name: str
+    def __init__(self, person_id: _Optional[str] = ..., person_name: _Optional[str] = ...) -> None: ...

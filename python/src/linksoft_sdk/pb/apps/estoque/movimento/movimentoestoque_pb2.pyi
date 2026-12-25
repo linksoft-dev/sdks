@@ -1,5 +1,6 @@
 import datetime
 
+from linksoft_sdk.pb.plugins.validate import validate_pb2 as _validate_pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as _service_pb2
 from linksoft_sdk.pb.common.metadata import metadata_pb2 as _metadata_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
@@ -11,7 +12,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class MovimentoEstoque(_message.Message):
-    __slots__ = ("createdAt", "id", "fields", "userId", "userName", "estoqueNome", "produtoId", "tipo", "quantidade", "valorUnitario", "origem", "origemId", "origemNumero", "obs", "pessoaId", "pessoaNome", "produtoNome", "qAnterior", "qAtual", "variation_id", "variation_sku", "variation_display_name")
+    __slots__ = ("createdAt", "id", "fields", "userId", "userName", "estoqueNome", "produtoId", "tipo", "quantidade", "valorUnitario", "origem", "origemId", "origemNumero", "obs", "pessoaId", "pessoaNome", "produtoNome", "qAnterior", "qAtual", "variation_id", "variation_sku", "variation_display_name", "batch_id", "batch_number")
     CREATEDAT_FIELD_NUMBER: _ClassVar[int]
     ID_FIELD_NUMBER: _ClassVar[int]
     FIELDS_FIELD_NUMBER: _ClassVar[int]
@@ -34,6 +35,8 @@ class MovimentoEstoque(_message.Message):
     VARIATION_ID_FIELD_NUMBER: _ClassVar[int]
     VARIATION_SKU_FIELD_NUMBER: _ClassVar[int]
     VARIATION_DISPLAY_NAME_FIELD_NUMBER: _ClassVar[int]
+    BATCH_ID_FIELD_NUMBER: _ClassVar[int]
+    BATCH_NUMBER_FIELD_NUMBER: _ClassVar[int]
     createdAt: _timestamp_pb2.Timestamp
     id: str
     fields: _metadata_pb2.BasicFields
@@ -56,4 +59,6 @@ class MovimentoEstoque(_message.Message):
     variation_id: str
     variation_sku: str
     variation_display_name: str
-    def __init__(self, createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., estoqueNome: _Optional[str] = ..., produtoId: _Optional[str] = ..., tipo: _Optional[str] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., origemNumero: _Optional[str] = ..., obs: _Optional[str] = ..., pessoaId: _Optional[str] = ..., pessoaNome: _Optional[str] = ..., produtoNome: _Optional[str] = ..., qAnterior: _Optional[float] = ..., qAtual: _Optional[float] = ..., variation_id: _Optional[str] = ..., variation_sku: _Optional[str] = ..., variation_display_name: _Optional[str] = ...) -> None: ...
+    batch_id: str
+    batch_number: str
+    def __init__(self, createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., estoqueNome: _Optional[str] = ..., produtoId: _Optional[str] = ..., tipo: _Optional[str] = ..., quantidade: _Optional[float] = ..., valorUnitario: _Optional[float] = ..., origem: _Optional[str] = ..., origemId: _Optional[str] = ..., origemNumero: _Optional[str] = ..., obs: _Optional[str] = ..., pessoaId: _Optional[str] = ..., pessoaNome: _Optional[str] = ..., produtoNome: _Optional[str] = ..., qAnterior: _Optional[float] = ..., qAtual: _Optional[float] = ..., variation_id: _Optional[str] = ..., variation_sku: _Optional[str] = ..., variation_display_name: _Optional[str] = ..., batch_id: _Optional[str] = ..., batch_number: _Optional[str] = ...) -> None: ...

@@ -75,6 +75,11 @@ class PersonServiceStub:
                 request_serializer=apps_dot_person_dot_person__pb2.BatchUpdateRequest.SerializeToString,
                 response_deserializer=apps_dot_person_dot_person__pb2.BatchUpdateResponse.FromString,
                 _registered_method=True)
+        self.IdentifySeller = channel.unary_unary(
+                '/person.PersonService/IdentifySeller',
+                request_serializer=apps_dot_person_dot_person__pb2.IdentifySellerRequest.SerializeToString,
+                response_deserializer=apps_dot_person_dot_person__pb2.IdentifySellerResponse.FromString,
+                _registered_method=True)
 
 
 class PersonServiceServicer:
@@ -156,6 +161,13 @@ class PersonServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def IdentifySeller(self, request, context):
+        """Identifica o vendedor ativo pelo código digitado ou pelo cartão lido no PDV.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_PersonServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -218,6 +230,11 @@ def add_PersonServiceServicer_to_server(servicer, server):
                     servicer.BatchUpdate,
                     request_deserializer=apps_dot_person_dot_person__pb2.BatchUpdateRequest.FromString,
                     response_serializer=apps_dot_person_dot_person__pb2.BatchUpdateResponse.SerializeToString,
+            ),
+            'IdentifySeller': grpc.unary_unary_rpc_method_handler(
+                    servicer.IdentifySeller,
+                    request_deserializer=apps_dot_person_dot_person__pb2.IdentifySellerRequest.FromString,
+                    response_serializer=apps_dot_person_dot_person__pb2.IdentifySellerResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -545,6 +562,33 @@ class PersonService:
             '/person.PersonService/BatchUpdate',
             apps_dot_person_dot_person__pb2.BatchUpdateRequest.SerializeToString,
             apps_dot_person_dot_person__pb2.BatchUpdateResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def IdentifySeller(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/person.PersonService/IdentifySeller',
+            apps_dot_person_dot_person__pb2.IdentifySellerRequest.SerializeToString,
+            apps_dot_person_dot_person__pb2.IdentifySellerResponse.FromString,
             options,
             channel_credentials,
             insecure,

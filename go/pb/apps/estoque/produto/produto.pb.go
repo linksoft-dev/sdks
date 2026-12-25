@@ -177,6 +177,59 @@ func (ProductMediaType) EnumDescriptor() ([]byte, []int) {
 	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{2}
 }
 
+// Destino do produto entregue para uso interno.
+type ControlType int32
+
+const (
+	// Sai e vira consumo.
+	ControlType_CONTROL_TYPE_CONSUMABLE ControlType = 0
+	// Sai emprestado, fica com um responsável e volta.
+	ControlType_CONTROL_TYPE_RETURNABLE ControlType = 1
+	// Equipamento de proteção individual ou uniforme, de entrega pessoal.
+	ControlType_CONTROL_TYPE_PPE ControlType = 2
+)
+
+// Enum value maps for ControlType.
+var (
+	ControlType_name = map[int32]string{
+		0: "CONTROL_TYPE_CONSUMABLE",
+		1: "CONTROL_TYPE_RETURNABLE",
+		2: "CONTROL_TYPE_PPE",
+	}
+	ControlType_value = map[string]int32{
+		"CONTROL_TYPE_CONSUMABLE": 0,
+		"CONTROL_TYPE_RETURNABLE": 1,
+		"CONTROL_TYPE_PPE":        2,
+	}
+)
+
+func (x ControlType) Enum() *ControlType {
+	p := new(ControlType)
+	*p = x
+	return p
+}
+
+func (x ControlType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (ControlType) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_estoque_produto_produto_proto_enumTypes[3].Descriptor()
+}
+
+func (ControlType) Type() protoreflect.EnumType {
+	return &file_apps_estoque_produto_produto_proto_enumTypes[3]
+}
+
+func (x ControlType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use ControlType.Descriptor instead.
+func (ControlType) EnumDescriptor() ([]byte, []int) {
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{3}
+}
+
 // Recorte da listagem pela relação entre o preço de venda e o custo. Serve para
 // achar o que está errado no preço sem abrir produto por produto.
 type Rentabilidade int32
@@ -222,11 +275,11 @@ func (x Rentabilidade) String() string {
 }
 
 func (Rentabilidade) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_estoque_produto_produto_proto_enumTypes[3].Descriptor()
+	return file_apps_estoque_produto_produto_proto_enumTypes[4].Descriptor()
 }
 
 func (Rentabilidade) Type() protoreflect.EnumType {
-	return &file_apps_estoque_produto_produto_proto_enumTypes[3]
+	return &file_apps_estoque_produto_produto_proto_enumTypes[4]
 }
 
 func (x Rentabilidade) Number() protoreflect.EnumNumber {
@@ -235,7 +288,7 @@ func (x Rentabilidade) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use Rentabilidade.Descriptor instead.
 func (Rentabilidade) EnumDescriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{3}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{4}
 }
 
 type StockMovement int32
@@ -289,11 +342,11 @@ func (x StockMovement) String() string {
 }
 
 func (StockMovement) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_estoque_produto_produto_proto_enumTypes[4].Descriptor()
+	return file_apps_estoque_produto_produto_proto_enumTypes[5].Descriptor()
 }
 
 func (StockMovement) Type() protoreflect.EnumType {
-	return &file_apps_estoque_produto_produto_proto_enumTypes[4]
+	return &file_apps_estoque_produto_produto_proto_enumTypes[5]
 }
 
 func (x StockMovement) Number() protoreflect.EnumNumber {
@@ -302,7 +355,7 @@ func (x StockMovement) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use StockMovement.Descriptor instead.
 func (StockMovement) EnumDescriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{4}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{5}
 }
 
 type LeFotoIaRequest struct {
@@ -1214,6 +1267,12 @@ type Produto struct {
 	// Os dias de recompra são de cada unidade: o item vendido lembra em recompra_dias vezes a
 	// quantidade (10 unidades de 2 dias lembram em 20). Desligado, o prazo não muda com a quantidade.
 	RecompraPorQuantidade bool `protobuf:"varint,230,opt,name=recompra_por_quantidade,json=recompraPorQuantidade,proto3" json:"recompra_por_quantidade,omitempty"`
+	// Dias para o produto chegar quando falta em estoque. Preenchido, o item da venda informa a
+	// disponibilidade: imediata com saldo, este prazo sem saldo. Zero: o item não informa.
+	LeadTimeDays int32 `protobuf:"varint,243,opt,name=lead_time_days,json=leadTimeDays,proto3" json:"lead_time_days,omitempty"`
+	// Etapa em que o pedido entra quando a venda do produto é fechada. Vazio: a venda não entra
+	// em etapa sozinha.
+	SaleStageId string `protobuf:"bytes,246,opt,name=sale_stage_id,json=saleStageId,proto3" json:"sale_stage_id,omitempty"`
 	// Campos de farmácia (medicamentos). Classe terapêutica no padrão do SNGPC: 1 antimicrobiano,
 	// 2 sujeito a controle especial (Portaria 344/98). Vazio: o produto não é escriturado no SNGPC.
 	ClasseTerapeutica int32 `protobuf:"varint,231,opt,name=classe_terapeutica,json=classeTerapeutica,proto3" json:"classe_terapeutica,omitempty"`
@@ -1237,6 +1296,13 @@ type Produto struct {
 	// Código de serviço da NFS-e. Preenchido, o produto é faturado como serviço: na nota do pedido
 	// entra na NFS-e e fica fora da NF-e e da NFC-e.
 	ServicoNfse *ServicoNfse `protobuf:"bytes,241,opt,name=servico_nfse,json=servicoNfse,proto3" json:"servico_nfse,omitempty"`
+	// O que acontece com o produto depois de entregue para uso interno.
+	ControlType ControlType `protobuf:"varint,242,opt,name=control_type,json=controlType,proto3,enum=produto.ControlType" json:"control_type,omitempty"`
+	// Prazo padrão, em dias, para devolver o produto retornável. Zero = sem prazo padrão.
+	ReturnDays int32 `protobuf:"varint,245,opt,name=return_days,json=returnDays,proto3" json:"return_days,omitempty"`
+	// Pedido interno com este produto passa por aprovação quando a regra da empresa é por valor
+	// ou só para produto que exige aprovação.
+	RequiresApproval bool `protobuf:"varint,244,opt,name=requires_approval,json=requiresApproval,proto3" json:"requires_approval,omitempty"`
 	// Impressora de produção do item (override). Quando vazio, herda o grupo de
 	// produção da categoria. Usado no roteamento da impressão para cozinha/bar.
 	ImpressoraId   string `protobuf:"bytes,215,opt,name=impressoraId,proto3" json:"impressoraId,omitempty"`
@@ -1961,6 +2027,20 @@ func (x *Produto) GetRecompraPorQuantidade() bool {
 	return false
 }
 
+func (x *Produto) GetLeadTimeDays() int32 {
+	if x != nil {
+		return x.LeadTimeDays
+	}
+	return 0
+}
+
+func (x *Produto) GetSaleStageId() string {
+	if x != nil {
+		return x.SaleStageId
+	}
+	return ""
+}
+
 func (x *Produto) GetClasseTerapeutica() int32 {
 	if x != nil {
 		return x.ClasseTerapeutica
@@ -2036,6 +2116,27 @@ func (x *Produto) GetServicoNfse() *ServicoNfse {
 		return x.ServicoNfse
 	}
 	return nil
+}
+
+func (x *Produto) GetControlType() ControlType {
+	if x != nil {
+		return x.ControlType
+	}
+	return ControlType_CONTROL_TYPE_CONSUMABLE
+}
+
+func (x *Produto) GetReturnDays() int32 {
+	if x != nil {
+		return x.ReturnDays
+	}
+	return 0
+}
+
+func (x *Produto) GetRequiresApproval() bool {
+	if x != nil {
+		return x.RequiresApproval
+	}
+	return false
 }
 
 func (x *Produto) GetImpressoraId() string {
@@ -2534,13 +2635,16 @@ func (x *ProdutoLocalizacao) GetLocalizacao() string {
 
 // Estoque mensagem
 type Estoque struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EstoqueId     string                 `protobuf:"bytes,1,opt,name=estoque_id,json=estoqueId,proto3" json:"estoque_id,omitempty"` // ID do cadastro de estoque (ex: "PADRAO")
-	EstoqueNome   string                 `protobuf:"bytes,2,opt,name=estoque_nome,json=estoqueNome,proto3" json:"estoque_nome,omitempty"`
-	Quantidade    float64                `protobuf:"fixed64,3,opt,name=quantidade,proto3" json:"quantidade,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
-	Id            string                 `protobuf:"bytes,6,opt,name=id,proto3" json:"id,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	EstoqueId   string                 `protobuf:"bytes,1,opt,name=estoque_id,json=estoqueId,proto3" json:"estoque_id,omitempty"` // ID do cadastro de estoque (ex: "PADRAO")
+	EstoqueNome string                 `protobuf:"bytes,2,opt,name=estoque_nome,json=estoqueNome,proto3" json:"estoque_nome,omitempty"`
+	Quantidade  float64                `protobuf:"fixed64,3,opt,name=quantidade,proto3" json:"quantidade,omitempty"`
+	CreatedAt   *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	UpdatedAt   *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	Id          string                 `protobuf:"bytes,6,opt,name=id,proto3" json:"id,omitempty"`
+	// Parte da quantidade já reservada para documentos em aberto. O disponível é a
+	// quantidade menos a reserva.
+	Reserved      float64 `protobuf:"fixed64,7,opt,name=reserved,proto3" json:"reserved,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2615,6 +2719,13 @@ func (x *Estoque) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *Estoque) GetReserved() float64 {
+	if x != nil {
+		return x.Reserved
+	}
+	return 0
 }
 
 // Grade mensagem
@@ -4810,8 +4921,11 @@ type InputMovimentoEstoque struct {
 	AtualizaCusto bool `protobuf:"varint,16,opt,name=atualiza_custo,json=atualizaCusto,proto3" json:"atualiza_custo,omitempty"`
 	// Data e hora em que a movimentação aconteceu; vazio grava a hora do registro.
 	DataMovimento *timestamppb.Timestamp `protobuf:"bytes,17,opt,name=data_movimento,json=dataMovimento,proto3" json:"data_movimento,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	// Parte desta saída que estava reservada para ela: a reserva é baixada junto com o saldo.
+	// Só o próprio sistema informa.
+	ReleaseReserved float64 `protobuf:"fixed64,18,opt,name=release_reserved,json=releaseReserved,proto3" json:"release_reserved,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *InputMovimentoEstoque) Reset() {
@@ -4961,6 +5075,13 @@ func (x *InputMovimentoEstoque) GetDataMovimento() *timestamppb.Timestamp {
 		return x.DataMovimento
 	}
 	return nil
+}
+
+func (x *InputMovimentoEstoque) GetReleaseReserved() float64 {
+	if x != nil {
+		return x.ReleaseReserved
+	}
+	return 0
 }
 
 // Request e Response para adicionar mídia a um produto
@@ -6261,7 +6382,7 @@ type Produto_Ecommerce struct {
 
 func (x *Produto_Ecommerce) Reset() {
 	*x = Produto_Ecommerce{}
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[73]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6273,7 +6394,7 @@ func (x *Produto_Ecommerce) String() string {
 func (*Produto_Ecommerce) ProtoMessage() {}
 
 func (x *Produto_Ecommerce) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[73]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6286,7 +6407,7 @@ func (x *Produto_Ecommerce) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto_Ecommerce.ProtoReflect.Descriptor instead.
 func (*Produto_Ecommerce) Descriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 1}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 0}
 }
 
 func (x *Produto_Ecommerce) GetSlug() string {
@@ -6410,7 +6531,7 @@ type Produto_DadosFiscais struct {
 
 func (x *Produto_DadosFiscais) Reset() {
 	*x = Produto_DadosFiscais{}
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[75]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6422,7 +6543,7 @@ func (x *Produto_DadosFiscais) String() string {
 func (*Produto_DadosFiscais) ProtoMessage() {}
 
 func (x *Produto_DadosFiscais) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[75]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6435,7 +6556,7 @@ func (x *Produto_DadosFiscais) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto_DadosFiscais.ProtoReflect.Descriptor instead.
 func (*Produto_DadosFiscais) Descriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 3}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 1}
 }
 
 func (x *Produto_DadosFiscais) GetIcmsOrigem() string {
@@ -6498,7 +6619,7 @@ type Produto_ProductVariationMeta struct {
 
 func (x *Produto_ProductVariationMeta) Reset() {
 	*x = Produto_ProductVariationMeta{}
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[76]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6510,7 +6631,7 @@ func (x *Produto_ProductVariationMeta) String() string {
 func (*Produto_ProductVariationMeta) ProtoMessage() {}
 
 func (x *Produto_ProductVariationMeta) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[76]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6523,7 +6644,7 @@ func (x *Produto_ProductVariationMeta) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto_ProductVariationMeta.ProtoReflect.Descriptor instead.
 func (*Produto_ProductVariationMeta) Descriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 4}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 2}
 }
 
 func (x *Produto_ProductVariationMeta) GetTemplateId() string {
@@ -6610,7 +6731,7 @@ type Produto_ProductVariation struct {
 
 func (x *Produto_ProductVariation) Reset() {
 	*x = Produto_ProductVariation{}
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[77]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6622,7 +6743,7 @@ func (x *Produto_ProductVariation) String() string {
 func (*Produto_ProductVariation) ProtoMessage() {}
 
 func (x *Produto_ProductVariation) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[77]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6635,7 +6756,7 @@ func (x *Produto_ProductVariation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto_ProductVariation.ProtoReflect.Descriptor instead.
 func (*Produto_ProductVariation) Descriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 5}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 3}
 }
 
 func (x *Produto_ProductVariation) GetId() string {
@@ -6734,7 +6855,7 @@ type Produto_ProductHighlight struct {
 
 func (x *Produto_ProductHighlight) Reset() {
 	*x = Produto_ProductHighlight{}
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[78]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6746,7 +6867,7 @@ func (x *Produto_ProductHighlight) String() string {
 func (*Produto_ProductHighlight) ProtoMessage() {}
 
 func (x *Produto_ProductHighlight) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_estoque_produto_produto_proto_msgTypes[78]
+	mi := &file_apps_estoque_produto_produto_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6759,7 +6880,7 @@ func (x *Produto_ProductHighlight) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto_ProductHighlight.ProtoReflect.Descriptor instead.
 func (*Produto_ProductHighlight) Descriptor() ([]byte, []int) {
-	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 6}
+	return file_apps_estoque_produto_produto_proto_rawDescGZIP(), []int{12, 4}
 }
 
 func (x *Produto_ProductHighlight) GetIcon() string {
@@ -6850,7 +6971,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\n" +
 	"ProdutoTag\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
-	"\x05color\x18\x02 \x01(\tR\x05color\"\xd6;\n" +
+	"\x05color\x18\x02 \x01(\tR\x05color\"\xac=\n" +
 	"\aProduto\x123\n" +
 	"\x06fields\x18\x01 \x01(\v2\x15.metadata.BasicFieldsB\x04\xe2A\x01\x03R\x06fields\x12\x14\n" +
 	"\x02id\x18\x02 \x01(\tB\x04\xe2A\x01\x03R\x02id\x12B\n" +
@@ -6962,7 +7083,9 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\bcomissao\x18\xd6\x01 \x01(\x01R\bcomissao\x12&\n" +
 	"\x0ecomissao_valor\x18\xe4\x01 \x01(\x01R\rcomissaoValor\x12$\n" +
 	"\rrecompra_dias\x18\xe5\x01 \x01(\x05R\frecompraDias\x127\n" +
-	"\x17recompra_por_quantidade\x18\xe6\x01 \x01(\bR\x15recompraPorQuantidade\x12.\n" +
+	"\x17recompra_por_quantidade\x18\xe6\x01 \x01(\bR\x15recompraPorQuantidade\x12%\n" +
+	"\x0elead_time_days\x18\xf3\x01 \x01(\x05R\fleadTimeDays\x12#\n" +
+	"\rsale_stage_id\x18\xf6\x01 \x01(\tR\vsaleStageId\x12.\n" +
 	"\x12classe_terapeutica\x18\xe7\x01 \x01(\x05R\x11classeTerapeutica\x12 \n" +
 	"\vregistro_ms\x18\xe8\x01 \x01(\tR\n" +
 	"registroMs\x12-\n" +
@@ -6974,7 +7097,11 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x12forma_farmaceutica\x18\xee\x01 \x01(\tR\x11formaFarmaceutica\x12\x11\n" +
 	"\x03pmc\x18\xef\x01 \x01(\x01R\x03pmc\x123\n" +
 	"\x15motivo_isencao_anvisa\x18\xf0\x01 \x01(\tR\x13motivoIsencaoAnvisa\x128\n" +
-	"\fservico_nfse\x18\xf1\x01 \x01(\v2\x14.produto.ServicoNfseR\vservicoNfse\x12#\n" +
+	"\fservico_nfse\x18\xf1\x01 \x01(\v2\x14.produto.ServicoNfseR\vservicoNfse\x128\n" +
+	"\fcontrol_type\x18\xf2\x01 \x01(\x0e2\x14.produto.ControlTypeR\vcontrolType\x12 \n" +
+	"\vreturn_days\x18\xf5\x01 \x01(\x05R\n" +
+	"returnDays\x12,\n" +
+	"\x11requires_approval\x18\xf4\x01 \x01(\bR\x10requiresApproval\x12#\n" +
 	"\fimpressoraId\x18\xd7\x01 \x01(\tR\fimpressoraId\x12'\n" +
 	"\x0eimpressoraNome\x18\xd8\x01 \x01(\tR\x0eimpressoraNome\x12%\n" +
 	"\rgrupoProducao\x18\xd9\x01 \x01(\tR\rgrupoProducao\x121\n" +
@@ -6992,10 +7119,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\buserName\x18\xca\x01 \x01(\tB\x04\xe2A\x01\x03R\buserName\x12\x13\n" +
 	"\x04type\x18\xcb\x01 \x01(\tR\x04type\x12!\n" +
 	"\vdescription\x18\xcc\x01 \x01(\tR\vdescription\x12S\n" +
-	"\x13estoqueAtualizadoEm\x18\xe3\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x13estoqueAtualizadoEm\x1aM\n" +
-	"\rEstoquesEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12&\n" +
-	"\x05value\x18\x02 \x01(\v2\x10.produto.EstoqueR\x05value:\x028\x01\x1a\xd0\x04\n" +
+	"\x13estoqueAtualizadoEm\x18\xe3\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x13estoqueAtualizadoEm\x1a\xd0\x04\n" +
 	"\tEcommerce\x12\x12\n" +
 	"\x04slug\x18\x01 \x01(\tR\x04slug\x12B\n" +
 	"\favailability\x18\x02 \x01(\x0e2\x1e.produto.EcommerceAvailabilityR\favailability\x12\x1a\n" +
@@ -7016,10 +7140,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\n" +
 	"hide_price\x18\r \x01(\bR\thidePrice\x12,\n" +
 	"\x12hide_price_message\x18\x0e \x01(\tR\x10hidePriceMessage\x12+\n" +
-	"\x11promotional_price\x18\x0f \x01(\x01R\x10promotionalPrice\x1a`\n" +
-	"\x0fVariationsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x127\n" +
-	"\x05value\x18\x02 \x01(\v2!.produto.Produto.ProductVariationR\x05value:\x028\x01\x1a\x90\x02\n" +
+	"\x11promotional_price\x18\x0f \x01(\x01R\x10promotionalPrice\x1a\x90\x02\n" +
 	"\fDadosFiscais\x12\x1e\n" +
 	"\n" +
 	"icmsOrigem\x18\x01 \x01(\tR\n" +
@@ -7070,7 +7191,13 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x10ProductHighlight\x12\x12\n" +
 	"\x04icon\x18\x01 \x01(\tR\x04icon\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription:\x03\xc0>\x01\"\x91\x03\n" +
+	"\vdescription\x18\x03 \x01(\tR\vdescription\x1aM\n" +
+	"\rEstoquesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12&\n" +
+	"\x05value\x18\x02 \x01(\v2\x10.produto.EstoqueR\x05value:\x028\x01\x1a`\n" +
+	"\x0fVariationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x127\n" +
+	"\x05value\x18\x02 \x01(\v2!.produto.Produto.ProductVariationR\x05value:\x028\x01:\x03\xc0>\x01\"\x91\x03\n" +
 	"\fProductMedia\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
 	"\n" +
@@ -7109,7 +7236,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x10perda_percentual\x18\t \x01(\x01R\x0fperdaPercentual\"Y\n" +
 	"\x12ProdutoLocalizacao\x12!\n" +
 	"\festoque_nome\x18\x01 \x01(\tR\vestoqueNome\x12 \n" +
-	"\vlocalizacao\x18\x02 \x01(\tR\vlocalizacao\"\xef\x01\n" +
+	"\vlocalizacao\x18\x02 \x01(\tR\vlocalizacao\"\x8b\x02\n" +
 	"\aEstoque\x12\x1d\n" +
 	"\n" +
 	"estoque_id\x18\x01 \x01(\tR\testoqueId\x12!\n" +
@@ -7119,7 +7246,8 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"quantidade\x128\n" +
 	"\tcreatedAt\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x128\n" +
 	"\tupdatedAt\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x0e\n" +
-	"\x02id\x18\x06 \x01(\tR\x02id\"S\n" +
+	"\x02id\x18\x06 \x01(\tR\x02id\x12\x1a\n" +
+	"\breserved\x18\a \x01(\x01R\breserved\"S\n" +
 	"\x05Grade\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05color\x18\x02 \x01(\tR\x05color\x12\x12\n" +
@@ -7297,7 +7425,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\n" +
 	"SerialInfo\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12%\n" +
-	"\x0eserial_numbers\x18\x02 \x03(\tR\rserialNumbers\"\xe6\x04\n" +
+	"\x0eserial_numbers\x18\x02 \x03(\tR\rserialNumbers\"\x91\x05\n" +
 	"\x15InputMovimentoEstoque\x12 \n" +
 	"\vestoqueNome\x18\x01 \x01(\tR\vestoqueNome\x12\x1c\n" +
 	"\tprodutoId\x18\x02 \x01(\tR\tprodutoId\x12\x12\n" +
@@ -7320,7 +7448,8 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x06serial\x18\x0e \x01(\v2\x13.produto.SerialInfoR\x06serial\x12\x1a\n" +
 	"\bcomodato\x18\x0f \x01(\bR\bcomodato\x12%\n" +
 	"\x0eatualiza_custo\x18\x10 \x01(\bR\ratualizaCusto\x12A\n" +
-	"\x0edata_movimento\x18\x11 \x01(\v2\x1a.google.protobuf.TimestampR\rdataMovimento\"]\n" +
+	"\x0edata_movimento\x18\x11 \x01(\v2\x1a.google.protobuf.TimestampR\rdataMovimento\x12)\n" +
+	"\x10release_reserved\x18\x12 \x01(\x01R\x0freleaseReserved\"]\n" +
 	"\x0fAddMediaRequest\x12\x1d\n" +
 	"\n" +
 	"produto_id\x18\x01 \x01(\tR\tprodutoId\x12+\n" +
@@ -7427,7 +7556,11 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x10ProductMediaType\x12\"\n" +
 	"\x1ePRODUCT_MEDIA_TYPE_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18PRODUCT_MEDIA_TYPE_IMAGE\x10\x01\x12\x1c\n" +
-	"\x18PRODUCT_MEDIA_TYPE_VIDEO\x10\x02*\xa5\x01\n" +
+	"\x18PRODUCT_MEDIA_TYPE_VIDEO\x10\x02*]\n" +
+	"\vControlType\x12\x1b\n" +
+	"\x17CONTROL_TYPE_CONSUMABLE\x10\x00\x12\x1b\n" +
+	"\x17CONTROL_TYPE_RETURNABLE\x10\x01\x12\x14\n" +
+	"\x10CONTROL_TYPE_PPE\x10\x02*\xa5\x01\n" +
 	"\rRentabilidade\x12\x19\n" +
 	"\x15RENTABILIDADE_DEFAULT\x10\x00\x12!\n" +
 	"\x1dRENTABILIDADE_ABAIXO_DO_CUSTO\x10\x01\x12\x1c\n" +
@@ -7483,256 +7616,258 @@ func file_apps_estoque_produto_produto_proto_rawDescGZIP() []byte {
 	return file_apps_estoque_produto_produto_proto_rawDescData
 }
 
-var file_apps_estoque_produto_produto_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
+var file_apps_estoque_produto_produto_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_apps_estoque_produto_produto_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_apps_estoque_produto_produto_proto_goTypes = []any{
 	(EcommerceAvailability)(0),                // 0: produto.EcommerceAvailability
 	(NegativeStockRule)(0),                    // 1: produto.NegativeStockRule
 	(ProductMediaType)(0),                     // 2: produto.ProductMediaType
-	(Rentabilidade)(0),                        // 3: produto.Rentabilidade
-	(StockMovement)(0),                        // 4: produto.StockMovement
-	(*LeFotoIaRequest)(nil),                   // 5: produto.LeFotoIaRequest
-	(*LeFotoIaResponse)(nil),                  // 6: produto.LeFotoIaResponse
-	(*ConsultaDadosPublicosRequest)(nil),      // 7: produto.ConsultaDadosPublicosRequest
-	(*ProdutoPublico)(nil),                    // 8: produto.ProdutoPublico
-	(*ConsultaDadosPublicosResponse)(nil),     // 9: produto.ConsultaDadosPublicosResponse
-	(*SugereFiscalIaRequest)(nil),             // 10: produto.SugereFiscalIaRequest
-	(*NcmSugerido)(nil),                       // 11: produto.NcmSugerido
-	(*ServicoNfse)(nil),                       // 12: produto.ServicoNfse
-	(*TributacaoSugerida)(nil),                // 13: produto.TributacaoSugerida
-	(*SugestaoFiscal)(nil),                    // 14: produto.SugestaoFiscal
-	(*SugereFiscalIaResponse)(nil),            // 15: produto.SugereFiscalIaResponse
-	(*ProdutoTag)(nil),                        // 16: produto.ProdutoTag
-	(*Produto)(nil),                           // 17: produto.Produto
-	(*ProductMedia)(nil),                      // 18: produto.ProductMedia
-	(*HistoricoPreco)(nil),                    // 19: produto.HistoricoPreco
-	(*Composicao)(nil),                        // 20: produto.Composicao
-	(*ProdutoLocalizacao)(nil),                // 21: produto.ProdutoLocalizacao
-	(*Estoque)(nil),                           // 22: produto.Estoque
-	(*Grade)(nil),                             // 23: produto.Grade
-	(*CreateProdutoRequest)(nil),              // 24: produto.CreateProdutoRequest
-	(*CreateProdutoResponse)(nil),             // 25: produto.CreateProdutoResponse
-	(*UpdateProdutoRequest)(nil),              // 26: produto.UpdateProdutoRequest
-	(*UpdateProdutoResponse)(nil),             // 27: produto.UpdateProdutoResponse
-	(*DeleteProdutoRequest)(nil),              // 28: produto.DeleteProdutoRequest
-	(*DeleteProdutoResponse)(nil),             // 29: produto.DeleteProdutoResponse
-	(*GetProdutoRequest)(nil),                 // 30: produto.GetProdutoRequest
-	(*GetProdutoResponse)(nil),                // 31: produto.GetProdutoResponse
-	(*ListProdutoRequest)(nil),                // 32: produto.ListProdutoRequest
-	(*ListProdutoResponse)(nil),               // 33: produto.ListProdutoResponse
-	(*AddMovimentacaoEstoqueRequest)(nil),     // 34: produto.AddMovimentacaoEstoqueRequest
-	(*AddMovimentacaoEstoqueResponse)(nil),    // 35: produto.AddMovimentacaoEstoqueResponse
-	(*GetMovimentacaoEstoqueRequest)(nil),     // 36: produto.GetMovimentacaoEstoqueRequest
-	(*GetMovimentacaoEstoqueResponse)(nil),    // 37: produto.GetMovimentacaoEstoqueResponse
-	(*GerarArquivoBalancaRequest)(nil),        // 38: produto.GerarArquivoBalancaRequest
-	(*GerarArquivoBalancaResponse)(nil),       // 39: produto.GerarArquivoBalancaResponse
-	(*ReportRequest)(nil),                     // 40: produto.ReportRequest
-	(*ReportResponse)(nil),                    // 41: produto.ReportResponse
-	(*AjusteEstoque)(nil),                     // 42: produto.AjusteEstoque
-	(*AjustarEstoqueRequest)(nil),             // 43: produto.AjustarEstoqueRequest
-	(*AjustarEstoqueResponse)(nil),            // 44: produto.AjustarEstoqueResponse
-	(*ImportErrorGroup)(nil),                  // 45: produto.ImportErrorGroup
-	(*ImportError)(nil),                       // 46: produto.ImportError
-	(*AlteracaoCadastro)(nil),                 // 47: produto.AlteracaoCadastro
-	(*AlteracoesFiltro)(nil),                  // 48: produto.AlteracoesFiltro
-	(*AlteracoesConjuntasRequest)(nil),        // 49: produto.AlteracoesConjuntasRequest
-	(*ReprecificacaoConjunta)(nil),            // 50: produto.ReprecificacaoConjunta
-	(*AlteracoesConjuntasResponse)(nil),       // 51: produto.AlteracoesConjuntasResponse
-	(*BatchInfo)(nil),                         // 52: produto.BatchInfo
-	(*SerialInfo)(nil),                        // 53: produto.SerialInfo
-	(*InputMovimentoEstoque)(nil),             // 54: produto.InputMovimentoEstoque
-	(*AddMediaRequest)(nil),                   // 55: produto.AddMediaRequest
-	(*AddMediaResponse)(nil),                  // 56: produto.AddMediaResponse
-	(*UpdateMediaRequest)(nil),                // 57: produto.UpdateMediaRequest
-	(*UpdateMediaResponse)(nil),               // 58: produto.UpdateMediaResponse
-	(*DeleteMediaRequest)(nil),                // 59: produto.DeleteMediaRequest
-	(*DeleteMediaResponse)(nil),               // 60: produto.DeleteMediaResponse
-	(*ImportProdutoRequest)(nil),              // 61: produto.ImportProdutoRequest
-	(*ImportProdutoResponse)(nil),             // 62: produto.ImportProdutoResponse
-	(*GetProductsAdditionalDataRequest)(nil),  // 63: produto.GetProductsAdditionalDataRequest
-	(*ProductAdditionalData)(nil),             // 64: produto.ProductAdditionalData
-	(*GetProductsAdditionalDataResponse)(nil), // 65: produto.GetProductsAdditionalDataResponse
-	(*CorrecaoMovimentacaoRequest)(nil),       // 66: produto.CorrecaoMovimentacaoRequest
-	(*CorrecaoMovimentacaoResponse)(nil),      // 67: produto.CorrecaoMovimentacaoResponse
-	(*ExportProductsRequest)(nil),             // 68: produto.ExportProductsRequest
-	(*ExportProductsResponse)(nil),            // 69: produto.ExportProductsResponse
-	(*CloneProdutoRequest)(nil),               // 70: produto.CloneProdutoRequest
-	(*CloneProdutoResponse)(nil),              // 71: produto.CloneProdutoResponse
-	(*GenerateSeoMetaRequest)(nil),            // 72: produto.GenerateSeoMetaRequest
-	(*GenerateSeoMetaResponse)(nil),           // 73: produto.GenerateSeoMetaResponse
-	(*GetEstoqueGrupoRequest)(nil),            // 74: produto.GetEstoqueGrupoRequest
-	(*EstoqueEmpresa)(nil),                    // 75: produto.EstoqueEmpresa
-	(*GetEstoqueGrupoResponse)(nil),           // 76: produto.GetEstoqueGrupoResponse
-	nil,                                       // 77: produto.Produto.EstoquesEntry
+	(ControlType)(0),                          // 3: produto.ControlType
+	(Rentabilidade)(0),                        // 4: produto.Rentabilidade
+	(StockMovement)(0),                        // 5: produto.StockMovement
+	(*LeFotoIaRequest)(nil),                   // 6: produto.LeFotoIaRequest
+	(*LeFotoIaResponse)(nil),                  // 7: produto.LeFotoIaResponse
+	(*ConsultaDadosPublicosRequest)(nil),      // 8: produto.ConsultaDadosPublicosRequest
+	(*ProdutoPublico)(nil),                    // 9: produto.ProdutoPublico
+	(*ConsultaDadosPublicosResponse)(nil),     // 10: produto.ConsultaDadosPublicosResponse
+	(*SugereFiscalIaRequest)(nil),             // 11: produto.SugereFiscalIaRequest
+	(*NcmSugerido)(nil),                       // 12: produto.NcmSugerido
+	(*ServicoNfse)(nil),                       // 13: produto.ServicoNfse
+	(*TributacaoSugerida)(nil),                // 14: produto.TributacaoSugerida
+	(*SugestaoFiscal)(nil),                    // 15: produto.SugestaoFiscal
+	(*SugereFiscalIaResponse)(nil),            // 16: produto.SugereFiscalIaResponse
+	(*ProdutoTag)(nil),                        // 17: produto.ProdutoTag
+	(*Produto)(nil),                           // 18: produto.Produto
+	(*ProductMedia)(nil),                      // 19: produto.ProductMedia
+	(*HistoricoPreco)(nil),                    // 20: produto.HistoricoPreco
+	(*Composicao)(nil),                        // 21: produto.Composicao
+	(*ProdutoLocalizacao)(nil),                // 22: produto.ProdutoLocalizacao
+	(*Estoque)(nil),                           // 23: produto.Estoque
+	(*Grade)(nil),                             // 24: produto.Grade
+	(*CreateProdutoRequest)(nil),              // 25: produto.CreateProdutoRequest
+	(*CreateProdutoResponse)(nil),             // 26: produto.CreateProdutoResponse
+	(*UpdateProdutoRequest)(nil),              // 27: produto.UpdateProdutoRequest
+	(*UpdateProdutoResponse)(nil),             // 28: produto.UpdateProdutoResponse
+	(*DeleteProdutoRequest)(nil),              // 29: produto.DeleteProdutoRequest
+	(*DeleteProdutoResponse)(nil),             // 30: produto.DeleteProdutoResponse
+	(*GetProdutoRequest)(nil),                 // 31: produto.GetProdutoRequest
+	(*GetProdutoResponse)(nil),                // 32: produto.GetProdutoResponse
+	(*ListProdutoRequest)(nil),                // 33: produto.ListProdutoRequest
+	(*ListProdutoResponse)(nil),               // 34: produto.ListProdutoResponse
+	(*AddMovimentacaoEstoqueRequest)(nil),     // 35: produto.AddMovimentacaoEstoqueRequest
+	(*AddMovimentacaoEstoqueResponse)(nil),    // 36: produto.AddMovimentacaoEstoqueResponse
+	(*GetMovimentacaoEstoqueRequest)(nil),     // 37: produto.GetMovimentacaoEstoqueRequest
+	(*GetMovimentacaoEstoqueResponse)(nil),    // 38: produto.GetMovimentacaoEstoqueResponse
+	(*GerarArquivoBalancaRequest)(nil),        // 39: produto.GerarArquivoBalancaRequest
+	(*GerarArquivoBalancaResponse)(nil),       // 40: produto.GerarArquivoBalancaResponse
+	(*ReportRequest)(nil),                     // 41: produto.ReportRequest
+	(*ReportResponse)(nil),                    // 42: produto.ReportResponse
+	(*AjusteEstoque)(nil),                     // 43: produto.AjusteEstoque
+	(*AjustarEstoqueRequest)(nil),             // 44: produto.AjustarEstoqueRequest
+	(*AjustarEstoqueResponse)(nil),            // 45: produto.AjustarEstoqueResponse
+	(*ImportErrorGroup)(nil),                  // 46: produto.ImportErrorGroup
+	(*ImportError)(nil),                       // 47: produto.ImportError
+	(*AlteracaoCadastro)(nil),                 // 48: produto.AlteracaoCadastro
+	(*AlteracoesFiltro)(nil),                  // 49: produto.AlteracoesFiltro
+	(*AlteracoesConjuntasRequest)(nil),        // 50: produto.AlteracoesConjuntasRequest
+	(*ReprecificacaoConjunta)(nil),            // 51: produto.ReprecificacaoConjunta
+	(*AlteracoesConjuntasResponse)(nil),       // 52: produto.AlteracoesConjuntasResponse
+	(*BatchInfo)(nil),                         // 53: produto.BatchInfo
+	(*SerialInfo)(nil),                        // 54: produto.SerialInfo
+	(*InputMovimentoEstoque)(nil),             // 55: produto.InputMovimentoEstoque
+	(*AddMediaRequest)(nil),                   // 56: produto.AddMediaRequest
+	(*AddMediaResponse)(nil),                  // 57: produto.AddMediaResponse
+	(*UpdateMediaRequest)(nil),                // 58: produto.UpdateMediaRequest
+	(*UpdateMediaResponse)(nil),               // 59: produto.UpdateMediaResponse
+	(*DeleteMediaRequest)(nil),                // 60: produto.DeleteMediaRequest
+	(*DeleteMediaResponse)(nil),               // 61: produto.DeleteMediaResponse
+	(*ImportProdutoRequest)(nil),              // 62: produto.ImportProdutoRequest
+	(*ImportProdutoResponse)(nil),             // 63: produto.ImportProdutoResponse
+	(*GetProductsAdditionalDataRequest)(nil),  // 64: produto.GetProductsAdditionalDataRequest
+	(*ProductAdditionalData)(nil),             // 65: produto.ProductAdditionalData
+	(*GetProductsAdditionalDataResponse)(nil), // 66: produto.GetProductsAdditionalDataResponse
+	(*CorrecaoMovimentacaoRequest)(nil),       // 67: produto.CorrecaoMovimentacaoRequest
+	(*CorrecaoMovimentacaoResponse)(nil),      // 68: produto.CorrecaoMovimentacaoResponse
+	(*ExportProductsRequest)(nil),             // 69: produto.ExportProductsRequest
+	(*ExportProductsResponse)(nil),            // 70: produto.ExportProductsResponse
+	(*CloneProdutoRequest)(nil),               // 71: produto.CloneProdutoRequest
+	(*CloneProdutoResponse)(nil),              // 72: produto.CloneProdutoResponse
+	(*GenerateSeoMetaRequest)(nil),            // 73: produto.GenerateSeoMetaRequest
+	(*GenerateSeoMetaResponse)(nil),           // 74: produto.GenerateSeoMetaResponse
+	(*GetEstoqueGrupoRequest)(nil),            // 75: produto.GetEstoqueGrupoRequest
+	(*EstoqueEmpresa)(nil),                    // 76: produto.EstoqueEmpresa
+	(*GetEstoqueGrupoResponse)(nil),           // 77: produto.GetEstoqueGrupoResponse
 	(*Produto_Ecommerce)(nil),                 // 78: produto.Produto.Ecommerce
-	nil,                                       // 79: produto.Produto.VariationsEntry
-	(*Produto_DadosFiscais)(nil),              // 80: produto.Produto.DadosFiscais
-	(*Produto_ProductVariationMeta)(nil),      // 81: produto.Produto.ProductVariationMeta
-	(*Produto_ProductVariation)(nil),          // 82: produto.Produto.ProductVariation
-	(*Produto_ProductHighlight)(nil),          // 83: produto.Produto.ProductHighlight
-	nil,                                       // 84: produto.Produto.ProductVariationMeta.AttributesEntry
-	nil,                                       // 85: produto.Produto.ProductVariation.AttributesEntry
-	nil,                                       // 86: produto.Produto.ProductVariation.StockQuantitiesEntry
-	nil,                                       // 87: produto.ImportProdutoResponse.ErrosByCategoryEntry
-	nil,                                       // 88: produto.GetProductsAdditionalDataResponse.AdditionalDataEntry
-	(*metadata.BasicFields)(nil),              // 89: metadata.BasicFields
-	(*timestamppb.Timestamp)(nil),             // 90: google.protobuf.Timestamp
-	(*VehicleData)(nil),                       // 91: produto.VehicleData
-	(*metadata.FieldMask)(nil),                // 92: metadata.FieldMask
-	(*filter.Filter)(nil),                     // 93: Filter
-	(*movimento.MovimentoEstoque)(nil),        // 94: movimentoestoque.MovimentoEstoque
-	(*report.Response)(nil),                   // 95: report.Response
-	(exports.ExportFormat)(0),                 // 96: exports.ExportFormat
-	(*exports.ExportResponse)(nil),            // 97: exports.ExportResponse
+	(*Produto_DadosFiscais)(nil),              // 79: produto.Produto.DadosFiscais
+	(*Produto_ProductVariationMeta)(nil),      // 80: produto.Produto.ProductVariationMeta
+	(*Produto_ProductVariation)(nil),          // 81: produto.Produto.ProductVariation
+	(*Produto_ProductHighlight)(nil),          // 82: produto.Produto.ProductHighlight
+	nil,                                       // 83: produto.Produto.EstoquesEntry
+	nil,                                       // 84: produto.Produto.VariationsEntry
+	nil,                                       // 85: produto.Produto.ProductVariationMeta.AttributesEntry
+	nil,                                       // 86: produto.Produto.ProductVariation.AttributesEntry
+	nil,                                       // 87: produto.Produto.ProductVariation.StockQuantitiesEntry
+	nil,                                       // 88: produto.ImportProdutoResponse.ErrosByCategoryEntry
+	nil,                                       // 89: produto.GetProductsAdditionalDataResponse.AdditionalDataEntry
+	(*metadata.BasicFields)(nil),              // 90: metadata.BasicFields
+	(*timestamppb.Timestamp)(nil),             // 91: google.protobuf.Timestamp
+	(*VehicleData)(nil),                       // 92: produto.VehicleData
+	(*metadata.FieldMask)(nil),                // 93: metadata.FieldMask
+	(*filter.Filter)(nil),                     // 94: Filter
+	(*movimento.MovimentoEstoque)(nil),        // 95: movimentoestoque.MovimentoEstoque
+	(*report.Response)(nil),                   // 96: report.Response
+	(exports.ExportFormat)(0),                 // 97: exports.ExportFormat
+	(*exports.ExportResponse)(nil),            // 98: exports.ExportResponse
 }
 var file_apps_estoque_produto_produto_proto_depIdxs = []int32{
-	17,  // 0: produto.LeFotoIaResponse.produto:type_name -> produto.Produto
-	8,   // 1: produto.ConsultaDadosPublicosResponse.produtos:type_name -> produto.ProdutoPublico
-	17,  // 2: produto.SugereFiscalIaRequest.produto:type_name -> produto.Produto
-	11,  // 3: produto.SugestaoFiscal.ncms:type_name -> produto.NcmSugerido
-	13,  // 4: produto.SugestaoFiscal.tributacoes:type_name -> produto.TributacaoSugerida
-	14,  // 5: produto.SugereFiscalIaResponse.sugestoes:type_name -> produto.SugestaoFiscal
-	89,  // 6: produto.Produto.fields:type_name -> metadata.BasicFields
-	90,  // 7: produto.Produto.importadoEm:type_name -> google.protobuf.Timestamp
-	18,  // 8: produto.Produto.primary_media:type_name -> produto.ProductMedia
-	18,  // 9: produto.Produto.media:type_name -> produto.ProductMedia
-	19,  // 10: produto.Produto.historicoPreco:type_name -> produto.HistoricoPreco
+	18,  // 0: produto.LeFotoIaResponse.produto:type_name -> produto.Produto
+	9,   // 1: produto.ConsultaDadosPublicosResponse.produtos:type_name -> produto.ProdutoPublico
+	18,  // 2: produto.SugereFiscalIaRequest.produto:type_name -> produto.Produto
+	12,  // 3: produto.SugestaoFiscal.ncms:type_name -> produto.NcmSugerido
+	14,  // 4: produto.SugestaoFiscal.tributacoes:type_name -> produto.TributacaoSugerida
+	15,  // 5: produto.SugereFiscalIaResponse.sugestoes:type_name -> produto.SugestaoFiscal
+	90,  // 6: produto.Produto.fields:type_name -> metadata.BasicFields
+	91,  // 7: produto.Produto.importadoEm:type_name -> google.protobuf.Timestamp
+	19,  // 8: produto.Produto.primary_media:type_name -> produto.ProductMedia
+	19,  // 9: produto.Produto.media:type_name -> produto.ProductMedia
+	20,  // 10: produto.Produto.historicoPreco:type_name -> produto.HistoricoPreco
 	1,   // 11: produto.Produto.negative_stok_rules:type_name -> produto.NegativeStockRule
-	20,  // 12: produto.Produto.composicao:type_name -> produto.Composicao
-	16,  // 13: produto.Produto.tags:type_name -> produto.ProdutoTag
-	77,  // 14: produto.Produto.estoques:type_name -> produto.Produto.EstoquesEntry
-	22,  // 15: produto.Produto.estoquesList:type_name -> produto.Estoque
-	21,  // 16: produto.Produto.localizacoes:type_name -> produto.ProdutoLocalizacao
-	23,  // 17: produto.Produto.grade:type_name -> produto.Grade
+	21,  // 12: produto.Produto.composicao:type_name -> produto.Composicao
+	17,  // 13: produto.Produto.tags:type_name -> produto.ProdutoTag
+	83,  // 14: produto.Produto.estoques:type_name -> produto.Produto.EstoquesEntry
+	23,  // 15: produto.Produto.estoquesList:type_name -> produto.Estoque
+	22,  // 16: produto.Produto.localizacoes:type_name -> produto.ProdutoLocalizacao
+	24,  // 17: produto.Produto.grade:type_name -> produto.Grade
 	78,  // 18: produto.Produto.ecommerce:type_name -> produto.Produto.Ecommerce
-	81,  // 19: produto.Produto.variation:type_name -> produto.Produto.ProductVariationMeta
-	79,  // 20: produto.Produto.variations:type_name -> produto.Produto.VariationsEntry
-	12,  // 21: produto.Produto.servico_nfse:type_name -> produto.ServicoNfse
-	80,  // 22: produto.Produto.dadosFiscais:type_name -> produto.Produto.DadosFiscais
-	91,  // 23: produto.Produto.vehicle:type_name -> produto.VehicleData
-	90,  // 24: produto.Produto.createdAt:type_name -> google.protobuf.Timestamp
-	90,  // 25: produto.Produto.updatedAt:type_name -> google.protobuf.Timestamp
-	90,  // 26: produto.Produto.estoqueAtualizadoEm:type_name -> google.protobuf.Timestamp
-	90,  // 27: produto.ProductMedia.created_at:type_name -> google.protobuf.Timestamp
-	90,  // 28: produto.ProductMedia.updated_at:type_name -> google.protobuf.Timestamp
-	2,   // 29: produto.ProductMedia.media_type:type_name -> produto.ProductMediaType
-	90,  // 30: produto.HistoricoPreco.data:type_name -> google.protobuf.Timestamp
-	90,  // 31: produto.Estoque.createdAt:type_name -> google.protobuf.Timestamp
-	90,  // 32: produto.Estoque.updatedAt:type_name -> google.protobuf.Timestamp
-	17,  // 33: produto.CreateProdutoRequest.produto:type_name -> produto.Produto
-	17,  // 34: produto.CreateProdutoResponse.produto:type_name -> produto.Produto
-	17,  // 35: produto.UpdateProdutoRequest.produto:type_name -> produto.Produto
-	92,  // 36: produto.UpdateProdutoRequest.update_mask:type_name -> metadata.FieldMask
-	17,  // 37: produto.UpdateProdutoResponse.produto:type_name -> produto.Produto
-	17,  // 38: produto.GetProdutoResponse.produto:type_name -> produto.Produto
-	17,  // 39: produto.ListProdutoRequest.produto:type_name -> produto.Produto
-	90,  // 40: produto.ListProdutoRequest.createdAtGte:type_name -> google.protobuf.Timestamp
-	90,  // 41: produto.ListProdutoRequest.createdAtLte:type_name -> google.protobuf.Timestamp
-	90,  // 42: produto.ListProdutoRequest.updatedAtGte:type_name -> google.protobuf.Timestamp
-	90,  // 43: produto.ListProdutoRequest.updatedAtLte:type_name -> google.protobuf.Timestamp
-	93,  // 44: produto.ListProdutoRequest.filter:type_name -> Filter
-	4,   // 45: produto.ListProdutoRequest.stock_movement:type_name -> produto.StockMovement
-	3,   // 46: produto.ListProdutoRequest.rentabilidade:type_name -> produto.Rentabilidade
-	17,  // 47: produto.ListProdutoResponse.produtoList:type_name -> produto.Produto
-	54,  // 48: produto.AddMovimentacaoEstoqueRequest.inputMovimento:type_name -> produto.InputMovimentoEstoque
-	94,  // 49: produto.AddMovimentacaoEstoqueResponse.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
-	93,  // 50: produto.GetMovimentacaoEstoqueRequest.filter:type_name -> Filter
-	90,  // 51: produto.GetMovimentacaoEstoqueRequest.created_at_gte:type_name -> google.protobuf.Timestamp
-	90,  // 52: produto.GetMovimentacaoEstoqueRequest.created_at_lte:type_name -> google.protobuf.Timestamp
-	94,  // 53: produto.GetMovimentacaoEstoqueResponse.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
-	93,  // 54: produto.GerarArquivoBalancaRequest.filter:type_name -> Filter
-	32,  // 55: produto.ReportRequest.listProdutoRequest:type_name -> produto.ListProdutoRequest
-	95,  // 56: produto.ReportResponse.response:type_name -> report.Response
-	42,  // 57: produto.AjustarEstoqueRequest.ajusteEstoque:type_name -> produto.AjusteEstoque
-	46,  // 58: produto.ImportErrorGroup.errors:type_name -> produto.ImportError
-	47,  // 59: produto.AlteracoesFiltro.fabricante:type_name -> produto.AlteracaoCadastro
-	47,  // 60: produto.AlteracoesFiltro.categoria:type_name -> produto.AlteracaoCadastro
-	48,  // 61: produto.AlteracoesConjuntasRequest.filtro:type_name -> produto.AlteracoesFiltro
-	47,  // 62: produto.AlteracoesConjuntasRequest.fabricante:type_name -> produto.AlteracaoCadastro
-	47,  // 63: produto.AlteracoesConjuntasRequest.categoria:type_name -> produto.AlteracaoCadastro
-	50,  // 64: produto.AlteracoesConjuntasRequest.reprecificacao:type_name -> produto.ReprecificacaoConjunta
-	47,  // 65: produto.AlteracoesConjuntasRequest.tributacao:type_name -> produto.AlteracaoCadastro
-	52,  // 66: produto.InputMovimentoEstoque.batch:type_name -> produto.BatchInfo
-	53,  // 67: produto.InputMovimentoEstoque.serial:type_name -> produto.SerialInfo
-	90,  // 68: produto.InputMovimentoEstoque.data_movimento:type_name -> google.protobuf.Timestamp
-	18,  // 69: produto.AddMediaRequest.media:type_name -> produto.ProductMedia
-	17,  // 70: produto.AddMediaResponse.produto:type_name -> produto.Produto
-	18,  // 71: produto.UpdateMediaRequest.media:type_name -> produto.ProductMedia
-	17,  // 72: produto.UpdateMediaResponse.produto:type_name -> produto.Produto
-	17,  // 73: produto.DeleteMediaResponse.produto:type_name -> produto.Produto
-	17,  // 74: produto.ImportProdutoRequest.produtos:type_name -> produto.Produto
-	17,  // 75: produto.ImportProdutoResponse.produtos:type_name -> produto.Produto
-	87,  // 76: produto.ImportProdutoResponse.erros_by_category:type_name -> produto.ImportProdutoResponse.ErrosByCategoryEntry
-	88,  // 77: produto.GetProductsAdditionalDataResponse.additional_data:type_name -> produto.GetProductsAdditionalDataResponse.AdditionalDataEntry
-	94,  // 78: produto.CorrecaoMovimentacaoRequest.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
-	96,  // 79: produto.ExportProductsRequest.format:type_name -> exports.ExportFormat
-	93,  // 80: produto.ExportProductsRequest.filter:type_name -> Filter
-	97,  // 81: produto.ExportProductsResponse.export:type_name -> exports.ExportResponse
-	17,  // 82: produto.CloneProdutoResponse.produto:type_name -> produto.Produto
-	22,  // 83: produto.EstoqueEmpresa.estoques:type_name -> produto.Estoque
-	75,  // 84: produto.GetEstoqueGrupoResponse.empresas:type_name -> produto.EstoqueEmpresa
-	22,  // 85: produto.Produto.EstoquesEntry.value:type_name -> produto.Estoque
+	80,  // 19: produto.Produto.variation:type_name -> produto.Produto.ProductVariationMeta
+	84,  // 20: produto.Produto.variations:type_name -> produto.Produto.VariationsEntry
+	13,  // 21: produto.Produto.servico_nfse:type_name -> produto.ServicoNfse
+	3,   // 22: produto.Produto.control_type:type_name -> produto.ControlType
+	79,  // 23: produto.Produto.dadosFiscais:type_name -> produto.Produto.DadosFiscais
+	92,  // 24: produto.Produto.vehicle:type_name -> produto.VehicleData
+	91,  // 25: produto.Produto.createdAt:type_name -> google.protobuf.Timestamp
+	91,  // 26: produto.Produto.updatedAt:type_name -> google.protobuf.Timestamp
+	91,  // 27: produto.Produto.estoqueAtualizadoEm:type_name -> google.protobuf.Timestamp
+	91,  // 28: produto.ProductMedia.created_at:type_name -> google.protobuf.Timestamp
+	91,  // 29: produto.ProductMedia.updated_at:type_name -> google.protobuf.Timestamp
+	2,   // 30: produto.ProductMedia.media_type:type_name -> produto.ProductMediaType
+	91,  // 31: produto.HistoricoPreco.data:type_name -> google.protobuf.Timestamp
+	91,  // 32: produto.Estoque.createdAt:type_name -> google.protobuf.Timestamp
+	91,  // 33: produto.Estoque.updatedAt:type_name -> google.protobuf.Timestamp
+	18,  // 34: produto.CreateProdutoRequest.produto:type_name -> produto.Produto
+	18,  // 35: produto.CreateProdutoResponse.produto:type_name -> produto.Produto
+	18,  // 36: produto.UpdateProdutoRequest.produto:type_name -> produto.Produto
+	93,  // 37: produto.UpdateProdutoRequest.update_mask:type_name -> metadata.FieldMask
+	18,  // 38: produto.UpdateProdutoResponse.produto:type_name -> produto.Produto
+	18,  // 39: produto.GetProdutoResponse.produto:type_name -> produto.Produto
+	18,  // 40: produto.ListProdutoRequest.produto:type_name -> produto.Produto
+	91,  // 41: produto.ListProdutoRequest.createdAtGte:type_name -> google.protobuf.Timestamp
+	91,  // 42: produto.ListProdutoRequest.createdAtLte:type_name -> google.protobuf.Timestamp
+	91,  // 43: produto.ListProdutoRequest.updatedAtGte:type_name -> google.protobuf.Timestamp
+	91,  // 44: produto.ListProdutoRequest.updatedAtLte:type_name -> google.protobuf.Timestamp
+	94,  // 45: produto.ListProdutoRequest.filter:type_name -> Filter
+	5,   // 46: produto.ListProdutoRequest.stock_movement:type_name -> produto.StockMovement
+	4,   // 47: produto.ListProdutoRequest.rentabilidade:type_name -> produto.Rentabilidade
+	18,  // 48: produto.ListProdutoResponse.produtoList:type_name -> produto.Produto
+	55,  // 49: produto.AddMovimentacaoEstoqueRequest.inputMovimento:type_name -> produto.InputMovimentoEstoque
+	95,  // 50: produto.AddMovimentacaoEstoqueResponse.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
+	94,  // 51: produto.GetMovimentacaoEstoqueRequest.filter:type_name -> Filter
+	91,  // 52: produto.GetMovimentacaoEstoqueRequest.created_at_gte:type_name -> google.protobuf.Timestamp
+	91,  // 53: produto.GetMovimentacaoEstoqueRequest.created_at_lte:type_name -> google.protobuf.Timestamp
+	95,  // 54: produto.GetMovimentacaoEstoqueResponse.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
+	94,  // 55: produto.GerarArquivoBalancaRequest.filter:type_name -> Filter
+	33,  // 56: produto.ReportRequest.listProdutoRequest:type_name -> produto.ListProdutoRequest
+	96,  // 57: produto.ReportResponse.response:type_name -> report.Response
+	43,  // 58: produto.AjustarEstoqueRequest.ajusteEstoque:type_name -> produto.AjusteEstoque
+	47,  // 59: produto.ImportErrorGroup.errors:type_name -> produto.ImportError
+	48,  // 60: produto.AlteracoesFiltro.fabricante:type_name -> produto.AlteracaoCadastro
+	48,  // 61: produto.AlteracoesFiltro.categoria:type_name -> produto.AlteracaoCadastro
+	49,  // 62: produto.AlteracoesConjuntasRequest.filtro:type_name -> produto.AlteracoesFiltro
+	48,  // 63: produto.AlteracoesConjuntasRequest.fabricante:type_name -> produto.AlteracaoCadastro
+	48,  // 64: produto.AlteracoesConjuntasRequest.categoria:type_name -> produto.AlteracaoCadastro
+	51,  // 65: produto.AlteracoesConjuntasRequest.reprecificacao:type_name -> produto.ReprecificacaoConjunta
+	48,  // 66: produto.AlteracoesConjuntasRequest.tributacao:type_name -> produto.AlteracaoCadastro
+	53,  // 67: produto.InputMovimentoEstoque.batch:type_name -> produto.BatchInfo
+	54,  // 68: produto.InputMovimentoEstoque.serial:type_name -> produto.SerialInfo
+	91,  // 69: produto.InputMovimentoEstoque.data_movimento:type_name -> google.protobuf.Timestamp
+	19,  // 70: produto.AddMediaRequest.media:type_name -> produto.ProductMedia
+	18,  // 71: produto.AddMediaResponse.produto:type_name -> produto.Produto
+	19,  // 72: produto.UpdateMediaRequest.media:type_name -> produto.ProductMedia
+	18,  // 73: produto.UpdateMediaResponse.produto:type_name -> produto.Produto
+	18,  // 74: produto.DeleteMediaResponse.produto:type_name -> produto.Produto
+	18,  // 75: produto.ImportProdutoRequest.produtos:type_name -> produto.Produto
+	18,  // 76: produto.ImportProdutoResponse.produtos:type_name -> produto.Produto
+	88,  // 77: produto.ImportProdutoResponse.erros_by_category:type_name -> produto.ImportProdutoResponse.ErrosByCategoryEntry
+	89,  // 78: produto.GetProductsAdditionalDataResponse.additional_data:type_name -> produto.GetProductsAdditionalDataResponse.AdditionalDataEntry
+	95,  // 79: produto.CorrecaoMovimentacaoRequest.movimentoList:type_name -> movimentoestoque.MovimentoEstoque
+	97,  // 80: produto.ExportProductsRequest.format:type_name -> exports.ExportFormat
+	94,  // 81: produto.ExportProductsRequest.filter:type_name -> Filter
+	98,  // 82: produto.ExportProductsResponse.export:type_name -> exports.ExportResponse
+	18,  // 83: produto.CloneProdutoResponse.produto:type_name -> produto.Produto
+	23,  // 84: produto.EstoqueEmpresa.estoques:type_name -> produto.Estoque
+	76,  // 85: produto.GetEstoqueGrupoResponse.empresas:type_name -> produto.EstoqueEmpresa
 	0,   // 86: produto.Produto.Ecommerce.availability:type_name -> produto.EcommerceAvailability
-	83,  // 87: produto.Produto.Ecommerce.highlights:type_name -> produto.Produto.ProductHighlight
-	82,  // 88: produto.Produto.VariationsEntry.value:type_name -> produto.Produto.ProductVariation
-	84,  // 89: produto.Produto.ProductVariationMeta.attributes:type_name -> produto.Produto.ProductVariationMeta.AttributesEntry
-	85,  // 90: produto.Produto.ProductVariation.attributes:type_name -> produto.Produto.ProductVariation.AttributesEntry
-	86,  // 91: produto.Produto.ProductVariation.stock_quantities:type_name -> produto.Produto.ProductVariation.StockQuantitiesEntry
-	45,  // 92: produto.ImportProdutoResponse.ErrosByCategoryEntry.value:type_name -> produto.ImportErrorGroup
-	64,  // 93: produto.GetProductsAdditionalDataResponse.AdditionalDataEntry.value:type_name -> produto.ProductAdditionalData
-	24,  // 94: produto.ProdutoService.Create:input_type -> produto.CreateProdutoRequest
-	26,  // 95: produto.ProdutoService.Update:input_type -> produto.UpdateProdutoRequest
-	28,  // 96: produto.ProdutoService.Delete:input_type -> produto.DeleteProdutoRequest
-	30,  // 97: produto.ProdutoService.Get:input_type -> produto.GetProdutoRequest
-	32,  // 98: produto.ProdutoService.List:input_type -> produto.ListProdutoRequest
-	34,  // 99: produto.ProdutoService.AddMovimentacaoEstoque:input_type -> produto.AddMovimentacaoEstoqueRequest
-	36,  // 100: produto.ProdutoService.GetMovimentacaoEstoque:input_type -> produto.GetMovimentacaoEstoqueRequest
-	38,  // 101: produto.ProdutoService.GerarArquivoBalanca:input_type -> produto.GerarArquivoBalancaRequest
-	40,  // 102: produto.ProdutoService.Report:input_type -> produto.ReportRequest
-	43,  // 103: produto.ProdutoService.AjustarEstoque:input_type -> produto.AjustarEstoqueRequest
-	49,  // 104: produto.ProdutoService.ExecutarAlteracoesConjuntas:input_type -> produto.AlteracoesConjuntasRequest
-	55,  // 105: produto.ProdutoService.AddMedia:input_type -> produto.AddMediaRequest
-	57,  // 106: produto.ProdutoService.UpdateMedia:input_type -> produto.UpdateMediaRequest
-	59,  // 107: produto.ProdutoService.DeleteMedia:input_type -> produto.DeleteMediaRequest
-	61,  // 108: produto.ProdutoService.Import:input_type -> produto.ImportProdutoRequest
-	63,  // 109: produto.ProdutoService.GetProductsAdditionalData:input_type -> produto.GetProductsAdditionalDataRequest
-	66,  // 110: produto.ProdutoService.CorrecaoMovimentacao:input_type -> produto.CorrecaoMovimentacaoRequest
-	68,  // 111: produto.ProdutoService.Export:input_type -> produto.ExportProductsRequest
-	70,  // 112: produto.ProdutoService.Clone:input_type -> produto.CloneProdutoRequest
-	74,  // 113: produto.ProdutoService.GetEstoqueGrupo:input_type -> produto.GetEstoqueGrupoRequest
-	72,  // 114: produto.ProdutoService.GenerateSeoMeta:input_type -> produto.GenerateSeoMetaRequest
-	10,  // 115: produto.ProdutoService.SugereFiscalIa:input_type -> produto.SugereFiscalIaRequest
-	5,   // 116: produto.ProdutoService.LeFotoIa:input_type -> produto.LeFotoIaRequest
-	7,   // 117: produto.ProdutoService.ConsultaDadosPublicos:input_type -> produto.ConsultaDadosPublicosRequest
-	25,  // 118: produto.ProdutoService.Create:output_type -> produto.CreateProdutoResponse
-	27,  // 119: produto.ProdutoService.Update:output_type -> produto.UpdateProdutoResponse
-	29,  // 120: produto.ProdutoService.Delete:output_type -> produto.DeleteProdutoResponse
-	31,  // 121: produto.ProdutoService.Get:output_type -> produto.GetProdutoResponse
-	33,  // 122: produto.ProdutoService.List:output_type -> produto.ListProdutoResponse
-	35,  // 123: produto.ProdutoService.AddMovimentacaoEstoque:output_type -> produto.AddMovimentacaoEstoqueResponse
-	37,  // 124: produto.ProdutoService.GetMovimentacaoEstoque:output_type -> produto.GetMovimentacaoEstoqueResponse
-	39,  // 125: produto.ProdutoService.GerarArquivoBalanca:output_type -> produto.GerarArquivoBalancaResponse
-	41,  // 126: produto.ProdutoService.Report:output_type -> produto.ReportResponse
-	44,  // 127: produto.ProdutoService.AjustarEstoque:output_type -> produto.AjustarEstoqueResponse
-	51,  // 128: produto.ProdutoService.ExecutarAlteracoesConjuntas:output_type -> produto.AlteracoesConjuntasResponse
-	56,  // 129: produto.ProdutoService.AddMedia:output_type -> produto.AddMediaResponse
-	58,  // 130: produto.ProdutoService.UpdateMedia:output_type -> produto.UpdateMediaResponse
-	60,  // 131: produto.ProdutoService.DeleteMedia:output_type -> produto.DeleteMediaResponse
-	62,  // 132: produto.ProdutoService.Import:output_type -> produto.ImportProdutoResponse
-	65,  // 133: produto.ProdutoService.GetProductsAdditionalData:output_type -> produto.GetProductsAdditionalDataResponse
-	67,  // 134: produto.ProdutoService.CorrecaoMovimentacao:output_type -> produto.CorrecaoMovimentacaoResponse
-	69,  // 135: produto.ProdutoService.Export:output_type -> produto.ExportProductsResponse
-	71,  // 136: produto.ProdutoService.Clone:output_type -> produto.CloneProdutoResponse
-	76,  // 137: produto.ProdutoService.GetEstoqueGrupo:output_type -> produto.GetEstoqueGrupoResponse
-	73,  // 138: produto.ProdutoService.GenerateSeoMeta:output_type -> produto.GenerateSeoMetaResponse
-	15,  // 139: produto.ProdutoService.SugereFiscalIa:output_type -> produto.SugereFiscalIaResponse
-	6,   // 140: produto.ProdutoService.LeFotoIa:output_type -> produto.LeFotoIaResponse
-	9,   // 141: produto.ProdutoService.ConsultaDadosPublicos:output_type -> produto.ConsultaDadosPublicosResponse
-	118, // [118:142] is the sub-list for method output_type
-	94,  // [94:118] is the sub-list for method input_type
-	94,  // [94:94] is the sub-list for extension type_name
-	94,  // [94:94] is the sub-list for extension extendee
-	0,   // [0:94] is the sub-list for field type_name
+	82,  // 87: produto.Produto.Ecommerce.highlights:type_name -> produto.Produto.ProductHighlight
+	85,  // 88: produto.Produto.ProductVariationMeta.attributes:type_name -> produto.Produto.ProductVariationMeta.AttributesEntry
+	86,  // 89: produto.Produto.ProductVariation.attributes:type_name -> produto.Produto.ProductVariation.AttributesEntry
+	87,  // 90: produto.Produto.ProductVariation.stock_quantities:type_name -> produto.Produto.ProductVariation.StockQuantitiesEntry
+	23,  // 91: produto.Produto.EstoquesEntry.value:type_name -> produto.Estoque
+	81,  // 92: produto.Produto.VariationsEntry.value:type_name -> produto.Produto.ProductVariation
+	46,  // 93: produto.ImportProdutoResponse.ErrosByCategoryEntry.value:type_name -> produto.ImportErrorGroup
+	65,  // 94: produto.GetProductsAdditionalDataResponse.AdditionalDataEntry.value:type_name -> produto.ProductAdditionalData
+	25,  // 95: produto.ProdutoService.Create:input_type -> produto.CreateProdutoRequest
+	27,  // 96: produto.ProdutoService.Update:input_type -> produto.UpdateProdutoRequest
+	29,  // 97: produto.ProdutoService.Delete:input_type -> produto.DeleteProdutoRequest
+	31,  // 98: produto.ProdutoService.Get:input_type -> produto.GetProdutoRequest
+	33,  // 99: produto.ProdutoService.List:input_type -> produto.ListProdutoRequest
+	35,  // 100: produto.ProdutoService.AddMovimentacaoEstoque:input_type -> produto.AddMovimentacaoEstoqueRequest
+	37,  // 101: produto.ProdutoService.GetMovimentacaoEstoque:input_type -> produto.GetMovimentacaoEstoqueRequest
+	39,  // 102: produto.ProdutoService.GerarArquivoBalanca:input_type -> produto.GerarArquivoBalancaRequest
+	41,  // 103: produto.ProdutoService.Report:input_type -> produto.ReportRequest
+	44,  // 104: produto.ProdutoService.AjustarEstoque:input_type -> produto.AjustarEstoqueRequest
+	50,  // 105: produto.ProdutoService.ExecutarAlteracoesConjuntas:input_type -> produto.AlteracoesConjuntasRequest
+	56,  // 106: produto.ProdutoService.AddMedia:input_type -> produto.AddMediaRequest
+	58,  // 107: produto.ProdutoService.UpdateMedia:input_type -> produto.UpdateMediaRequest
+	60,  // 108: produto.ProdutoService.DeleteMedia:input_type -> produto.DeleteMediaRequest
+	62,  // 109: produto.ProdutoService.Import:input_type -> produto.ImportProdutoRequest
+	64,  // 110: produto.ProdutoService.GetProductsAdditionalData:input_type -> produto.GetProductsAdditionalDataRequest
+	67,  // 111: produto.ProdutoService.CorrecaoMovimentacao:input_type -> produto.CorrecaoMovimentacaoRequest
+	69,  // 112: produto.ProdutoService.Export:input_type -> produto.ExportProductsRequest
+	71,  // 113: produto.ProdutoService.Clone:input_type -> produto.CloneProdutoRequest
+	75,  // 114: produto.ProdutoService.GetEstoqueGrupo:input_type -> produto.GetEstoqueGrupoRequest
+	73,  // 115: produto.ProdutoService.GenerateSeoMeta:input_type -> produto.GenerateSeoMetaRequest
+	11,  // 116: produto.ProdutoService.SugereFiscalIa:input_type -> produto.SugereFiscalIaRequest
+	6,   // 117: produto.ProdutoService.LeFotoIa:input_type -> produto.LeFotoIaRequest
+	8,   // 118: produto.ProdutoService.ConsultaDadosPublicos:input_type -> produto.ConsultaDadosPublicosRequest
+	26,  // 119: produto.ProdutoService.Create:output_type -> produto.CreateProdutoResponse
+	28,  // 120: produto.ProdutoService.Update:output_type -> produto.UpdateProdutoResponse
+	30,  // 121: produto.ProdutoService.Delete:output_type -> produto.DeleteProdutoResponse
+	32,  // 122: produto.ProdutoService.Get:output_type -> produto.GetProdutoResponse
+	34,  // 123: produto.ProdutoService.List:output_type -> produto.ListProdutoResponse
+	36,  // 124: produto.ProdutoService.AddMovimentacaoEstoque:output_type -> produto.AddMovimentacaoEstoqueResponse
+	38,  // 125: produto.ProdutoService.GetMovimentacaoEstoque:output_type -> produto.GetMovimentacaoEstoqueResponse
+	40,  // 126: produto.ProdutoService.GerarArquivoBalanca:output_type -> produto.GerarArquivoBalancaResponse
+	42,  // 127: produto.ProdutoService.Report:output_type -> produto.ReportResponse
+	45,  // 128: produto.ProdutoService.AjustarEstoque:output_type -> produto.AjustarEstoqueResponse
+	52,  // 129: produto.ProdutoService.ExecutarAlteracoesConjuntas:output_type -> produto.AlteracoesConjuntasResponse
+	57,  // 130: produto.ProdutoService.AddMedia:output_type -> produto.AddMediaResponse
+	59,  // 131: produto.ProdutoService.UpdateMedia:output_type -> produto.UpdateMediaResponse
+	61,  // 132: produto.ProdutoService.DeleteMedia:output_type -> produto.DeleteMediaResponse
+	63,  // 133: produto.ProdutoService.Import:output_type -> produto.ImportProdutoResponse
+	66,  // 134: produto.ProdutoService.GetProductsAdditionalData:output_type -> produto.GetProductsAdditionalDataResponse
+	68,  // 135: produto.ProdutoService.CorrecaoMovimentacao:output_type -> produto.CorrecaoMovimentacaoResponse
+	70,  // 136: produto.ProdutoService.Export:output_type -> produto.ExportProductsResponse
+	72,  // 137: produto.ProdutoService.Clone:output_type -> produto.CloneProdutoResponse
+	77,  // 138: produto.ProdutoService.GetEstoqueGrupo:output_type -> produto.GetEstoqueGrupoResponse
+	74,  // 139: produto.ProdutoService.GenerateSeoMeta:output_type -> produto.GenerateSeoMetaResponse
+	16,  // 140: produto.ProdutoService.SugereFiscalIa:output_type -> produto.SugereFiscalIaResponse
+	7,   // 141: produto.ProdutoService.LeFotoIa:output_type -> produto.LeFotoIaResponse
+	10,  // 142: produto.ProdutoService.ConsultaDadosPublicos:output_type -> produto.ConsultaDadosPublicosResponse
+	119, // [119:143] is the sub-list for method output_type
+	95,  // [95:119] is the sub-list for method input_type
+	95,  // [95:95] is the sub-list for extension type_name
+	95,  // [95:95] is the sub-list for extension extendee
+	0,   // [0:95] is the sub-list for field type_name
 }
 
 func init() { file_apps_estoque_produto_produto_proto_init() }
@@ -7746,7 +7881,7 @@ func file_apps_estoque_produto_produto_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_estoque_produto_produto_proto_rawDesc), len(file_apps_estoque_produto_produto_proto_rawDesc)),
-			NumEnums:      5,
+			NumEnums:      6,
 			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   1,

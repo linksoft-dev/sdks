@@ -10,6 +10,8 @@ import (
 	metadata "github.com/linksoft-dev/sdks/go/pb/common/metadata"
 	filter "github.com/linksoft-dev/sdks/go/pb/filter"
 	_ "github.com/linksoft-dev/sdks/go/pb/plugins/service"
+	_ "github.com/linksoft-dev/sdks/go/pb/plugins/validate"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -274,11 +276,733 @@ func (x *InactivityRule) GetAvisaCliente() bool {
 	return false
 }
 
+// Aviso gerado por uma regra para um cliente. Cada regra avisa uma vez por última venda.
+type InactivityNotice struct {
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Id         string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	CreatedAt  *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	RuleId     string                 `protobuf:"bytes,3,opt,name=rule_id,json=ruleId,proto3" json:"rule_id,omitempty"`
+	RuleName   string                 `protobuf:"bytes,4,opt,name=rule_name,json=ruleName,proto3" json:"rule_name,omitempty"`
+	PessoaId   string                 `protobuf:"bytes,5,opt,name=pessoa_id,json=pessoaId,proto3" json:"pessoa_id,omitempty"`
+	PessoaNome string                 `protobuf:"bytes,6,opt,name=pessoa_nome,json=pessoaNome,proto3" json:"pessoa_nome,omitempty"`
+	// Última venda do cliente que atende à regra
+	PedidoId     string                 `protobuf:"bytes,7,opt,name=pedido_id,json=pedidoId,proto3" json:"pedido_id,omitempty"`
+	PedidoNumero int32                  `protobuf:"varint,8,opt,name=pedido_numero,json=pedidoNumero,proto3" json:"pedido_numero,omitempty"`
+	PedidoTipo   string                 `protobuf:"bytes,9,opt,name=pedido_tipo,json=pedidoTipo,proto3" json:"pedido_tipo,omitempty"`
+	UltimaVenda  *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=ultima_venda,json=ultimaVenda,proto3" json:"ultima_venda,omitempty"`
+	Dias         int32                  `protobuf:"varint,11,opt,name=dias,proto3" json:"dias,omitempty"` // dias da regra quando o aviso saiu
+	// Canal pelo qual a mensagem saiu ao cliente (whatsapp, email); vazio quando não saiu
+	CanalCliente string `protobuf:"bytes,12,opt,name=canal_cliente,json=canalCliente,proto3" json:"canal_cliente,omitempty"`
+	// Por que a mensagem ao cliente não saiu, quando a regra pedia o envio
+	FalhaCliente  string `protobuf:"bytes,13,opt,name=falha_cliente,json=falhaCliente,proto3" json:"falha_cliente,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *InactivityNotice) Reset() {
+	*x = InactivityNotice{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *InactivityNotice) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*InactivityNotice) ProtoMessage() {}
+
+func (x *InactivityNotice) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use InactivityNotice.ProtoReflect.Descriptor instead.
+func (*InactivityNotice) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *InactivityNotice) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *InactivityNotice) GetRuleId() string {
+	if x != nil {
+		return x.RuleId
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetRuleName() string {
+	if x != nil {
+		return x.RuleName
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetPessoaId() string {
+	if x != nil {
+		return x.PessoaId
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetPessoaNome() string {
+	if x != nil {
+		return x.PessoaNome
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetPedidoId() string {
+	if x != nil {
+		return x.PedidoId
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetPedidoNumero() int32 {
+	if x != nil {
+		return x.PedidoNumero
+	}
+	return 0
+}
+
+func (x *InactivityNotice) GetPedidoTipo() string {
+	if x != nil {
+		return x.PedidoTipo
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetUltimaVenda() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UltimaVenda
+	}
+	return nil
+}
+
+func (x *InactivityNotice) GetDias() int32 {
+	if x != nil {
+		return x.Dias
+	}
+	return 0
+}
+
+func (x *InactivityNotice) GetCanalCliente() string {
+	if x != nil {
+		return x.CanalCliente
+	}
+	return ""
+}
+
+func (x *InactivityNotice) GetFalhaCliente() string {
+	if x != nil {
+		return x.FalhaCliente
+	}
+	return ""
+}
+
+type CreateInactivityRuleRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,1,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateInactivityRuleRequest) Reset() {
+	*x = CreateInactivityRuleRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateInactivityRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateInactivityRuleRequest) ProtoMessage() {}
+
+func (x *CreateInactivityRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateInactivityRuleRequest.ProtoReflect.Descriptor instead.
+func (*CreateInactivityRuleRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *CreateInactivityRuleRequest) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+type CreateInactivityRuleResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,1,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *CreateInactivityRuleResponse) Reset() {
+	*x = CreateInactivityRuleResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateInactivityRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateInactivityRuleResponse) ProtoMessage() {}
+
+func (x *CreateInactivityRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateInactivityRuleResponse.ProtoReflect.Descriptor instead.
+func (*CreateInactivityRuleResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CreateInactivityRuleResponse) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+type UpdateInactivityRuleRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,2,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	UpdateMask     *metadata.FieldMask    `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UpdateInactivityRuleRequest) Reset() {
+	*x = UpdateInactivityRuleRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateInactivityRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateInactivityRuleRequest) ProtoMessage() {}
+
+func (x *UpdateInactivityRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateInactivityRuleRequest.ProtoReflect.Descriptor instead.
+func (*UpdateInactivityRuleRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateInactivityRuleRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *UpdateInactivityRuleRequest) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+func (x *UpdateInactivityRuleRequest) GetUpdateMask() *metadata.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+type UpdateInactivityRuleResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,1,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UpdateInactivityRuleResponse) Reset() {
+	*x = UpdateInactivityRuleResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateInactivityRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateInactivityRuleResponse) ProtoMessage() {}
+
+func (x *UpdateInactivityRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateInactivityRuleResponse.ProtoReflect.Descriptor instead.
+func (*UpdateInactivityRuleResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *UpdateInactivityRuleResponse) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+type DeleteInactivityRuleRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Hard          bool                   `protobuf:"varint,2,opt,name=hard,proto3" json:"hard,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteInactivityRuleRequest) Reset() {
+	*x = DeleteInactivityRuleRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteInactivityRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteInactivityRuleRequest) ProtoMessage() {}
+
+func (x *DeleteInactivityRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteInactivityRuleRequest.ProtoReflect.Descriptor instead.
+func (*DeleteInactivityRuleRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *DeleteInactivityRuleRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *DeleteInactivityRuleRequest) GetHard() bool {
+	if x != nil {
+		return x.Hard
+	}
+	return false
+}
+
+type DeleteInactivityRuleResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteInactivityRuleResponse) Reset() {
+	*x = DeleteInactivityRuleResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteInactivityRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteInactivityRuleResponse) ProtoMessage() {}
+
+func (x *DeleteInactivityRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteInactivityRuleResponse.ProtoReflect.Descriptor instead.
+func (*DeleteInactivityRuleResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{7}
+}
+
+type GetInactivityRuleRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetInactivityRuleRequest) Reset() {
+	*x = GetInactivityRuleRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInactivityRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInactivityRuleRequest) ProtoMessage() {}
+
+func (x *GetInactivityRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInactivityRuleRequest.ProtoReflect.Descriptor instead.
+func (*GetInactivityRuleRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetInactivityRuleRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type GetInactivityRuleResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,1,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetInactivityRuleResponse) Reset() {
+	*x = GetInactivityRuleResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetInactivityRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetInactivityRuleResponse) ProtoMessage() {}
+
+func (x *GetInactivityRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetInactivityRuleResponse.ProtoReflect.Descriptor instead.
+func (*GetInactivityRuleResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetInactivityRuleResponse) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+type ListInactivityRuleRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Ids            []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	InactivityRule *InactivityRule        `protobuf:"bytes,3,opt,name=inactivity_rule,json=inactivityRule,proto3" json:"inactivity_rule,omitempty"`
+	Filter         *filter.Filter         `protobuf:"bytes,4,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListInactivityRuleRequest) Reset() {
+	*x = ListInactivityRuleRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInactivityRuleRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInactivityRuleRequest) ProtoMessage() {}
+
+func (x *ListInactivityRuleRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInactivityRuleRequest.ProtoReflect.Descriptor instead.
+func (*ListInactivityRuleRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *ListInactivityRuleRequest) GetIds() []string {
+	if x != nil {
+		return x.Ids
+	}
+	return nil
+}
+
+func (x *ListInactivityRuleRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *ListInactivityRuleRequest) GetInactivityRule() *InactivityRule {
+	if x != nil {
+		return x.InactivityRule
+	}
+	return nil
+}
+
+func (x *ListInactivityRuleRequest) GetFilter() *filter.Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+type ListInactivityRuleResponse struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	InactivityRuleList []*InactivityRule      `protobuf:"bytes,1,rep,name=inactivity_rule_list,json=inactivityRuleList,proto3" json:"inactivity_rule_list,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *ListInactivityRuleResponse) Reset() {
+	*x = ListInactivityRuleResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInactivityRuleResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInactivityRuleResponse) ProtoMessage() {}
+
+func (x *ListInactivityRuleResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInactivityRuleResponse.ProtoReflect.Descriptor instead.
+func (*ListInactivityRuleResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ListInactivityRuleResponse) GetInactivityRuleList() []*InactivityRule {
+	if x != nil {
+		return x.InactivityRuleList
+	}
+	return nil
+}
+
+type ListInactivityNoticeRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Regra dos avisos; vazio traz os de todas as regras
+	RuleId string `protobuf:"bytes,1,opt,name=rule_id,json=ruleId,proto3" json:"rule_id,omitempty"`
+	// Paginação (limit e skip); o padrão são os 50 mais recentes
+	Filter        *filter.Filter `protobuf:"bytes,2,opt,name=filter,proto3" json:"filter,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListInactivityNoticeRequest) Reset() {
+	*x = ListInactivityNoticeRequest{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInactivityNoticeRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInactivityNoticeRequest) ProtoMessage() {}
+
+func (x *ListInactivityNoticeRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInactivityNoticeRequest.ProtoReflect.Descriptor instead.
+func (*ListInactivityNoticeRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListInactivityNoticeRequest) GetRuleId() string {
+	if x != nil {
+		return x.RuleId
+	}
+	return ""
+}
+
+func (x *ListInactivityNoticeRequest) GetFilter() *filter.Filter {
+	if x != nil {
+		return x.Filter
+	}
+	return nil
+}
+
+type ListInactivityNoticeResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Notices       []*InactivityNotice    `protobuf:"bytes,1,rep,name=notices,proto3" json:"notices,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListInactivityNoticeResponse) Reset() {
+	*x = ListInactivityNoticeResponse{}
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListInactivityNoticeResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListInactivityNoticeResponse) ProtoMessage() {}
+
+func (x *ListInactivityNoticeResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListInactivityNoticeResponse.ProtoReflect.Descriptor instead.
+func (*ListInactivityNoticeResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ListInactivityNoticeResponse) GetNotices() []*InactivityNotice {
+	if x != nil {
+		return x.Notices
+	}
+	return nil
+}
+
 var File_apps_vendas_inactivityrule_inactivityrule_proto protoreflect.FileDescriptor
 
 const file_apps_vendas_inactivityrule_inactivityrule_proto_rawDesc = "" +
 	"\n" +
-	"/apps/vendas/inactivityrule/inactivityrule.proto\x12\x0einactivityrule\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xca\x04\n" +
+	"/apps/vendas/inactivityrule/inactivityrule.proto\x12\x0einactivityrule\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xca\x04\n" +
 	"\x0eInactivityRule\x12?\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12?\n" +
@@ -295,7 +1019,56 @@ const file_apps_vendas_inactivityrule_inactivityrule_proto_rawDesc = "" +
 	" \x01(\v2\a.FilterR\rfiltroCliente\x12*\n" +
 	"\ffiltro_venda\x18\v \x01(\v2\a.FilterR\vfiltroVenda\x12@\n" +
 	"\fdestinatario\x18\f \x01(\x0e2\x1c.inactivityrule.DestinatarioR\fdestinatario\x12#\n" +
-	"\ravisa_cliente\x18\r \x01(\bR\favisaCliente:\x03\xc0>\x01*N\n" +
+	"\ravisa_cliente\x18\r \x01(\bR\favisaCliente:\x03\xc0>\x01\"\xd6\x03\n" +
+	"\x10InactivityNotice\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
+	"\n" +
+	"created_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x17\n" +
+	"\arule_id\x18\x03 \x01(\tR\x06ruleId\x12\x1b\n" +
+	"\trule_name\x18\x04 \x01(\tR\bruleName\x12\x1b\n" +
+	"\tpessoa_id\x18\x05 \x01(\tR\bpessoaId\x12\x1f\n" +
+	"\vpessoa_nome\x18\x06 \x01(\tR\n" +
+	"pessoaNome\x12\x1b\n" +
+	"\tpedido_id\x18\a \x01(\tR\bpedidoId\x12#\n" +
+	"\rpedido_numero\x18\b \x01(\x05R\fpedidoNumero\x12\x1f\n" +
+	"\vpedido_tipo\x18\t \x01(\tR\n" +
+	"pedidoTipo\x12=\n" +
+	"\fultima_venda\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampR\vultimaVenda\x12\x12\n" +
+	"\x04dias\x18\v \x01(\x05R\x04dias\x12#\n" +
+	"\rcanal_cliente\x18\f \x01(\tR\fcanalCliente\x12#\n" +
+	"\rfalha_cliente\x18\r \x01(\tR\ffalhaCliente:\x03\xd0>\x01\"f\n" +
+	"\x1bCreateInactivityRuleRequest\x12G\n" +
+	"\x0finactivity_rule\x18\x01 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"g\n" +
+	"\x1cCreateInactivityRuleResponse\x12G\n" +
+	"\x0finactivity_rule\x18\x01 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"\xac\x01\n" +
+	"\x1bUpdateInactivityRuleRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12G\n" +
+	"\x0finactivity_rule\x18\x02 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\x124\n" +
+	"\vupdate_mask\x18\x03 \x01(\v2\x13.metadata.FieldMaskR\n" +
+	"updateMask\"g\n" +
+	"\x1cUpdateInactivityRuleResponse\x12G\n" +
+	"\x0finactivity_rule\x18\x01 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"A\n" +
+	"\x1bDeleteInactivityRuleRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04hard\x18\x02 \x01(\bR\x04hard\"\x1e\n" +
+	"\x1cDeleteInactivityRuleResponse\"*\n" +
+	"\x18GetInactivityRuleRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"d\n" +
+	"\x19GetInactivityRuleResponse\x12G\n" +
+	"\x0finactivity_rule\x18\x01 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\"\xab\x01\n" +
+	"\x19ListInactivityRuleRequest\x12\x10\n" +
+	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12G\n" +
+	"\x0finactivity_rule\x18\x03 \x01(\v2\x1e.inactivityrule.InactivityRuleR\x0einactivityRule\x12\x1f\n" +
+	"\x06filter\x18\x04 \x01(\v2\a.FilterR\x06filter\"n\n" +
+	"\x1aListInactivityRuleResponse\x12P\n" +
+	"\x14inactivity_rule_list\x18\x01 \x03(\v2\x1e.inactivityrule.InactivityRuleR\x12inactivityRuleList\"W\n" +
+	"\x1bListInactivityNoticeRequest\x12\x17\n" +
+	"\arule_id\x18\x01 \x01(\tR\x06ruleId\x12\x1f\n" +
+	"\x06filter\x18\x02 \x01(\v2\a.FilterR\x06filter\"Z\n" +
+	"\x1cListInactivityNoticeResponse\x12:\n" +
+	"\anotices\x18\x01 \x03(\v2 .inactivityrule.InactivityNoticeR\anotices*N\n" +
 	"\bSituacao\x12\x18\n" +
 	"\x14SITUACAO_UNSPECIFIED\x10\x00\x12\x12\n" +
 	"\x0eSITUACAO_ATIVO\x10\x01\x12\x14\n" +
@@ -303,7 +1076,14 @@ const file_apps_vendas_inactivityrule_inactivityrule_proto_rawDesc = "" +
 	"\fDestinatario\x12\x1c\n" +
 	"\x18DESTINATARIO_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12DESTINATARIO_TODOS\x10\x01\x12\x19\n" +
-	"\x15DESTINATARIO_VENDEDOR\x10\x02B\xc0\x01\n" +
+	"\x15DESTINATARIO_VENDEDOR\x10\x022\xd7\x06\n" +
+	"\x15InactivityRuleService\x12\x85\x01\n" +
+	"\x06Create\x12+.inactivityrule.CreateInactivityRuleRequest\x1a,.inactivityrule.CreateInactivityRuleResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/inactivity-rules\x12\x8a\x01\n" +
+	"\x06Update\x12+.inactivityrule.UpdateInactivityRuleRequest\x1a,.inactivityrule.UpdateInactivityRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\x1a\x1a/api/inactivity-rules/{id}\x12\x87\x01\n" +
+	"\x06Delete\x12+.inactivityrule.DeleteInactivityRuleRequest\x1a,.inactivityrule.DeleteInactivityRuleResponse\"\"\x82\xd3\xe4\x93\x02\x1c*\x1a/api/inactivity-rules/{id}\x12~\n" +
+	"\x03Get\x12(.inactivityrule.GetInactivityRuleRequest\x1a).inactivityrule.GetInactivityRuleResponse\"\"\x82\xd3\xe4\x93\x02\x1c\x12\x1a/api/inactivity-rules/{id}\x12\x84\x01\n" +
+	"\x04List\x12).inactivityrule.ListInactivityRuleRequest\x1a*.inactivityrule.ListInactivityRuleResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/inactivity-rules/list\x12\x97\x01\n" +
+	"\vListNotices\x12+.inactivityrule.ListInactivityNoticeRequest\x1a,.inactivityrule.ListInactivityNoticeResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/inactivity-rules/notices/listB\xc0\x01\n" +
 	"\x12com.inactivityruleB\x13InactivityruleProtoP\x01Z=github.com/linksoft-dev/sdks/go/pb/apps/vendas/inactivityrule\xa2\x02\x03IXX\xaa\x02\x0eInactivityrule\xca\x02\x0eInactivityrule\xe2\x02\x1aInactivityrule\\GPBMetadata\xea\x02\x0eInactivityruleb\x06proto3"
 
 var (
@@ -319,28 +1099,67 @@ func file_apps_vendas_inactivityrule_inactivityrule_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_vendas_inactivityrule_inactivityrule_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_apps_vendas_inactivityrule_inactivityrule_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_apps_vendas_inactivityrule_inactivityrule_proto_goTypes = []any{
-	(Situacao)(0),                 // 0: inactivityrule.Situacao
-	(Destinatario)(0),             // 1: inactivityrule.Destinatario
-	(*InactivityRule)(nil),        // 2: inactivityrule.InactivityRule
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),  // 4: metadata.BasicFields
-	(*filter.Filter)(nil),         // 5: Filter
+	(Situacao)(0),                        // 0: inactivityrule.Situacao
+	(Destinatario)(0),                    // 1: inactivityrule.Destinatario
+	(*InactivityRule)(nil),               // 2: inactivityrule.InactivityRule
+	(*InactivityNotice)(nil),             // 3: inactivityrule.InactivityNotice
+	(*CreateInactivityRuleRequest)(nil),  // 4: inactivityrule.CreateInactivityRuleRequest
+	(*CreateInactivityRuleResponse)(nil), // 5: inactivityrule.CreateInactivityRuleResponse
+	(*UpdateInactivityRuleRequest)(nil),  // 6: inactivityrule.UpdateInactivityRuleRequest
+	(*UpdateInactivityRuleResponse)(nil), // 7: inactivityrule.UpdateInactivityRuleResponse
+	(*DeleteInactivityRuleRequest)(nil),  // 8: inactivityrule.DeleteInactivityRuleRequest
+	(*DeleteInactivityRuleResponse)(nil), // 9: inactivityrule.DeleteInactivityRuleResponse
+	(*GetInactivityRuleRequest)(nil),     // 10: inactivityrule.GetInactivityRuleRequest
+	(*GetInactivityRuleResponse)(nil),    // 11: inactivityrule.GetInactivityRuleResponse
+	(*ListInactivityRuleRequest)(nil),    // 12: inactivityrule.ListInactivityRuleRequest
+	(*ListInactivityRuleResponse)(nil),   // 13: inactivityrule.ListInactivityRuleResponse
+	(*ListInactivityNoticeRequest)(nil),  // 14: inactivityrule.ListInactivityNoticeRequest
+	(*ListInactivityNoticeResponse)(nil), // 15: inactivityrule.ListInactivityNoticeResponse
+	(*timestamppb.Timestamp)(nil),        // 16: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),         // 17: metadata.BasicFields
+	(*filter.Filter)(nil),                // 18: Filter
+	(*metadata.FieldMask)(nil),           // 19: metadata.FieldMask
 }
 var file_apps_vendas_inactivityrule_inactivityrule_proto_depIdxs = []int32{
-	3, // 0: inactivityrule.InactivityRule.created_at:type_name -> google.protobuf.Timestamp
-	3, // 1: inactivityrule.InactivityRule.updated_at:type_name -> google.protobuf.Timestamp
-	4, // 2: inactivityrule.InactivityRule.fields:type_name -> metadata.BasicFields
-	0, // 3: inactivityrule.InactivityRule.situacao:type_name -> inactivityrule.Situacao
-	5, // 4: inactivityrule.InactivityRule.filtro_cliente:type_name -> Filter
-	5, // 5: inactivityrule.InactivityRule.filtro_venda:type_name -> Filter
-	1, // 6: inactivityrule.InactivityRule.destinatario:type_name -> inactivityrule.Destinatario
-	7, // [7:7] is the sub-list for method output_type
-	7, // [7:7] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	16, // 0: inactivityrule.InactivityRule.created_at:type_name -> google.protobuf.Timestamp
+	16, // 1: inactivityrule.InactivityRule.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 2: inactivityrule.InactivityRule.fields:type_name -> metadata.BasicFields
+	0,  // 3: inactivityrule.InactivityRule.situacao:type_name -> inactivityrule.Situacao
+	18, // 4: inactivityrule.InactivityRule.filtro_cliente:type_name -> Filter
+	18, // 5: inactivityrule.InactivityRule.filtro_venda:type_name -> Filter
+	1,  // 6: inactivityrule.InactivityRule.destinatario:type_name -> inactivityrule.Destinatario
+	16, // 7: inactivityrule.InactivityNotice.created_at:type_name -> google.protobuf.Timestamp
+	16, // 8: inactivityrule.InactivityNotice.ultima_venda:type_name -> google.protobuf.Timestamp
+	2,  // 9: inactivityrule.CreateInactivityRuleRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	2,  // 10: inactivityrule.CreateInactivityRuleResponse.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	2,  // 11: inactivityrule.UpdateInactivityRuleRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	19, // 12: inactivityrule.UpdateInactivityRuleRequest.update_mask:type_name -> metadata.FieldMask
+	2,  // 13: inactivityrule.UpdateInactivityRuleResponse.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	2,  // 14: inactivityrule.GetInactivityRuleResponse.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	2,  // 15: inactivityrule.ListInactivityRuleRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	18, // 16: inactivityrule.ListInactivityRuleRequest.filter:type_name -> Filter
+	2,  // 17: inactivityrule.ListInactivityRuleResponse.inactivity_rule_list:type_name -> inactivityrule.InactivityRule
+	18, // 18: inactivityrule.ListInactivityNoticeRequest.filter:type_name -> Filter
+	3,  // 19: inactivityrule.ListInactivityNoticeResponse.notices:type_name -> inactivityrule.InactivityNotice
+	4,  // 20: inactivityrule.InactivityRuleService.Create:input_type -> inactivityrule.CreateInactivityRuleRequest
+	6,  // 21: inactivityrule.InactivityRuleService.Update:input_type -> inactivityrule.UpdateInactivityRuleRequest
+	8,  // 22: inactivityrule.InactivityRuleService.Delete:input_type -> inactivityrule.DeleteInactivityRuleRequest
+	10, // 23: inactivityrule.InactivityRuleService.Get:input_type -> inactivityrule.GetInactivityRuleRequest
+	12, // 24: inactivityrule.InactivityRuleService.List:input_type -> inactivityrule.ListInactivityRuleRequest
+	14, // 25: inactivityrule.InactivityRuleService.ListNotices:input_type -> inactivityrule.ListInactivityNoticeRequest
+	5,  // 26: inactivityrule.InactivityRuleService.Create:output_type -> inactivityrule.CreateInactivityRuleResponse
+	7,  // 27: inactivityrule.InactivityRuleService.Update:output_type -> inactivityrule.UpdateInactivityRuleResponse
+	9,  // 28: inactivityrule.InactivityRuleService.Delete:output_type -> inactivityrule.DeleteInactivityRuleResponse
+	11, // 29: inactivityrule.InactivityRuleService.Get:output_type -> inactivityrule.GetInactivityRuleResponse
+	13, // 30: inactivityrule.InactivityRuleService.List:output_type -> inactivityrule.ListInactivityRuleResponse
+	15, // 31: inactivityrule.InactivityRuleService.ListNotices:output_type -> inactivityrule.ListInactivityNoticeResponse
+	26, // [26:32] is the sub-list for method output_type
+	20, // [20:26] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_inactivityrule_inactivityrule_proto_init() }
@@ -354,9 +1173,9 @@ func file_apps_vendas_inactivityrule_inactivityrule_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_inactivityrule_inactivityrule_proto_rawDesc), len(file_apps_vendas_inactivityrule_inactivityrule_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   1,
+			NumMessages:   14,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_apps_vendas_inactivityrule_inactivityrule_proto_goTypes,
 		DependencyIndexes: file_apps_vendas_inactivityrule_inactivityrule_proto_depIdxs,

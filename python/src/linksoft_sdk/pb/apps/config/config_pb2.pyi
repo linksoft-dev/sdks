@@ -1,5 +1,6 @@
 import datetime
 
+from google.api import field_behavior_pb2 as _field_behavior_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
@@ -15,6 +16,12 @@ class AmbientePadrao(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     AMBIENTE_PADRAO_PRODUCAO: _ClassVar[AmbientePadrao]
     AMBIENTE_PADRAO_HOMOLOGACAO: _ClassVar[AmbientePadrao]
 
+class PortalInstallMode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PORTAL_INSTALL_MODE_SUGGEST: _ClassVar[PortalInstallMode]
+    PORTAL_INSTALL_MODE_INSIST: _ClassVar[PortalInstallMode]
+    PORTAL_INSTALL_MODE_REQUIRE: _ClassVar[PortalInstallMode]
+
 class ContadorAcompanhamentoSituacao(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     __slots__ = ()
     CONTADOR_ACOMPANHAMENTO_SITUACAO_UNSPECIFIED: _ClassVar[ContadorAcompanhamentoSituacao]
@@ -25,6 +32,9 @@ class ContadorAcompanhamentoSituacao(int, metaclass=_enum_type_wrapper.EnumTypeW
 AMBIENTE_PADRAO_UNSPECIFIED: AmbientePadrao
 AMBIENTE_PADRAO_PRODUCAO: AmbientePadrao
 AMBIENTE_PADRAO_HOMOLOGACAO: AmbientePadrao
+PORTAL_INSTALL_MODE_SUGGEST: PortalInstallMode
+PORTAL_INSTALL_MODE_INSIST: PortalInstallMode
+PORTAL_INSTALL_MODE_REQUIRE: PortalInstallMode
 CONTADOR_ACOMPANHAMENTO_SITUACAO_UNSPECIFIED: ContadorAcompanhamentoSituacao
 CONTADOR_ACOMPANHAMENTO_SITUACAO_CONVIDADO: ContadorAcompanhamentoSituacao
 CONTADOR_ACOMPANHAMENTO_SITUACAO_ATIVO: ContadorAcompanhamentoSituacao

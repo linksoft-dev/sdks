@@ -2,3 +2,298 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from linksoft_sdk.pb.apps.vendas.inactivityrule import inactivityrule_pb2 as apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2
+
+
+class InactivityRuleServiceStub:
+    """Avisos de cliente sem comprar: regras que avisam a equipe e, se a regra pedir, o próprio
+    cliente quando ele completa um número de dias sem comprar de novo.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.Create = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/Create',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleResponse.FromString,
+                _registered_method=True)
+        self.Update = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/Update',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleResponse.FromString,
+                _registered_method=True)
+        self.Delete = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/Delete',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleResponse.FromString,
+                _registered_method=True)
+        self.Get = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/Get',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleResponse.FromString,
+                _registered_method=True)
+        self.List = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/List',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleResponse.FromString,
+                _registered_method=True)
+        self.ListNotices = channel.unary_unary(
+                '/inactivityrule.InactivityRuleService/ListNotices',
+                request_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeResponse.FromString,
+                _registered_method=True)
+
+
+class InactivityRuleServiceServicer:
+    """Avisos de cliente sem comprar: regras que avisam a equipe e, se a regra pedir, o próprio
+    cliente quando ele completa um número de dias sem comprar de novo.
+    """
+
+    def Create(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Update(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Delete(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Get(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def List(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListNotices(self, request, context):
+        """Avisos que as regras já geraram, do mais recente para o mais antigo
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_InactivityRuleServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'Create': grpc.unary_unary_rpc_method_handler(
+                    servicer.Create,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleResponse.SerializeToString,
+            ),
+            'Update': grpc.unary_unary_rpc_method_handler(
+                    servicer.Update,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleResponse.SerializeToString,
+            ),
+            'Delete': grpc.unary_unary_rpc_method_handler(
+                    servicer.Delete,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleResponse.SerializeToString,
+            ),
+            'Get': grpc.unary_unary_rpc_method_handler(
+                    servicer.Get,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleResponse.SerializeToString,
+            ),
+            'List': grpc.unary_unary_rpc_method_handler(
+                    servicer.List,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleResponse.SerializeToString,
+            ),
+            'ListNotices': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListNotices,
+                    request_deserializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'inactivityrule.InactivityRuleService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('inactivityrule.InactivityRuleService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class InactivityRuleService:
+    """Avisos de cliente sem comprar: regras que avisam a equipe e, se a regra pedir, o próprio
+    cliente quando ele completa um número de dias sem comprar de novo.
+    """
+
+    @staticmethod
+    def Create(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/Create',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.CreateInactivityRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Update(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/Update',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.UpdateInactivityRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Delete(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/Delete',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.DeleteInactivityRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Get(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/Get',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.GetInactivityRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def List(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/List',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityRuleResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListNotices(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/inactivityrule.InactivityRuleService/ListNotices',
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeRequest.SerializeToString,
+            apps_dot_vendas_dot_inactivityrule_dot_inactivityrule__pb2.ListInactivityNoticeResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)

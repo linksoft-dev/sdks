@@ -165,11 +165,6 @@ class NfeServiceStub:
                 request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoRequest.SerializeToString,
                 response_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoResponse.FromString,
                 _registered_method=True)
-        self.GerarNFeReimpressao = channel.unary_unary(
-                '/nfe.NfeService/GerarNFeReimpressao',
-                request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.SerializeToString,
-                response_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.FromString,
-                _registered_method=True)
         self.Danfe = channel.unary_unary(
                 '/nfe.NfeService/Danfe',
                 request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.DanfeRequest.SerializeToString,
@@ -390,12 +385,6 @@ class NfeServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def GerarNFeReimpressao(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
     def Danfe(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -585,11 +574,6 @@ def add_NfeServiceServicer_to_server(servicer, server):
                     servicer.EnviaXmlsPeriodo,
                     request_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoRequest.FromString,
                     response_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoResponse.SerializeToString,
-            ),
-            'GerarNFeReimpressao': grpc.unary_unary_rpc_method_handler(
-                    servicer.GerarNFeReimpressao,
-                    request_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.FromString,
-                    response_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.SerializeToString,
             ),
             'Danfe': grpc.unary_unary_rpc_method_handler(
                     servicer.Danfe,
@@ -1444,33 +1428,6 @@ class NfeService:
             _registered_method=True)
 
     @staticmethod
-    def GerarNFeReimpressao(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/nfe.NfeService/GerarNFeReimpressao',
-            apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.SerializeToString,
-            apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
     def Danfe(request,
             target,
             options=(),
@@ -1793,11 +1750,6 @@ class NfceServiceStub:
                 request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoRequest.SerializeToString,
                 response_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoResponse.FromString,
                 _registered_method=True)
-        self.GerarNFeReimpressao = channel.unary_unary(
-                '/nfe.NfceService/GerarNFeReimpressao',
-                request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.SerializeToString,
-                response_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.FromString,
-                _registered_method=True)
         self.Danfe = channel.unary_unary(
                 '/nfe.NfceService/Danfe',
                 request_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.DanfeRequest.SerializeToString,
@@ -2018,12 +1970,6 @@ class NfceServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def GerarNFeReimpressao(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
     def Danfe(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -2213,11 +2159,6 @@ def add_NfceServiceServicer_to_server(servicer, server):
                     servicer.EnviaXmlsPeriodo,
                     request_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoRequest.FromString,
                     response_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoResponse.SerializeToString,
-            ),
-            'GerarNFeReimpressao': grpc.unary_unary_rpc_method_handler(
-                    servicer.GerarNFeReimpressao,
-                    request_deserializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.FromString,
-                    response_serializer=apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.SerializeToString,
             ),
             'Danfe': grpc.unary_unary_rpc_method_handler(
                     servicer.Danfe,
@@ -3061,33 +3002,6 @@ class NfceService:
             '/nfe.NfceService/EnviaXmlsPeriodo',
             apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoRequest.SerializeToString,
             apps_dot_dfe_dot_nfe_dot_nfe__pb2.EnviaXmlsPeriodoResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
-    def GerarNFeReimpressao(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/nfe.NfceService/GerarNFeReimpressao',
-            apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoRequest.SerializeToString,
-            apps_dot_dfe_dot_nfe_dot_nfe__pb2.GerarNFeReimpressaoResponse.FromString,
             options,
             channel_credentials,
             insecure,

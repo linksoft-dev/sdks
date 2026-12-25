@@ -1329,12 +1329,14 @@ class GerarDevolucaoNfeResponse(_message.Message):
     def __init__(self, nfe: _Optional[_Union[Nfe, _Mapping]] = ...) -> None: ...
 
 class CancelaOuGeraDevolucaoRequest(_message.Message):
-    __slots__ = ("id", "motivo")
+    __slots__ = ("id", "motivo", "skip_stock_movement")
     ID_FIELD_NUMBER: _ClassVar[int]
     MOTIVO_FIELD_NUMBER: _ClassVar[int]
+    SKIP_STOCK_MOVEMENT_FIELD_NUMBER: _ClassVar[int]
     id: str
     motivo: str
-    def __init__(self, id: _Optional[str] = ..., motivo: _Optional[str] = ...) -> None: ...
+    skip_stock_movement: bool
+    def __init__(self, id: _Optional[str] = ..., motivo: _Optional[str] = ..., skip_stock_movement: _Optional[bool] = ...) -> None: ...
 
 class CancelaOuGeraDevolucaoResponse(_message.Message):
     __slots__ = ("nfe",)
@@ -1736,22 +1738,6 @@ class EnviaXmlsPeriodoResponse(_message.Message):
     qtdeInutilizacao: int
     qtdeNfse: int
     def __init__(self, status: _Optional[str] = ..., qtdeNfe: _Optional[int] = ..., qtdeNfce: _Optional[int] = ..., qtdeNfeEntrada: _Optional[int] = ..., qtdeInutilizacao: _Optional[int] = ..., qtdeNfse: _Optional[int] = ...) -> None: ...
-
-class GerarNFeReimpressaoRequest(_message.Message):
-    __slots__ = ("ids", "pessoaCpfCnpj")
-    IDS_FIELD_NUMBER: _ClassVar[int]
-    PESSOACPFCNPJ_FIELD_NUMBER: _ClassVar[int]
-    ids: _containers.RepeatedScalarFieldContainer[str]
-    pessoaCpfCnpj: str
-    def __init__(self, ids: _Optional[_Iterable[str]] = ..., pessoaCpfCnpj: _Optional[str] = ...) -> None: ...
-
-class GerarNFeReimpressaoResponse(_message.Message):
-    __slots__ = ("status", "nfe")
-    STATUS_FIELD_NUMBER: _ClassVar[int]
-    NFE_FIELD_NUMBER: _ClassVar[int]
-    status: str
-    nfe: Nfe
-    def __init__(self, status: _Optional[str] = ..., nfe: _Optional[_Union[Nfe, _Mapping]] = ...) -> None: ...
 
 class GetDownloadLinkXmlRequest(_message.Message):
     __slots__ = ("id",)

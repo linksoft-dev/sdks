@@ -31,6 +31,7 @@ const (
 	PersonService_ConfirmContactVerification_FullMethodName = "/person.PersonService/ConfirmContactVerification"
 	PersonService_VouchContact_FullMethodName               = "/person.PersonService/VouchContact"
 	PersonService_BatchUpdate_FullMethodName                = "/person.PersonService/BatchUpdate"
+	PersonService_IdentifySeller_FullMethodName             = "/person.PersonService/IdentifySeller"
 )
 
 // PersonServiceClient is the client API for PersonService service.
@@ -54,6 +55,8 @@ type PersonServiceClient interface {
 	// Registra que alguém da equipe garante o contato, sem passar pelo código.
 	VouchContact(ctx context.Context, in *VouchContactRequest, opts ...grpc.CallOption) (*VouchContactResponse, error)
 	BatchUpdate(ctx context.Context, in *BatchUpdateRequest, opts ...grpc.CallOption) (*BatchUpdateResponse, error)
+	// Identifica o vendedor ativo pelo código digitado ou pelo cartão lido no PDV.
+	IdentifySeller(ctx context.Context, in *IdentifySellerRequest, opts ...grpc.CallOption) (*IdentifySellerResponse, error)
 }
 
 type personServiceClient struct {
@@ -184,6 +187,16 @@ func (c *personServiceClient) BatchUpdate(ctx context.Context, in *BatchUpdateRe
 	return out, nil
 }
 
+func (c *personServiceClient) IdentifySeller(ctx context.Context, in *IdentifySellerRequest, opts ...grpc.CallOption) (*IdentifySellerResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(IdentifySellerResponse)
+	err := c.cc.Invoke(ctx, PersonService_IdentifySeller_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // PersonServiceServer is the server API for PersonService service.
 // All implementations must embed UnimplementedPersonServiceServer
 // for forward compatibility.
@@ -205,6 +218,8 @@ type PersonServiceServer interface {
 	// Registra que alguém da equipe garante o contato, sem passar pelo código.
 	VouchContact(context.Context, *VouchContactRequest) (*VouchContactResponse, error)
 	BatchUpdate(context.Context, *BatchUpdateRequest) (*BatchUpdateResponse, error)
+	// Identifica o vendedor ativo pelo código digitado ou pelo cartão lido no PDV.
+	IdentifySeller(context.Context, *IdentifySellerRequest) (*IdentifySellerResponse, error)
 	mustEmbedUnimplementedPersonServiceServer()
 }
 
@@ -250,6 +265,9 @@ func (UnimplementedPersonServiceServer) VouchContact(context.Context, *VouchCont
 }
 func (UnimplementedPersonServiceServer) BatchUpdate(context.Context, *BatchUpdateRequest) (*BatchUpdateResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method BatchUpdate not implemented")
+}
+func (UnimplementedPersonServiceServer) IdentifySeller(context.Context, *IdentifySellerRequest) (*IdentifySellerResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method IdentifySeller not implemented")
 }
 func (UnimplementedPersonServiceServer) mustEmbedUnimplementedPersonServiceServer() {}
 func (UnimplementedPersonServiceServer) testEmbeddedByValue()                       {}
@@ -488,6 +506,24 @@ func _PersonService_BatchUpdate_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PersonService_IdentifySeller_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(IdentifySellerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PersonServiceServer).IdentifySeller(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PersonService_IdentifySeller_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PersonServiceServer).IdentifySeller(ctx, req.(*IdentifySellerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // PersonService_ServiceDesc is the grpc.ServiceDesc for PersonService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -542,6 +578,10 @@ var PersonService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "BatchUpdate",
 			Handler:    _PersonService_BatchUpdate_Handler,
+		},
+		{
+			MethodName: "IdentifySeller",
+			Handler:    _PersonService_IdentifySeller_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

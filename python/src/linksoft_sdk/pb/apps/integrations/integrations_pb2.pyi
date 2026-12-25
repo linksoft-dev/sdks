@@ -1,0 +1,251 @@
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+from google.protobuf import descriptor as _descriptor
+from typing import ClassVar as _ClassVar
+
+DESCRIPTOR: _descriptor.FileDescriptor
+
+class Channel(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CHANNEL_UNSPECIFIED: _ClassVar[Channel]
+    CHANNEL_WHATSAPP: _ClassVar[Channel]
+    CHANNEL_TELEGRAM: _ClassVar[Channel]
+    CHANNEL_WEB: _ClassVar[Channel]
+    CHANNEL_EMAIL: _ClassVar[Channel]
+    CHANNEL_PHONE: _ClassVar[Channel]
+    CHANNEL_SMS: _ClassVar[Channel]
+    CHANNEL_FACEBOOK: _ClassVar[Channel]
+    CHANNEL_INSTAGRAM: _ClassVar[Channel]
+    CHANNEL_X: _ClassVar[Channel]
+
+class Provider(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    PROVIDER_UNSPECIFIED: _ClassVar[Provider]
+    PROVIDER_PAGARME: _ClassVar[Provider]
+    PROVIDER_PAGHIPER: _ClassVar[Provider]
+    PROVIDER_SICREDI: _ClassVar[Provider]
+    PROVIDER_MERCADOPAGO: _ClassVar[Provider]
+    PROVIDER_CIELO: _ClassVar[Provider]
+    PROVIDER_GERENCIANET: _ClassVar[Provider]
+    PROVIDER_ASAAS: _ClassVar[Provider]
+    PROVIDER_BRADESCO: _ClassVar[Provider]
+    PROVIDER_BRAZILPAYS: _ClassVar[Provider]
+    PROVIDER_NUPAY: _ClassVar[Provider]
+    PROVIDER_STRIPE: _ClassVar[Provider]
+    PROVIDER_REDE: _ClassVar[Provider]
+    PROVIDER_INFINITEPAY: _ClassVar[Provider]
+    PROVIDER_PJBANK: _ClassVar[Provider]
+    PROVIDER_PAGBANK: _ClassVar[Provider]
+    PROVIDER_PICPAY: _ClassVar[Provider]
+    PROVIDER_PICPAY_LINK: _ClassVar[Provider]
+    PROVIDER_INTER: _ClassVar[Provider]
+    PROVIDER_BB: _ClassVar[Provider]
+    PROVIDER_BANCO_CORA: _ClassVar[Provider]
+    PROVIDER_C6BANK: _ClassVar[Provider]
+    PROVIDER_TRANSFEERA: _ClassVar[Provider]
+    PROVIDER_ITAU: _ClassVar[Provider]
+    PROVIDER_STONE: _ClassVar[Provider]
+    PROVIDER_BTG_PACTUAL: _ClassVar[Provider]
+    PROVIDER_SHOPIFY: _ClassVar[Provider]
+    PROVIDER_VTEX: _ClassVar[Provider]
+    PROVIDER_MAGENTO: _ClassVar[Provider]
+    PROVIDER_WOOCOMMERCE: _ClassVar[Provider]
+    PROVIDER_LOJA_INTEGRADA: _ClassVar[Provider]
+    PROVIDER_HUBSPOT: _ClassVar[Provider]
+    PROVIDER_PIPEDRIVE: _ClassVar[Provider]
+    PROVIDER_MAILGUN: _ClassVar[Provider]
+    PROVIDER_SENDGRID: _ClassVar[Provider]
+    PROVIDER_WHATSAPP: _ClassVar[Provider]
+    PROVIDER_SLACK: _ClassVar[Provider]
+    PROVIDER_TELEGRAM: _ClassVar[Provider]
+    PROVIDER_SMTP: _ClassVar[Provider]
+    PROVIDER_NUVEM_FISCAL: _ClassVar[Provider]
+    PROVIDER_CORREIOS: _ClassVar[Provider]
+    PROVIDER_BLING: _ClassVar[Provider]
+    PROVIDER_CONTA_AZUL: _ClassVar[Provider]
+    PROVIDER_FORTES: _ClassVar[Provider]
+    PROVIDER_AMAZON: _ClassVar[Provider]
+    PROVIDER_MERCADO_LIVRE: _ClassVar[Provider]
+    PROVIDER_INSTAGRAM: _ClassVar[Provider]
+    PROVIDER_GOOGLE: _ClassVar[Provider]
+    PROVIDER_AWS: _ClassVar[Provider]
+    PROVIDER_GCP: _ClassVar[Provider]
+    PROVIDER_CLOUDFLARE: _ClassVar[Provider]
+    PROVIDER_HQ_RENTAL: _ClassVar[Provider]
+    PROVIDER_HIKVISION: _ClassVar[Provider]
+    PROVIDER_FACEBOOK: _ClassVar[Provider]
+    PROVIDER_LINKEDIN: _ClassVar[Provider]
+    PROVIDER_TIKTOK: _ClassVar[Provider]
+    PROVIDER_PINTEREST: _ClassVar[Provider]
+    PROVIDER_YOUTUBE: _ClassVar[Provider]
+    PROVIDER_THREADS: _ClassVar[Provider]
+    PROVIDER_X: _ClassVar[Provider]
+    PROVIDER_META_ADS: _ClassVar[Provider]
+    PROVIDER_GOOGLE_ADS: _ClassVar[Provider]
+    PROVIDER_LINKEDIN_ADS: _ClassVar[Provider]
+    PROVIDER_TIKTOK_ADS: _ClassVar[Provider]
+    PROVIDER_RD_STATION: _ClassVar[Provider]
+    PROVIDER_SICOOB: _ClassVar[Provider]
+    PROVIDER_OPENAI: _ClassVar[Provider]
+    PROVIDER_ANTHROPIC: _ClassVar[Provider]
+    PROVIDER_GOOGLE_GEMINI: _ClassVar[Provider]
+    PROVIDER_MOONSHOT: _ClassVar[Provider]
+    PROVIDER_XAI: _ClassVar[Provider]
+    PROVIDER_ZAI: _ClassVar[Provider]
+    PROVIDER_DEEPSEEK: _ClassVar[Provider]
+    PROVIDER_MISTRAL: _ClassVar[Provider]
+    PROVIDER_LEONARDO_AI: _ClassVar[Provider]
+    PROVIDER_MINIMAX: _ClassVar[Provider]
+    PROVIDER_KLING_AI: _ClassVar[Provider]
+    PROVIDER_UDIO: _ClassVar[Provider]
+    PROVIDER_WHATSAPP_WEB: _ClassVar[Provider]
+    PROVIDER_APOLLO: _ClassVar[Provider]
+    PROVIDER_GOOGLE_DRIVE: _ClassVar[Provider]
+    PROVIDER_MICROSOFT_ONEDRIVE: _ClassVar[Provider]
+    PROVIDER_TWILIO: _ClassVar[Provider]
+    PROVIDER_CANVA: _ClassVar[Provider]
+    PROVIDER_PEXELS: _ClassVar[Provider]
+    PROVIDER_CLEARSALE: _ClassVar[Provider]
+    PROVIDER_KONDUTO: _ClassVar[Provider]
+    PROVIDER_RISKIFIED: _ClassVar[Provider]
+    PROVIDER_SIGNIFYD: _ClassVar[Provider]
+    PROVIDER_UNSPLASH: _ClassVar[Provider]
+    PROVIDER_PIXABAY: _ClassVar[Provider]
+    PROVIDER_GOOGLE_ANALYTICS: _ClassVar[Provider]
+    PROVIDER_META_PIXEL: _ClassVar[Provider]
+    PROVIDER_OCI: _ClassVar[Provider]
+    PROVIDER_CNPJWS: _ClassVar[Provider]
+    PROVIDER_UAZAPI: _ClassVar[Provider]
+    PROVIDER_RESEND: _ClassVar[Provider]
+    PROVIDER_SHOPEE: _ClassVar[Provider]
+    PROVIDER_MAGALU: _ClassVar[Provider]
+    PROVIDER_AMERICANAS: _ClassVar[Provider]
+    PROVIDER_CASAS_BAHIA: _ClassVar[Provider]
+    PROVIDER_ZAPSERVER: _ClassVar[Provider]
+    PROVIDER_GOOGLE_CALENDAR: _ClassVar[Provider]
+    PROVIDER_ZENVIA: _ClassVar[Provider]
+    PROVIDER_RD_STATION_CRM: _ClassVar[Provider]
+    PROVIDER_SALESFORCE: _ClassVar[Provider]
+    PROVIDER_SIP: _ClassVar[Provider]
+    PROVIDER_MCP_SERVER: _ClassVar[Provider]
+    PROVIDER_HTTP_API: _ClassVar[Provider]
+    PROVIDER_GOOGLE_PLACES: _ClassVar[Provider]
+CHANNEL_UNSPECIFIED: Channel
+CHANNEL_WHATSAPP: Channel
+CHANNEL_TELEGRAM: Channel
+CHANNEL_WEB: Channel
+CHANNEL_EMAIL: Channel
+CHANNEL_PHONE: Channel
+CHANNEL_SMS: Channel
+CHANNEL_FACEBOOK: Channel
+CHANNEL_INSTAGRAM: Channel
+CHANNEL_X: Channel
+PROVIDER_UNSPECIFIED: Provider
+PROVIDER_PAGARME: Provider
+PROVIDER_PAGHIPER: Provider
+PROVIDER_SICREDI: Provider
+PROVIDER_MERCADOPAGO: Provider
+PROVIDER_CIELO: Provider
+PROVIDER_GERENCIANET: Provider
+PROVIDER_ASAAS: Provider
+PROVIDER_BRADESCO: Provider
+PROVIDER_BRAZILPAYS: Provider
+PROVIDER_NUPAY: Provider
+PROVIDER_STRIPE: Provider
+PROVIDER_REDE: Provider
+PROVIDER_INFINITEPAY: Provider
+PROVIDER_PJBANK: Provider
+PROVIDER_PAGBANK: Provider
+PROVIDER_PICPAY: Provider
+PROVIDER_PICPAY_LINK: Provider
+PROVIDER_INTER: Provider
+PROVIDER_BB: Provider
+PROVIDER_BANCO_CORA: Provider
+PROVIDER_C6BANK: Provider
+PROVIDER_TRANSFEERA: Provider
+PROVIDER_ITAU: Provider
+PROVIDER_STONE: Provider
+PROVIDER_BTG_PACTUAL: Provider
+PROVIDER_SHOPIFY: Provider
+PROVIDER_VTEX: Provider
+PROVIDER_MAGENTO: Provider
+PROVIDER_WOOCOMMERCE: Provider
+PROVIDER_LOJA_INTEGRADA: Provider
+PROVIDER_HUBSPOT: Provider
+PROVIDER_PIPEDRIVE: Provider
+PROVIDER_MAILGUN: Provider
+PROVIDER_SENDGRID: Provider
+PROVIDER_WHATSAPP: Provider
+PROVIDER_SLACK: Provider
+PROVIDER_TELEGRAM: Provider
+PROVIDER_SMTP: Provider
+PROVIDER_NUVEM_FISCAL: Provider
+PROVIDER_CORREIOS: Provider
+PROVIDER_BLING: Provider
+PROVIDER_CONTA_AZUL: Provider
+PROVIDER_FORTES: Provider
+PROVIDER_AMAZON: Provider
+PROVIDER_MERCADO_LIVRE: Provider
+PROVIDER_INSTAGRAM: Provider
+PROVIDER_GOOGLE: Provider
+PROVIDER_AWS: Provider
+PROVIDER_GCP: Provider
+PROVIDER_CLOUDFLARE: Provider
+PROVIDER_HQ_RENTAL: Provider
+PROVIDER_HIKVISION: Provider
+PROVIDER_FACEBOOK: Provider
+PROVIDER_LINKEDIN: Provider
+PROVIDER_TIKTOK: Provider
+PROVIDER_PINTEREST: Provider
+PROVIDER_YOUTUBE: Provider
+PROVIDER_THREADS: Provider
+PROVIDER_X: Provider
+PROVIDER_META_ADS: Provider
+PROVIDER_GOOGLE_ADS: Provider
+PROVIDER_LINKEDIN_ADS: Provider
+PROVIDER_TIKTOK_ADS: Provider
+PROVIDER_RD_STATION: Provider
+PROVIDER_SICOOB: Provider
+PROVIDER_OPENAI: Provider
+PROVIDER_ANTHROPIC: Provider
+PROVIDER_GOOGLE_GEMINI: Provider
+PROVIDER_MOONSHOT: Provider
+PROVIDER_XAI: Provider
+PROVIDER_ZAI: Provider
+PROVIDER_DEEPSEEK: Provider
+PROVIDER_MISTRAL: Provider
+PROVIDER_LEONARDO_AI: Provider
+PROVIDER_MINIMAX: Provider
+PROVIDER_KLING_AI: Provider
+PROVIDER_UDIO: Provider
+PROVIDER_WHATSAPP_WEB: Provider
+PROVIDER_APOLLO: Provider
+PROVIDER_GOOGLE_DRIVE: Provider
+PROVIDER_MICROSOFT_ONEDRIVE: Provider
+PROVIDER_TWILIO: Provider
+PROVIDER_CANVA: Provider
+PROVIDER_PEXELS: Provider
+PROVIDER_CLEARSALE: Provider
+PROVIDER_KONDUTO: Provider
+PROVIDER_RISKIFIED: Provider
+PROVIDER_SIGNIFYD: Provider
+PROVIDER_UNSPLASH: Provider
+PROVIDER_PIXABAY: Provider
+PROVIDER_GOOGLE_ANALYTICS: Provider
+PROVIDER_META_PIXEL: Provider
+PROVIDER_OCI: Provider
+PROVIDER_CNPJWS: Provider
+PROVIDER_UAZAPI: Provider
+PROVIDER_RESEND: Provider
+PROVIDER_SHOPEE: Provider
+PROVIDER_MAGALU: Provider
+PROVIDER_AMERICANAS: Provider
+PROVIDER_CASAS_BAHIA: Provider
+PROVIDER_ZAPSERVER: Provider
+PROVIDER_GOOGLE_CALENDAR: Provider
+PROVIDER_ZENVIA: Provider
+PROVIDER_RD_STATION_CRM: Provider
+PROVIDER_SALESFORCE: Provider
+PROVIDER_SIP: Provider
+PROVIDER_MCP_SERVER: Provider
+PROVIDER_HTTP_API: Provider
+PROVIDER_GOOGLE_PLACES: Provider

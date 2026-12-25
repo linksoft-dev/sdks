@@ -7,6 +7,7 @@
 package config
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
@@ -72,6 +73,58 @@ func (AmbientePadrao) EnumDescriptor() ([]byte, []int) {
 	return file_apps_config_config_proto_rawDescGZIP(), []int{0}
 }
 
+type PortalInstallMode int32
+
+const (
+	// Convida uma vez por aparelho e deixa o cartão de instalação na tela de entrada.
+	PortalInstallMode_PORTAL_INSTALL_MODE_SUGGEST PortalInstallMode = 0
+	// Convida a cada acesso pelo navegador do celular.
+	PortalInstallMode_PORTAL_INSTALL_MODE_INSIST PortalInstallMode = 1
+	// No celular, o portal só funciona pelo app instalado.
+	PortalInstallMode_PORTAL_INSTALL_MODE_REQUIRE PortalInstallMode = 2
+)
+
+// Enum value maps for PortalInstallMode.
+var (
+	PortalInstallMode_name = map[int32]string{
+		0: "PORTAL_INSTALL_MODE_SUGGEST",
+		1: "PORTAL_INSTALL_MODE_INSIST",
+		2: "PORTAL_INSTALL_MODE_REQUIRE",
+	}
+	PortalInstallMode_value = map[string]int32{
+		"PORTAL_INSTALL_MODE_SUGGEST": 0,
+		"PORTAL_INSTALL_MODE_INSIST":  1,
+		"PORTAL_INSTALL_MODE_REQUIRE": 2,
+	}
+)
+
+func (x PortalInstallMode) Enum() *PortalInstallMode {
+	p := new(PortalInstallMode)
+	*p = x
+	return p
+}
+
+func (x PortalInstallMode) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (PortalInstallMode) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_config_config_proto_enumTypes[1].Descriptor()
+}
+
+func (PortalInstallMode) Type() protoreflect.EnumType {
+	return &file_apps_config_config_proto_enumTypes[1]
+}
+
+func (x PortalInstallMode) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use PortalInstallMode.Descriptor instead.
+func (PortalInstallMode) EnumDescriptor() ([]byte, []int) {
+	return file_apps_config_config_proto_rawDescGZIP(), []int{1}
+}
+
 type ContadorAcompanhamentoSituacao int32
 
 const (
@@ -111,11 +164,11 @@ func (x ContadorAcompanhamentoSituacao) String() string {
 }
 
 func (ContadorAcompanhamentoSituacao) Descriptor() protoreflect.EnumDescriptor {
-	return file_apps_config_config_proto_enumTypes[1].Descriptor()
+	return file_apps_config_config_proto_enumTypes[2].Descriptor()
 }
 
 func (ContadorAcompanhamentoSituacao) Type() protoreflect.EnumType {
-	return &file_apps_config_config_proto_enumTypes[1]
+	return &file_apps_config_config_proto_enumTypes[2]
 }
 
 func (x ContadorAcompanhamentoSituacao) Number() protoreflect.EnumNumber {
@@ -124,7 +177,7 @@ func (x ContadorAcompanhamentoSituacao) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use ContadorAcompanhamentoSituacao.Descriptor instead.
 func (ContadorAcompanhamentoSituacao) EnumDescriptor() ([]byte, []int) {
-	return file_apps_config_config_proto_rawDescGZIP(), []int{1}
+	return file_apps_config_config_proto_rawDescGZIP(), []int{2}
 }
 
 type Contador struct {
@@ -1115,7 +1168,7 @@ var File_apps_config_config_proto protoreflect.FileDescriptor
 
 const file_apps_config_config_proto_rawDesc = "" +
 	"\n" +
-	"\x18apps/config/config.proto\x12\x06config\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbe\x04\n" +
+	"\x18apps/config/config.proto\x12\x06config\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbe\x04\n" +
 	"\bContador\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04nome\x18\x02 \x01(\tR\x04nome\x12\x19\n" +
@@ -1222,7 +1275,11 @@ const file_apps_config_config_proto_rawDesc = "" +
 	"\x0eAmbientePadrao\x12\x1f\n" +
 	"\x1bAMBIENTE_PADRAO_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18AMBIENTE_PADRAO_PRODUCAO\x10\x01\x12\x1f\n" +
-	"\x1bAMBIENTE_PADRAO_HOMOLOGACAO\x10\x02*\x8c\x02\n" +
+	"\x1bAMBIENTE_PADRAO_HOMOLOGACAO\x10\x02*u\n" +
+	"\x11PortalInstallMode\x12\x1f\n" +
+	"\x1bPORTAL_INSTALL_MODE_SUGGEST\x10\x00\x12\x1e\n" +
+	"\x1aPORTAL_INSTALL_MODE_INSIST\x10\x01\x12\x1f\n" +
+	"\x1bPORTAL_INSTALL_MODE_REQUIRE\x10\x02*\x8c\x02\n" +
 	"\x1eContadorAcompanhamentoSituacao\x120\n" +
 	",CONTADOR_ACOMPANHAMENTO_SITUACAO_UNSPECIFIED\x10\x00\x12.\n" +
 	"*CONTADOR_ACOMPANHAMENTO_SITUACAO_CONVIDADO\x10\x01\x12*\n" +
@@ -1244,36 +1301,37 @@ func file_apps_config_config_proto_rawDescGZIP() []byte {
 	return file_apps_config_config_proto_rawDescData
 }
 
-var file_apps_config_config_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_apps_config_config_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_apps_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_apps_config_config_proto_goTypes = []any{
 	(AmbientePadrao)(0),                 // 0: config.AmbientePadrao
-	(ContadorAcompanhamentoSituacao)(0), // 1: config.ContadorAcompanhamentoSituacao
-	(*Contador)(nil),                    // 2: config.Contador
-	(*ContadorAcompanhamento)(nil),      // 3: config.ContadorAcompanhamento
-	(*CertificadoModel)(nil),            // 4: config.CertificadoModel
-	(*ConfigNfe)(nil),                   // 5: config.ConfigNfe
-	(*ConfigNfce)(nil),                  // 6: config.ConfigNfce
-	(*ConfigMdfe)(nil),                  // 7: config.ConfigMdfe
-	(*ConfigCte)(nil),                   // 8: config.ConfigCte
-	(*ConfigNfse)(nil),                  // 9: config.ConfigNfse
-	(*CodigoServicoNfse)(nil),           // 10: config.CodigoServicoNfse
-	(*Cnae)(nil),                        // 11: config.Cnae
-	(*timestamppb.Timestamp)(nil),       // 12: google.protobuf.Timestamp
+	(PortalInstallMode)(0),              // 1: config.PortalInstallMode
+	(ContadorAcompanhamentoSituacao)(0), // 2: config.ContadorAcompanhamentoSituacao
+	(*Contador)(nil),                    // 3: config.Contador
+	(*ContadorAcompanhamento)(nil),      // 4: config.ContadorAcompanhamento
+	(*CertificadoModel)(nil),            // 5: config.CertificadoModel
+	(*ConfigNfe)(nil),                   // 6: config.ConfigNfe
+	(*ConfigNfce)(nil),                  // 7: config.ConfigNfce
+	(*ConfigMdfe)(nil),                  // 8: config.ConfigMdfe
+	(*ConfigCte)(nil),                   // 9: config.ConfigCte
+	(*ConfigNfse)(nil),                  // 10: config.ConfigNfse
+	(*CodigoServicoNfse)(nil),           // 11: config.CodigoServicoNfse
+	(*Cnae)(nil),                        // 12: config.Cnae
+	(*timestamppb.Timestamp)(nil),       // 13: google.protobuf.Timestamp
 }
 var file_apps_config_config_proto_depIdxs = []int32{
-	3,  // 0: config.Contador.acompanhamento:type_name -> config.ContadorAcompanhamento
-	1,  // 1: config.ContadorAcompanhamento.situacao:type_name -> config.ContadorAcompanhamentoSituacao
-	12, // 2: config.ContadorAcompanhamento.convidado_em:type_name -> google.protobuf.Timestamp
-	12, // 3: config.ContadorAcompanhamento.aceito_em:type_name -> google.protobuf.Timestamp
-	12, // 4: config.CertificadoModel.validade:type_name -> google.protobuf.Timestamp
-	12, // 5: config.ConfigNfe.data_hora_status:type_name -> google.protobuf.Timestamp
-	12, // 6: config.ConfigNfe.entrada_consulta_bloqueada_ate:type_name -> google.protobuf.Timestamp
-	12, // 7: config.ConfigNfce.data_hora_status:type_name -> google.protobuf.Timestamp
-	12, // 8: config.ConfigNfce.entrada_consulta_bloqueada_ate:type_name -> google.protobuf.Timestamp
+	4,  // 0: config.Contador.acompanhamento:type_name -> config.ContadorAcompanhamento
+	2,  // 1: config.ContadorAcompanhamento.situacao:type_name -> config.ContadorAcompanhamentoSituacao
+	13, // 2: config.ContadorAcompanhamento.convidado_em:type_name -> google.protobuf.Timestamp
+	13, // 3: config.ContadorAcompanhamento.aceito_em:type_name -> google.protobuf.Timestamp
+	13, // 4: config.CertificadoModel.validade:type_name -> google.protobuf.Timestamp
+	13, // 5: config.ConfigNfe.data_hora_status:type_name -> google.protobuf.Timestamp
+	13, // 6: config.ConfigNfe.entrada_consulta_bloqueada_ate:type_name -> google.protobuf.Timestamp
+	13, // 7: config.ConfigNfce.data_hora_status:type_name -> google.protobuf.Timestamp
+	13, // 8: config.ConfigNfce.entrada_consulta_bloqueada_ate:type_name -> google.protobuf.Timestamp
 	0,  // 9: config.ConfigCte.ambiente_padrao:type_name -> config.AmbientePadrao
 	0,  // 10: config.ConfigNfse.ambiente_padrao:type_name -> config.AmbientePadrao
-	10, // 11: config.ConfigNfse.servico_padrao:type_name -> config.CodigoServicoNfse
+	11, // 11: config.ConfigNfse.servico_padrao:type_name -> config.CodigoServicoNfse
 	12, // [12:12] is the sub-list for method output_type
 	12, // [12:12] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
@@ -1291,7 +1349,7 @@ func file_apps_config_config_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_config_config_proto_rawDesc), len(file_apps_config_config_proto_rawDesc)),
-			NumEnums:      2,
+			NumEnums:      3,
 			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,

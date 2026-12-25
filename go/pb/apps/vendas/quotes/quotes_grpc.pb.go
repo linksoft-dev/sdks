@@ -41,6 +41,8 @@ const (
 	QuotesService_AddService_FullMethodName            = "/quotes.QuotesService/AddService"
 	QuotesService_UpdateService_FullMethodName         = "/quotes.QuotesService/UpdateService"
 	QuotesService_DeleteService_FullMethodName         = "/quotes.QuotesService/DeleteService"
+	QuotesService_AddPayment_FullMethodName            = "/quotes.QuotesService/AddPayment"
+	QuotesService_DeletePayment_FullMethodName         = "/quotes.QuotesService/DeletePayment"
 	QuotesService_SendByEmail_FullMethodName           = "/quotes.QuotesService/SendByEmail"
 	QuotesService_SendReminder_FullMethodName          = "/quotes.QuotesService/SendReminder"
 	QuotesService_AplicaTabelaPreco_FullMethodName     = "/quotes.QuotesService/AplicaTabelaPreco"
@@ -77,6 +79,10 @@ type QuotesServiceClient interface {
 	AddService(ctx context.Context, in *pedido.AddServiceRequest, opts ...grpc.CallOption) (*pedido.AddServiceResponse, error)
 	UpdateService(ctx context.Context, in *pedido.UpdateServiceRequest, opts ...grpc.CallOption) (*pedido.UpdateServiceResponse, error)
 	DeleteService(ctx context.Context, in *pedido.DeleteServiceRequest, opts ...grpc.CallOption) (*pedido.DeleteServiceResponse, error)
+	// Define a forma de pagamento proposta no orçamento. Nada é recebido nem lançado no
+	// financeiro; a venda gerada do orçamento nasce com o mesmo pagamento definido.
+	AddPayment(ctx context.Context, in *pedido.AddPaymentRequest, opts ...grpc.CallOption) (*pedido.AddPaymentResponse, error)
+	DeletePayment(ctx context.Context, in *pedido.DeletePaymentRequest, opts ...grpc.CallOption) (*pedido.DeletePaymentResponse, error)
 	SendByEmail(ctx context.Context, in *pedido.SendByEmailRequest, opts ...grpc.CallOption) (*pedido.SendByEmailResponse, error)
 	SendReminder(ctx context.Context, in *pedido.SendReminderRequest, opts ...grpc.CallOption) (*pedido.SendReminderResponse, error)
 	AplicaTabelaPreco(ctx context.Context, in *pedido.AplicaTabelaPrecoRequest, opts ...grpc.CallOption) (*pedido.AplicaTabelaPrecoResponse, error)
@@ -306,6 +312,26 @@ func (c *quotesServiceClient) DeleteService(ctx context.Context, in *pedido.Dele
 	return out, nil
 }
 
+func (c *quotesServiceClient) AddPayment(ctx context.Context, in *pedido.AddPaymentRequest, opts ...grpc.CallOption) (*pedido.AddPaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(pedido.AddPaymentResponse)
+	err := c.cc.Invoke(ctx, QuotesService_AddPayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *quotesServiceClient) DeletePayment(ctx context.Context, in *pedido.DeletePaymentRequest, opts ...grpc.CallOption) (*pedido.DeletePaymentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(pedido.DeletePaymentResponse)
+	err := c.cc.Invoke(ctx, QuotesService_DeletePayment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *quotesServiceClient) SendByEmail(ctx context.Context, in *pedido.SendByEmailRequest, opts ...grpc.CallOption) (*pedido.SendByEmailResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(pedido.SendByEmailResponse)
@@ -403,6 +429,10 @@ type QuotesServiceServer interface {
 	AddService(context.Context, *pedido.AddServiceRequest) (*pedido.AddServiceResponse, error)
 	UpdateService(context.Context, *pedido.UpdateServiceRequest) (*pedido.UpdateServiceResponse, error)
 	DeleteService(context.Context, *pedido.DeleteServiceRequest) (*pedido.DeleteServiceResponse, error)
+	// Define a forma de pagamento proposta no orçamento. Nada é recebido nem lançado no
+	// financeiro; a venda gerada do orçamento nasce com o mesmo pagamento definido.
+	AddPayment(context.Context, *pedido.AddPaymentRequest) (*pedido.AddPaymentResponse, error)
+	DeletePayment(context.Context, *pedido.DeletePaymentRequest) (*pedido.DeletePaymentResponse, error)
 	SendByEmail(context.Context, *pedido.SendByEmailRequest) (*pedido.SendByEmailResponse, error)
 	SendReminder(context.Context, *pedido.SendReminderRequest) (*pedido.SendReminderResponse, error)
 	AplicaTabelaPreco(context.Context, *pedido.AplicaTabelaPrecoRequest) (*pedido.AplicaTabelaPrecoResponse, error)
@@ -484,6 +514,12 @@ func (UnimplementedQuotesServiceServer) UpdateService(context.Context, *pedido.U
 }
 func (UnimplementedQuotesServiceServer) DeleteService(context.Context, *pedido.DeleteServiceRequest) (*pedido.DeleteServiceResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteService not implemented")
+}
+func (UnimplementedQuotesServiceServer) AddPayment(context.Context, *pedido.AddPaymentRequest) (*pedido.AddPaymentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AddPayment not implemented")
+}
+func (UnimplementedQuotesServiceServer) DeletePayment(context.Context, *pedido.DeletePaymentRequest) (*pedido.DeletePaymentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeletePayment not implemented")
 }
 func (UnimplementedQuotesServiceServer) SendByEmail(context.Context, *pedido.SendByEmailRequest) (*pedido.SendByEmailResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendByEmail not implemented")
@@ -905,6 +941,42 @@ func _QuotesService_DeleteService_Handler(srv interface{}, ctx context.Context, 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _QuotesService_AddPayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(pedido.AddPaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QuotesServiceServer).AddPayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: QuotesService_AddPayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QuotesServiceServer).AddPayment(ctx, req.(*pedido.AddPaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _QuotesService_DeletePayment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(pedido.DeletePaymentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(QuotesServiceServer).DeletePayment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: QuotesService_DeletePayment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(QuotesServiceServer).DeletePayment(ctx, req.(*pedido.DeletePaymentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _QuotesService_SendByEmail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(pedido.SendByEmailRequest)
 	if err := dec(in); err != nil {
@@ -1121,6 +1193,14 @@ var QuotesService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteService",
 			Handler:    _QuotesService_DeleteService_Handler,
+		},
+		{
+			MethodName: "AddPayment",
+			Handler:    _QuotesService_AddPayment_Handler,
+		},
+		{
+			MethodName: "DeletePayment",
+			Handler:    _QuotesService_DeletePayment_Handler,
 		},
 		{
 			MethodName: "SendByEmail",

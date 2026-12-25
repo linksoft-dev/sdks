@@ -41,8 +41,17 @@ type LoginRequest struct {
 	// Só identifica o usuário, sem abrir sessão no sistema: a sessão que ele já tem
 	// aberta continua valendo, e o token devolvido não vale como sessão do sistema.
 	WithoutSession bool `protobuf:"varint,6,opt,name=without_session,json=withoutSession,proto3" json:"without_session,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// O aparelho é um tablet: o acesso convive com o do computador e o do celular do mesmo
+	// usuário. Sem a marca, o tipo do aparelho sai do navegador.
+	Tablet bool `protobuf:"varint,7,opt,name=tablet,proto3" json:"tablet,omitempty"`
+	// A verificação do Turnstile não terminou no navegador. No aparelho que a conta ainda não
+	// reconhece, o login responde CAPTCHA_CODE_REQUIRED e passa a exigir captcha_code.
+	CaptchaUnavailable bool `protobuf:"varint,8,opt,name=captcha_unavailable,json=captchaUnavailable,proto3" json:"captcha_unavailable,omitempty"`
+	// Com captcha_unavailable: o código de verificação do aparelho (o enviado por e-mail ou o do
+	// aplicativo autenticador).
+	CaptchaCode   string `protobuf:"bytes,9,opt,name=captcha_code,json=captchaCode,proto3" json:"captcha_code,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LoginRequest) Reset() {
@@ -122,6 +131,27 @@ func (x *LoginRequest) GetWithoutSession() bool {
 		return x.WithoutSession
 	}
 	return false
+}
+
+func (x *LoginRequest) GetTablet() bool {
+	if x != nil {
+		return x.Tablet
+	}
+	return false
+}
+
+func (x *LoginRequest) GetCaptchaUnavailable() bool {
+	if x != nil {
+		return x.CaptchaUnavailable
+	}
+	return false
+}
+
+func (x *LoginRequest) GetCaptchaCode() string {
+	if x != nil {
+		return x.CaptchaCode
+	}
+	return ""
 }
 
 type LoginResponse struct {
@@ -235,26 +265,27 @@ func (x *LoginResponse) GetPasswordChangeRequired() bool {
 
 // Definição da mensagem orgLoginModel
 type OrgLoginModel struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Name               string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	CpfCnpj            string                 `protobuf:"bytes,3,opt,name=cpf_cnpj,json=cpfCnpj,proto3" json:"cpf_cnpj,omitempty"`
-	OrgCodinome        string                 `protobuf:"bytes,4,opt,name=org_codinome,json=orgCodinome,proto3" json:"org_codinome,omitempty"`
-	Licenciamento      *org.Licenciamento     `protobuf:"bytes,5,opt,name=licenciamento,proto3" json:"licenciamento,omitempty"`
-	ChatJavascriptCode string                 `protobuf:"bytes,6,opt,name=chat_javascript_code,json=chatJavascriptCode,proto3" json:"chat_javascript_code,omitempty"`
-	DadosSuporte       string                 `protobuf:"bytes,7,opt,name=dados_suporte,json=dadosSuporte,proto3" json:"dados_suporte,omitempty"`
-	RevendaId          string                 `protobuf:"bytes,8,opt,name=revenda_id,json=revendaId,proto3" json:"revenda_id,omitempty"`
-	Permissoes         string                 `protobuf:"bytes,9,opt,name=permissoes,proto3" json:"permissoes,omitempty"`
-	PermissoesByKey    map[string]bool        `protobuf:"bytes,10,rep,name=permissoes_by_key,json=permissoesByKey,proto3" json:"permissoes_by_key,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
-	RevendaAt          *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=revenda_at,json=revendaAt,proto3" json:"revenda_at,omitempty"` // data em que a org se tornou revenda (se preenchido, é revenda)
-	WhiteLabel         *org.WhiteLabelConfig  `protobuf:"bytes,12,opt,name=white_label,json=whiteLabel,proto3" json:"white_label,omitempty"`
-	IsLinksoft         bool                   `protobuf:"varint,13,opt,name=is_linksoft,json=isLinksoft,proto3" json:"is_linksoft,omitempty"` // true quando esta org é a Linksoft (revenda-raiz que aprova white-label)
-	Identification     string                 `protobuf:"bytes,14,opt,name=identification,proto3" json:"identification,omitempty"`            // identificação única e legível da organização, usada em endereços públicos
-	PortalSlug         string                 `protobuf:"bytes,15,opt,name=portal_slug,json=portalSlug,proto3" json:"portal_slug,omitempty"`  // palavra escolhida pela empresa para o endereço do portal do cliente
-	GroupId            string                 `protobuf:"bytes,16,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`           // grupo de empresas a que a organização pertence, quando houver
-	GroupName          string                 `protobuf:"bytes,17,opt,name=group_name,json=groupName,proto3" json:"group_name,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state                  protoimpl.MessageState `protogen:"open.v1"`
+	Id                     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name                   string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	CpfCnpj                string                 `protobuf:"bytes,3,opt,name=cpf_cnpj,json=cpfCnpj,proto3" json:"cpf_cnpj,omitempty"`
+	OrgCodinome            string                 `protobuf:"bytes,4,opt,name=org_codinome,json=orgCodinome,proto3" json:"org_codinome,omitempty"`
+	Licenciamento          *org.Licenciamento     `protobuf:"bytes,5,opt,name=licenciamento,proto3" json:"licenciamento,omitempty"`
+	ChatJavascriptCode     string                 `protobuf:"bytes,6,opt,name=chat_javascript_code,json=chatJavascriptCode,proto3" json:"chat_javascript_code,omitempty"`
+	DadosSuporte           string                 `protobuf:"bytes,7,opt,name=dados_suporte,json=dadosSuporte,proto3" json:"dados_suporte,omitempty"`
+	RevendaId              string                 `protobuf:"bytes,8,opt,name=revenda_id,json=revendaId,proto3" json:"revenda_id,omitempty"`
+	Permissoes             string                 `protobuf:"bytes,9,opt,name=permissoes,proto3" json:"permissoes,omitempty"`
+	PermissoesByKey        map[string]bool        `protobuf:"bytes,10,rep,name=permissoes_by_key,json=permissoesByKey,proto3" json:"permissoes_by_key,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"`
+	RevendaAt              *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=revenda_at,json=revendaAt,proto3" json:"revenda_at,omitempty"` // data em que a org se tornou revenda (se preenchido, é revenda)
+	WhiteLabel             *org.WhiteLabelConfig  `protobuf:"bytes,12,opt,name=white_label,json=whiteLabel,proto3" json:"white_label,omitempty"`
+	IsLinksoft             bool                   `protobuf:"varint,13,opt,name=is_linksoft,json=isLinksoft,proto3" json:"is_linksoft,omitempty"` // true quando esta org é a Linksoft (revenda-raiz que aprova white-label)
+	Identification         string                 `protobuf:"bytes,14,opt,name=identification,proto3" json:"identification,omitempty"`            // identificação única e legível da organização, usada em endereços públicos
+	PortalSlug             string                 `protobuf:"bytes,15,opt,name=portal_slug,json=portalSlug,proto3" json:"portal_slug,omitempty"`  // palavra escolhida pela empresa para o endereço do portal do cliente
+	GroupId                string                 `protobuf:"bytes,16,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`           // grupo de empresas a que a organização pertence, quando houver
+	GroupName              string                 `protobuf:"bytes,17,opt,name=group_name,json=groupName,proto3" json:"group_name,omitempty"`
+	HasResellerApplication bool                   `protobuf:"varint,18,opt,name=has_reseller_application,json=hasResellerApplication,proto3" json:"has_reseller_application,omitempty"` // a org já enviou a solicitação do programa de revendas e ainda não é revenda
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
 }
 
 func (x *OrgLoginModel) Reset() {
@@ -406,11 +437,18 @@ func (x *OrgLoginModel) GetGroupName() string {
 	return ""
 }
 
+func (x *OrgLoginModel) GetHasResellerApplication() bool {
+	if x != nil {
+		return x.HasResellerApplication
+	}
+	return false
+}
+
 var File_apps_auth_v1_auth_proto protoreflect.FileDescriptor
 
 const file_apps_auth_v1_auth_proto_rawDesc = "" +
 	"\n" +
-	"\x17apps/auth/v1/auth.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12apps/org/org.proto\x1a\x14apps/user/user.proto\x1a\x1fgoogle/api/field_behavior.proto\"\xe7\x01\n" +
+	"\x17apps/auth/v1/auth.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x12apps/org/org.proto\x1a\x14apps/user/user.proto\"\xd3\x02\n" +
 	"\fLoginRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x1b\n" +
@@ -419,7 +457,10 @@ const file_apps_auth_v1_auth_proto_rawDesc = "" +
 	"\x06org_id\x18\x04 \x01(\tR\x05orgId\x12\x1d\n" +
 	"\n" +
 	"machine_id\x18\x05 \x01(\tR\tmachineId\x12'\n" +
-	"\x0fwithout_session\x18\x06 \x01(\bR\x0ewithoutSession\"\xc8\x02\n" +
+	"\x0fwithout_session\x18\x06 \x01(\bR\x0ewithoutSession\x12\x16\n" +
+	"\x06tablet\x18\a \x01(\bR\x06tablet\x12/\n" +
+	"\x13captcha_unavailable\x18\b \x01(\bR\x12captchaUnavailable\x12!\n" +
+	"\fcaptcha_code\x18\t \x01(\tR\vcaptchaCode\"\xc8\x02\n" +
 	"\rLoginResponse\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x14\n" +
@@ -432,7 +473,7 @@ const file_apps_auth_v1_auth_proto_rawDesc = "" +
 	"avatarLink\x12.\n" +
 	"\bsettings\x18\t \x01(\v2\x12.user.UserSettingsR\bsettings\x128\n" +
 	"\x18password_change_required\x18\n" +
-	" \x01(\bR\x16passwordChangeRequired\"\xed\x05\n" +
+	" \x01(\bR\x16passwordChangeRequired\"\xa7\x06\n" +
 	"\rorgLoginModel\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x19\n" +
@@ -459,7 +500,8 @@ const file_apps_auth_v1_auth_proto_rawDesc = "" +
 	"portalSlug\x12\x19\n" +
 	"\bgroup_id\x18\x10 \x01(\tR\agroupId\x12\x1d\n" +
 	"\n" +
-	"group_name\x18\x11 \x01(\tR\tgroupName\x1aB\n" +
+	"group_name\x18\x11 \x01(\tR\tgroupName\x128\n" +
+	"\x18has_reseller_application\x18\x12 \x01(\bR\x16hasResellerApplication\x1aB\n" +
 	"\x14PermissoesByKeyEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\bR\x05value:\x028\x012R\n" +

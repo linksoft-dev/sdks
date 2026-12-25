@@ -2,3 +2,254 @@
 """Client and server classes corresponding to protobuf-defined services."""
 import grpc
 
+from linksoft_sdk.pb.apps.vendas.readjustmentplan import readjustmentplan_pb2 as apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2
+
+
+class ReadjustmentPlanServiceStub:
+    """Planos de reajuste dos contratos: quanto e de quanto em quanto tempo o valor do contrato sobe,
+    e como o cliente é avisado antes.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.Create = channel.unary_unary(
+                '/readjustmentplan.ReadjustmentPlanService/Create',
+                request_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanResponse.FromString,
+                _registered_method=True)
+        self.Update = channel.unary_unary(
+                '/readjustmentplan.ReadjustmentPlanService/Update',
+                request_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanResponse.FromString,
+                _registered_method=True)
+        self.Delete = channel.unary_unary(
+                '/readjustmentplan.ReadjustmentPlanService/Delete',
+                request_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanResponse.FromString,
+                _registered_method=True)
+        self.Get = channel.unary_unary(
+                '/readjustmentplan.ReadjustmentPlanService/Get',
+                request_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanResponse.FromString,
+                _registered_method=True)
+        self.List = channel.unary_unary(
+                '/readjustmentplan.ReadjustmentPlanService/List',
+                request_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanResponse.FromString,
+                _registered_method=True)
+
+
+class ReadjustmentPlanServiceServicer:
+    """Planos de reajuste dos contratos: quanto e de quanto em quanto tempo o valor do contrato sobe,
+    e como o cliente é avisado antes.
+    """
+
+    def Create(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Update(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Delete(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Get(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def List(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+
+def add_ReadjustmentPlanServiceServicer_to_server(servicer, server):
+    rpc_method_handlers = {
+            'Create': grpc.unary_unary_rpc_method_handler(
+                    servicer.Create,
+                    request_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanResponse.SerializeToString,
+            ),
+            'Update': grpc.unary_unary_rpc_method_handler(
+                    servicer.Update,
+                    request_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanResponse.SerializeToString,
+            ),
+            'Delete': grpc.unary_unary_rpc_method_handler(
+                    servicer.Delete,
+                    request_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanResponse.SerializeToString,
+            ),
+            'Get': grpc.unary_unary_rpc_method_handler(
+                    servicer.Get,
+                    request_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanResponse.SerializeToString,
+            ),
+            'List': grpc.unary_unary_rpc_method_handler(
+                    servicer.List,
+                    request_deserializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanResponse.SerializeToString,
+            ),
+    }
+    generic_handler = grpc.method_handlers_generic_handler(
+            'readjustmentplan.ReadjustmentPlanService', rpc_method_handlers)
+    server.add_generic_rpc_handlers((generic_handler,))
+    server.add_registered_method_handlers('readjustmentplan.ReadjustmentPlanService', rpc_method_handlers)
+
+
+ # This class is part of an EXPERIMENTAL API.
+class ReadjustmentPlanService:
+    """Planos de reajuste dos contratos: quanto e de quanto em quanto tempo o valor do contrato sobe,
+    e como o cliente é avisado antes.
+    """
+
+    @staticmethod
+    def Create(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/readjustmentplan.ReadjustmentPlanService/Create',
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.CreateReadjustmentPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Update(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/readjustmentplan.ReadjustmentPlanService/Update',
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.UpdateReadjustmentPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Delete(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/readjustmentplan.ReadjustmentPlanService/Delete',
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.DeleteReadjustmentPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Get(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/readjustmentplan.ReadjustmentPlanService/Get',
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.GetReadjustmentPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def List(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/readjustmentplan.ReadjustmentPlanService/List',
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanRequest.SerializeToString,
+            apps_dot_vendas_dot_readjustmentplan_dot_readjustmentplan__pb2.ListReadjustmentPlanResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
