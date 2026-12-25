@@ -10386,8 +10386,10 @@ type TransactionsOnline struct {
 	// Permite ou recusa o pagamento parcial no checkout deste documento. Sem valor, segue a
 	// configuração do checkout.
 	AllowPartialPayment *bool `protobuf:"varint,7,opt,name=allow_partial_payment,json=allowPartialPayment,proto3,oneof" json:"allow_partial_payment,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// O link de pagamento abre sem os dados do cliente.
+	HideCustomer  bool `protobuf:"varint,8,opt,name=hide_customer,json=hideCustomer,proto3" json:"hide_customer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *TransactionsOnline) Reset() {
@@ -10465,6 +10467,13 @@ func (x *TransactionsOnline) GetLinks() []*OnlineTransactionLink {
 func (x *TransactionsOnline) GetAllowPartialPayment() bool {
 	if x != nil && x.AllowPartialPayment != nil {
 		return *x.AllowPartialPayment
+	}
+	return false
+}
+
+func (x *TransactionsOnline) GetHideCustomer() bool {
+	if x != nil {
+		return x.HideCustomer
 	}
 	return false
 }
@@ -20454,7 +20463,7 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x0fpayment_methods\x18\x04 \x03(\v2\x15.pedido.PaymentMethodR\x0epaymentMethods\x12)\n" +
 	"\x10max_installments\x18\x05 \x01(\x05R\x0fmaxInstallments\x12H\n" +
 	"\x12preferred_due_date\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\x10preferredDueDate\x12[\n" +
-	"\x1cpayment_link_expiration_date\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x19paymentLinkExpirationDate\"\xd1\x03\n" +
+	"\x1cpayment_link_expiration_date\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x19paymentLinkExpirationDate\"\xfc\x03\n" +
 	"\x12TransactionsOnline\x12!\n" +
 	"\fcheckout_url\x18\x01 \x01(\tR\vcheckoutUrl\x12)\n" +
 	"\x10max_installments\x18\x02 \x01(\x05R\x0fmaxInstallments\x12H\n" +
@@ -20462,7 +20471,8 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x1cpayment_link_expiration_date\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\x19paymentLinkExpirationDate\x12>\n" +
 	"\x0fpayment_methods\x18\x05 \x03(\v2\x15.pedido.PaymentMethodR\x0epaymentMethods\x123\n" +
 	"\x05links\x18\x06 \x03(\v2\x1d.pedido.OnlineTransactionLinkR\x05links\x127\n" +
-	"\x15allow_partial_payment\x18\a \x01(\bH\x00R\x13allowPartialPayment\x88\x01\x01B\x18\n" +
+	"\x15allow_partial_payment\x18\a \x01(\bH\x00R\x13allowPartialPayment\x88\x01\x01\x12)\n" +
+	"\rhide_customer\x18\b \x01(\bB\x04\xe2A\x01\x03R\fhideCustomerB\x18\n" +
 	"\x16_allow_partial_payment\"k\n" +
 	"\rPaymentMethod\x12*\n" +
 	"\x11payment_method_id\x18\x01 \x01(\tR\x0fpaymentMethodId\x12.\n" +
