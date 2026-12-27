@@ -2003,9 +2003,12 @@ func (x *AddOrdersResponse) GetShipment() *Shipment {
 }
 
 type DispatchOrderRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	OrderId       string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`    // ID do pedido que sai para entrega, com tudo o que ainda não saiu
-	DriverId      string                 `protobuf:"bytes,2,opt,name=driver_id,json=driverId,proto3" json:"driver_id,omitempty"` // ID da pessoa que faz a entrega
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	OrderId  string                 `protobuf:"bytes,1,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`    // ID do pedido que sai para entrega
+	DriverId string                 `protobuf:"bytes,2,opt,name=driver_id,json=driverId,proto3" json:"driver_id,omitempty"` // ID da pessoa que faz a entrega
+	// Itens do pedido e quantidades que saem nesta entrega. Quem entrega fica também como
+	// transportador do carregamento. Vazio: sai tudo o que ainda não saiu.
+	Items         []*AddOrderItemInput `protobuf:"bytes,3,rep,name=items,proto3" json:"items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2052,6 +2055,13 @@ func (x *DispatchOrderRequest) GetDriverId() string {
 		return x.DriverId
 	}
 	return ""
+}
+
+func (x *DispatchOrderRequest) GetItems() []*AddOrderItemInput {
+	if x != nil {
+		return x.Items
+	}
+	return nil
 }
 
 type DispatchOrderResponse struct {
@@ -4526,10 +4536,11 @@ const file_apps_vendas_shipment_shipment_proto_rawDesc = "" +
 	"\rorder_item_id\x18\x02 \x01(\tR\vorderItemId\x12\x1a\n" +
 	"\bquantity\x18\x03 \x01(\x01R\bquantity\"C\n" +
 	"\x11AddOrdersResponse\x12.\n" +
-	"\bshipment\x18\x01 \x01(\v2\x12.shipment.ShipmentR\bshipment\"N\n" +
+	"\bshipment\x18\x01 \x01(\v2\x12.shipment.ShipmentR\bshipment\"\x81\x01\n" +
 	"\x14DispatchOrderRequest\x12\x19\n" +
 	"\border_id\x18\x01 \x01(\tR\aorderId\x12\x1b\n" +
-	"\tdriver_id\x18\x02 \x01(\tR\bdriverId\"G\n" +
+	"\tdriver_id\x18\x02 \x01(\tR\bdriverId\x121\n" +
+	"\x05items\x18\x03 \x03(\v2\x1b.shipment.AddOrderItemInputR\x05items\"G\n" +
 	"\x15DispatchOrderResponse\x12.\n" +
 	"\bshipment\x18\x01 \x01(\v2\x12.shipment.ShipmentR\bshipment\"D\n" +
 	"\x13RemoveOrdersRequest\x12\x0e\n" +
@@ -4875,90 +4886,91 @@ var file_apps_vendas_shipment_shipment_proto_depIdxs = []int32{
 	6,  // 31: shipment.ListResponse.shipmentList:type_name -> shipment.Shipment
 	24, // 32: shipment.AddOrdersRequest.items:type_name -> shipment.AddOrderItemInput
 	6,  // 33: shipment.AddOrdersResponse.shipment:type_name -> shipment.Shipment
-	6,  // 34: shipment.DispatchOrderResponse.shipment:type_name -> shipment.Shipment
-	6,  // 35: shipment.RemoveOrdersResponse.shipment:type_name -> shipment.Shipment
-	6,  // 36: shipment.CutProductResponse.shipment:type_name -> shipment.Shipment
-	6,  // 37: shipment.SynchronizeOrderResponse.shipment:type_name -> shipment.Shipment
-	6,  // 38: shipment.InvoiceOrdersResponse.shipment:type_name -> shipment.Shipment
-	40, // 39: shipment.InvoiceOrdersResponse.results:type_name -> shipment.InvoiceOrderResult
-	71, // 40: shipment.SettlementReportResponse.response:type_name -> report.Response
-	70, // 41: shipment.ReportRequest.filter:type_name -> Filter
-	71, // 42: shipment.ReportResponse.response:type_name -> report.Response
-	6,  // 43: shipment.CheckResponse.shipment:type_name -> shipment.Shipment
-	6,  // 44: shipment.StartTransitResponse.shipment:type_name -> shipment.Shipment
-	6,  // 45: shipment.CompleteResponse.shipment:type_name -> shipment.Shipment
-	6,  // 46: shipment.CancelDispatchResponse.shipment:type_name -> shipment.Shipment
-	3,  // 47: shipment.UpdateOrderDeliveryStatusRequest.new_status:type_name -> shipment.OrderDeliveryStatus
-	11, // 48: shipment.UpdateOrderDeliveryStatusRequest.delivery_location:type_name -> shipment.GeoLocation
-	6,  // 49: shipment.UpdateOrderDeliveryStatusResponse.shipment:type_name -> shipment.Shipment
-	2,  // 50: shipment.MyShipmentsRequest.dispatch_statuses:type_name -> shipment.DispatchStatus
-	6,  // 51: shipment.MyShipmentsResponse.shipmentList:type_name -> shipment.Shipment
-	68, // 52: shipment.ShipmentConfig.fields:type_name -> metadata.BasicFields
-	4,  // 53: shipment.ShipmentConfig.notification_channels:type_name -> shipment.NotificationChannel
-	3,  // 54: shipment.ShipmentConfig.notify_on_status:type_name -> shipment.OrderDeliveryStatus
-	57, // 55: shipment.GetShipmentConfigResponse.config:type_name -> shipment.ShipmentConfig
-	57, // 56: shipment.UpdateShipmentConfigRequest.config:type_name -> shipment.ShipmentConfig
-	69, // 57: shipment.UpdateShipmentConfigRequest.update_mask:type_name -> metadata.FieldMask
-	57, // 58: shipment.UpdateShipmentConfigResponse.config:type_name -> shipment.ShipmentConfig
-	64, // 59: shipment.DeliveryProgressResponse.deliveries:type_name -> shipment.DeliveryProgressDelivery
-	66, // 60: shipment.DeliveryProgressResponse.items:type_name -> shipment.DeliveryProgressItem
-	67, // 61: shipment.DeliveryProgressDelivery.date:type_name -> google.protobuf.Timestamp
-	5,  // 62: shipment.DeliveryProgressDelivery.status:type_name -> shipment.ScheduledDeliveryStatus
-	67, // 63: shipment.DeliveryProgressDelivery.fulfilled_at:type_name -> google.protobuf.Timestamp
-	65, // 64: shipment.DeliveryProgressDelivery.lines:type_name -> shipment.DeliveryProgressLine
-	13, // 65: shipment.ShipmentService.Create:input_type -> shipment.CreateRequest
-	15, // 66: shipment.ShipmentService.Update:input_type -> shipment.UpdateRequest
-	17, // 67: shipment.ShipmentService.Delete:input_type -> shipment.DeleteRequest
-	19, // 68: shipment.ShipmentService.Get:input_type -> shipment.GetRequest
-	21, // 69: shipment.ShipmentService.List:input_type -> shipment.ListRequest
-	23, // 70: shipment.ShipmentService.AddOrders:input_type -> shipment.AddOrdersRequest
-	28, // 71: shipment.ShipmentService.RemoveOrders:input_type -> shipment.RemoveOrdersRequest
-	30, // 72: shipment.ShipmentService.CutProduct:input_type -> shipment.CutProductRequest
-	32, // 73: shipment.ShipmentService.Print:input_type -> shipment.PrintRequest
-	34, // 74: shipment.ShipmentService.PrintOrders:input_type -> shipment.PrintOrdersRequest
-	36, // 75: shipment.ShipmentService.SynchronizeOrder:input_type -> shipment.SynchronizeOrderRequest
-	38, // 76: shipment.ShipmentService.InvoiceOrders:input_type -> shipment.InvoiceOrdersRequest
-	41, // 77: shipment.ShipmentService.SettlementReport:input_type -> shipment.SettlementReportRequest
-	45, // 78: shipment.ShipmentService.Check:input_type -> shipment.CheckRequest
-	47, // 79: shipment.ShipmentService.StartTransit:input_type -> shipment.StartTransitRequest
-	49, // 80: shipment.ShipmentService.Complete:input_type -> shipment.CompleteRequest
-	51, // 81: shipment.ShipmentService.CancelDispatch:input_type -> shipment.CancelDispatchRequest
-	53, // 82: shipment.ShipmentService.UpdateOrderDeliveryStatus:input_type -> shipment.UpdateOrderDeliveryStatusRequest
-	26, // 83: shipment.ShipmentService.DispatchOrder:input_type -> shipment.DispatchOrderRequest
-	62, // 84: shipment.ShipmentService.DeliveryProgress:input_type -> shipment.DeliveryProgressRequest
-	55, // 85: shipment.ShipmentService.MyShipments:input_type -> shipment.MyShipmentsRequest
-	43, // 86: shipment.ShipmentService.Report:input_type -> shipment.ReportRequest
-	58, // 87: shipment.ShipmentConfigService.GetConfig:input_type -> shipment.GetShipmentConfigRequest
-	60, // 88: shipment.ShipmentConfigService.UpdateConfig:input_type -> shipment.UpdateShipmentConfigRequest
-	14, // 89: shipment.ShipmentService.Create:output_type -> shipment.CreateResponse
-	16, // 90: shipment.ShipmentService.Update:output_type -> shipment.UpdateResponse
-	18, // 91: shipment.ShipmentService.Delete:output_type -> shipment.DeleteResponse
-	20, // 92: shipment.ShipmentService.Get:output_type -> shipment.GetResponse
-	22, // 93: shipment.ShipmentService.List:output_type -> shipment.ListResponse
-	25, // 94: shipment.ShipmentService.AddOrders:output_type -> shipment.AddOrdersResponse
-	29, // 95: shipment.ShipmentService.RemoveOrders:output_type -> shipment.RemoveOrdersResponse
-	31, // 96: shipment.ShipmentService.CutProduct:output_type -> shipment.CutProductResponse
-	33, // 97: shipment.ShipmentService.Print:output_type -> shipment.PrintResponse
-	35, // 98: shipment.ShipmentService.PrintOrders:output_type -> shipment.PrintOrdersResponse
-	37, // 99: shipment.ShipmentService.SynchronizeOrder:output_type -> shipment.SynchronizeOrderResponse
-	39, // 100: shipment.ShipmentService.InvoiceOrders:output_type -> shipment.InvoiceOrdersResponse
-	42, // 101: shipment.ShipmentService.SettlementReport:output_type -> shipment.SettlementReportResponse
-	46, // 102: shipment.ShipmentService.Check:output_type -> shipment.CheckResponse
-	48, // 103: shipment.ShipmentService.StartTransit:output_type -> shipment.StartTransitResponse
-	50, // 104: shipment.ShipmentService.Complete:output_type -> shipment.CompleteResponse
-	52, // 105: shipment.ShipmentService.CancelDispatch:output_type -> shipment.CancelDispatchResponse
-	54, // 106: shipment.ShipmentService.UpdateOrderDeliveryStatus:output_type -> shipment.UpdateOrderDeliveryStatusResponse
-	27, // 107: shipment.ShipmentService.DispatchOrder:output_type -> shipment.DispatchOrderResponse
-	63, // 108: shipment.ShipmentService.DeliveryProgress:output_type -> shipment.DeliveryProgressResponse
-	56, // 109: shipment.ShipmentService.MyShipments:output_type -> shipment.MyShipmentsResponse
-	44, // 110: shipment.ShipmentService.Report:output_type -> shipment.ReportResponse
-	59, // 111: shipment.ShipmentConfigService.GetConfig:output_type -> shipment.GetShipmentConfigResponse
-	61, // 112: shipment.ShipmentConfigService.UpdateConfig:output_type -> shipment.UpdateShipmentConfigResponse
-	89, // [89:113] is the sub-list for method output_type
-	65, // [65:89] is the sub-list for method input_type
-	65, // [65:65] is the sub-list for extension type_name
-	65, // [65:65] is the sub-list for extension extendee
-	0,  // [0:65] is the sub-list for field type_name
+	24, // 34: shipment.DispatchOrderRequest.items:type_name -> shipment.AddOrderItemInput
+	6,  // 35: shipment.DispatchOrderResponse.shipment:type_name -> shipment.Shipment
+	6,  // 36: shipment.RemoveOrdersResponse.shipment:type_name -> shipment.Shipment
+	6,  // 37: shipment.CutProductResponse.shipment:type_name -> shipment.Shipment
+	6,  // 38: shipment.SynchronizeOrderResponse.shipment:type_name -> shipment.Shipment
+	6,  // 39: shipment.InvoiceOrdersResponse.shipment:type_name -> shipment.Shipment
+	40, // 40: shipment.InvoiceOrdersResponse.results:type_name -> shipment.InvoiceOrderResult
+	71, // 41: shipment.SettlementReportResponse.response:type_name -> report.Response
+	70, // 42: shipment.ReportRequest.filter:type_name -> Filter
+	71, // 43: shipment.ReportResponse.response:type_name -> report.Response
+	6,  // 44: shipment.CheckResponse.shipment:type_name -> shipment.Shipment
+	6,  // 45: shipment.StartTransitResponse.shipment:type_name -> shipment.Shipment
+	6,  // 46: shipment.CompleteResponse.shipment:type_name -> shipment.Shipment
+	6,  // 47: shipment.CancelDispatchResponse.shipment:type_name -> shipment.Shipment
+	3,  // 48: shipment.UpdateOrderDeliveryStatusRequest.new_status:type_name -> shipment.OrderDeliveryStatus
+	11, // 49: shipment.UpdateOrderDeliveryStatusRequest.delivery_location:type_name -> shipment.GeoLocation
+	6,  // 50: shipment.UpdateOrderDeliveryStatusResponse.shipment:type_name -> shipment.Shipment
+	2,  // 51: shipment.MyShipmentsRequest.dispatch_statuses:type_name -> shipment.DispatchStatus
+	6,  // 52: shipment.MyShipmentsResponse.shipmentList:type_name -> shipment.Shipment
+	68, // 53: shipment.ShipmentConfig.fields:type_name -> metadata.BasicFields
+	4,  // 54: shipment.ShipmentConfig.notification_channels:type_name -> shipment.NotificationChannel
+	3,  // 55: shipment.ShipmentConfig.notify_on_status:type_name -> shipment.OrderDeliveryStatus
+	57, // 56: shipment.GetShipmentConfigResponse.config:type_name -> shipment.ShipmentConfig
+	57, // 57: shipment.UpdateShipmentConfigRequest.config:type_name -> shipment.ShipmentConfig
+	69, // 58: shipment.UpdateShipmentConfigRequest.update_mask:type_name -> metadata.FieldMask
+	57, // 59: shipment.UpdateShipmentConfigResponse.config:type_name -> shipment.ShipmentConfig
+	64, // 60: shipment.DeliveryProgressResponse.deliveries:type_name -> shipment.DeliveryProgressDelivery
+	66, // 61: shipment.DeliveryProgressResponse.items:type_name -> shipment.DeliveryProgressItem
+	67, // 62: shipment.DeliveryProgressDelivery.date:type_name -> google.protobuf.Timestamp
+	5,  // 63: shipment.DeliveryProgressDelivery.status:type_name -> shipment.ScheduledDeliveryStatus
+	67, // 64: shipment.DeliveryProgressDelivery.fulfilled_at:type_name -> google.protobuf.Timestamp
+	65, // 65: shipment.DeliveryProgressDelivery.lines:type_name -> shipment.DeliveryProgressLine
+	13, // 66: shipment.ShipmentService.Create:input_type -> shipment.CreateRequest
+	15, // 67: shipment.ShipmentService.Update:input_type -> shipment.UpdateRequest
+	17, // 68: shipment.ShipmentService.Delete:input_type -> shipment.DeleteRequest
+	19, // 69: shipment.ShipmentService.Get:input_type -> shipment.GetRequest
+	21, // 70: shipment.ShipmentService.List:input_type -> shipment.ListRequest
+	23, // 71: shipment.ShipmentService.AddOrders:input_type -> shipment.AddOrdersRequest
+	28, // 72: shipment.ShipmentService.RemoveOrders:input_type -> shipment.RemoveOrdersRequest
+	30, // 73: shipment.ShipmentService.CutProduct:input_type -> shipment.CutProductRequest
+	32, // 74: shipment.ShipmentService.Print:input_type -> shipment.PrintRequest
+	34, // 75: shipment.ShipmentService.PrintOrders:input_type -> shipment.PrintOrdersRequest
+	36, // 76: shipment.ShipmentService.SynchronizeOrder:input_type -> shipment.SynchronizeOrderRequest
+	38, // 77: shipment.ShipmentService.InvoiceOrders:input_type -> shipment.InvoiceOrdersRequest
+	41, // 78: shipment.ShipmentService.SettlementReport:input_type -> shipment.SettlementReportRequest
+	45, // 79: shipment.ShipmentService.Check:input_type -> shipment.CheckRequest
+	47, // 80: shipment.ShipmentService.StartTransit:input_type -> shipment.StartTransitRequest
+	49, // 81: shipment.ShipmentService.Complete:input_type -> shipment.CompleteRequest
+	51, // 82: shipment.ShipmentService.CancelDispatch:input_type -> shipment.CancelDispatchRequest
+	53, // 83: shipment.ShipmentService.UpdateOrderDeliveryStatus:input_type -> shipment.UpdateOrderDeliveryStatusRequest
+	26, // 84: shipment.ShipmentService.DispatchOrder:input_type -> shipment.DispatchOrderRequest
+	62, // 85: shipment.ShipmentService.DeliveryProgress:input_type -> shipment.DeliveryProgressRequest
+	55, // 86: shipment.ShipmentService.MyShipments:input_type -> shipment.MyShipmentsRequest
+	43, // 87: shipment.ShipmentService.Report:input_type -> shipment.ReportRequest
+	58, // 88: shipment.ShipmentConfigService.GetConfig:input_type -> shipment.GetShipmentConfigRequest
+	60, // 89: shipment.ShipmentConfigService.UpdateConfig:input_type -> shipment.UpdateShipmentConfigRequest
+	14, // 90: shipment.ShipmentService.Create:output_type -> shipment.CreateResponse
+	16, // 91: shipment.ShipmentService.Update:output_type -> shipment.UpdateResponse
+	18, // 92: shipment.ShipmentService.Delete:output_type -> shipment.DeleteResponse
+	20, // 93: shipment.ShipmentService.Get:output_type -> shipment.GetResponse
+	22, // 94: shipment.ShipmentService.List:output_type -> shipment.ListResponse
+	25, // 95: shipment.ShipmentService.AddOrders:output_type -> shipment.AddOrdersResponse
+	29, // 96: shipment.ShipmentService.RemoveOrders:output_type -> shipment.RemoveOrdersResponse
+	31, // 97: shipment.ShipmentService.CutProduct:output_type -> shipment.CutProductResponse
+	33, // 98: shipment.ShipmentService.Print:output_type -> shipment.PrintResponse
+	35, // 99: shipment.ShipmentService.PrintOrders:output_type -> shipment.PrintOrdersResponse
+	37, // 100: shipment.ShipmentService.SynchronizeOrder:output_type -> shipment.SynchronizeOrderResponse
+	39, // 101: shipment.ShipmentService.InvoiceOrders:output_type -> shipment.InvoiceOrdersResponse
+	42, // 102: shipment.ShipmentService.SettlementReport:output_type -> shipment.SettlementReportResponse
+	46, // 103: shipment.ShipmentService.Check:output_type -> shipment.CheckResponse
+	48, // 104: shipment.ShipmentService.StartTransit:output_type -> shipment.StartTransitResponse
+	50, // 105: shipment.ShipmentService.Complete:output_type -> shipment.CompleteResponse
+	52, // 106: shipment.ShipmentService.CancelDispatch:output_type -> shipment.CancelDispatchResponse
+	54, // 107: shipment.ShipmentService.UpdateOrderDeliveryStatus:output_type -> shipment.UpdateOrderDeliveryStatusResponse
+	27, // 108: shipment.ShipmentService.DispatchOrder:output_type -> shipment.DispatchOrderResponse
+	63, // 109: shipment.ShipmentService.DeliveryProgress:output_type -> shipment.DeliveryProgressResponse
+	56, // 110: shipment.ShipmentService.MyShipments:output_type -> shipment.MyShipmentsResponse
+	44, // 111: shipment.ShipmentService.Report:output_type -> shipment.ReportResponse
+	59, // 112: shipment.ShipmentConfigService.GetConfig:output_type -> shipment.GetShipmentConfigResponse
+	61, // 113: shipment.ShipmentConfigService.UpdateConfig:output_type -> shipment.UpdateShipmentConfigResponse
+	90, // [90:114] is the sub-list for method output_type
+	66, // [66:90] is the sub-list for method input_type
+	66, // [66:66] is the sub-list for extension type_name
+	66, // [66:66] is the sub-list for extension extendee
+	0,  // [0:66] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_shipment_shipment_proto_init() }

@@ -3357,20 +3357,22 @@ class DeletePedidoVinculadoResponse(_message.Message):
     def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ...) -> None: ...
 
 class EnviaNFeRequest(_message.Message):
-    __slots__ = ("ids", "tipo", "pessoaId", "apenas_gerar", "items", "origin_id")
+    __slots__ = ("ids", "tipo", "pessoaId", "apenas_gerar", "items", "origin_id", "carrier_person_id")
     IDS_FIELD_NUMBER: _ClassVar[int]
     TIPO_FIELD_NUMBER: _ClassVar[int]
     PESSOAID_FIELD_NUMBER: _ClassVar[int]
     APENAS_GERAR_FIELD_NUMBER: _ClassVar[int]
     ITEMS_FIELD_NUMBER: _ClassVar[int]
     ORIGIN_ID_FIELD_NUMBER: _ClassVar[int]
+    CARRIER_PERSON_ID_FIELD_NUMBER: _ClassVar[int]
     ids: _containers.RepeatedScalarFieldContainer[str]
     tipo: str
     pessoaId: str
     apenas_gerar: bool
     items: _containers.RepeatedCompositeFieldContainer[EnviaNFeItem]
     origin_id: str
-    def __init__(self, ids: _Optional[_Iterable[str]] = ..., tipo: _Optional[str] = ..., pessoaId: _Optional[str] = ..., apenas_gerar: _Optional[bool] = ..., items: _Optional[_Iterable[_Union[EnviaNFeItem, _Mapping]]] = ..., origin_id: _Optional[str] = ...) -> None: ...
+    carrier_person_id: str
+    def __init__(self, ids: _Optional[_Iterable[str]] = ..., tipo: _Optional[str] = ..., pessoaId: _Optional[str] = ..., apenas_gerar: _Optional[bool] = ..., items: _Optional[_Iterable[_Union[EnviaNFeItem, _Mapping]]] = ..., origin_id: _Optional[str] = ..., carrier_person_id: _Optional[str] = ...) -> None: ...
 
 class EnviaNFeItem(_message.Message):
     __slots__ = ("pedido_id", "item_id", "quantity")

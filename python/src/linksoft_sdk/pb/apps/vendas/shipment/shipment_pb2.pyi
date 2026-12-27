@@ -398,12 +398,14 @@ class AddOrdersResponse(_message.Message):
     def __init__(self, shipment: _Optional[_Union[Shipment, _Mapping]] = ...) -> None: ...
 
 class DispatchOrderRequest(_message.Message):
-    __slots__ = ("order_id", "driver_id")
+    __slots__ = ("order_id", "driver_id", "items")
     ORDER_ID_FIELD_NUMBER: _ClassVar[int]
     DRIVER_ID_FIELD_NUMBER: _ClassVar[int]
+    ITEMS_FIELD_NUMBER: _ClassVar[int]
     order_id: str
     driver_id: str
-    def __init__(self, order_id: _Optional[str] = ..., driver_id: _Optional[str] = ...) -> None: ...
+    items: _containers.RepeatedCompositeFieldContainer[AddOrderItemInput]
+    def __init__(self, order_id: _Optional[str] = ..., driver_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[AddOrderItemInput, _Mapping]]] = ...) -> None: ...
 
 class DispatchOrderResponse(_message.Message):
     __slots__ = ("shipment",)

@@ -17421,9 +17421,11 @@ type EnviaNFeRequest struct {
 	Items []*EnviaNFeItem `protobuf:"bytes,5,rep,name=items,proto3" json:"items,omitempty"`
 	// Identifica a origem da nota de parte dos itens (a entrega, por exemplo). Repetir a
 	// mesma origem com os mesmos itens devolve a nota já emitida, sem emitir outra.
-	OriginId      string `protobuf:"bytes,6,opt,name=origin_id,json=originId,proto3" json:"origin_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	OriginId string `protobuf:"bytes,6,opt,name=origin_id,json=originId,proto3" json:"origin_id,omitempty"`
+	// Transportador da nota de parte dos itens, no lugar do que está no documento.
+	CarrierPersonId string `protobuf:"bytes,7,opt,name=carrier_person_id,json=carrierPersonId,proto3" json:"carrier_person_id,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *EnviaNFeRequest) Reset() {
@@ -17494,6 +17496,13 @@ func (x *EnviaNFeRequest) GetItems() []*EnviaNFeItem {
 func (x *EnviaNFeRequest) GetOriginId() string {
 	if x != nil {
 		return x.OriginId
+	}
+	return ""
+}
+
+func (x *EnviaNFeRequest) GetCarrierPersonId() string {
+	if x != nil {
+		return x.CarrierPersonId
 	}
 	return ""
 }
@@ -21313,14 +21322,15 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x02id\x125\n" +
 	"\x11pedidoVinculadoId\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x11pedidoVinculadoId\"G\n" +
 	"\x1dDeletePedidoVinculadoResponse\x12&\n" +
-	"\x06pedido\x18\x01 \x01(\v2\x0e.pedido.PedidoR\x06pedido\"\xc8\x01\n" +
+	"\x06pedido\x18\x01 \x01(\v2\x0e.pedido.PedidoR\x06pedido\"\xf4\x01\n" +
 	"\x0fEnviaNFeRequest\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1b\n" +
 	"\x04tipo\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x04tipo\x12\x1a\n" +
 	"\bpessoaId\x18\x03 \x01(\tR\bpessoaId\x12!\n" +
 	"\fapenas_gerar\x18\x04 \x01(\bR\vapenasGerar\x12*\n" +
 	"\x05items\x18\x05 \x03(\v2\x14.pedido.EnviaNFeItemR\x05items\x12\x1b\n" +
-	"\torigin_id\x18\x06 \x01(\tR\boriginId\"`\n" +
+	"\torigin_id\x18\x06 \x01(\tR\boriginId\x12*\n" +
+	"\x11carrier_person_id\x18\a \x01(\tR\x0fcarrierPersonId\"`\n" +
 	"\fEnviaNFeItem\x12\x1b\n" +
 	"\tpedido_id\x18\x01 \x01(\tR\bpedidoId\x12\x17\n" +
 	"\aitem_id\x18\x02 \x01(\tR\x06itemId\x12\x1a\n" +
