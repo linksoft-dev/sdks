@@ -528,7 +528,9 @@ type FaturaRequest struct {
 	Ids        []string               `protobuf:"bytes,1,rep,name=ids,proto3" json:"ids,omitempty"`
 	Vencimento *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=vencimento,proto3" json:"vencimento,omitempty"`
 	// Descrição da fatura; vazio usa "FATURA".
-	Descricao     string `protobuf:"bytes,3,opt,name=descricao,proto3" json:"descricao,omitempty"`
+	Descricao string `protobuf:"bytes,3,opt,name=descricao,proto3" json:"descricao,omitempty"`
+	// Acréscimo cobrado na fatura além da soma dos títulos, em reais.
+	Surcharge     float64 `protobuf:"fixed64,4,opt,name=surcharge,proto3" json:"surcharge,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -582,6 +584,13 @@ func (x *FaturaRequest) GetDescricao() string {
 		return x.Descricao
 	}
 	return ""
+}
+
+func (x *FaturaRequest) GetSurcharge() float64 {
+	if x != nil {
+		return x.Surcharge
+	}
+	return 0
 }
 
 type FaturaResponse struct {
@@ -1130,8 +1139,10 @@ type Contas struct {
 	TotalAnticipationFee float64 `protobuf:"fixed64,84,opt,name=total_anticipation_fee,json=totalAnticipationFee,proto3" json:"total_anticipation_fee,omitempty"`
 	// Quando o favorecido pediu o pagamento desta conta. Vazio enquanto ele não pediu.
 	PaymentRequestedAt *timestamppb.Timestamp `protobuf:"bytes,85,opt,name=payment_requested_at,json=paymentRequestedAt,proto3" json:"payment_requested_at,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Acréscimo da fatura além da soma dos títulos que ela junta. Já faz parte do valor.
+	Surcharge     float64 `protobuf:"fixed64,86,opt,name=surcharge,proto3" json:"surcharge,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Contas) Reset() {
@@ -1757,6 +1768,13 @@ func (x *Contas) GetPaymentRequestedAt() *timestamppb.Timestamp {
 		return x.PaymentRequestedAt
 	}
 	return nil
+}
+
+func (x *Contas) GetSurcharge() float64 {
+	if x != nil {
+		return x.Surcharge
+	}
+	return 0
 }
 
 // Taxa detalha uma taxa retida sobre o recebimento: quem recebe a taxa, o percentual e o valor.
@@ -3957,8 +3975,11 @@ type FaturamentoConjuntoRequest struct {
 	// proporção do que cada uma deve.
 	AnticipationFeePercent float64 `protobuf:"fixed64,7,opt,name=anticipation_fee_percent,json=anticipationFeePercent,proto3" json:"anticipation_fee_percent,omitempty"`
 	AnticipationFeeAmount  float64 `protobuf:"fixed64,8,opt,name=anticipation_fee_amount,json=anticipationFeeAmount,proto3" json:"anticipation_fee_amount,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Data do pagamento, que não pode ser futura. Os juros e a multa do atraso contam até ela. Vazio
+	// usa a data de agora.
+	PaymentDate   *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=payment_date,json=paymentDate,proto3" json:"payment_date,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FaturamentoConjuntoRequest) Reset() {
@@ -4045,6 +4066,13 @@ func (x *FaturamentoConjuntoRequest) GetAnticipationFeeAmount() float64 {
 		return x.AnticipationFeeAmount
 	}
 	return 0
+}
+
+func (x *FaturamentoConjuntoRequest) GetPaymentDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PaymentDate
+	}
+	return nil
 }
 
 type FaturamentoConjuntoResponse struct {
@@ -5403,13 +5431,14 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\fnome_arquivo\x18\x06 \x01(\tR\vnomeArquivo\"W\n" +
 	"\x15LeDocumentoIaResponse\x12&\n" +
 	"\x06contas\x18\x01 \x03(\v2\x0e.contas.ContasR\x06contas\x12\x16\n" +
-	"\x06avisos\x18\x02 \x03(\tR\x06avisos\"{\n" +
+	"\x06avisos\x18\x02 \x03(\tR\x06avisos\"\x99\x01\n" +
 	"\rFaturaRequest\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12:\n" +
 	"\n" +
 	"vencimento\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"vencimento\x12\x1c\n" +
-	"\tdescricao\x18\x03 \x01(\tR\tdescricao\"8\n" +
+	"\tdescricao\x18\x03 \x01(\tR\tdescricao\x12\x1c\n" +
+	"\tsurcharge\x18\x04 \x01(\x01R\tsurcharge\"8\n" +
 	"\x0eFaturaResponse\x12&\n" +
 	"\x06contas\x18\x01 \x01(\v2\x0e.contas.ContasR\x06contas\"Q\n" +
 	"\x11GeraBoletoRequest\x12\x0e\n" +
@@ -5439,7 +5468,7 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\fwhatsapp_web\x18\x02 \x03(\v2\x18.contas.WhatsappWebEnvioR\vwhatsappWeb\"F\n" +
 	"\x10WhatsappWebEnvio\x12\x16\n" +
 	"\x06numero\x18\x01 \x01(\tR\x06numero\x12\x1a\n" +
-	"\bmensagem\x18\x02 \x01(\tR\bmensagem\"\xda\x1f\n" +
+	"\bmensagem\x18\x02 \x01(\tR\bmensagem\"\xfe\x1f\n" +
 	"\x06Contas\x12?\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12?\n" +
@@ -5540,7 +5569,8 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\tfatura_id\x18R \x01(\tB\x04\xe2A\x01\x03R\bfaturaId\x12C\n" +
 	"\x1edias_pagamento_apos_vencimento\x18S \x01(\x05R\x1bdiasPagamentoAposVencimento\x12?\n" +
 	"\x16total_anticipation_fee\x18T \x01(\x01B\t\xca>\x020\x01\xe2A\x01\x03R\x14totalAnticipationFee\x12R\n" +
-	"\x14payment_requested_at\x18U \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x12paymentRequestedAt\x1aV\n" +
+	"\x14payment_requested_at\x18U \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x12paymentRequestedAt\x12\"\n" +
+	"\tsurcharge\x18V \x01(\x01B\x04\xe2A\x01\x03R\tsurcharge\x1aV\n" +
 	"\x11CustomFieldsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12+\n" +
 	"\x05value\x18\x02 \x01(\v2\x15.metadata.CustomFieldR\x05value:\x028\x01:\x03\xc0>\x01\"\xb2\x01\n" +
@@ -5729,7 +5759,7 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\x13list_contas_request\x18\x01 \x01(\v2\x19.contas.ListContasRequestR\x11listContasRequest\x127\n" +
 	"\talteracao\x18\x02 \x01(\v2\x19.contas.AlteracaoConjuntaR\talteracao\"3\n" +
 	"\x19AlteracaoConjuntaResponse\x12\x16\n" +
-	"\x06result\x18\x01 \x01(\tR\x06result\"\xe4\x02\n" +
+	"\x06result\x18\x01 \x01(\tR\x06result\"\xa3\x03\n" +
 	"\x1aFaturamentoConjuntoRequest\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12,\n" +
 	"\x12forma_pagamento_id\x18\x02 \x01(\tR\x10formaPagamentoId\x120\n" +
@@ -5739,7 +5769,8 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"caixa_nome\x18\x05 \x01(\tR\tcaixaNome\x12(\n" +
 	"\x10carta_credito_id\x18\x06 \x01(\tR\x0ecartaCreditoId\x128\n" +
 	"\x18anticipation_fee_percent\x18\a \x01(\x01R\x16anticipationFeePercent\x126\n" +
-	"\x17anticipation_fee_amount\x18\b \x01(\x01R\x15anticipationFeeAmount\"5\n" +
+	"\x17anticipation_fee_amount\x18\b \x01(\x01R\x15anticipationFeeAmount\x12=\n" +
+	"\fpayment_date\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\vpaymentDate\"5\n" +
 	"\x1bFaturamentoConjuntoResponse\x12\x16\n" +
 	"\x06result\x18\x01 \x01(\tR\x06result\"'\n" +
 	"\x13MesclaContasRequest\x12\x10\n" +
@@ -6061,133 +6092,134 @@ var file_apps_financeiro_contas_contas_proto_depIdxs = []int32{
 	75,  // 59: contas.AlteracaoConjunta.vencimento:type_name -> google.protobuf.Timestamp
 	28,  // 60: contas.AlteracaoConjuntaRequest.list_contas_request:type_name -> contas.ListContasRequest
 	44,  // 61: contas.AlteracaoConjuntaRequest.alteracao:type_name -> contas.AlteracaoConjunta
-	74,  // 62: contas.ResumoDados.pessoasMap:type_name -> contas.ResumoDados.PessoasMapEntry
-	51,  // 63: contas.ResumoDados.pessoas:type_name -> contas.ResumoPessoa
-	52,  // 64: contas.ResumoPagarReceber.hoje:type_name -> contas.ResumoDados
-	52,  // 65: contas.ResumoPagarReceber.atrasada:type_name -> contas.ResumoDados
-	52,  // 66: contas.ResumoPagoRecebido.hoje:type_name -> contas.ResumoDados
-	54,  // 67: contas.DashboardResponse.pagar:type_name -> contas.ResumoPagarReceber
-	55,  // 68: contas.DashboardResponse.pago:type_name -> contas.ResumoPagoRecebido
-	54,  // 69: contas.DashboardResponse.receber:type_name -> contas.ResumoPagarReceber
-	55,  // 70: contas.DashboardResponse.recebido:type_name -> contas.ResumoPagoRecebido
-	53,  // 71: contas.DashboardResponse.pagar_receber_por_mes:type_name -> contas.ResumoMesAno
-	58,  // 72: contas.DashboardResponse.proximos_dias:type_name -> contas.ResumoDia
-	59,  // 73: contas.DashboardResponse.maiores_atrasos:type_name -> contas.ContaAtrasada
-	0,   // 74: contas.ReportRequest.type:type_name -> contas.Tipo
-	28,  // 75: contas.ReportRequest.list_contas_request:type_name -> contas.ListContasRequest
-	80,  // 76: contas.ReportResponse.response:type_name -> report.Response
-	15,  // 77: contas.CloneResponse.contas:type_name -> contas.Contas
-	80,  // 78: contas.DuplicataResponse.response:type_name -> report.Response
-	78,  // 79: contas.ExportRequest.filter:type_name -> Filter
-	80,  // 80: contas.ImprimirReciboResponse.response:type_name -> report.Response
-	81,  // 81: contas.Contas.CustomFieldsEntry.value:type_name -> metadata.CustomField
-	42,  // 82: contas.ImportResponse.ErrosByCategoryEntry.value:type_name -> contas.ImportErrorGroup
-	51,  // 83: contas.ResumoDados.PessoasMapEntry.value:type_name -> contas.ResumoPessoa
-	20,  // 84: contas.ContasReceberService.Create:input_type -> contas.CreateContasRequest
-	22,  // 85: contas.ContasReceberService.Update:input_type -> contas.UpdateContasRequest
-	24,  // 86: contas.ContasReceberService.Delete:input_type -> contas.DeleteContasRequest
-	26,  // 87: contas.ContasReceberService.Get:input_type -> contas.GetContasRequest
-	28,  // 88: contas.ContasReceberService.List:input_type -> contas.ListContasRequest
-	30,  // 89: contas.ContasReceberService.Cancelar:input_type -> contas.CancelarRequest
-	32,  // 90: contas.ContasReceberService.AddPagamento:input_type -> contas.AddPagamentoRequest
-	34,  // 91: contas.ContasReceberService.UpdatePagamento:input_type -> contas.UpdatePagamentoRequest
-	36,  // 92: contas.ContasReceberService.DeletePagamento:input_type -> contas.DeletePagamentoRequest
-	38,  // 93: contas.ContasReceberService.AtualizaComprovante:input_type -> contas.AtualizaComprovanteRequest
-	40,  // 94: contas.ContasReceberService.Import:input_type -> contas.ImportRequest
-	45,  // 95: contas.ContasReceberService.AlteracaoConjunta:input_type -> contas.AlteracaoConjuntaRequest
-	47,  // 96: contas.ContasReceberService.FaturamentoConjunto:input_type -> contas.FaturamentoConjuntoRequest
-	49,  // 97: contas.ContasReceberService.MesclaContas:input_type -> contas.MesclaContasRequest
-	56,  // 98: contas.ContasReceberService.Dashboard:input_type -> contas.DashboardRequest
-	60,  // 99: contas.ContasReceberService.Report:input_type -> contas.ReportRequest
-	66,  // 100: contas.ContasReceberService.Duplicata:input_type -> contas.DuplicataRequest
-	62,  // 101: contas.ContasReceberService.Clone:input_type -> contas.CloneRequest
-	64,  // 102: contas.ContasReceberService.GetOutstandingBalance:input_type -> contas.GetOutstandingBalanceRequest
-	68,  // 103: contas.ContasReceberService.Export:input_type -> contas.ExportRequest
-	70,  // 104: contas.ContasReceberService.ImprimirRecibo:input_type -> contas.ImprimirReciboRequest
-	11,  // 105: contas.ContasReceberService.SendPaymentLink:input_type -> contas.SendPaymentLinkRequest
-	9,   // 106: contas.ContasReceberService.GeraBoleto:input_type -> contas.GeraBoletoRequest
-	7,   // 107: contas.ContasReceberService.Fatura:input_type -> contas.FaturaRequest
-	2,   // 108: contas.ContasReceberService.SugerePlanoContaIa:input_type -> contas.SugerePlanoContaIaRequest
-	5,   // 109: contas.ContasReceberService.LeDocumentoIa:input_type -> contas.LeDocumentoIaRequest
-	20,  // 110: contas.ContasPagarService.Create:input_type -> contas.CreateContasRequest
-	22,  // 111: contas.ContasPagarService.Update:input_type -> contas.UpdateContasRequest
-	24,  // 112: contas.ContasPagarService.Delete:input_type -> contas.DeleteContasRequest
-	26,  // 113: contas.ContasPagarService.Get:input_type -> contas.GetContasRequest
-	28,  // 114: contas.ContasPagarService.List:input_type -> contas.ListContasRequest
-	30,  // 115: contas.ContasPagarService.Cancelar:input_type -> contas.CancelarRequest
-	32,  // 116: contas.ContasPagarService.AddPagamento:input_type -> contas.AddPagamentoRequest
-	34,  // 117: contas.ContasPagarService.UpdatePagamento:input_type -> contas.UpdatePagamentoRequest
-	36,  // 118: contas.ContasPagarService.DeletePagamento:input_type -> contas.DeletePagamentoRequest
-	38,  // 119: contas.ContasPagarService.AtualizaComprovante:input_type -> contas.AtualizaComprovanteRequest
-	40,  // 120: contas.ContasPagarService.Import:input_type -> contas.ImportRequest
-	45,  // 121: contas.ContasPagarService.AlteracaoConjunta:input_type -> contas.AlteracaoConjuntaRequest
-	47,  // 122: contas.ContasPagarService.FaturamentoConjunto:input_type -> contas.FaturamentoConjuntoRequest
-	49,  // 123: contas.ContasPagarService.MesclaContas:input_type -> contas.MesclaContasRequest
-	56,  // 124: contas.ContasPagarService.Dashboard:input_type -> contas.DashboardRequest
-	60,  // 125: contas.ContasPagarService.Report:input_type -> contas.ReportRequest
-	66,  // 126: contas.ContasPagarService.Duplicata:input_type -> contas.DuplicataRequest
-	62,  // 127: contas.ContasPagarService.Clone:input_type -> contas.CloneRequest
-	64,  // 128: contas.ContasPagarService.GetOutstandingBalance:input_type -> contas.GetOutstandingBalanceRequest
-	68,  // 129: contas.ContasPagarService.Export:input_type -> contas.ExportRequest
-	70,  // 130: contas.ContasPagarService.ImprimirRecibo:input_type -> contas.ImprimirReciboRequest
-	2,   // 131: contas.ContasPagarService.SugerePlanoContaIa:input_type -> contas.SugerePlanoContaIaRequest
-	5,   // 132: contas.ContasPagarService.LeDocumentoIa:input_type -> contas.LeDocumentoIaRequest
-	60,  // 133: contas.ContasService.Report:input_type -> contas.ReportRequest
-	21,  // 134: contas.ContasReceberService.Create:output_type -> contas.CreateContasResponse
-	23,  // 135: contas.ContasReceberService.Update:output_type -> contas.UpdateContasResponse
-	25,  // 136: contas.ContasReceberService.Delete:output_type -> contas.DeleteContasResponse
-	27,  // 137: contas.ContasReceberService.Get:output_type -> contas.GetContasResponse
-	29,  // 138: contas.ContasReceberService.List:output_type -> contas.ListContasResponse
-	31,  // 139: contas.ContasReceberService.Cancelar:output_type -> contas.CancelarResponse
-	33,  // 140: contas.ContasReceberService.AddPagamento:output_type -> contas.AddPagamentoResponse
-	35,  // 141: contas.ContasReceberService.UpdatePagamento:output_type -> contas.UpdatePagamentoResponse
-	37,  // 142: contas.ContasReceberService.DeletePagamento:output_type -> contas.DeletePagamentoResponse
-	39,  // 143: contas.ContasReceberService.AtualizaComprovante:output_type -> contas.AtualizaComprovanteResponse
-	41,  // 144: contas.ContasReceberService.Import:output_type -> contas.ImportResponse
-	46,  // 145: contas.ContasReceberService.AlteracaoConjunta:output_type -> contas.AlteracaoConjuntaResponse
-	48,  // 146: contas.ContasReceberService.FaturamentoConjunto:output_type -> contas.FaturamentoConjuntoResponse
-	50,  // 147: contas.ContasReceberService.MesclaContas:output_type -> contas.MesclaContasResponse
-	57,  // 148: contas.ContasReceberService.Dashboard:output_type -> contas.DashboardResponse
-	61,  // 149: contas.ContasReceberService.Report:output_type -> contas.ReportResponse
-	67,  // 150: contas.ContasReceberService.Duplicata:output_type -> contas.DuplicataResponse
-	63,  // 151: contas.ContasReceberService.Clone:output_type -> contas.CloneResponse
-	65,  // 152: contas.ContasReceberService.GetOutstandingBalance:output_type -> contas.GetOutstandingBalanceResponse
-	69,  // 153: contas.ContasReceberService.Export:output_type -> contas.ExportResponse
-	71,  // 154: contas.ContasReceberService.ImprimirRecibo:output_type -> contas.ImprimirReciboResponse
-	13,  // 155: contas.ContasReceberService.SendPaymentLink:output_type -> contas.SendPaymentLinkResponse
-	10,  // 156: contas.ContasReceberService.GeraBoleto:output_type -> contas.GeraBoletoResponse
-	8,   // 157: contas.ContasReceberService.Fatura:output_type -> contas.FaturaResponse
-	4,   // 158: contas.ContasReceberService.SugerePlanoContaIa:output_type -> contas.SugerePlanoContaIaResponse
-	6,   // 159: contas.ContasReceberService.LeDocumentoIa:output_type -> contas.LeDocumentoIaResponse
-	21,  // 160: contas.ContasPagarService.Create:output_type -> contas.CreateContasResponse
-	23,  // 161: contas.ContasPagarService.Update:output_type -> contas.UpdateContasResponse
-	25,  // 162: contas.ContasPagarService.Delete:output_type -> contas.DeleteContasResponse
-	27,  // 163: contas.ContasPagarService.Get:output_type -> contas.GetContasResponse
-	29,  // 164: contas.ContasPagarService.List:output_type -> contas.ListContasResponse
-	31,  // 165: contas.ContasPagarService.Cancelar:output_type -> contas.CancelarResponse
-	33,  // 166: contas.ContasPagarService.AddPagamento:output_type -> contas.AddPagamentoResponse
-	35,  // 167: contas.ContasPagarService.UpdatePagamento:output_type -> contas.UpdatePagamentoResponse
-	37,  // 168: contas.ContasPagarService.DeletePagamento:output_type -> contas.DeletePagamentoResponse
-	39,  // 169: contas.ContasPagarService.AtualizaComprovante:output_type -> contas.AtualizaComprovanteResponse
-	41,  // 170: contas.ContasPagarService.Import:output_type -> contas.ImportResponse
-	46,  // 171: contas.ContasPagarService.AlteracaoConjunta:output_type -> contas.AlteracaoConjuntaResponse
-	48,  // 172: contas.ContasPagarService.FaturamentoConjunto:output_type -> contas.FaturamentoConjuntoResponse
-	50,  // 173: contas.ContasPagarService.MesclaContas:output_type -> contas.MesclaContasResponse
-	57,  // 174: contas.ContasPagarService.Dashboard:output_type -> contas.DashboardResponse
-	61,  // 175: contas.ContasPagarService.Report:output_type -> contas.ReportResponse
-	67,  // 176: contas.ContasPagarService.Duplicata:output_type -> contas.DuplicataResponse
-	63,  // 177: contas.ContasPagarService.Clone:output_type -> contas.CloneResponse
-	65,  // 178: contas.ContasPagarService.GetOutstandingBalance:output_type -> contas.GetOutstandingBalanceResponse
-	69,  // 179: contas.ContasPagarService.Export:output_type -> contas.ExportResponse
-	71,  // 180: contas.ContasPagarService.ImprimirRecibo:output_type -> contas.ImprimirReciboResponse
-	4,   // 181: contas.ContasPagarService.SugerePlanoContaIa:output_type -> contas.SugerePlanoContaIaResponse
-	6,   // 182: contas.ContasPagarService.LeDocumentoIa:output_type -> contas.LeDocumentoIaResponse
-	61,  // 183: contas.ContasService.Report:output_type -> contas.ReportResponse
-	134, // [134:184] is the sub-list for method output_type
-	84,  // [84:134] is the sub-list for method input_type
-	84,  // [84:84] is the sub-list for extension type_name
-	84,  // [84:84] is the sub-list for extension extendee
-	0,   // [0:84] is the sub-list for field type_name
+	75,  // 62: contas.FaturamentoConjuntoRequest.payment_date:type_name -> google.protobuf.Timestamp
+	74,  // 63: contas.ResumoDados.pessoasMap:type_name -> contas.ResumoDados.PessoasMapEntry
+	51,  // 64: contas.ResumoDados.pessoas:type_name -> contas.ResumoPessoa
+	52,  // 65: contas.ResumoPagarReceber.hoje:type_name -> contas.ResumoDados
+	52,  // 66: contas.ResumoPagarReceber.atrasada:type_name -> contas.ResumoDados
+	52,  // 67: contas.ResumoPagoRecebido.hoje:type_name -> contas.ResumoDados
+	54,  // 68: contas.DashboardResponse.pagar:type_name -> contas.ResumoPagarReceber
+	55,  // 69: contas.DashboardResponse.pago:type_name -> contas.ResumoPagoRecebido
+	54,  // 70: contas.DashboardResponse.receber:type_name -> contas.ResumoPagarReceber
+	55,  // 71: contas.DashboardResponse.recebido:type_name -> contas.ResumoPagoRecebido
+	53,  // 72: contas.DashboardResponse.pagar_receber_por_mes:type_name -> contas.ResumoMesAno
+	58,  // 73: contas.DashboardResponse.proximos_dias:type_name -> contas.ResumoDia
+	59,  // 74: contas.DashboardResponse.maiores_atrasos:type_name -> contas.ContaAtrasada
+	0,   // 75: contas.ReportRequest.type:type_name -> contas.Tipo
+	28,  // 76: contas.ReportRequest.list_contas_request:type_name -> contas.ListContasRequest
+	80,  // 77: contas.ReportResponse.response:type_name -> report.Response
+	15,  // 78: contas.CloneResponse.contas:type_name -> contas.Contas
+	80,  // 79: contas.DuplicataResponse.response:type_name -> report.Response
+	78,  // 80: contas.ExportRequest.filter:type_name -> Filter
+	80,  // 81: contas.ImprimirReciboResponse.response:type_name -> report.Response
+	81,  // 82: contas.Contas.CustomFieldsEntry.value:type_name -> metadata.CustomField
+	42,  // 83: contas.ImportResponse.ErrosByCategoryEntry.value:type_name -> contas.ImportErrorGroup
+	51,  // 84: contas.ResumoDados.PessoasMapEntry.value:type_name -> contas.ResumoPessoa
+	20,  // 85: contas.ContasReceberService.Create:input_type -> contas.CreateContasRequest
+	22,  // 86: contas.ContasReceberService.Update:input_type -> contas.UpdateContasRequest
+	24,  // 87: contas.ContasReceberService.Delete:input_type -> contas.DeleteContasRequest
+	26,  // 88: contas.ContasReceberService.Get:input_type -> contas.GetContasRequest
+	28,  // 89: contas.ContasReceberService.List:input_type -> contas.ListContasRequest
+	30,  // 90: contas.ContasReceberService.Cancelar:input_type -> contas.CancelarRequest
+	32,  // 91: contas.ContasReceberService.AddPagamento:input_type -> contas.AddPagamentoRequest
+	34,  // 92: contas.ContasReceberService.UpdatePagamento:input_type -> contas.UpdatePagamentoRequest
+	36,  // 93: contas.ContasReceberService.DeletePagamento:input_type -> contas.DeletePagamentoRequest
+	38,  // 94: contas.ContasReceberService.AtualizaComprovante:input_type -> contas.AtualizaComprovanteRequest
+	40,  // 95: contas.ContasReceberService.Import:input_type -> contas.ImportRequest
+	45,  // 96: contas.ContasReceberService.AlteracaoConjunta:input_type -> contas.AlteracaoConjuntaRequest
+	47,  // 97: contas.ContasReceberService.FaturamentoConjunto:input_type -> contas.FaturamentoConjuntoRequest
+	49,  // 98: contas.ContasReceberService.MesclaContas:input_type -> contas.MesclaContasRequest
+	56,  // 99: contas.ContasReceberService.Dashboard:input_type -> contas.DashboardRequest
+	60,  // 100: contas.ContasReceberService.Report:input_type -> contas.ReportRequest
+	66,  // 101: contas.ContasReceberService.Duplicata:input_type -> contas.DuplicataRequest
+	62,  // 102: contas.ContasReceberService.Clone:input_type -> contas.CloneRequest
+	64,  // 103: contas.ContasReceberService.GetOutstandingBalance:input_type -> contas.GetOutstandingBalanceRequest
+	68,  // 104: contas.ContasReceberService.Export:input_type -> contas.ExportRequest
+	70,  // 105: contas.ContasReceberService.ImprimirRecibo:input_type -> contas.ImprimirReciboRequest
+	11,  // 106: contas.ContasReceberService.SendPaymentLink:input_type -> contas.SendPaymentLinkRequest
+	9,   // 107: contas.ContasReceberService.GeraBoleto:input_type -> contas.GeraBoletoRequest
+	7,   // 108: contas.ContasReceberService.Fatura:input_type -> contas.FaturaRequest
+	2,   // 109: contas.ContasReceberService.SugerePlanoContaIa:input_type -> contas.SugerePlanoContaIaRequest
+	5,   // 110: contas.ContasReceberService.LeDocumentoIa:input_type -> contas.LeDocumentoIaRequest
+	20,  // 111: contas.ContasPagarService.Create:input_type -> contas.CreateContasRequest
+	22,  // 112: contas.ContasPagarService.Update:input_type -> contas.UpdateContasRequest
+	24,  // 113: contas.ContasPagarService.Delete:input_type -> contas.DeleteContasRequest
+	26,  // 114: contas.ContasPagarService.Get:input_type -> contas.GetContasRequest
+	28,  // 115: contas.ContasPagarService.List:input_type -> contas.ListContasRequest
+	30,  // 116: contas.ContasPagarService.Cancelar:input_type -> contas.CancelarRequest
+	32,  // 117: contas.ContasPagarService.AddPagamento:input_type -> contas.AddPagamentoRequest
+	34,  // 118: contas.ContasPagarService.UpdatePagamento:input_type -> contas.UpdatePagamentoRequest
+	36,  // 119: contas.ContasPagarService.DeletePagamento:input_type -> contas.DeletePagamentoRequest
+	38,  // 120: contas.ContasPagarService.AtualizaComprovante:input_type -> contas.AtualizaComprovanteRequest
+	40,  // 121: contas.ContasPagarService.Import:input_type -> contas.ImportRequest
+	45,  // 122: contas.ContasPagarService.AlteracaoConjunta:input_type -> contas.AlteracaoConjuntaRequest
+	47,  // 123: contas.ContasPagarService.FaturamentoConjunto:input_type -> contas.FaturamentoConjuntoRequest
+	49,  // 124: contas.ContasPagarService.MesclaContas:input_type -> contas.MesclaContasRequest
+	56,  // 125: contas.ContasPagarService.Dashboard:input_type -> contas.DashboardRequest
+	60,  // 126: contas.ContasPagarService.Report:input_type -> contas.ReportRequest
+	66,  // 127: contas.ContasPagarService.Duplicata:input_type -> contas.DuplicataRequest
+	62,  // 128: contas.ContasPagarService.Clone:input_type -> contas.CloneRequest
+	64,  // 129: contas.ContasPagarService.GetOutstandingBalance:input_type -> contas.GetOutstandingBalanceRequest
+	68,  // 130: contas.ContasPagarService.Export:input_type -> contas.ExportRequest
+	70,  // 131: contas.ContasPagarService.ImprimirRecibo:input_type -> contas.ImprimirReciboRequest
+	2,   // 132: contas.ContasPagarService.SugerePlanoContaIa:input_type -> contas.SugerePlanoContaIaRequest
+	5,   // 133: contas.ContasPagarService.LeDocumentoIa:input_type -> contas.LeDocumentoIaRequest
+	60,  // 134: contas.ContasService.Report:input_type -> contas.ReportRequest
+	21,  // 135: contas.ContasReceberService.Create:output_type -> contas.CreateContasResponse
+	23,  // 136: contas.ContasReceberService.Update:output_type -> contas.UpdateContasResponse
+	25,  // 137: contas.ContasReceberService.Delete:output_type -> contas.DeleteContasResponse
+	27,  // 138: contas.ContasReceberService.Get:output_type -> contas.GetContasResponse
+	29,  // 139: contas.ContasReceberService.List:output_type -> contas.ListContasResponse
+	31,  // 140: contas.ContasReceberService.Cancelar:output_type -> contas.CancelarResponse
+	33,  // 141: contas.ContasReceberService.AddPagamento:output_type -> contas.AddPagamentoResponse
+	35,  // 142: contas.ContasReceberService.UpdatePagamento:output_type -> contas.UpdatePagamentoResponse
+	37,  // 143: contas.ContasReceberService.DeletePagamento:output_type -> contas.DeletePagamentoResponse
+	39,  // 144: contas.ContasReceberService.AtualizaComprovante:output_type -> contas.AtualizaComprovanteResponse
+	41,  // 145: contas.ContasReceberService.Import:output_type -> contas.ImportResponse
+	46,  // 146: contas.ContasReceberService.AlteracaoConjunta:output_type -> contas.AlteracaoConjuntaResponse
+	48,  // 147: contas.ContasReceberService.FaturamentoConjunto:output_type -> contas.FaturamentoConjuntoResponse
+	50,  // 148: contas.ContasReceberService.MesclaContas:output_type -> contas.MesclaContasResponse
+	57,  // 149: contas.ContasReceberService.Dashboard:output_type -> contas.DashboardResponse
+	61,  // 150: contas.ContasReceberService.Report:output_type -> contas.ReportResponse
+	67,  // 151: contas.ContasReceberService.Duplicata:output_type -> contas.DuplicataResponse
+	63,  // 152: contas.ContasReceberService.Clone:output_type -> contas.CloneResponse
+	65,  // 153: contas.ContasReceberService.GetOutstandingBalance:output_type -> contas.GetOutstandingBalanceResponse
+	69,  // 154: contas.ContasReceberService.Export:output_type -> contas.ExportResponse
+	71,  // 155: contas.ContasReceberService.ImprimirRecibo:output_type -> contas.ImprimirReciboResponse
+	13,  // 156: contas.ContasReceberService.SendPaymentLink:output_type -> contas.SendPaymentLinkResponse
+	10,  // 157: contas.ContasReceberService.GeraBoleto:output_type -> contas.GeraBoletoResponse
+	8,   // 158: contas.ContasReceberService.Fatura:output_type -> contas.FaturaResponse
+	4,   // 159: contas.ContasReceberService.SugerePlanoContaIa:output_type -> contas.SugerePlanoContaIaResponse
+	6,   // 160: contas.ContasReceberService.LeDocumentoIa:output_type -> contas.LeDocumentoIaResponse
+	21,  // 161: contas.ContasPagarService.Create:output_type -> contas.CreateContasResponse
+	23,  // 162: contas.ContasPagarService.Update:output_type -> contas.UpdateContasResponse
+	25,  // 163: contas.ContasPagarService.Delete:output_type -> contas.DeleteContasResponse
+	27,  // 164: contas.ContasPagarService.Get:output_type -> contas.GetContasResponse
+	29,  // 165: contas.ContasPagarService.List:output_type -> contas.ListContasResponse
+	31,  // 166: contas.ContasPagarService.Cancelar:output_type -> contas.CancelarResponse
+	33,  // 167: contas.ContasPagarService.AddPagamento:output_type -> contas.AddPagamentoResponse
+	35,  // 168: contas.ContasPagarService.UpdatePagamento:output_type -> contas.UpdatePagamentoResponse
+	37,  // 169: contas.ContasPagarService.DeletePagamento:output_type -> contas.DeletePagamentoResponse
+	39,  // 170: contas.ContasPagarService.AtualizaComprovante:output_type -> contas.AtualizaComprovanteResponse
+	41,  // 171: contas.ContasPagarService.Import:output_type -> contas.ImportResponse
+	46,  // 172: contas.ContasPagarService.AlteracaoConjunta:output_type -> contas.AlteracaoConjuntaResponse
+	48,  // 173: contas.ContasPagarService.FaturamentoConjunto:output_type -> contas.FaturamentoConjuntoResponse
+	50,  // 174: contas.ContasPagarService.MesclaContas:output_type -> contas.MesclaContasResponse
+	57,  // 175: contas.ContasPagarService.Dashboard:output_type -> contas.DashboardResponse
+	61,  // 176: contas.ContasPagarService.Report:output_type -> contas.ReportResponse
+	67,  // 177: contas.ContasPagarService.Duplicata:output_type -> contas.DuplicataResponse
+	63,  // 178: contas.ContasPagarService.Clone:output_type -> contas.CloneResponse
+	65,  // 179: contas.ContasPagarService.GetOutstandingBalance:output_type -> contas.GetOutstandingBalanceResponse
+	69,  // 180: contas.ContasPagarService.Export:output_type -> contas.ExportResponse
+	71,  // 181: contas.ContasPagarService.ImprimirRecibo:output_type -> contas.ImprimirReciboResponse
+	4,   // 182: contas.ContasPagarService.SugerePlanoContaIa:output_type -> contas.SugerePlanoContaIaResponse
+	6,   // 183: contas.ContasPagarService.LeDocumentoIa:output_type -> contas.LeDocumentoIaResponse
+	61,  // 184: contas.ContasService.Report:output_type -> contas.ReportResponse
+	135, // [135:185] is the sub-list for method output_type
+	85,  // [85:135] is the sub-list for method input_type
+	85,  // [85:85] is the sub-list for extension type_name
+	85,  // [85:85] is the sub-list for extension extendee
+	0,   // [0:85] is the sub-list for field type_name
 }
 
 func init() { file_apps_financeiro_contas_contas_proto_init() }

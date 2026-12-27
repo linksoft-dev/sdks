@@ -30,6 +30,7 @@ class Fechamento(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     FECHAMENTO_MENSAL: _ClassVar[Fechamento]
     FECHAMENTO_QUINZENAL: _ClassVar[Fechamento]
     FECHAMENTO_SEMANAL: _ClassVar[Fechamento]
+    FECHAMENTO_MANUAL: _ClassVar[Fechamento]
 ENVIO_CONSUMO_NAO_ENVIA: EnvioConsumo
 ENVIO_CONSUMO_DIARIO: EnvioConsumo
 ENVIO_CONSUMO_SEMANAL: EnvioConsumo
@@ -38,9 +39,10 @@ ENVIO_CONSUMO_CADA_VENDA: EnvioConsumo
 FECHAMENTO_MENSAL: Fechamento
 FECHAMENTO_QUINZENAL: Fechamento
 FECHAMENTO_SEMANAL: Fechamento
+FECHAMENTO_MANUAL: Fechamento
 
 class Convenio(_message.Message):
-    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "fields", "pessoa_id", "pessoa_nome", "ativo", "fechamento", "dia_fechamento", "prazo_vencimento_dias", "forma_pagamento_id", "forma_pagamento_nome", "emite_nfe", "exige_km", "exige_motorista", "bloqueia_atraso_dias", "obs", "exige_veiculo_cadastrado", "mensagem_pdv", "vias_comprovante", "nfe_na_fatura", "limite_litros_abastecimento", "limite_valor_abastecimento", "limite_litros_dia", "limite_litros_mes", "limite_valor_fatura", "envio_consumo", "envio_consumo_email", "envio_consumo_whatsapp", "envio_consumo_periodo", "titulo_pendente_numero", "titulo_pendente_vencimento", "titulo_pendente_id", "requires_plate", "send_invoice", "no_fiscal_note")
+    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "fields", "pessoa_id", "pessoa_nome", "ativo", "fechamento", "dia_fechamento", "prazo_vencimento_dias", "forma_pagamento_id", "forma_pagamento_nome", "emite_nfe", "exige_km", "exige_motorista", "bloqueia_atraso_dias", "obs", "exige_veiculo_cadastrado", "mensagem_pdv", "vias_comprovante", "nfe_na_fatura", "limite_litros_abastecimento", "limite_valor_abastecimento", "limite_litros_dia", "limite_litros_mes", "limite_valor_fatura", "envio_consumo", "envio_consumo_email", "envio_consumo_whatsapp", "envio_consumo_periodo", "titulo_pendente_numero", "titulo_pendente_vencimento", "titulo_pendente_id", "requires_plate", "send_invoice", "no_fiscal_note", "surcharge_per_liter")
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -79,6 +81,7 @@ class Convenio(_message.Message):
     REQUIRES_PLATE_FIELD_NUMBER: _ClassVar[int]
     SEND_INVOICE_FIELD_NUMBER: _ClassVar[int]
     NO_FISCAL_NOTE_FIELD_NUMBER: _ClassVar[int]
+    SURCHARGE_PER_LITER_FIELD_NUMBER: _ClassVar[int]
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     user_id: str
@@ -117,7 +120,8 @@ class Convenio(_message.Message):
     requires_plate: bool
     send_invoice: bool
     no_fiscal_note: bool
-    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., pessoa_id: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., ativo: _Optional[bool] = ..., fechamento: _Optional[_Union[Fechamento, str]] = ..., dia_fechamento: _Optional[int] = ..., prazo_vencimento_dias: _Optional[int] = ..., forma_pagamento_id: _Optional[str] = ..., forma_pagamento_nome: _Optional[str] = ..., emite_nfe: _Optional[bool] = ..., exige_km: _Optional[bool] = ..., exige_motorista: _Optional[bool] = ..., bloqueia_atraso_dias: _Optional[int] = ..., obs: _Optional[str] = ..., exige_veiculo_cadastrado: _Optional[bool] = ..., mensagem_pdv: _Optional[str] = ..., vias_comprovante: _Optional[int] = ..., nfe_na_fatura: _Optional[bool] = ..., limite_litros_abastecimento: _Optional[float] = ..., limite_valor_abastecimento: _Optional[float] = ..., limite_litros_dia: _Optional[float] = ..., limite_litros_mes: _Optional[float] = ..., limite_valor_fatura: _Optional[float] = ..., envio_consumo: _Optional[_Union[EnvioConsumo, str]] = ..., envio_consumo_email: _Optional[bool] = ..., envio_consumo_whatsapp: _Optional[bool] = ..., envio_consumo_periodo: _Optional[str] = ..., titulo_pendente_numero: _Optional[int] = ..., titulo_pendente_vencimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., titulo_pendente_id: _Optional[str] = ..., requires_plate: _Optional[bool] = ..., send_invoice: _Optional[bool] = ..., no_fiscal_note: _Optional[bool] = ...) -> None: ...
+    surcharge_per_liter: float
+    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., pessoa_id: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., ativo: _Optional[bool] = ..., fechamento: _Optional[_Union[Fechamento, str]] = ..., dia_fechamento: _Optional[int] = ..., prazo_vencimento_dias: _Optional[int] = ..., forma_pagamento_id: _Optional[str] = ..., forma_pagamento_nome: _Optional[str] = ..., emite_nfe: _Optional[bool] = ..., exige_km: _Optional[bool] = ..., exige_motorista: _Optional[bool] = ..., bloqueia_atraso_dias: _Optional[int] = ..., obs: _Optional[str] = ..., exige_veiculo_cadastrado: _Optional[bool] = ..., mensagem_pdv: _Optional[str] = ..., vias_comprovante: _Optional[int] = ..., nfe_na_fatura: _Optional[bool] = ..., limite_litros_abastecimento: _Optional[float] = ..., limite_valor_abastecimento: _Optional[float] = ..., limite_litros_dia: _Optional[float] = ..., limite_litros_mes: _Optional[float] = ..., limite_valor_fatura: _Optional[float] = ..., envio_consumo: _Optional[_Union[EnvioConsumo, str]] = ..., envio_consumo_email: _Optional[bool] = ..., envio_consumo_whatsapp: _Optional[bool] = ..., envio_consumo_periodo: _Optional[str] = ..., titulo_pendente_numero: _Optional[int] = ..., titulo_pendente_vencimento: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., titulo_pendente_id: _Optional[str] = ..., requires_plate: _Optional[bool] = ..., send_invoice: _Optional[bool] = ..., no_fiscal_note: _Optional[bool] = ..., surcharge_per_liter: _Optional[float] = ...) -> None: ...
 
 class CreateRequest(_message.Message):
     __slots__ = ("convenio",)
@@ -194,10 +198,14 @@ class ListResponse(_message.Message):
     def __init__(self, convenio_list: _Optional[_Iterable[_Union[Convenio, _Mapping]]] = ..., next_page_token: _Optional[str] = ...) -> None: ...
 
 class FaturaRequest(_message.Message):
-    __slots__ = ("id",)
+    __slots__ = ("id", "start_date", "end_date")
     ID_FIELD_NUMBER: _ClassVar[int]
+    START_DATE_FIELD_NUMBER: _ClassVar[int]
+    END_DATE_FIELD_NUMBER: _ClassVar[int]
     id: str
-    def __init__(self, id: _Optional[str] = ...) -> None: ...
+    start_date: _timestamp_pb2.Timestamp
+    end_date: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., start_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., end_date: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class FaturaResponse(_message.Message):
     __slots__ = ("conta_id", "titulos", "valor", "avisos")

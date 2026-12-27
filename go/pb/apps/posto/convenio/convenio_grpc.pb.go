@@ -39,8 +39,8 @@ type ConvenioServiceClient interface {
 	Delete(ctx context.Context, in *DeleteRequest, opts ...grpc.CallOption) (*DeleteResponse, error)
 	Get(ctx context.Context, in *GetRequest, opts ...grpc.CallOption) (*GetResponse, error)
 	List(ctx context.Context, in *ListRequest, opts ...grpc.CallOption) (*ListResponse, error)
-	// Fatura agora os títulos em aberto do convênio, sem esperar o dia do fechamento. O vencimento
-	// é hoje mais o prazo do convênio.
+	// Fatura agora os títulos em aberto do convênio, todos ou só os das vendas de um período, sem
+	// esperar o dia do fechamento. O vencimento é hoje mais o prazo do convênio.
 	Fatura(ctx context.Context, in *FaturaRequest, opts ...grpc.CallOption) (*FaturaResponse, error)
 	// Extrato de consumo de uma fatura do convênio (cupons, produtos, consumo e km/l por placa),
 	// em HTML para imprimir ou salvar em PDF. Sem fatura, sai o extrato das vendas do cliente no
@@ -137,8 +137,8 @@ type ConvenioServiceServer interface {
 	Delete(context.Context, *DeleteRequest) (*DeleteResponse, error)
 	Get(context.Context, *GetRequest) (*GetResponse, error)
 	List(context.Context, *ListRequest) (*ListResponse, error)
-	// Fatura agora os títulos em aberto do convênio, sem esperar o dia do fechamento. O vencimento
-	// é hoje mais o prazo do convênio.
+	// Fatura agora os títulos em aberto do convênio, todos ou só os das vendas de um período, sem
+	// esperar o dia do fechamento. O vencimento é hoje mais o prazo do convênio.
 	Fatura(context.Context, *FaturaRequest) (*FaturaResponse, error)
 	// Extrato de consumo de uma fatura do convênio (cupons, produtos, consumo e km/l por placa),
 	// em HTML para imprimir ou salvar em PDF. Sem fatura, sai o extrato das vendas do cliente no

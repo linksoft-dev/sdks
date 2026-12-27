@@ -93,6 +93,8 @@ const (
 	Fechamento_FECHAMENTO_MENSAL    Fechamento = 0
 	Fechamento_FECHAMENTO_QUINZENAL Fechamento = 1
 	Fechamento_FECHAMENTO_SEMANAL   Fechamento = 2
+	// Em aberto: não fecha sozinho. A fatura só sai pela ação Fatura, com o período escolhido.
+	Fechamento_FECHAMENTO_MANUAL Fechamento = 3
 )
 
 // Enum value maps for Fechamento.
@@ -101,11 +103,13 @@ var (
 		0: "FECHAMENTO_MENSAL",
 		1: "FECHAMENTO_QUINZENAL",
 		2: "FECHAMENTO_SEMANAL",
+		3: "FECHAMENTO_MANUAL",
 	}
 	Fechamento_value = map[string]int32{
 		"FECHAMENTO_MENSAL":    0,
 		"FECHAMENTO_QUINZENAL": 1,
 		"FECHAMENTO_SEMANAL":   2,
+		"FECHAMENTO_MANUAL":    3,
 	}
 )
 
@@ -151,10 +155,11 @@ type Convenio struct {
 	// Período da fatura. Mensal fecha no dia_fechamento (no último dia do mês, quando ele é mais
 	// curto); quinzenal fecha no dia 15 e no último dia do mês; semanal fecha no dia da semana
 	// dia_fechamento (1 segunda-feira ... 7 domingo). A fatura sai no dia seguinte ao fechamento,
-	// com as vendas até o fim do dia do fechamento.
+	// com as vendas até o fim do dia do fechamento. Manual não tem dia de fechamento.
 	Fechamento    Fechamento `protobuf:"varint,10,opt,name=fechamento,proto3,enum=convenio.Fechamento" json:"fechamento,omitempty"`
 	DiaFechamento int32      `protobuf:"varint,11,opt,name=dia_fechamento,json=diaFechamento,proto3" json:"dia_fechamento,omitempty"`
-	// Dias entre o fechamento e o vencimento da fatura.
+	// Dias entre o fechamento e o vencimento da fatura. No manual, a conta de cada venda vence estes
+	// dias depois dela, até entrar numa fatura.
 	PrazoVencimentoDias int32 `protobuf:"varint,12,opt,name=prazo_vencimento_dias,json=prazoVencimentoDias,proto3" json:"prazo_vencimento_dias,omitempty"`
 	// Forma de pagamento a prazo das vendas do convênio: os títulos dela entram na fatura.
 	FormaPagamentoId   string `protobuf:"bytes,13,opt,name=forma_pagamento_id,json=formaPagamentoId,proto3" json:"forma_pagamento_id,omitempty"`
@@ -203,9 +208,12 @@ type Convenio struct {
 	SendInvoice *bool `protobuf:"varint,38,opt,name=send_invoice,json=sendInvoice,proto3,oneof" json:"send_invoice,omitempty"`
 	// A venda a prazo do convênio não tem nota fiscal, nem no caixa nem na fatura. Não combina com
 	// emite_nfe nem com nfe_na_fatura.
-	NoFiscalNote  bool `protobuf:"varint,39,opt,name=no_fiscal_note,json=noFiscalNote,proto3" json:"no_fiscal_note,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	NoFiscalNote bool `protobuf:"varint,39,opt,name=no_fiscal_note,json=noFiscalNote,proto3" json:"no_fiscal_note,omitempty"`
+	// Acréscimo em reais por litro de combustível, somado no valor da fatura. O preço e a nota da
+	// venda não mudam. Não combina com nfe_na_fatura.
+	SurchargePerLiter float64 `protobuf:"fixed64,40,opt,name=surcharge_per_liter,json=surchargePerLiter,proto3" json:"surcharge_per_liter,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Convenio) Reset() {
@@ -502,6 +510,13 @@ func (x *Convenio) GetNoFiscalNote() bool {
 		return x.NoFiscalNote
 	}
 	return false
+}
+
+func (x *Convenio) GetSurchargePerLiter() float64 {
+	if x != nil {
+		return x.SurchargePerLiter
+	}
+	return 0
 }
 
 type CreateRequest struct {
@@ -1001,8 +1016,12 @@ func (x *ListResponse) GetNextPageToken() string {
 }
 
 type FaturaRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	// Só as vendas fechadas do primeiro ao último dia, inclusive. Sem data, entram todas as que
+	// estão em aberto.
+	StartDate     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=start_date,json=startDate,proto3" json:"start_date,omitempty"`
+	EndDate       *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=end_date,json=endDate,proto3" json:"end_date,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1042,6 +1061,20 @@ func (x *FaturaRequest) GetId() string {
 		return x.Id
 	}
 	return ""
+}
+
+func (x *FaturaRequest) GetStartDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartDate
+	}
+	return nil
+}
+
+func (x *FaturaRequest) GetEndDate() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndDate
+	}
+	return nil
 }
 
 type FaturaResponse struct {
@@ -1242,7 +1275,7 @@ var File_apps_posto_convenio_convenio_proto protoreflect.FileDescriptor
 
 const file_apps_posto_convenio_convenio_proto_rawDesc = "" +
 	"\n" +
-	"\"apps/posto/convenio/convenio.proto\x12\bconvenio\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18apps/report/report.proto\"\x8a\x0e\n" +
+	"\"apps/posto/convenio/convenio.proto\x12\bconvenio\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18apps/report/report.proto\"\xba\x0e\n" +
 	"\bConvenio\x129\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
@@ -1288,7 +1321,8 @@ const file_apps_posto_convenio_convenio_proto_rawDesc = "" +
 	"\x12titulo_pendente_id\x18$ \x01(\tB\x04\xe2A\x01\x03R\x10tituloPendenteId\x12%\n" +
 	"\x0erequires_plate\x18% \x01(\bR\rrequiresPlate\x12&\n" +
 	"\fsend_invoice\x18& \x01(\bH\x00R\vsendInvoice\x88\x01\x01\x12$\n" +
-	"\x0eno_fiscal_note\x18' \x01(\bR\fnoFiscalNote:\x03\xc0>\x01B\x0f\n" +
+	"\x0eno_fiscal_note\x18' \x01(\bR\fnoFiscalNote\x12.\n" +
+	"\x13surcharge_per_liter\x18( \x01(\x01R\x11surchargePerLiter:\x03\xc0>\x01B\x0f\n" +
 	"\r_send_invoice\"?\n" +
 	"\rCreateRequest\x12.\n" +
 	"\bconvenio\x18\x01 \x01(\v2\x12.convenio.ConvenioR\bconvenio\"@\n" +
@@ -1319,9 +1353,12 @@ const file_apps_posto_convenio_convenio_proto_rawDesc = "" +
 	"\x06filter\x18\x05 \x01(\v2\a.FilterR\x06filter\"o\n" +
 	"\fListResponse\x127\n" +
 	"\rconvenio_list\x18\x01 \x03(\v2\x12.convenio.ConvenioR\fconvenioList\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x1f\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x91\x01\n" +
 	"\rFaturaRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"s\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
+	"\n" +
+	"start_date\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tstartDate\x125\n" +
+	"\bend_date\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\aendDate\"s\n" +
 	"\x0eFaturaResponse\x12\x19\n" +
 	"\bconta_id\x18\x01 \x01(\tR\acontaId\x12\x18\n" +
 	"\atitulos\x18\x02 \x01(\x05R\atitulos\x12\x14\n" +
@@ -1342,12 +1379,13 @@ const file_apps_posto_convenio_convenio_proto_rawDesc = "" +
 	"\x14ENVIO_CONSUMO_DIARIO\x10\x01\x12\x19\n" +
 	"\x15ENVIO_CONSUMO_SEMANAL\x10\x02\x12\x18\n" +
 	"\x14ENVIO_CONSUMO_MENSAL\x10\x03\x12\x1c\n" +
-	"\x18ENVIO_CONSUMO_CADA_VENDA\x10\x04*U\n" +
+	"\x18ENVIO_CONSUMO_CADA_VENDA\x10\x04*l\n" +
 	"\n" +
 	"Fechamento\x12\x15\n" +
 	"\x11FECHAMENTO_MENSAL\x10\x00\x12\x18\n" +
 	"\x14FECHAMENTO_QUINZENAL\x10\x01\x12\x16\n" +
-	"\x12FECHAMENTO_SEMANAL\x10\x022\xc2\x05\n" +
+	"\x12FECHAMENTO_SEMANAL\x10\x02\x12\x15\n" +
+	"\x11FECHAMENTO_MANUAL\x10\x032\xc2\x05\n" +
 	"\x0fConvenioService\x12c\n" +
 	"\x06Create\x12\x17.convenio.CreateRequest\x1a\x18.convenio.CreateResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/posto/convenios/create\x12c\n" +
 	"\x06Update\x12\x17.convenio.UpdateRequest\x1a\x18.convenio.UpdateResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\x1a\x1b/api/posto/convenios/update\x12^\n" +
@@ -1411,29 +1449,31 @@ var file_apps_posto_convenio_convenio_proto_depIdxs = []int32{
 	2,  // 11: convenio.GetResponse.convenio:type_name -> convenio.Convenio
 	20, // 12: convenio.ListRequest.filter:type_name -> Filter
 	2,  // 13: convenio.ListResponse.convenio_list:type_name -> convenio.Convenio
-	17, // 14: convenio.ExtratoRequest.data_inicial:type_name -> google.protobuf.Timestamp
-	17, // 15: convenio.ExtratoRequest.data_final:type_name -> google.protobuf.Timestamp
-	20, // 16: convenio.ExtratoRequest.filter:type_name -> Filter
-	21, // 17: convenio.ExtratoResponse.response:type_name -> report.Response
-	3,  // 18: convenio.ConvenioService.Create:input_type -> convenio.CreateRequest
-	5,  // 19: convenio.ConvenioService.Update:input_type -> convenio.UpdateRequest
-	7,  // 20: convenio.ConvenioService.Delete:input_type -> convenio.DeleteRequest
-	9,  // 21: convenio.ConvenioService.Get:input_type -> convenio.GetRequest
-	11, // 22: convenio.ConvenioService.List:input_type -> convenio.ListRequest
-	13, // 23: convenio.ConvenioService.Fatura:input_type -> convenio.FaturaRequest
-	15, // 24: convenio.ConvenioService.Extrato:input_type -> convenio.ExtratoRequest
-	4,  // 25: convenio.ConvenioService.Create:output_type -> convenio.CreateResponse
-	6,  // 26: convenio.ConvenioService.Update:output_type -> convenio.UpdateResponse
-	8,  // 27: convenio.ConvenioService.Delete:output_type -> convenio.DeleteResponse
-	10, // 28: convenio.ConvenioService.Get:output_type -> convenio.GetResponse
-	12, // 29: convenio.ConvenioService.List:output_type -> convenio.ListResponse
-	14, // 30: convenio.ConvenioService.Fatura:output_type -> convenio.FaturaResponse
-	16, // 31: convenio.ConvenioService.Extrato:output_type -> convenio.ExtratoResponse
-	25, // [25:32] is the sub-list for method output_type
-	18, // [18:25] is the sub-list for method input_type
-	18, // [18:18] is the sub-list for extension type_name
-	18, // [18:18] is the sub-list for extension extendee
-	0,  // [0:18] is the sub-list for field type_name
+	17, // 14: convenio.FaturaRequest.start_date:type_name -> google.protobuf.Timestamp
+	17, // 15: convenio.FaturaRequest.end_date:type_name -> google.protobuf.Timestamp
+	17, // 16: convenio.ExtratoRequest.data_inicial:type_name -> google.protobuf.Timestamp
+	17, // 17: convenio.ExtratoRequest.data_final:type_name -> google.protobuf.Timestamp
+	20, // 18: convenio.ExtratoRequest.filter:type_name -> Filter
+	21, // 19: convenio.ExtratoResponse.response:type_name -> report.Response
+	3,  // 20: convenio.ConvenioService.Create:input_type -> convenio.CreateRequest
+	5,  // 21: convenio.ConvenioService.Update:input_type -> convenio.UpdateRequest
+	7,  // 22: convenio.ConvenioService.Delete:input_type -> convenio.DeleteRequest
+	9,  // 23: convenio.ConvenioService.Get:input_type -> convenio.GetRequest
+	11, // 24: convenio.ConvenioService.List:input_type -> convenio.ListRequest
+	13, // 25: convenio.ConvenioService.Fatura:input_type -> convenio.FaturaRequest
+	15, // 26: convenio.ConvenioService.Extrato:input_type -> convenio.ExtratoRequest
+	4,  // 27: convenio.ConvenioService.Create:output_type -> convenio.CreateResponse
+	6,  // 28: convenio.ConvenioService.Update:output_type -> convenio.UpdateResponse
+	8,  // 29: convenio.ConvenioService.Delete:output_type -> convenio.DeleteResponse
+	10, // 30: convenio.ConvenioService.Get:output_type -> convenio.GetResponse
+	12, // 31: convenio.ConvenioService.List:output_type -> convenio.ListResponse
+	14, // 32: convenio.ConvenioService.Fatura:output_type -> convenio.FaturaResponse
+	16, // 33: convenio.ConvenioService.Extrato:output_type -> convenio.ExtratoResponse
+	27, // [27:34] is the sub-list for method output_type
+	20, // [20:27] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_apps_posto_convenio_convenio_proto_init() }

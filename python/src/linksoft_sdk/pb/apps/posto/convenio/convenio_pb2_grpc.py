@@ -87,8 +87,8 @@ class ConvenioServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def Fatura(self, request, context):
-        """Fatura agora os títulos em aberto do convênio, sem esperar o dia do fechamento. O vencimento
-        é hoje mais o prazo do convênio.
+        """Fatura agora os títulos em aberto do convênio, todos ou só os das vendas de um período, sem
+        esperar o dia do fechamento. O vencimento é hoje mais o prazo do convênio.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
