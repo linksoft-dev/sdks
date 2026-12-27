@@ -9,12 +9,22 @@ from google.api import resource_pb2 as _resource_pb2
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from linksoft_sdk.pb.apps.agenda.common import common_pb2 as _common_pb2
 from google.protobuf.internal import containers as _containers
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from collections.abc import Iterable as _Iterable, Mapping as _Mapping
 from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 
 DESCRIPTOR: _descriptor.FileDescriptor
+
+class BookingCharge(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    BOOKING_CHARGE_NONE: _ClassVar[BookingCharge]
+    BOOKING_CHARGE_ORDER: _ClassVar[BookingCharge]
+    BOOKING_CHARGE_PREPAID: _ClassVar[BookingCharge]
+BOOKING_CHARGE_NONE: BookingCharge
+BOOKING_CHARGE_ORDER: BookingCharge
+BOOKING_CHARGE_PREPAID: BookingCharge
 
 class Schedule(_message.Message):
     __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "fields", "name", "description", "color", "active", "availability", "config", "exceptions", "googleCalendar")
@@ -49,20 +59,30 @@ class Schedule(_message.Message):
     def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., color: _Optional[str] = ..., active: _Optional[bool] = ..., availability: _Optional[_Iterable[_Union[_common_pb2.AvailabilityRule, _Mapping]]] = ..., config: _Optional[_Union[ScheduleConfig, _Mapping]] = ..., exceptions: _Optional[_Iterable[_Union[_common_pb2.AvailabilityException, _Mapping]]] = ..., googleCalendar: _Optional[_Union[GoogleCalendarIntegration, _Mapping]] = ...) -> None: ...
 
 class ScheduleConfig(_message.Message):
-    __slots__ = ("defaultEventDuration", "slotInterval", "allowOverlap", "blockPastBookings", "timezone", "closed_on_national_holidays")
+    __slots__ = ("defaultEventDuration", "slotInterval", "allowOverlap", "blockPastBookings", "timezone", "closed_on_national_holidays", "notify_customer", "reminder_hours_before", "booking_charge", "payment_hold_minutes", "auto_confirm_booking")
     DEFAULTEVENTDURATION_FIELD_NUMBER: _ClassVar[int]
     SLOTINTERVAL_FIELD_NUMBER: _ClassVar[int]
     ALLOWOVERLAP_FIELD_NUMBER: _ClassVar[int]
     BLOCKPASTBOOKINGS_FIELD_NUMBER: _ClassVar[int]
     TIMEZONE_FIELD_NUMBER: _ClassVar[int]
     CLOSED_ON_NATIONAL_HOLIDAYS_FIELD_NUMBER: _ClassVar[int]
+    NOTIFY_CUSTOMER_FIELD_NUMBER: _ClassVar[int]
+    REMINDER_HOURS_BEFORE_FIELD_NUMBER: _ClassVar[int]
+    BOOKING_CHARGE_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_HOLD_MINUTES_FIELD_NUMBER: _ClassVar[int]
+    AUTO_CONFIRM_BOOKING_FIELD_NUMBER: _ClassVar[int]
     defaultEventDuration: int
     slotInterval: int
     allowOverlap: bool
     blockPastBookings: bool
     timezone: str
     closed_on_national_holidays: bool
-    def __init__(self, defaultEventDuration: _Optional[int] = ..., slotInterval: _Optional[int] = ..., allowOverlap: _Optional[bool] = ..., blockPastBookings: _Optional[bool] = ..., timezone: _Optional[str] = ..., closed_on_national_holidays: _Optional[bool] = ...) -> None: ...
+    notify_customer: bool
+    reminder_hours_before: int
+    booking_charge: BookingCharge
+    payment_hold_minutes: int
+    auto_confirm_booking: bool
+    def __init__(self, defaultEventDuration: _Optional[int] = ..., slotInterval: _Optional[int] = ..., allowOverlap: _Optional[bool] = ..., blockPastBookings: _Optional[bool] = ..., timezone: _Optional[str] = ..., closed_on_national_holidays: _Optional[bool] = ..., notify_customer: _Optional[bool] = ..., reminder_hours_before: _Optional[int] = ..., booking_charge: _Optional[_Union[BookingCharge, str]] = ..., payment_hold_minutes: _Optional[int] = ..., auto_confirm_booking: _Optional[bool] = ...) -> None: ...
 
 class GoogleCalendarIntegration(_message.Message):
     __slots__ = ("enabled", "integrationId", "calendarId", "lastSync")

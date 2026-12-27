@@ -626,6 +626,26 @@ class CancelPedidoRequest(_message.Message):
     reason: str
     def __init__(self, id: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
 
+class CreateFromAgendaEventRequest(_message.Message):
+    __slots__ = ("event_id", "payment_deadline", "origin", "hide_customer")
+    EVENT_ID_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_DEADLINE_FIELD_NUMBER: _ClassVar[int]
+    ORIGIN_FIELD_NUMBER: _ClassVar[int]
+    HIDE_CUSTOMER_FIELD_NUMBER: _ClassVar[int]
+    event_id: str
+    payment_deadline: _timestamp_pb2.Timestamp
+    origin: OriginInfo
+    hide_customer: bool
+    def __init__(self, event_id: _Optional[str] = ..., payment_deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., origin: _Optional[_Union[OriginInfo, _Mapping]] = ..., hide_customer: _Optional[bool] = ...) -> None: ...
+
+class CreateFromAgendaEventResponse(_message.Message):
+    __slots__ = ("pedido", "reused")
+    PEDIDO_FIELD_NUMBER: _ClassVar[int]
+    REUSED_FIELD_NUMBER: _ClassVar[int]
+    pedido: Pedido
+    reused: bool
+    def __init__(self, pedido: _Optional[_Union[Pedido, _Mapping]] = ..., reused: _Optional[bool] = ...) -> None: ...
+
 class CancelPedidoResponse(_message.Message):
     __slots__ = ("pedido",)
     PEDIDO_FIELD_NUMBER: _ClassVar[int]

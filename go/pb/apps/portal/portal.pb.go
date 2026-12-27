@@ -7,6 +7,7 @@
 package portal
 
 import (
+	event "github.com/linksoft-dev/sdks/go/pb/apps/agenda/event"
 	config "github.com/linksoft-dev/sdks/go/pb/apps/config"
 	filemanager "github.com/linksoft-dev/sdks/go/pb/apps/filemanager"
 	filter "github.com/linksoft-dev/sdks/go/pb/filter"
@@ -10313,15 +10314,71 @@ func (x *CreatePublicAppointmentRequest) GetCaptchaToken() string {
 	return ""
 }
 
+// Cliente em nome de quem o próprio sistema chama: o atendimento marca pelo cliente da conversa.
+// Só vale em chamada do sistema; vinda de fora, é ignorada e vale o cliente da sessão.
+type BookingActor struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	PersonId string                 `protobuf:"bytes,1,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	// Atendimento em que o pedido foi feito.
+	CaseId        string `protobuf:"bytes,2,opt,name=case_id,json=caseId,proto3" json:"case_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BookingActor) Reset() {
+	*x = BookingActor{}
+	mi := &file_apps_portal_portal_proto_msgTypes[158]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BookingActor) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BookingActor) ProtoMessage() {}
+
+func (x *BookingActor) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_portal_portal_proto_msgTypes[158]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BookingActor.ProtoReflect.Descriptor instead.
+func (*BookingActor) Descriptor() ([]byte, []int) {
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{158}
+}
+
+func (x *BookingActor) GetPersonId() string {
+	if x != nil {
+		return x.PersonId
+	}
+	return ""
+}
+
+func (x *BookingActor) GetCaseId() string {
+	if x != nil {
+		return x.CaseId
+	}
+	return ""
+}
+
 type ListBookingProfessionalsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Actor         *BookingActor          `protobuf:"bytes,1,opt,name=actor,proto3" json:"actor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListBookingProfessionalsRequest) Reset() {
 	*x = ListBookingProfessionalsRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[158]
+	mi := &file_apps_portal_portal_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10333,7 +10390,7 @@ func (x *ListBookingProfessionalsRequest) String() string {
 func (*ListBookingProfessionalsRequest) ProtoMessage() {}
 
 func (x *ListBookingProfessionalsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[158]
+	mi := &file_apps_portal_portal_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10346,7 +10403,14 @@ func (x *ListBookingProfessionalsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBookingProfessionalsRequest.ProtoReflect.Descriptor instead.
 func (*ListBookingProfessionalsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{158}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{159}
+}
+
+func (x *ListBookingProfessionalsRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
 }
 
 type ListBookingProfessionalsResponse struct {
@@ -10358,7 +10422,7 @@ type ListBookingProfessionalsResponse struct {
 
 func (x *ListBookingProfessionalsResponse) Reset() {
 	*x = ListBookingProfessionalsResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[159]
+	mi := &file_apps_portal_portal_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10370,7 +10434,7 @@ func (x *ListBookingProfessionalsResponse) String() string {
 func (*ListBookingProfessionalsResponse) ProtoMessage() {}
 
 func (x *ListBookingProfessionalsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[159]
+	mi := &file_apps_portal_portal_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10383,7 +10447,7 @@ func (x *ListBookingProfessionalsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBookingProfessionalsResponse.ProtoReflect.Descriptor instead.
 func (*ListBookingProfessionalsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{159}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *ListBookingProfessionalsResponse) GetProfessionals() []*BookingProfessional {
@@ -10405,7 +10469,7 @@ type BookingSlot struct {
 
 func (x *BookingSlot) Reset() {
 	*x = BookingSlot{}
-	mi := &file_apps_portal_portal_proto_msgTypes[160]
+	mi := &file_apps_portal_portal_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10417,7 +10481,7 @@ func (x *BookingSlot) String() string {
 func (*BookingSlot) ProtoMessage() {}
 
 func (x *BookingSlot) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[160]
+	mi := &file_apps_portal_portal_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10430,7 +10494,7 @@ func (x *BookingSlot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BookingSlot.ProtoReflect.Descriptor instead.
 func (*BookingSlot) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{160}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *BookingSlot) GetStartTime() *timestamppb.Timestamp {
@@ -10459,13 +10523,16 @@ type ListBookingSlotsRequest struct {
 	ResourceId      string                 `protobuf:"bytes,1,opt,name=resourceId,proto3" json:"resourceId,omitempty"`
 	Date            string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"` // AAAA-MM-DD
 	DurationMinutes int32                  `protobuf:"varint,3,opt,name=durationMinutes,proto3" json:"durationMinutes,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	Actor           *BookingActor          `protobuf:"bytes,4,opt,name=actor,proto3" json:"actor,omitempty"`
+	// Serviço escolhido: os horários saem com a duração dele.
+	ServiceId     string `protobuf:"bytes,5,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListBookingSlotsRequest) Reset() {
 	*x = ListBookingSlotsRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[161]
+	mi := &file_apps_portal_portal_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10477,7 +10544,7 @@ func (x *ListBookingSlotsRequest) String() string {
 func (*ListBookingSlotsRequest) ProtoMessage() {}
 
 func (x *ListBookingSlotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[161]
+	mi := &file_apps_portal_portal_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10490,7 +10557,7 @@ func (x *ListBookingSlotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBookingSlotsRequest.ProtoReflect.Descriptor instead.
 func (*ListBookingSlotsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{161}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *ListBookingSlotsRequest) GetResourceId() string {
@@ -10514,6 +10581,20 @@ func (x *ListBookingSlotsRequest) GetDurationMinutes() int32 {
 	return 0
 }
 
+func (x *ListBookingSlotsRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
+}
+
+func (x *ListBookingSlotsRequest) GetServiceId() string {
+	if x != nil {
+		return x.ServiceId
+	}
+	return ""
+}
+
 type ListBookingSlotsResponse struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Slots []*BookingSlot         `protobuf:"bytes,1,rep,name=slots,proto3" json:"slots,omitempty"`
@@ -10526,7 +10607,7 @@ type ListBookingSlotsResponse struct {
 
 func (x *ListBookingSlotsResponse) Reset() {
 	*x = ListBookingSlotsResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[162]
+	mi := &file_apps_portal_portal_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10538,7 +10619,7 @@ func (x *ListBookingSlotsResponse) String() string {
 func (*ListBookingSlotsResponse) ProtoMessage() {}
 
 func (x *ListBookingSlotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[162]
+	mi := &file_apps_portal_portal_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10551,7 +10632,7 @@ func (x *ListBookingSlotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListBookingSlotsResponse.ProtoReflect.Descriptor instead.
 func (*ListBookingSlotsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{162}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *ListBookingSlotsResponse) GetSlots() []*BookingSlot {
@@ -10580,13 +10661,29 @@ type PortalAppointment struct {
 	Location         string                 `protobuf:"bytes,8,opt,name=location,proto3" json:"location,omitempty"`
 	Notes            string                 `protobuf:"bytes,9,opt,name=notes,proto3" json:"notes,omitempty"`
 	Cancelable       bool                   `protobuf:"varint,10,opt,name=cancelable,proto3" json:"cancelable,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	ServiceName      string                 `protobuf:"bytes,11,opt,name=service_name,json=serviceName,proto3" json:"service_name,omitempty"`
+	ResourceId       string                 `protobuf:"bytes,12,opt,name=resource_id,json=resourceId,proto3" json:"resource_id,omitempty"`
+	ServiceId        string                 `protobuf:"bytes,13,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	// Série de repetição a que o atendimento pertence.
+	SeriesId string `protobuf:"bytes,14,opt,name=series_id,json=seriesId,proto3" json:"series_id,omitempty"`
+	// O cliente pode trocar o horário sozinho.
+	Reschedulable bool `protobuf:"varint,15,opt,name=reschedulable,proto3" json:"reschedulable,omitempty"`
+	// Pedido do atendimento, quando a empresa cobra pelo agendamento.
+	OrderId     string  `protobuf:"bytes,16,opt,name=order_id,json=orderId,proto3" json:"order_id,omitempty"`
+	OrderNumber int64   `protobuf:"varint,17,opt,name=order_number,json=orderNumber,proto3" json:"order_number,omitempty"`
+	Amount      float64 `protobuf:"fixed64,18,opt,name=amount,proto3" json:"amount,omitempty"`
+	PaidAmount  float64 `protobuf:"fixed64,19,opt,name=paid_amount,json=paidAmount,proto3" json:"paid_amount,omitempty"`
+	// Endereço para pagar. Vazio quando não há o que pagar pelo link.
+	CheckoutUrl string `protobuf:"bytes,20,opt,name=checkout_url,json=checkoutUrl,proto3" json:"checkout_url,omitempty"`
+	// Até quando pagar para manter o horário. Vazio: sem prazo.
+	PaymentDeadline *timestamppb.Timestamp `protobuf:"bytes,21,opt,name=payment_deadline,json=paymentDeadline,proto3" json:"payment_deadline,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *PortalAppointment) Reset() {
 	*x = PortalAppointment{}
-	mi := &file_apps_portal_portal_proto_msgTypes[163]
+	mi := &file_apps_portal_portal_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10598,7 +10695,7 @@ func (x *PortalAppointment) String() string {
 func (*PortalAppointment) ProtoMessage() {}
 
 func (x *PortalAppointment) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[163]
+	mi := &file_apps_portal_portal_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10611,7 +10708,7 @@ func (x *PortalAppointment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalAppointment.ProtoReflect.Descriptor instead.
 func (*PortalAppointment) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{163}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *PortalAppointment) GetId() string {
@@ -10684,6 +10781,83 @@ func (x *PortalAppointment) GetCancelable() bool {
 	return false
 }
 
+func (x *PortalAppointment) GetServiceName() string {
+	if x != nil {
+		return x.ServiceName
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetResourceId() string {
+	if x != nil {
+		return x.ResourceId
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetServiceId() string {
+	if x != nil {
+		return x.ServiceId
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetSeriesId() string {
+	if x != nil {
+		return x.SeriesId
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetReschedulable() bool {
+	if x != nil {
+		return x.Reschedulable
+	}
+	return false
+}
+
+func (x *PortalAppointment) GetOrderId() string {
+	if x != nil {
+		return x.OrderId
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetOrderNumber() int64 {
+	if x != nil {
+		return x.OrderNumber
+	}
+	return 0
+}
+
+func (x *PortalAppointment) GetAmount() float64 {
+	if x != nil {
+		return x.Amount
+	}
+	return 0
+}
+
+func (x *PortalAppointment) GetPaidAmount() float64 {
+	if x != nil {
+		return x.PaidAmount
+	}
+	return 0
+}
+
+func (x *PortalAppointment) GetCheckoutUrl() string {
+	if x != nil {
+		return x.CheckoutUrl
+	}
+	return ""
+}
+
+func (x *PortalAppointment) GetPaymentDeadline() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PaymentDeadline
+	}
+	return nil
+}
+
 type ListMyResourcesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -10692,7 +10866,7 @@ type ListMyResourcesRequest struct {
 
 func (x *ListMyResourcesRequest) Reset() {
 	*x = ListMyResourcesRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[164]
+	mi := &file_apps_portal_portal_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10704,7 +10878,7 @@ func (x *ListMyResourcesRequest) String() string {
 func (*ListMyResourcesRequest) ProtoMessage() {}
 
 func (x *ListMyResourcesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[164]
+	mi := &file_apps_portal_portal_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10717,7 +10891,7 @@ func (x *ListMyResourcesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyResourcesRequest.ProtoReflect.Descriptor instead.
 func (*ListMyResourcesRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{164}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{165}
 }
 
 type ListMyResourcesResponse struct {
@@ -10729,7 +10903,7 @@ type ListMyResourcesResponse struct {
 
 func (x *ListMyResourcesResponse) Reset() {
 	*x = ListMyResourcesResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[165]
+	mi := &file_apps_portal_portal_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10741,7 +10915,7 @@ func (x *ListMyResourcesResponse) String() string {
 func (*ListMyResourcesResponse) ProtoMessage() {}
 
 func (x *ListMyResourcesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[165]
+	mi := &file_apps_portal_portal_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10754,7 +10928,7 @@ func (x *ListMyResourcesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyResourcesResponse.ProtoReflect.Descriptor instead.
 func (*ListMyResourcesResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{165}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *ListMyResourcesResponse) GetResources() []*PortalResource {
@@ -10779,7 +10953,7 @@ type PortalResource struct {
 
 func (x *PortalResource) Reset() {
 	*x = PortalResource{}
-	mi := &file_apps_portal_portal_proto_msgTypes[166]
+	mi := &file_apps_portal_portal_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10791,7 +10965,7 @@ func (x *PortalResource) String() string {
 func (*PortalResource) ProtoMessage() {}
 
 func (x *PortalResource) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[166]
+	mi := &file_apps_portal_portal_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10804,7 +10978,7 @@ func (x *PortalResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalResource.ProtoReflect.Descriptor instead.
 func (*PortalResource) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{166}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *PortalResource) GetId() string {
@@ -10862,7 +11036,7 @@ type PortalAvailabilityRule struct {
 
 func (x *PortalAvailabilityRule) Reset() {
 	*x = PortalAvailabilityRule{}
-	mi := &file_apps_portal_portal_proto_msgTypes[167]
+	mi := &file_apps_portal_portal_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10874,7 +11048,7 @@ func (x *PortalAvailabilityRule) String() string {
 func (*PortalAvailabilityRule) ProtoMessage() {}
 
 func (x *PortalAvailabilityRule) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[167]
+	mi := &file_apps_portal_portal_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10887,7 +11061,7 @@ func (x *PortalAvailabilityRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalAvailabilityRule.ProtoReflect.Descriptor instead.
 func (*PortalAvailabilityRule) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{167}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *PortalAvailabilityRule) GetDayOfWeek() string {
@@ -10930,7 +11104,7 @@ type ListMyAgendaRequest struct {
 
 func (x *ListMyAgendaRequest) Reset() {
 	*x = ListMyAgendaRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[168]
+	mi := &file_apps_portal_portal_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10942,7 +11116,7 @@ func (x *ListMyAgendaRequest) String() string {
 func (*ListMyAgendaRequest) ProtoMessage() {}
 
 func (x *ListMyAgendaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[168]
+	mi := &file_apps_portal_portal_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10955,7 +11129,7 @@ func (x *ListMyAgendaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgendaRequest.ProtoReflect.Descriptor instead.
 func (*ListMyAgendaRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{168}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *ListMyAgendaRequest) GetStart() *timestamppb.Timestamp {
@@ -10988,7 +11162,7 @@ type ListMyAgendaResponse struct {
 
 func (x *ListMyAgendaResponse) Reset() {
 	*x = ListMyAgendaResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[169]
+	mi := &file_apps_portal_portal_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11000,7 +11174,7 @@ func (x *ListMyAgendaResponse) String() string {
 func (*ListMyAgendaResponse) ProtoMessage() {}
 
 func (x *ListMyAgendaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[169]
+	mi := &file_apps_portal_portal_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11013,7 +11187,7 @@ func (x *ListMyAgendaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAgendaResponse.ProtoReflect.Descriptor instead.
 func (*ListMyAgendaResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{169}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *ListMyAgendaResponse) GetEvents() []*PortalAgendaEvent {
@@ -11041,7 +11215,7 @@ type PortalAgendaEvent struct {
 
 func (x *PortalAgendaEvent) Reset() {
 	*x = PortalAgendaEvent{}
-	mi := &file_apps_portal_portal_proto_msgTypes[170]
+	mi := &file_apps_portal_portal_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11053,7 +11227,7 @@ func (x *PortalAgendaEvent) String() string {
 func (*PortalAgendaEvent) ProtoMessage() {}
 
 func (x *PortalAgendaEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[170]
+	mi := &file_apps_portal_portal_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11066,7 +11240,7 @@ func (x *PortalAgendaEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PortalAgendaEvent.ProtoReflect.Descriptor instead.
 func (*PortalAgendaEvent) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{170}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *PortalAgendaEvent) GetId() string {
@@ -11149,7 +11323,7 @@ type UpdateMyAvailabilityRequest struct {
 
 func (x *UpdateMyAvailabilityRequest) Reset() {
 	*x = UpdateMyAvailabilityRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[171]
+	mi := &file_apps_portal_portal_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11161,7 +11335,7 @@ func (x *UpdateMyAvailabilityRequest) String() string {
 func (*UpdateMyAvailabilityRequest) ProtoMessage() {}
 
 func (x *UpdateMyAvailabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[171]
+	mi := &file_apps_portal_portal_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11174,7 +11348,7 @@ func (x *UpdateMyAvailabilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMyAvailabilityRequest.ProtoReflect.Descriptor instead.
 func (*UpdateMyAvailabilityRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{171}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *UpdateMyAvailabilityRequest) GetResourceId() string {
@@ -11200,7 +11374,7 @@ type UpdateMyAvailabilityResponse struct {
 
 func (x *UpdateMyAvailabilityResponse) Reset() {
 	*x = UpdateMyAvailabilityResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[172]
+	mi := &file_apps_portal_portal_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11212,7 +11386,7 @@ func (x *UpdateMyAvailabilityResponse) String() string {
 func (*UpdateMyAvailabilityResponse) ProtoMessage() {}
 
 func (x *UpdateMyAvailabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[172]
+	mi := &file_apps_portal_portal_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11225,7 +11399,7 @@ func (x *UpdateMyAvailabilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateMyAvailabilityResponse.ProtoReflect.Descriptor instead.
 func (*UpdateMyAvailabilityResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{172}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *UpdateMyAvailabilityResponse) GetResource() *PortalResource {
@@ -11243,14 +11417,17 @@ type CreateMyAppointmentRequest struct {
 	DurationMinutes int32  `protobuf:"varint,3,opt,name=durationMinutes,proto3" json:"durationMinutes,omitempty"`
 	Notes           string `protobuf:"bytes,4,opt,name=notes,proto3" json:"notes,omitempty"`
 	// Um dos serviços que o profissional realiza.
-	ServiceId     string `protobuf:"bytes,5,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	ServiceId string        `protobuf:"bytes,5,opt,name=service_id,json=serviceId,proto3" json:"service_id,omitempty"`
+	Actor     *BookingActor `protobuf:"bytes,6,opt,name=actor,proto3" json:"actor,omitempty"`
+	// Repete o atendimento nas próximas datas. Só vale em chamada do sistema.
+	Recurrence    *event.Recurrence `protobuf:"bytes,7,opt,name=recurrence,proto3" json:"recurrence,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateMyAppointmentRequest) Reset() {
 	*x = CreateMyAppointmentRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[173]
+	mi := &file_apps_portal_portal_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11262,7 +11439,7 @@ func (x *CreateMyAppointmentRequest) String() string {
 func (*CreateMyAppointmentRequest) ProtoMessage() {}
 
 func (x *CreateMyAppointmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[173]
+	mi := &file_apps_portal_portal_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11275,7 +11452,7 @@ func (x *CreateMyAppointmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMyAppointmentRequest.ProtoReflect.Descriptor instead.
 func (*CreateMyAppointmentRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{173}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *CreateMyAppointmentRequest) GetResourceId() string {
@@ -11313,16 +11490,33 @@ func (x *CreateMyAppointmentRequest) GetServiceId() string {
 	return ""
 }
 
+func (x *CreateMyAppointmentRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
+}
+
+func (x *CreateMyAppointmentRequest) GetRecurrence() *event.Recurrence {
+	if x != nil {
+		return x.Recurrence
+	}
+	return nil
+}
+
 type CreateMyAppointmentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Appointment   *PortalAppointment     `protobuf:"bytes,1,opt,name=appointment,proto3" json:"appointment,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Appointment *PortalAppointment     `protobuf:"bytes,1,opt,name=appointment,proto3" json:"appointment,omitempty"`
+	// Quando o atendimento se repete: quantas datas foram marcadas e as que não couberam.
+	RepeatedCount int32                      `protobuf:"varint,2,opt,name=repeated_count,json=repeatedCount,proto3" json:"repeated_count,omitempty"`
+	Skipped       []*event.SkippedOccurrence `protobuf:"bytes,3,rep,name=skipped,proto3" json:"skipped,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateMyAppointmentResponse) Reset() {
 	*x = CreateMyAppointmentResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[174]
+	mi := &file_apps_portal_portal_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11334,7 +11528,7 @@ func (x *CreateMyAppointmentResponse) String() string {
 func (*CreateMyAppointmentResponse) ProtoMessage() {}
 
 func (x *CreateMyAppointmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[174]
+	mi := &file_apps_portal_portal_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11347,7 +11541,7 @@ func (x *CreateMyAppointmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateMyAppointmentResponse.ProtoReflect.Descriptor instead.
 func (*CreateMyAppointmentResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{174}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *CreateMyAppointmentResponse) GetAppointment() *PortalAppointment {
@@ -11357,16 +11551,31 @@ func (x *CreateMyAppointmentResponse) GetAppointment() *PortalAppointment {
 	return nil
 }
 
+func (x *CreateMyAppointmentResponse) GetRepeatedCount() int32 {
+	if x != nil {
+		return x.RepeatedCount
+	}
+	return 0
+}
+
+func (x *CreateMyAppointmentResponse) GetSkipped() []*event.SkippedOccurrence {
+	if x != nil {
+		return x.Skipped
+	}
+	return nil
+}
+
 type ListMyAppointmentsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	IncludePast   bool                   `protobuf:"varint,1,opt,name=includePast,proto3" json:"includePast,omitempty"`
+	Actor         *BookingActor          `protobuf:"bytes,2,opt,name=actor,proto3" json:"actor,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListMyAppointmentsRequest) Reset() {
 	*x = ListMyAppointmentsRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[175]
+	mi := &file_apps_portal_portal_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11378,7 +11587,7 @@ func (x *ListMyAppointmentsRequest) String() string {
 func (*ListMyAppointmentsRequest) ProtoMessage() {}
 
 func (x *ListMyAppointmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[175]
+	mi := &file_apps_portal_portal_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11391,7 +11600,7 @@ func (x *ListMyAppointmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAppointmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListMyAppointmentsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{175}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *ListMyAppointmentsRequest) GetIncludePast() bool {
@@ -11399,6 +11608,13 @@ func (x *ListMyAppointmentsRequest) GetIncludePast() bool {
 		return x.IncludePast
 	}
 	return false
+}
+
+func (x *ListMyAppointmentsRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
 }
 
 type ListMyAppointmentsResponse struct {
@@ -11410,7 +11626,7 @@ type ListMyAppointmentsResponse struct {
 
 func (x *ListMyAppointmentsResponse) Reset() {
 	*x = ListMyAppointmentsResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[176]
+	mi := &file_apps_portal_portal_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11422,7 +11638,7 @@ func (x *ListMyAppointmentsResponse) String() string {
 func (*ListMyAppointmentsResponse) ProtoMessage() {}
 
 func (x *ListMyAppointmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[176]
+	mi := &file_apps_portal_portal_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11435,7 +11651,7 @@ func (x *ListMyAppointmentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMyAppointmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListMyAppointmentsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{176}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *ListMyAppointmentsResponse) GetAppointments() []*PortalAppointment {
@@ -11446,16 +11662,19 @@ func (x *ListMyAppointmentsResponse) GetAppointments() []*PortalAppointment {
 }
 
 type CancelMyAppointmentRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Reason string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	Actor  *BookingActor          `protobuf:"bytes,3,opt,name=actor,proto3" json:"actor,omitempty"`
+	// Desmarca também as próximas datas da mesma repetição.
+	WholeSeries   bool `protobuf:"varint,4,opt,name=whole_series,json=wholeSeries,proto3" json:"whole_series,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CancelMyAppointmentRequest) Reset() {
 	*x = CancelMyAppointmentRequest{}
-	mi := &file_apps_portal_portal_proto_msgTypes[177]
+	mi := &file_apps_portal_portal_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11467,7 +11686,7 @@ func (x *CancelMyAppointmentRequest) String() string {
 func (*CancelMyAppointmentRequest) ProtoMessage() {}
 
 func (x *CancelMyAppointmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[177]
+	mi := &file_apps_portal_portal_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11480,7 +11699,7 @@ func (x *CancelMyAppointmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelMyAppointmentRequest.ProtoReflect.Descriptor instead.
 func (*CancelMyAppointmentRequest) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{177}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *CancelMyAppointmentRequest) GetId() string {
@@ -11497,16 +11716,32 @@ func (x *CancelMyAppointmentRequest) GetReason() string {
 	return ""
 }
 
+func (x *CancelMyAppointmentRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
+}
+
+func (x *CancelMyAppointmentRequest) GetWholeSeries() bool {
+	if x != nil {
+		return x.WholeSeries
+	}
+	return false
+}
+
 type CancelMyAppointmentResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Appointment   *PortalAppointment     `protobuf:"bytes,1,opt,name=appointment,proto3" json:"appointment,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Appointment *PortalAppointment     `protobuf:"bytes,1,opt,name=appointment,proto3" json:"appointment,omitempty"`
+	// Datas desmarcadas além desta, quando whole_series.
+	SeriesCancelled int32 `protobuf:"varint,2,opt,name=series_cancelled,json=seriesCancelled,proto3" json:"series_cancelled,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
 }
 
 func (x *CancelMyAppointmentResponse) Reset() {
 	*x = CancelMyAppointmentResponse{}
-	mi := &file_apps_portal_portal_proto_msgTypes[178]
+	mi := &file_apps_portal_portal_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11518,7 +11753,7 @@ func (x *CancelMyAppointmentResponse) String() string {
 func (*CancelMyAppointmentResponse) ProtoMessage() {}
 
 func (x *CancelMyAppointmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_portal_portal_proto_msgTypes[178]
+	mi := &file_apps_portal_portal_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11531,10 +11766,121 @@ func (x *CancelMyAppointmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelMyAppointmentResponse.ProtoReflect.Descriptor instead.
 func (*CancelMyAppointmentResponse) Descriptor() ([]byte, []int) {
-	return file_apps_portal_portal_proto_rawDescGZIP(), []int{178}
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *CancelMyAppointmentResponse) GetAppointment() *PortalAppointment {
+	if x != nil {
+		return x.Appointment
+	}
+	return nil
+}
+
+func (x *CancelMyAppointmentResponse) GetSeriesCancelled() int32 {
+	if x != nil {
+		return x.SeriesCancelled
+	}
+	return 0
+}
+
+type RescheduleMyAppointmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	StartTime     *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	Actor         *BookingActor          `protobuf:"bytes,3,opt,name=actor,proto3" json:"actor,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RescheduleMyAppointmentRequest) Reset() {
+	*x = RescheduleMyAppointmentRequest{}
+	mi := &file_apps_portal_portal_proto_msgTypes[180]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RescheduleMyAppointmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RescheduleMyAppointmentRequest) ProtoMessage() {}
+
+func (x *RescheduleMyAppointmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_portal_portal_proto_msgTypes[180]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RescheduleMyAppointmentRequest.ProtoReflect.Descriptor instead.
+func (*RescheduleMyAppointmentRequest) Descriptor() ([]byte, []int) {
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{180}
+}
+
+func (x *RescheduleMyAppointmentRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RescheduleMyAppointmentRequest) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *RescheduleMyAppointmentRequest) GetActor() *BookingActor {
+	if x != nil {
+		return x.Actor
+	}
+	return nil
+}
+
+type RescheduleMyAppointmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Appointment   *PortalAppointment     `protobuf:"bytes,1,opt,name=appointment,proto3" json:"appointment,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RescheduleMyAppointmentResponse) Reset() {
+	*x = RescheduleMyAppointmentResponse{}
+	mi := &file_apps_portal_portal_proto_msgTypes[181]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RescheduleMyAppointmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RescheduleMyAppointmentResponse) ProtoMessage() {}
+
+func (x *RescheduleMyAppointmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_portal_portal_proto_msgTypes[181]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RescheduleMyAppointmentResponse.ProtoReflect.Descriptor instead.
+func (*RescheduleMyAppointmentResponse) Descriptor() ([]byte, []int) {
+	return file_apps_portal_portal_proto_rawDescGZIP(), []int{181}
+}
+
+func (x *RescheduleMyAppointmentResponse) GetAppointment() *PortalAppointment {
 	if x != nil {
 		return x.Appointment
 	}
@@ -11545,7 +11891,7 @@ var File_apps_portal_portal_proto protoreflect.FileDescriptor
 
 const file_apps_portal_portal_proto_rawDesc = "" +
 	"\n" +
-	"\x18apps/portal/portal.proto\x12\x06portal\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13filter/filter.proto\x1a\"apps/filemanager/filemanager.proto\x1a\x18apps/config/config.proto\"\x8c\x01\n" +
+	"\x18apps/portal/portal.proto\x12\x06portal\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x13filter/filter.proto\x1a\"apps/filemanager/filemanager.proto\x1a\x18apps/config/config.proto\x1a\x1dapps/agenda/event/event.proto\"\x8c\x01\n" +
 	"\x14TrackMyAccessRequest\x12#\n" +
 	"\rinstalled_app\x18\x01 \x01(\bR\finstalledApp\x12\x1a\n" +
 	"\bplatform\x18\x02 \x01(\tR\bplatform\x123\n" +
@@ -12353,23 +12699,30 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12D\n" +
 	"\vappointment\x18\x02 \x01(\v2\".portal.CreateMyAppointmentRequestR\vappointment\x122\n" +
 	"\bcustomer\x18\x03 \x01(\v2\x16.portal.PortalCustomerR\bcustomer\x12#\n" +
-	"\rcaptcha_token\x18\x04 \x01(\tR\fcaptchaToken\"!\n" +
-	"\x1fListBookingProfessionalsRequest\"e\n" +
+	"\rcaptcha_token\x18\x04 \x01(\tR\fcaptchaToken\"D\n" +
+	"\fBookingActor\x12\x1b\n" +
+	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x17\n" +
+	"\acase_id\x18\x02 \x01(\tR\x06caseId\"M\n" +
+	"\x1fListBookingProfessionalsRequest\x12*\n" +
+	"\x05actor\x18\x01 \x01(\v2\x14.portal.BookingActorR\x05actor\"e\n" +
 	" ListBookingProfessionalsResponse\x12A\n" +
 	"\rprofessionals\x18\x01 \x03(\v2\x1b.portal.BookingProfessionalR\rprofessionals\"\x93\x01\n" +
 	"\vBookingSlot\x128\n" +
 	"\tstartTime\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x124\n" +
 	"\aendTime\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\aendTime\x12\x14\n" +
-	"\x05shift\x18\x03 \x01(\tR\x05shift\"w\n" +
+	"\x05shift\x18\x03 \x01(\tR\x05shift\"\xc2\x01\n" +
 	"\x17ListBookingSlotsRequest\x12\x1e\n" +
 	"\n" +
 	"resourceId\x18\x01 \x01(\tR\n" +
 	"resourceId\x12\x12\n" +
 	"\x04date\x18\x02 \x01(\tR\x04date\x12(\n" +
-	"\x0fdurationMinutes\x18\x03 \x01(\x05R\x0fdurationMinutes\"j\n" +
+	"\x0fdurationMinutes\x18\x03 \x01(\x05R\x0fdurationMinutes\x12*\n" +
+	"\x05actor\x18\x04 \x01(\v2\x14.portal.BookingActorR\x05actor\x12\x1d\n" +
+	"\n" +
+	"service_id\x18\x05 \x01(\tR\tserviceId\"j\n" +
 	"\x18ListBookingSlotsResponse\x12)\n" +
 	"\x05slots\x18\x01 \x03(\v2\x13.portal.BookingSlotR\x05slots\x12#\n" +
-	"\rclosed_reason\x18\x02 \x01(\tR\fclosedReason\"\xe3\x02\n" +
+	"\rclosed_reason\x18\x02 \x01(\tR\fclosedReason\"\xea\x05\n" +
 	"\x11PortalAppointment\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12*\n" +
@@ -12383,7 +12736,21 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\n" +
 	"cancelable\x18\n" +
 	" \x01(\bR\n" +
-	"cancelable\"\x18\n" +
+	"cancelable\x12!\n" +
+	"\fservice_name\x18\v \x01(\tR\vserviceName\x12\x1f\n" +
+	"\vresource_id\x18\f \x01(\tR\n" +
+	"resourceId\x12\x1d\n" +
+	"\n" +
+	"service_id\x18\r \x01(\tR\tserviceId\x12\x1b\n" +
+	"\tseries_id\x18\x0e \x01(\tR\bseriesId\x12$\n" +
+	"\rreschedulable\x18\x0f \x01(\bR\rreschedulable\x12\x19\n" +
+	"\border_id\x18\x10 \x01(\tR\aorderId\x12!\n" +
+	"\forder_number\x18\x11 \x01(\x03R\vorderNumber\x12\x16\n" +
+	"\x06amount\x18\x12 \x01(\x01R\x06amount\x12\x1f\n" +
+	"\vpaid_amount\x18\x13 \x01(\x01R\n" +
+	"paidAmount\x12!\n" +
+	"\fcheckout_url\x18\x14 \x01(\tR\vcheckoutUrl\x12E\n" +
+	"\x10payment_deadline\x18\x15 \x01(\v2\x1a.google.protobuf.TimestampR\x0fpaymentDeadline\"\x18\n" +
 	"\x16ListMyResourcesRequest\"O\n" +
 	"\x17ListMyResourcesResponse\x124\n" +
 	"\tresources\x18\x01 \x03(\v2\x16.portal.PortalResourceR\tresources\"\xec\x01\n" +
@@ -12427,7 +12794,7 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"resourceId\x12B\n" +
 	"\favailability\x18\x02 \x03(\v2\x1e.portal.PortalAvailabilityRuleR\favailability\"R\n" +
 	"\x1cUpdateMyAvailabilityResponse\x122\n" +
-	"\bresource\x18\x01 \x01(\v2\x16.portal.PortalResourceR\bresource\"\xd5\x01\n" +
+	"\bresource\x18\x01 \x01(\v2\x16.portal.PortalResourceR\bresource\"\xbb\x02\n" +
 	"\x1aCreateMyAppointmentRequest\x12\x1e\n" +
 	"\n" +
 	"resourceId\x18\x01 \x01(\tR\n" +
@@ -12436,18 +12803,35 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\x0fdurationMinutes\x18\x03 \x01(\x05R\x0fdurationMinutes\x12\x14\n" +
 	"\x05notes\x18\x04 \x01(\tR\x05notes\x12\x1d\n" +
 	"\n" +
-	"service_id\x18\x05 \x01(\tR\tserviceId\"Z\n" +
+	"service_id\x18\x05 \x01(\tR\tserviceId\x12*\n" +
+	"\x05actor\x18\x06 \x01(\v2\x14.portal.BookingActorR\x05actor\x128\n" +
+	"\n" +
+	"recurrence\x18\a \x01(\v2\x18.agenda.event.RecurrenceR\n" +
+	"recurrence\"\xbc\x01\n" +
 	"\x1bCreateMyAppointmentResponse\x12;\n" +
-	"\vappointment\x18\x01 \x01(\v2\x19.portal.PortalAppointmentR\vappointment\"=\n" +
+	"\vappointment\x18\x01 \x01(\v2\x19.portal.PortalAppointmentR\vappointment\x12%\n" +
+	"\x0erepeated_count\x18\x02 \x01(\x05R\rrepeatedCount\x129\n" +
+	"\askipped\x18\x03 \x03(\v2\x1f.agenda.event.SkippedOccurrenceR\askipped\"i\n" +
 	"\x19ListMyAppointmentsRequest\x12 \n" +
-	"\vincludePast\x18\x01 \x01(\bR\vincludePast\"[\n" +
+	"\vincludePast\x18\x01 \x01(\bR\vincludePast\x12*\n" +
+	"\x05actor\x18\x02 \x01(\v2\x14.portal.BookingActorR\x05actor\"[\n" +
 	"\x1aListMyAppointmentsResponse\x12=\n" +
-	"\fappointments\x18\x01 \x03(\v2\x19.portal.PortalAppointmentR\fappointments\"D\n" +
+	"\fappointments\x18\x01 \x03(\v2\x19.portal.PortalAppointmentR\fappointments\"\x93\x01\n" +
 	"\x1aCancelMyAppointmentRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"Z\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\x12*\n" +
+	"\x05actor\x18\x03 \x01(\v2\x14.portal.BookingActorR\x05actor\x12!\n" +
+	"\fwhole_series\x18\x04 \x01(\bR\vwholeSeries\"\x85\x01\n" +
 	"\x1bCancelMyAppointmentResponse\x12;\n" +
-	"\vappointment\x18\x01 \x01(\v2\x19.portal.PortalAppointmentR\vappointment2\x89M\n" +
+	"\vappointment\x18\x01 \x01(\v2\x19.portal.PortalAppointmentR\vappointment\x12)\n" +
+	"\x10series_cancelled\x18\x02 \x01(\x05R\x0fseriesCancelled\"\x97\x01\n" +
+	"\x1eRescheduleMyAppointmentRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x129\n" +
+	"\n" +
+	"start_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12*\n" +
+	"\x05actor\x18\x03 \x01(\v2\x14.portal.BookingActorR\x05actor\"^\n" +
+	"\x1fRescheduleMyAppointmentResponse\x12;\n" +
+	"\vappointment\x18\x01 \x01(\v2\x19.portal.PortalAppointmentR\vappointment2\xabN\n" +
 	"\rPortalService\x12^\n" +
 	"\x05Login\x12\x1a.portal.PortalLoginRequest\x1a\x1b.portal.PortalLoginResponse\"\x1c\x82\xd3\xe4\x93\x02\x16:\x01*\"\x11/api/portal/login\x12j\n" +
 	"\bRegister\x12\x1d.portal.PortalRegisterRequest\x1a\x1e.portal.PortalRegisterResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/portal/register\x12\x83\x01\n" +
@@ -12509,7 +12893,8 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\x10ListBookingSlots\x12\x1f.portal.ListBookingSlotsRequest\x1a .portal.ListBookingSlotsResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/portal/booking/slots\x12\x83\x01\n" +
 	"\x13CreateMyAppointment\x12\".portal.CreateMyAppointmentRequest\x1a#.portal.CreateMyAppointmentResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/portal/appointments\x12\x85\x01\n" +
 	"\x12ListMyAppointments\x12!.portal.ListMyAppointmentsRequest\x1a\".portal.ListMyAppointmentsResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/portal/appointments/list\x12\x8f\x01\n" +
-	"\x13CancelMyAppointment\x12\".portal.CancelMyAppointmentRequest\x1a#.portal.CancelMyAppointmentResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/portal/appointments/{id}/cancel\x12t\n" +
+	"\x13CancelMyAppointment\x12\".portal.CancelMyAppointmentRequest\x1a#.portal.CancelMyAppointmentResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/portal/appointments/{id}/cancel\x12\x9f\x01\n" +
+	"\x17RescheduleMyAppointment\x12&.portal.RescheduleMyAppointmentRequest\x1a'.portal.RescheduleMyAppointmentResponse\"3\x82\xd3\xe4\x93\x02-:\x01*\"(/api/portal/appointments/{id}/reschedule\x12t\n" +
 	"\x0fListMyResources\x12\x1e.portal.ListMyResourcesRequest\x1a\x1f.portal.ListMyResourcesResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/portal/my-resources\x12k\n" +
 	"\fListMyAgenda\x12\x1b.portal.ListMyAgendaRequest\x1a\x1c.portal.ListMyAgendaResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/portal/my-agenda\x12\xa1\x01\n" +
 	"\x14UpdateMyAvailability\x12#.portal.UpdateMyAvailabilityRequest\x1a$.portal.UpdateMyAvailabilityResponse\">\x82\xd3\xe4\x93\x028:\x01*\x1a3/api/portal/my-resources/{resource_id}/availability\x12y\n" +
@@ -12540,7 +12925,7 @@ func file_apps_portal_portal_proto_rawDescGZIP() []byte {
 	return file_apps_portal_portal_proto_rawDescData
 }
 
-var file_apps_portal_portal_proto_msgTypes = make([]protoimpl.MessageInfo, 179)
+var file_apps_portal_portal_proto_msgTypes = make([]protoimpl.MessageInfo, 182)
 var file_apps_portal_portal_proto_goTypes = []any{
 	(*TrackMyAccessRequest)(nil),                  // 0: portal.TrackMyAccessRequest
 	(*TrackMyAccessResponse)(nil),                 // 1: portal.TrackMyAccessResponse
@@ -12700,89 +13085,94 @@ var file_apps_portal_portal_proto_goTypes = []any{
 	(*BookingService)(nil),                        // 155: portal.BookingService
 	(*ListPublicBookingProfessionalsRequest)(nil), // 156: portal.ListPublicBookingProfessionalsRequest
 	(*CreatePublicAppointmentRequest)(nil),        // 157: portal.CreatePublicAppointmentRequest
-	(*ListBookingProfessionalsRequest)(nil),       // 158: portal.ListBookingProfessionalsRequest
-	(*ListBookingProfessionalsResponse)(nil),      // 159: portal.ListBookingProfessionalsResponse
-	(*BookingSlot)(nil),                           // 160: portal.BookingSlot
-	(*ListBookingSlotsRequest)(nil),               // 161: portal.ListBookingSlotsRequest
-	(*ListBookingSlotsResponse)(nil),              // 162: portal.ListBookingSlotsResponse
-	(*PortalAppointment)(nil),                     // 163: portal.PortalAppointment
-	(*ListMyResourcesRequest)(nil),                // 164: portal.ListMyResourcesRequest
-	(*ListMyResourcesResponse)(nil),               // 165: portal.ListMyResourcesResponse
-	(*PortalResource)(nil),                        // 166: portal.PortalResource
-	(*PortalAvailabilityRule)(nil),                // 167: portal.PortalAvailabilityRule
-	(*ListMyAgendaRequest)(nil),                   // 168: portal.ListMyAgendaRequest
-	(*ListMyAgendaResponse)(nil),                  // 169: portal.ListMyAgendaResponse
-	(*PortalAgendaEvent)(nil),                     // 170: portal.PortalAgendaEvent
-	(*UpdateMyAvailabilityRequest)(nil),           // 171: portal.UpdateMyAvailabilityRequest
-	(*UpdateMyAvailabilityResponse)(nil),          // 172: portal.UpdateMyAvailabilityResponse
-	(*CreateMyAppointmentRequest)(nil),            // 173: portal.CreateMyAppointmentRequest
-	(*CreateMyAppointmentResponse)(nil),           // 174: portal.CreateMyAppointmentResponse
-	(*ListMyAppointmentsRequest)(nil),             // 175: portal.ListMyAppointmentsRequest
-	(*ListMyAppointmentsResponse)(nil),            // 176: portal.ListMyAppointmentsResponse
-	(*CancelMyAppointmentRequest)(nil),            // 177: portal.CancelMyAppointmentRequest
-	(*CancelMyAppointmentResponse)(nil),           // 178: portal.CancelMyAppointmentResponse
-	(*timestamppb.Timestamp)(nil),                 // 179: google.protobuf.Timestamp
-	(config.PortalInstallMode)(0),                 // 180: config.PortalInstallMode
-	(*filter.Filter)(nil),                         // 181: Filter
-	(filemanager.FileApprovalStatus)(0),           // 182: filemanager.FileApprovalStatus
+	(*BookingActor)(nil),                          // 158: portal.BookingActor
+	(*ListBookingProfessionalsRequest)(nil),       // 159: portal.ListBookingProfessionalsRequest
+	(*ListBookingProfessionalsResponse)(nil),      // 160: portal.ListBookingProfessionalsResponse
+	(*BookingSlot)(nil),                           // 161: portal.BookingSlot
+	(*ListBookingSlotsRequest)(nil),               // 162: portal.ListBookingSlotsRequest
+	(*ListBookingSlotsResponse)(nil),              // 163: portal.ListBookingSlotsResponse
+	(*PortalAppointment)(nil),                     // 164: portal.PortalAppointment
+	(*ListMyResourcesRequest)(nil),                // 165: portal.ListMyResourcesRequest
+	(*ListMyResourcesResponse)(nil),               // 166: portal.ListMyResourcesResponse
+	(*PortalResource)(nil),                        // 167: portal.PortalResource
+	(*PortalAvailabilityRule)(nil),                // 168: portal.PortalAvailabilityRule
+	(*ListMyAgendaRequest)(nil),                   // 169: portal.ListMyAgendaRequest
+	(*ListMyAgendaResponse)(nil),                  // 170: portal.ListMyAgendaResponse
+	(*PortalAgendaEvent)(nil),                     // 171: portal.PortalAgendaEvent
+	(*UpdateMyAvailabilityRequest)(nil),           // 172: portal.UpdateMyAvailabilityRequest
+	(*UpdateMyAvailabilityResponse)(nil),          // 173: portal.UpdateMyAvailabilityResponse
+	(*CreateMyAppointmentRequest)(nil),            // 174: portal.CreateMyAppointmentRequest
+	(*CreateMyAppointmentResponse)(nil),           // 175: portal.CreateMyAppointmentResponse
+	(*ListMyAppointmentsRequest)(nil),             // 176: portal.ListMyAppointmentsRequest
+	(*ListMyAppointmentsResponse)(nil),            // 177: portal.ListMyAppointmentsResponse
+	(*CancelMyAppointmentRequest)(nil),            // 178: portal.CancelMyAppointmentRequest
+	(*CancelMyAppointmentResponse)(nil),           // 179: portal.CancelMyAppointmentResponse
+	(*RescheduleMyAppointmentRequest)(nil),        // 180: portal.RescheduleMyAppointmentRequest
+	(*RescheduleMyAppointmentResponse)(nil),       // 181: portal.RescheduleMyAppointmentResponse
+	(*timestamppb.Timestamp)(nil),                 // 182: google.protobuf.Timestamp
+	(config.PortalInstallMode)(0),                 // 183: config.PortalInstallMode
+	(*filter.Filter)(nil),                         // 184: Filter
+	(filemanager.FileApprovalStatus)(0),           // 185: filemanager.FileApprovalStatus
+	(*event.Recurrence)(nil),                      // 186: agenda.event.Recurrence
+	(*event.SkippedOccurrence)(nil),               // 187: agenda.event.SkippedOccurrence
 }
 var file_apps_portal_portal_proto_depIdxs = []int32{
-	179, // 0: portal.PortalUsageDashboardRequest.from:type_name -> google.protobuf.Timestamp
-	179, // 1: portal.PortalUsageDashboardRequest.to:type_name -> google.protobuf.Timestamp
+	182, // 0: portal.PortalUsageDashboardRequest.from:type_name -> google.protobuf.Timestamp
+	182, // 1: portal.PortalUsageDashboardRequest.to:type_name -> google.protobuf.Timestamp
 	4,   // 2: portal.PortalUsageDashboardResponse.totals:type_name -> portal.PortalUsageTotals
 	5,   // 3: portal.PortalUsageDashboardResponse.by_day:type_name -> portal.PortalUsageGroup
 	5,   // 4: portal.PortalUsageDashboardResponse.by_platform:type_name -> portal.PortalUsageGroup
 	5,   // 5: portal.PortalUsageDashboardResponse.top_users:type_name -> portal.PortalUsageGroup
-	179, // 6: portal.PortalUsageGroup.last_access:type_name -> google.protobuf.Timestamp
+	182, // 6: portal.PortalUsageGroup.last_access:type_name -> google.protobuf.Timestamp
 	17,  // 7: portal.PortalLoginResponse.user:type_name -> portal.PortalUserInfo
 	17,  // 8: portal.PortalRegisterResponse.user:type_name -> portal.PortalUserInfo
 	16,  // 9: portal.GetPortalPublicConfigResponse.social_links:type_name -> portal.PortalSocialLinks
-	180, // 10: portal.GetPortalPublicConfigResponse.install_mode:type_name -> config.PortalInstallMode
+	183, // 10: portal.GetPortalPublicConfigResponse.install_mode:type_name -> config.PortalInstallMode
 	17,  // 11: portal.GetProfileResponse.user:type_name -> portal.PortalUserInfo
 	24,  // 12: portal.GetProfileResponse.address:type_name -> portal.PortalAddress
 	24,  // 13: portal.UpdateProfileRequest.address:type_name -> portal.PortalAddress
 	17,  // 14: portal.UpdateProfileResponse.user:type_name -> portal.PortalUserInfo
-	179, // 15: portal.PortalOrder.data:type_name -> google.protobuf.Timestamp
+	182, // 15: portal.PortalOrder.data:type_name -> google.protobuf.Timestamp
 	46,  // 16: portal.PortalOrder.items:type_name -> portal.PortalOrderItem
-	179, // 17: portal.PortalOrder.previsao_entrega:type_name -> google.protobuf.Timestamp
-	179, // 18: portal.PortalOrder.payment_deadline:type_name -> google.protobuf.Timestamp
-	179, // 19: portal.PortalOrder.appointment_start:type_name -> google.protobuf.Timestamp
-	179, // 20: portal.PortalOrder.appointment_end:type_name -> google.protobuf.Timestamp
+	182, // 17: portal.PortalOrder.previsao_entrega:type_name -> google.protobuf.Timestamp
+	182, // 18: portal.PortalOrder.payment_deadline:type_name -> google.protobuf.Timestamp
+	182, // 19: portal.PortalOrder.appointment_start:type_name -> google.protobuf.Timestamp
+	182, // 20: portal.PortalOrder.appointment_end:type_name -> google.protobuf.Timestamp
 	32,  // 21: portal.PortalContractServicesResponse.services:type_name -> portal.PortalContractService
 	44,  // 22: portal.CreatePublicAuthorizationRequest.authorization:type_name -> portal.CreateMyAuthorizationRequest
 	33,  // 23: portal.CreatePublicAuthorizationRequest.customer:type_name -> portal.PortalCustomer
 	28,  // 24: portal.CreatePublicContractRequest.contract:type_name -> portal.CreateMyContractRequest
 	33,  // 25: portal.CreatePublicContractRequest.customer:type_name -> portal.PortalCustomer
-	161, // 26: portal.ListPublicBookingSlotsRequest.slots:type_name -> portal.ListBookingSlotsRequest
+	162, // 26: portal.ListPublicBookingSlotsRequest.slots:type_name -> portal.ListBookingSlotsRequest
 	82,  // 27: portal.CreateMyContractResponse.contract:type_name -> portal.PortalContract
 	39,  // 28: portal.PortalPartnershipsResponse.partnerships:type_name -> portal.PortalPartnership
 	40,  // 29: portal.PortalPartnership.professionals:type_name -> portal.PortalPartnershipProfessional
 	43,  // 30: portal.PortalPartnership.services:type_name -> portal.PortalPartnershipService
 	42,  // 31: portal.PortalPartnershipProfessional.specialties:type_name -> portal.PortalSpecialty
 	41,  // 32: portal.PortalPartnershipProfessional.service_prices:type_name -> portal.PortalServicePrice
-	179, // 33: portal.CreateMyAuthorizationRequest.start_time:type_name -> google.protobuf.Timestamp
+	182, // 33: portal.CreateMyAuthorizationRequest.start_time:type_name -> google.protobuf.Timestamp
 	25,  // 34: portal.CreateMyAuthorizationResponse.authorization:type_name -> portal.PortalOrder
-	181, // 35: portal.ListMyOrdersRequest.filter:type_name -> Filter
+	184, // 35: portal.ListMyOrdersRequest.filter:type_name -> Filter
 	25,  // 36: portal.ListMyOrdersResponse.orders:type_name -> portal.PortalOrder
 	25,  // 37: portal.GetMyOrderResponse.order:type_name -> portal.PortalOrder
-	179, // 38: portal.PortalServiceOrder.data:type_name -> google.protobuf.Timestamp
-	179, // 39: portal.PortalServiceOrder.previsao_entrega:type_name -> google.protobuf.Timestamp
-	179, // 40: portal.PortalServiceOrder.data_entrega:type_name -> google.protobuf.Timestamp
+	182, // 38: portal.PortalServiceOrder.data:type_name -> google.protobuf.Timestamp
+	182, // 39: portal.PortalServiceOrder.previsao_entrega:type_name -> google.protobuf.Timestamp
+	182, // 40: portal.PortalServiceOrder.data_entrega:type_name -> google.protobuf.Timestamp
 	46,  // 41: portal.PortalServiceOrder.items:type_name -> portal.PortalOrderItem
-	181, // 42: portal.ListMyServiceOrdersRequest.filter:type_name -> Filter
+	184, // 42: portal.ListMyServiceOrdersRequest.filter:type_name -> Filter
 	55,  // 43: portal.ListMyServiceOrdersResponse.service_orders:type_name -> portal.PortalServiceOrder
 	55,  // 44: portal.CreateMyServiceOrderResponse.service_order:type_name -> portal.PortalServiceOrder
 	55,  // 45: portal.GetMyServiceOrderResponse.service_order:type_name -> portal.PortalServiceOrder
-	179, // 46: portal.PortalDailyReport.data_execucao:type_name -> google.protobuf.Timestamp
+	182, // 46: portal.PortalDailyReport.data_execucao:type_name -> google.protobuf.Timestamp
 	65,  // 47: portal.PortalDailyReport.equipe:type_name -> portal.PortalDailyReportMember
 	66,  // 48: portal.PortalDailyReport.fotos:type_name -> portal.PortalDailyReportPhoto
-	179, // 49: portal.PortalDailyReport.finalizado_em:type_name -> google.protobuf.Timestamp
-	179, // 50: portal.PortalDailyReport.created_at:type_name -> google.protobuf.Timestamp
-	179, // 51: portal.PortalDailyReportMember.entrada:type_name -> google.protobuf.Timestamp
-	179, // 52: portal.PortalDailyReportMember.saida:type_name -> google.protobuf.Timestamp
-	179, // 53: portal.PortalDailyReportInput.data_execucao:type_name -> google.protobuf.Timestamp
+	182, // 49: portal.PortalDailyReport.finalizado_em:type_name -> google.protobuf.Timestamp
+	182, // 50: portal.PortalDailyReport.created_at:type_name -> google.protobuf.Timestamp
+	182, // 51: portal.PortalDailyReportMember.entrada:type_name -> google.protobuf.Timestamp
+	182, // 52: portal.PortalDailyReportMember.saida:type_name -> google.protobuf.Timestamp
+	182, // 53: portal.PortalDailyReportInput.data_execucao:type_name -> google.protobuf.Timestamp
 	65,  // 54: portal.PortalDailyReportInput.equipe:type_name -> portal.PortalDailyReportMember
-	181, // 55: portal.ListMyDailyReportsRequest.filter:type_name -> Filter
+	184, // 55: portal.ListMyDailyReportsRequest.filter:type_name -> Filter
 	64,  // 56: portal.ListMyDailyReportsResponse.daily_reports:type_name -> portal.PortalDailyReport
 	64,  // 57: portal.GetMyDailyReportResponse.daily_report:type_name -> portal.PortalDailyReport
 	67,  // 58: portal.CreateMyDailyReportRequest.daily_report:type_name -> portal.PortalDailyReportInput
@@ -12791,30 +13181,30 @@ var file_apps_portal_portal_proto_depIdxs = []int32{
 	64,  // 61: portal.UpdateMyDailyReportResponse.daily_report:type_name -> portal.PortalDailyReport
 	64,  // 62: portal.FinalizeMyDailyReportResponse.daily_report:type_name -> portal.PortalDailyReport
 	64,  // 63: portal.UploadMyDailyReportPhotoResponse.daily_report:type_name -> portal.PortalDailyReport
-	179, // 64: portal.PortalContract.data_inicio:type_name -> google.protobuf.Timestamp
-	179, // 65: portal.PortalContract.data_fim:type_name -> google.protobuf.Timestamp
-	179, // 66: portal.PortalContract.validade:type_name -> google.protobuf.Timestamp
-	179, // 67: portal.PortalContract.prazo_pagamento:type_name -> google.protobuf.Timestamp
-	182, // 68: portal.PortalContract.foto_status:type_name -> filemanager.FileApprovalStatus
-	179, // 69: portal.PortalContract.renovacao_disponivel_em:type_name -> google.protobuf.Timestamp
-	181, // 70: portal.ListMyContractsRequest.filter:type_name -> Filter
+	182, // 64: portal.PortalContract.data_inicio:type_name -> google.protobuf.Timestamp
+	182, // 65: portal.PortalContract.data_fim:type_name -> google.protobuf.Timestamp
+	182, // 66: portal.PortalContract.validade:type_name -> google.protobuf.Timestamp
+	182, // 67: portal.PortalContract.prazo_pagamento:type_name -> google.protobuf.Timestamp
+	185, // 68: portal.PortalContract.foto_status:type_name -> filemanager.FileApprovalStatus
+	182, // 69: portal.PortalContract.renovacao_disponivel_em:type_name -> google.protobuf.Timestamp
+	184, // 70: portal.ListMyContractsRequest.filter:type_name -> Filter
 	82,  // 71: portal.ListMyContractsResponse.contracts:type_name -> portal.PortalContract
 	82,  // 72: portal.GetMyContractResponse.contract:type_name -> portal.PortalContract
 	82,  // 73: portal.RenewMyContractResponse.contract:type_name -> portal.PortalContract
 	82,  // 74: portal.UploadMyContractPhotoResponse.contract:type_name -> portal.PortalContract
-	179, // 75: portal.PortalReceivable.vencimento:type_name -> google.protobuf.Timestamp
-	179, // 76: portal.PortalReceivable.data_pagamento:type_name -> google.protobuf.Timestamp
-	179, // 77: portal.PortalReceipt.vencimento:type_name -> google.protobuf.Timestamp
-	179, // 78: portal.PortalReceipt.data_recebimento:type_name -> google.protobuf.Timestamp
-	179, // 79: portal.PortalReceipt.payment_requested_at:type_name -> google.protobuf.Timestamp
-	179, // 80: portal.PortalAttendance.confirmed_at:type_name -> google.protobuf.Timestamp
+	182, // 75: portal.PortalReceivable.vencimento:type_name -> google.protobuf.Timestamp
+	182, // 76: portal.PortalReceivable.data_pagamento:type_name -> google.protobuf.Timestamp
+	182, // 77: portal.PortalReceipt.vencimento:type_name -> google.protobuf.Timestamp
+	182, // 78: portal.PortalReceipt.data_recebimento:type_name -> google.protobuf.Timestamp
+	182, // 79: portal.PortalReceipt.payment_requested_at:type_name -> google.protobuf.Timestamp
+	182, // 80: portal.PortalAttendance.confirmed_at:type_name -> google.protobuf.Timestamp
 	94,  // 81: portal.ConfirmMyAttendanceResponse.attendance:type_name -> portal.PortalAttendance
-	181, // 82: portal.ListMyAttendancesRequest.filter:type_name -> Filter
+	184, // 82: portal.ListMyAttendancesRequest.filter:type_name -> Filter
 	94,  // 83: portal.ListMyAttendancesResponse.attendances:type_name -> portal.PortalAttendance
-	179, // 84: portal.ConfirmMyOrderReceiptResponse.data_confirmacao:type_name -> google.protobuf.Timestamp
-	181, // 85: portal.ListMyReceiptsRequest.filter:type_name -> Filter
+	182, // 84: portal.ConfirmMyOrderReceiptResponse.data_confirmacao:type_name -> google.protobuf.Timestamp
+	184, // 85: portal.ListMyReceiptsRequest.filter:type_name -> Filter
 	92,  // 86: portal.ListMyReceiptsResponse.receipts:type_name -> portal.PortalReceipt
-	181, // 87: portal.ListMyReceivablesRequest.filter:type_name -> Filter
+	184, // 87: portal.ListMyReceivablesRequest.filter:type_name -> Filter
 	91,  // 88: portal.ListMyReceivablesResponse.receivables:type_name -> portal.PortalReceivable
 	25,  // 89: portal.GetDashboardResponse.pedidos_recentes:type_name -> portal.PortalOrder
 	91,  // 90: portal.GetDashboardResponse.contas_vencidas:type_name -> portal.PortalReceivable
@@ -12822,203 +13212,216 @@ var file_apps_portal_portal_proto_depIdxs = []int32{
 	115, // 92: portal.ListMyVehiclesResponse.vehicles:type_name -> portal.PortalVehicle
 	114, // 93: portal.UpdateMyVehicleRequest.motoristas:type_name -> portal.PortalVehicleDriver
 	115, // 94: portal.UpdateMyVehicleResponse.vehicle:type_name -> portal.PortalVehicle
-	179, // 95: portal.PortalFueling.data:type_name -> google.protobuf.Timestamp
-	179, // 96: portal.ListMyFuelingsRequest.data_inicial:type_name -> google.protobuf.Timestamp
-	179, // 97: portal.ListMyFuelingsRequest.data_final:type_name -> google.protobuf.Timestamp
+	182, // 95: portal.PortalFueling.data:type_name -> google.protobuf.Timestamp
+	182, // 96: portal.ListMyFuelingsRequest.data_inicial:type_name -> google.protobuf.Timestamp
+	182, // 97: portal.ListMyFuelingsRequest.data_final:type_name -> google.protobuf.Timestamp
 	120, // 98: portal.ListMyFuelingsResponse.fuelings:type_name -> portal.PortalFueling
-	179, // 99: portal.PortalSupportCase.last_message_at:type_name -> google.protobuf.Timestamp
-	179, // 100: portal.PortalSupportCase.created_at:type_name -> google.protobuf.Timestamp
-	179, // 101: portal.PortalSupportMessage.created_at:type_name -> google.protobuf.Timestamp
+	182, // 99: portal.PortalSupportCase.last_message_at:type_name -> google.protobuf.Timestamp
+	182, // 100: portal.PortalSupportCase.created_at:type_name -> google.protobuf.Timestamp
+	182, // 101: portal.PortalSupportMessage.created_at:type_name -> google.protobuf.Timestamp
 	123, // 102: portal.ListMySupportCasesResponse.cases:type_name -> portal.PortalSupportCase
 	123, // 103: portal.GetMySupportCaseResponse.case:type_name -> portal.PortalSupportCase
 	124, // 104: portal.GetMySupportCaseResponse.messages:type_name -> portal.PortalSupportMessage
 	153, // 105: portal.CreatePortalUserResponse.user:type_name -> portal.PortalUserAdmin
 	133, // 106: portal.ListPortalUserCandidatesResponse.candidates:type_name -> portal.PortalUserCandidate
 	137, // 107: portal.CreatePortalUsersInBatchResponse.failures:type_name -> portal.PortalUserBatchFailure
-	181, // 108: portal.ListPortalUsersRequest.filter:type_name -> Filter
+	184, // 108: portal.ListPortalUsersRequest.filter:type_name -> Filter
 	153, // 109: portal.ListPortalUsersResponse.users:type_name -> portal.PortalUserAdmin
 	153, // 110: portal.GetPortalUserResponse.user:type_name -> portal.PortalUserAdmin
 	153, // 111: portal.UpdatePortalUserResponse.user:type_name -> portal.PortalUserAdmin
 	153, // 112: portal.BlockPortalUserResponse.user:type_name -> portal.PortalUserAdmin
 	153, // 113: portal.LinkPortalUserResponse.user:type_name -> portal.PortalUserAdmin
 	153, // 114: portal.UnlinkPortalUserResponse.user:type_name -> portal.PortalUserAdmin
-	179, // 115: portal.PortalUserAdmin.last_access:type_name -> google.protobuf.Timestamp
-	179, // 116: portal.PortalUserAdmin.created_at:type_name -> google.protobuf.Timestamp
+	182, // 115: portal.PortalUserAdmin.last_access:type_name -> google.protobuf.Timestamp
+	182, // 116: portal.PortalUserAdmin.created_at:type_name -> google.protobuf.Timestamp
 	155, // 117: portal.BookingProfessional.services:type_name -> portal.BookingService
-	173, // 118: portal.CreatePublicAppointmentRequest.appointment:type_name -> portal.CreateMyAppointmentRequest
+	174, // 118: portal.CreatePublicAppointmentRequest.appointment:type_name -> portal.CreateMyAppointmentRequest
 	33,  // 119: portal.CreatePublicAppointmentRequest.customer:type_name -> portal.PortalCustomer
-	154, // 120: portal.ListBookingProfessionalsResponse.professionals:type_name -> portal.BookingProfessional
-	179, // 121: portal.BookingSlot.startTime:type_name -> google.protobuf.Timestamp
-	179, // 122: portal.BookingSlot.endTime:type_name -> google.protobuf.Timestamp
-	160, // 123: portal.ListBookingSlotsResponse.slots:type_name -> portal.BookingSlot
-	179, // 124: portal.PortalAppointment.startTime:type_name -> google.protobuf.Timestamp
-	179, // 125: portal.PortalAppointment.endTime:type_name -> google.protobuf.Timestamp
-	166, // 126: portal.ListMyResourcesResponse.resources:type_name -> portal.PortalResource
-	167, // 127: portal.PortalResource.availability:type_name -> portal.PortalAvailabilityRule
-	179, // 128: portal.ListMyAgendaRequest.start:type_name -> google.protobuf.Timestamp
-	179, // 129: portal.ListMyAgendaRequest.end:type_name -> google.protobuf.Timestamp
-	170, // 130: portal.ListMyAgendaResponse.events:type_name -> portal.PortalAgendaEvent
-	179, // 131: portal.PortalAgendaEvent.start_time:type_name -> google.protobuf.Timestamp
-	179, // 132: portal.PortalAgendaEvent.end_time:type_name -> google.protobuf.Timestamp
-	167, // 133: portal.UpdateMyAvailabilityRequest.availability:type_name -> portal.PortalAvailabilityRule
-	166, // 134: portal.UpdateMyAvailabilityResponse.resource:type_name -> portal.PortalResource
-	179, // 135: portal.CreateMyAppointmentRequest.startTime:type_name -> google.protobuf.Timestamp
-	163, // 136: portal.CreateMyAppointmentResponse.appointment:type_name -> portal.PortalAppointment
-	163, // 137: portal.ListMyAppointmentsResponse.appointments:type_name -> portal.PortalAppointment
-	163, // 138: portal.CancelMyAppointmentResponse.appointment:type_name -> portal.PortalAppointment
-	6,   // 139: portal.PortalService.Login:input_type -> portal.PortalLoginRequest
-	8,   // 140: portal.PortalService.Register:input_type -> portal.PortalRegisterRequest
-	10,  // 141: portal.PortalService.ForgotPassword:input_type -> portal.PortalForgotPasswordRequest
-	12,  // 142: portal.PortalService.ResetPassword:input_type -> portal.PortalResetPasswordRequest
-	14,  // 143: portal.PortalService.GetPortalPublicConfig:input_type -> portal.GetPortalPublicConfigRequest
-	18,  // 144: portal.PortalService.GetProfile:input_type -> portal.GetProfileRequest
-	20,  // 145: portal.PortalService.UpdateProfile:input_type -> portal.UpdateProfileRequest
-	22,  // 146: portal.PortalService.ChangePassword:input_type -> portal.PortalChangePasswordRequest
-	47,  // 147: portal.PortalService.ListMyOrders:input_type -> portal.ListMyOrdersRequest
-	49,  // 148: portal.PortalService.GetMyOrder:input_type -> portal.GetMyOrderRequest
-	51,  // 149: portal.PortalService.CancelMyOrder:input_type -> portal.CancelMyOrderRequest
-	53,  // 150: portal.PortalService.PrintMyOrder:input_type -> portal.PrintMyOrderRequest
-	56,  // 151: portal.PortalService.ListMyServiceOrders:input_type -> portal.ListMyServiceOrdersRequest
-	58,  // 152: portal.PortalService.GetMyServiceOrder:input_type -> portal.GetMyServiceOrderRequest
-	59,  // 153: portal.PortalService.CreateMyServiceOrder:input_type -> portal.CreateMyServiceOrderRequest
-	62,  // 154: portal.PortalService.PrintMyServiceOrder:input_type -> portal.PrintMyServiceOrderRequest
-	68,  // 155: portal.PortalService.ListMyDailyReports:input_type -> portal.ListMyDailyReportsRequest
-	70,  // 156: portal.PortalService.GetMyDailyReport:input_type -> portal.GetMyDailyReportRequest
-	72,  // 157: portal.PortalService.CreateMyDailyReport:input_type -> portal.CreateMyDailyReportRequest
-	74,  // 158: portal.PortalService.UpdateMyDailyReport:input_type -> portal.UpdateMyDailyReportRequest
-	76,  // 159: portal.PortalService.FinalizeMyDailyReport:input_type -> portal.FinalizeMyDailyReportRequest
-	78,  // 160: portal.PortalService.PrintMyDailyReport:input_type -> portal.PrintMyDailyReportRequest
-	80,  // 161: portal.PortalService.UploadMyDailyReportPhoto:input_type -> portal.UploadMyDailyReportPhotoRequest
-	83,  // 162: portal.PortalService.ListMyContracts:input_type -> portal.ListMyContractsRequest
-	85,  // 163: portal.PortalService.GetMyContract:input_type -> portal.GetMyContractRequest
-	87,  // 164: portal.PortalService.RenewMyContract:input_type -> portal.RenewMyContractRequest
-	89,  // 165: portal.PortalService.UploadMyContractPhoto:input_type -> portal.UploadMyContractPhotoRequest
-	104, // 166: portal.PortalService.ListMyReceivables:input_type -> portal.ListMyReceivablesRequest
-	102, // 167: portal.PortalService.ListMyReceipts:input_type -> portal.ListMyReceiptsRequest
-	100, // 168: portal.PortalService.ConfirmMyOrderReceipt:input_type -> portal.ConfirmMyOrderReceiptRequest
-	93,  // 169: portal.PortalService.ConfirmMyAttendance:input_type -> portal.ConfirmMyAttendanceRequest
-	96,  // 170: portal.PortalService.ListMyAttendances:input_type -> portal.ListMyAttendancesRequest
-	98,  // 171: portal.PortalService.RequestMyReceipts:input_type -> portal.RequestMyReceiptsRequest
-	116, // 172: portal.PortalService.ListMyVehicles:input_type -> portal.ListMyVehiclesRequest
-	118, // 173: portal.PortalService.UpdateMyVehicle:input_type -> portal.UpdateMyVehicleRequest
-	121, // 174: portal.PortalService.ListMyFuelings:input_type -> portal.ListMyFuelingsRequest
-	106, // 175: portal.PortalService.GetDashboard:input_type -> portal.GetDashboardRequest
-	112, // 176: portal.PortalService.GetMySections:input_type -> portal.GetMySectionsRequest
-	125, // 177: portal.PortalService.ListMySupportCases:input_type -> portal.ListMySupportCasesRequest
-	127, // 178: portal.PortalService.GetMySupportCase:input_type -> portal.GetMySupportCaseRequest
-	129, // 179: portal.PortalService.LinkMySupportVisitor:input_type -> portal.LinkMySupportVisitorRequest
-	26,  // 180: portal.PortalService.GetPortalPartnerships:input_type -> portal.GetPortalPartnershipsRequest
-	27,  // 181: portal.PortalService.ListMyPartnerships:input_type -> portal.ListMyPartnershipsRequest
-	44,  // 182: portal.PortalService.CreateMyAuthorization:input_type -> portal.CreateMyAuthorizationRequest
-	28,  // 183: portal.PortalService.CreateMyContract:input_type -> portal.CreateMyContractRequest
-	29,  // 184: portal.PortalService.ListPortalContractServices:input_type -> portal.ListPortalContractServicesRequest
-	31,  // 185: portal.PortalService.ListMyContractServices:input_type -> portal.ListMyContractServicesRequest
-	34,  // 186: portal.PortalService.CreatePublicAuthorization:input_type -> portal.CreatePublicAuthorizationRequest
-	35,  // 187: portal.PortalService.CreatePublicContract:input_type -> portal.CreatePublicContractRequest
-	36,  // 188: portal.PortalService.ListPublicBookingSlots:input_type -> portal.ListPublicBookingSlotsRequest
-	156, // 189: portal.PortalService.ListPublicBookingProfessionals:input_type -> portal.ListPublicBookingProfessionalsRequest
-	157, // 190: portal.PortalService.CreatePublicAppointment:input_type -> portal.CreatePublicAppointmentRequest
-	108, // 191: portal.PortalService.UpdatePortalAddress:input_type -> portal.UpdatePortalAddressRequest
-	110, // 192: portal.PortalService.ShortenPortalLink:input_type -> portal.ShortenPortalLinkRequest
-	158, // 193: portal.PortalService.ListBookingProfessionals:input_type -> portal.ListBookingProfessionalsRequest
-	161, // 194: portal.PortalService.ListBookingSlots:input_type -> portal.ListBookingSlotsRequest
-	173, // 195: portal.PortalService.CreateMyAppointment:input_type -> portal.CreateMyAppointmentRequest
-	175, // 196: portal.PortalService.ListMyAppointments:input_type -> portal.ListMyAppointmentsRequest
-	177, // 197: portal.PortalService.CancelMyAppointment:input_type -> portal.CancelMyAppointmentRequest
-	164, // 198: portal.PortalService.ListMyResources:input_type -> portal.ListMyResourcesRequest
-	168, // 199: portal.PortalService.ListMyAgenda:input_type -> portal.ListMyAgendaRequest
-	171, // 200: portal.PortalService.UpdateMyAvailability:input_type -> portal.UpdateMyAvailabilityRequest
-	131, // 201: portal.PortalService.CreatePortalUser:input_type -> portal.CreatePortalUserRequest
-	134, // 202: portal.PortalService.ListPortalUserCandidates:input_type -> portal.ListPortalUserCandidatesRequest
-	136, // 203: portal.PortalService.CreatePortalUsersInBatch:input_type -> portal.CreatePortalUsersInBatchRequest
-	139, // 204: portal.PortalService.ListPortalUsers:input_type -> portal.ListPortalUsersRequest
-	141, // 205: portal.PortalService.GetPortalUser:input_type -> portal.GetPortalUserRequest
-	143, // 206: portal.PortalService.UpdatePortalUser:input_type -> portal.UpdatePortalUserRequest
-	145, // 207: portal.PortalService.DeletePortalUser:input_type -> portal.DeletePortalUserRequest
-	147, // 208: portal.PortalService.BlockPortalUser:input_type -> portal.BlockPortalUserRequest
-	149, // 209: portal.PortalService.LinkPortalUser:input_type -> portal.LinkPortalUserRequest
-	151, // 210: portal.PortalService.UnlinkPortalUser:input_type -> portal.UnlinkPortalUserRequest
-	0,   // 211: portal.PortalService.TrackMyAccess:input_type -> portal.TrackMyAccessRequest
-	2,   // 212: portal.PortalService.GetPortalUsageDashboard:input_type -> portal.PortalUsageDashboardRequest
-	7,   // 213: portal.PortalService.Login:output_type -> portal.PortalLoginResponse
-	9,   // 214: portal.PortalService.Register:output_type -> portal.PortalRegisterResponse
-	11,  // 215: portal.PortalService.ForgotPassword:output_type -> portal.PortalForgotPasswordResponse
-	13,  // 216: portal.PortalService.ResetPassword:output_type -> portal.PortalResetPasswordResponse
-	15,  // 217: portal.PortalService.GetPortalPublicConfig:output_type -> portal.GetPortalPublicConfigResponse
-	19,  // 218: portal.PortalService.GetProfile:output_type -> portal.GetProfileResponse
-	21,  // 219: portal.PortalService.UpdateProfile:output_type -> portal.UpdateProfileResponse
-	23,  // 220: portal.PortalService.ChangePassword:output_type -> portal.PortalChangePasswordResponse
-	48,  // 221: portal.PortalService.ListMyOrders:output_type -> portal.ListMyOrdersResponse
-	50,  // 222: portal.PortalService.GetMyOrder:output_type -> portal.GetMyOrderResponse
-	52,  // 223: portal.PortalService.CancelMyOrder:output_type -> portal.CancelMyOrderResponse
-	54,  // 224: portal.PortalService.PrintMyOrder:output_type -> portal.PrintMyOrderResponse
-	57,  // 225: portal.PortalService.ListMyServiceOrders:output_type -> portal.ListMyServiceOrdersResponse
-	61,  // 226: portal.PortalService.GetMyServiceOrder:output_type -> portal.GetMyServiceOrderResponse
-	60,  // 227: portal.PortalService.CreateMyServiceOrder:output_type -> portal.CreateMyServiceOrderResponse
-	63,  // 228: portal.PortalService.PrintMyServiceOrder:output_type -> portal.PrintMyServiceOrderResponse
-	69,  // 229: portal.PortalService.ListMyDailyReports:output_type -> portal.ListMyDailyReportsResponse
-	71,  // 230: portal.PortalService.GetMyDailyReport:output_type -> portal.GetMyDailyReportResponse
-	73,  // 231: portal.PortalService.CreateMyDailyReport:output_type -> portal.CreateMyDailyReportResponse
-	75,  // 232: portal.PortalService.UpdateMyDailyReport:output_type -> portal.UpdateMyDailyReportResponse
-	77,  // 233: portal.PortalService.FinalizeMyDailyReport:output_type -> portal.FinalizeMyDailyReportResponse
-	79,  // 234: portal.PortalService.PrintMyDailyReport:output_type -> portal.PrintMyDailyReportResponse
-	81,  // 235: portal.PortalService.UploadMyDailyReportPhoto:output_type -> portal.UploadMyDailyReportPhotoResponse
-	84,  // 236: portal.PortalService.ListMyContracts:output_type -> portal.ListMyContractsResponse
-	86,  // 237: portal.PortalService.GetMyContract:output_type -> portal.GetMyContractResponse
-	88,  // 238: portal.PortalService.RenewMyContract:output_type -> portal.RenewMyContractResponse
-	90,  // 239: portal.PortalService.UploadMyContractPhoto:output_type -> portal.UploadMyContractPhotoResponse
-	105, // 240: portal.PortalService.ListMyReceivables:output_type -> portal.ListMyReceivablesResponse
-	103, // 241: portal.PortalService.ListMyReceipts:output_type -> portal.ListMyReceiptsResponse
-	101, // 242: portal.PortalService.ConfirmMyOrderReceipt:output_type -> portal.ConfirmMyOrderReceiptResponse
-	95,  // 243: portal.PortalService.ConfirmMyAttendance:output_type -> portal.ConfirmMyAttendanceResponse
-	97,  // 244: portal.PortalService.ListMyAttendances:output_type -> portal.ListMyAttendancesResponse
-	99,  // 245: portal.PortalService.RequestMyReceipts:output_type -> portal.RequestMyReceiptsResponse
-	117, // 246: portal.PortalService.ListMyVehicles:output_type -> portal.ListMyVehiclesResponse
-	119, // 247: portal.PortalService.UpdateMyVehicle:output_type -> portal.UpdateMyVehicleResponse
-	122, // 248: portal.PortalService.ListMyFuelings:output_type -> portal.ListMyFuelingsResponse
-	107, // 249: portal.PortalService.GetDashboard:output_type -> portal.GetDashboardResponse
-	113, // 250: portal.PortalService.GetMySections:output_type -> portal.GetMySectionsResponse
-	126, // 251: portal.PortalService.ListMySupportCases:output_type -> portal.ListMySupportCasesResponse
-	128, // 252: portal.PortalService.GetMySupportCase:output_type -> portal.GetMySupportCaseResponse
-	130, // 253: portal.PortalService.LinkMySupportVisitor:output_type -> portal.LinkMySupportVisitorResponse
-	38,  // 254: portal.PortalService.GetPortalPartnerships:output_type -> portal.PortalPartnershipsResponse
-	38,  // 255: portal.PortalService.ListMyPartnerships:output_type -> portal.PortalPartnershipsResponse
-	45,  // 256: portal.PortalService.CreateMyAuthorization:output_type -> portal.CreateMyAuthorizationResponse
-	37,  // 257: portal.PortalService.CreateMyContract:output_type -> portal.CreateMyContractResponse
-	30,  // 258: portal.PortalService.ListPortalContractServices:output_type -> portal.PortalContractServicesResponse
-	30,  // 259: portal.PortalService.ListMyContractServices:output_type -> portal.PortalContractServicesResponse
-	45,  // 260: portal.PortalService.CreatePublicAuthorization:output_type -> portal.CreateMyAuthorizationResponse
-	37,  // 261: portal.PortalService.CreatePublicContract:output_type -> portal.CreateMyContractResponse
-	162, // 262: portal.PortalService.ListPublicBookingSlots:output_type -> portal.ListBookingSlotsResponse
-	159, // 263: portal.PortalService.ListPublicBookingProfessionals:output_type -> portal.ListBookingProfessionalsResponse
-	174, // 264: portal.PortalService.CreatePublicAppointment:output_type -> portal.CreateMyAppointmentResponse
-	109, // 265: portal.PortalService.UpdatePortalAddress:output_type -> portal.UpdatePortalAddressResponse
-	111, // 266: portal.PortalService.ShortenPortalLink:output_type -> portal.ShortenPortalLinkResponse
-	159, // 267: portal.PortalService.ListBookingProfessionals:output_type -> portal.ListBookingProfessionalsResponse
-	162, // 268: portal.PortalService.ListBookingSlots:output_type -> portal.ListBookingSlotsResponse
-	174, // 269: portal.PortalService.CreateMyAppointment:output_type -> portal.CreateMyAppointmentResponse
-	176, // 270: portal.PortalService.ListMyAppointments:output_type -> portal.ListMyAppointmentsResponse
-	178, // 271: portal.PortalService.CancelMyAppointment:output_type -> portal.CancelMyAppointmentResponse
-	165, // 272: portal.PortalService.ListMyResources:output_type -> portal.ListMyResourcesResponse
-	169, // 273: portal.PortalService.ListMyAgenda:output_type -> portal.ListMyAgendaResponse
-	172, // 274: portal.PortalService.UpdateMyAvailability:output_type -> portal.UpdateMyAvailabilityResponse
-	132, // 275: portal.PortalService.CreatePortalUser:output_type -> portal.CreatePortalUserResponse
-	135, // 276: portal.PortalService.ListPortalUserCandidates:output_type -> portal.ListPortalUserCandidatesResponse
-	138, // 277: portal.PortalService.CreatePortalUsersInBatch:output_type -> portal.CreatePortalUsersInBatchResponse
-	140, // 278: portal.PortalService.ListPortalUsers:output_type -> portal.ListPortalUsersResponse
-	142, // 279: portal.PortalService.GetPortalUser:output_type -> portal.GetPortalUserResponse
-	144, // 280: portal.PortalService.UpdatePortalUser:output_type -> portal.UpdatePortalUserResponse
-	146, // 281: portal.PortalService.DeletePortalUser:output_type -> portal.DeletePortalUserResponse
-	148, // 282: portal.PortalService.BlockPortalUser:output_type -> portal.BlockPortalUserResponse
-	150, // 283: portal.PortalService.LinkPortalUser:output_type -> portal.LinkPortalUserResponse
-	152, // 284: portal.PortalService.UnlinkPortalUser:output_type -> portal.UnlinkPortalUserResponse
-	1,   // 285: portal.PortalService.TrackMyAccess:output_type -> portal.TrackMyAccessResponse
-	3,   // 286: portal.PortalService.GetPortalUsageDashboard:output_type -> portal.PortalUsageDashboardResponse
-	213, // [213:287] is the sub-list for method output_type
-	139, // [139:213] is the sub-list for method input_type
-	139, // [139:139] is the sub-list for extension type_name
-	139, // [139:139] is the sub-list for extension extendee
-	0,   // [0:139] is the sub-list for field type_name
+	158, // 120: portal.ListBookingProfessionalsRequest.actor:type_name -> portal.BookingActor
+	154, // 121: portal.ListBookingProfessionalsResponse.professionals:type_name -> portal.BookingProfessional
+	182, // 122: portal.BookingSlot.startTime:type_name -> google.protobuf.Timestamp
+	182, // 123: portal.BookingSlot.endTime:type_name -> google.protobuf.Timestamp
+	158, // 124: portal.ListBookingSlotsRequest.actor:type_name -> portal.BookingActor
+	161, // 125: portal.ListBookingSlotsResponse.slots:type_name -> portal.BookingSlot
+	182, // 126: portal.PortalAppointment.startTime:type_name -> google.protobuf.Timestamp
+	182, // 127: portal.PortalAppointment.endTime:type_name -> google.protobuf.Timestamp
+	182, // 128: portal.PortalAppointment.payment_deadline:type_name -> google.protobuf.Timestamp
+	167, // 129: portal.ListMyResourcesResponse.resources:type_name -> portal.PortalResource
+	168, // 130: portal.PortalResource.availability:type_name -> portal.PortalAvailabilityRule
+	182, // 131: portal.ListMyAgendaRequest.start:type_name -> google.protobuf.Timestamp
+	182, // 132: portal.ListMyAgendaRequest.end:type_name -> google.protobuf.Timestamp
+	171, // 133: portal.ListMyAgendaResponse.events:type_name -> portal.PortalAgendaEvent
+	182, // 134: portal.PortalAgendaEvent.start_time:type_name -> google.protobuf.Timestamp
+	182, // 135: portal.PortalAgendaEvent.end_time:type_name -> google.protobuf.Timestamp
+	168, // 136: portal.UpdateMyAvailabilityRequest.availability:type_name -> portal.PortalAvailabilityRule
+	167, // 137: portal.UpdateMyAvailabilityResponse.resource:type_name -> portal.PortalResource
+	182, // 138: portal.CreateMyAppointmentRequest.startTime:type_name -> google.protobuf.Timestamp
+	158, // 139: portal.CreateMyAppointmentRequest.actor:type_name -> portal.BookingActor
+	186, // 140: portal.CreateMyAppointmentRequest.recurrence:type_name -> agenda.event.Recurrence
+	164, // 141: portal.CreateMyAppointmentResponse.appointment:type_name -> portal.PortalAppointment
+	187, // 142: portal.CreateMyAppointmentResponse.skipped:type_name -> agenda.event.SkippedOccurrence
+	158, // 143: portal.ListMyAppointmentsRequest.actor:type_name -> portal.BookingActor
+	164, // 144: portal.ListMyAppointmentsResponse.appointments:type_name -> portal.PortalAppointment
+	158, // 145: portal.CancelMyAppointmentRequest.actor:type_name -> portal.BookingActor
+	164, // 146: portal.CancelMyAppointmentResponse.appointment:type_name -> portal.PortalAppointment
+	182, // 147: portal.RescheduleMyAppointmentRequest.start_time:type_name -> google.protobuf.Timestamp
+	158, // 148: portal.RescheduleMyAppointmentRequest.actor:type_name -> portal.BookingActor
+	164, // 149: portal.RescheduleMyAppointmentResponse.appointment:type_name -> portal.PortalAppointment
+	6,   // 150: portal.PortalService.Login:input_type -> portal.PortalLoginRequest
+	8,   // 151: portal.PortalService.Register:input_type -> portal.PortalRegisterRequest
+	10,  // 152: portal.PortalService.ForgotPassword:input_type -> portal.PortalForgotPasswordRequest
+	12,  // 153: portal.PortalService.ResetPassword:input_type -> portal.PortalResetPasswordRequest
+	14,  // 154: portal.PortalService.GetPortalPublicConfig:input_type -> portal.GetPortalPublicConfigRequest
+	18,  // 155: portal.PortalService.GetProfile:input_type -> portal.GetProfileRequest
+	20,  // 156: portal.PortalService.UpdateProfile:input_type -> portal.UpdateProfileRequest
+	22,  // 157: portal.PortalService.ChangePassword:input_type -> portal.PortalChangePasswordRequest
+	47,  // 158: portal.PortalService.ListMyOrders:input_type -> portal.ListMyOrdersRequest
+	49,  // 159: portal.PortalService.GetMyOrder:input_type -> portal.GetMyOrderRequest
+	51,  // 160: portal.PortalService.CancelMyOrder:input_type -> portal.CancelMyOrderRequest
+	53,  // 161: portal.PortalService.PrintMyOrder:input_type -> portal.PrintMyOrderRequest
+	56,  // 162: portal.PortalService.ListMyServiceOrders:input_type -> portal.ListMyServiceOrdersRequest
+	58,  // 163: portal.PortalService.GetMyServiceOrder:input_type -> portal.GetMyServiceOrderRequest
+	59,  // 164: portal.PortalService.CreateMyServiceOrder:input_type -> portal.CreateMyServiceOrderRequest
+	62,  // 165: portal.PortalService.PrintMyServiceOrder:input_type -> portal.PrintMyServiceOrderRequest
+	68,  // 166: portal.PortalService.ListMyDailyReports:input_type -> portal.ListMyDailyReportsRequest
+	70,  // 167: portal.PortalService.GetMyDailyReport:input_type -> portal.GetMyDailyReportRequest
+	72,  // 168: portal.PortalService.CreateMyDailyReport:input_type -> portal.CreateMyDailyReportRequest
+	74,  // 169: portal.PortalService.UpdateMyDailyReport:input_type -> portal.UpdateMyDailyReportRequest
+	76,  // 170: portal.PortalService.FinalizeMyDailyReport:input_type -> portal.FinalizeMyDailyReportRequest
+	78,  // 171: portal.PortalService.PrintMyDailyReport:input_type -> portal.PrintMyDailyReportRequest
+	80,  // 172: portal.PortalService.UploadMyDailyReportPhoto:input_type -> portal.UploadMyDailyReportPhotoRequest
+	83,  // 173: portal.PortalService.ListMyContracts:input_type -> portal.ListMyContractsRequest
+	85,  // 174: portal.PortalService.GetMyContract:input_type -> portal.GetMyContractRequest
+	87,  // 175: portal.PortalService.RenewMyContract:input_type -> portal.RenewMyContractRequest
+	89,  // 176: portal.PortalService.UploadMyContractPhoto:input_type -> portal.UploadMyContractPhotoRequest
+	104, // 177: portal.PortalService.ListMyReceivables:input_type -> portal.ListMyReceivablesRequest
+	102, // 178: portal.PortalService.ListMyReceipts:input_type -> portal.ListMyReceiptsRequest
+	100, // 179: portal.PortalService.ConfirmMyOrderReceipt:input_type -> portal.ConfirmMyOrderReceiptRequest
+	93,  // 180: portal.PortalService.ConfirmMyAttendance:input_type -> portal.ConfirmMyAttendanceRequest
+	96,  // 181: portal.PortalService.ListMyAttendances:input_type -> portal.ListMyAttendancesRequest
+	98,  // 182: portal.PortalService.RequestMyReceipts:input_type -> portal.RequestMyReceiptsRequest
+	116, // 183: portal.PortalService.ListMyVehicles:input_type -> portal.ListMyVehiclesRequest
+	118, // 184: portal.PortalService.UpdateMyVehicle:input_type -> portal.UpdateMyVehicleRequest
+	121, // 185: portal.PortalService.ListMyFuelings:input_type -> portal.ListMyFuelingsRequest
+	106, // 186: portal.PortalService.GetDashboard:input_type -> portal.GetDashboardRequest
+	112, // 187: portal.PortalService.GetMySections:input_type -> portal.GetMySectionsRequest
+	125, // 188: portal.PortalService.ListMySupportCases:input_type -> portal.ListMySupportCasesRequest
+	127, // 189: portal.PortalService.GetMySupportCase:input_type -> portal.GetMySupportCaseRequest
+	129, // 190: portal.PortalService.LinkMySupportVisitor:input_type -> portal.LinkMySupportVisitorRequest
+	26,  // 191: portal.PortalService.GetPortalPartnerships:input_type -> portal.GetPortalPartnershipsRequest
+	27,  // 192: portal.PortalService.ListMyPartnerships:input_type -> portal.ListMyPartnershipsRequest
+	44,  // 193: portal.PortalService.CreateMyAuthorization:input_type -> portal.CreateMyAuthorizationRequest
+	28,  // 194: portal.PortalService.CreateMyContract:input_type -> portal.CreateMyContractRequest
+	29,  // 195: portal.PortalService.ListPortalContractServices:input_type -> portal.ListPortalContractServicesRequest
+	31,  // 196: portal.PortalService.ListMyContractServices:input_type -> portal.ListMyContractServicesRequest
+	34,  // 197: portal.PortalService.CreatePublicAuthorization:input_type -> portal.CreatePublicAuthorizationRequest
+	35,  // 198: portal.PortalService.CreatePublicContract:input_type -> portal.CreatePublicContractRequest
+	36,  // 199: portal.PortalService.ListPublicBookingSlots:input_type -> portal.ListPublicBookingSlotsRequest
+	156, // 200: portal.PortalService.ListPublicBookingProfessionals:input_type -> portal.ListPublicBookingProfessionalsRequest
+	157, // 201: portal.PortalService.CreatePublicAppointment:input_type -> portal.CreatePublicAppointmentRequest
+	108, // 202: portal.PortalService.UpdatePortalAddress:input_type -> portal.UpdatePortalAddressRequest
+	110, // 203: portal.PortalService.ShortenPortalLink:input_type -> portal.ShortenPortalLinkRequest
+	159, // 204: portal.PortalService.ListBookingProfessionals:input_type -> portal.ListBookingProfessionalsRequest
+	162, // 205: portal.PortalService.ListBookingSlots:input_type -> portal.ListBookingSlotsRequest
+	174, // 206: portal.PortalService.CreateMyAppointment:input_type -> portal.CreateMyAppointmentRequest
+	176, // 207: portal.PortalService.ListMyAppointments:input_type -> portal.ListMyAppointmentsRequest
+	178, // 208: portal.PortalService.CancelMyAppointment:input_type -> portal.CancelMyAppointmentRequest
+	180, // 209: portal.PortalService.RescheduleMyAppointment:input_type -> portal.RescheduleMyAppointmentRequest
+	165, // 210: portal.PortalService.ListMyResources:input_type -> portal.ListMyResourcesRequest
+	169, // 211: portal.PortalService.ListMyAgenda:input_type -> portal.ListMyAgendaRequest
+	172, // 212: portal.PortalService.UpdateMyAvailability:input_type -> portal.UpdateMyAvailabilityRequest
+	131, // 213: portal.PortalService.CreatePortalUser:input_type -> portal.CreatePortalUserRequest
+	134, // 214: portal.PortalService.ListPortalUserCandidates:input_type -> portal.ListPortalUserCandidatesRequest
+	136, // 215: portal.PortalService.CreatePortalUsersInBatch:input_type -> portal.CreatePortalUsersInBatchRequest
+	139, // 216: portal.PortalService.ListPortalUsers:input_type -> portal.ListPortalUsersRequest
+	141, // 217: portal.PortalService.GetPortalUser:input_type -> portal.GetPortalUserRequest
+	143, // 218: portal.PortalService.UpdatePortalUser:input_type -> portal.UpdatePortalUserRequest
+	145, // 219: portal.PortalService.DeletePortalUser:input_type -> portal.DeletePortalUserRequest
+	147, // 220: portal.PortalService.BlockPortalUser:input_type -> portal.BlockPortalUserRequest
+	149, // 221: portal.PortalService.LinkPortalUser:input_type -> portal.LinkPortalUserRequest
+	151, // 222: portal.PortalService.UnlinkPortalUser:input_type -> portal.UnlinkPortalUserRequest
+	0,   // 223: portal.PortalService.TrackMyAccess:input_type -> portal.TrackMyAccessRequest
+	2,   // 224: portal.PortalService.GetPortalUsageDashboard:input_type -> portal.PortalUsageDashboardRequest
+	7,   // 225: portal.PortalService.Login:output_type -> portal.PortalLoginResponse
+	9,   // 226: portal.PortalService.Register:output_type -> portal.PortalRegisterResponse
+	11,  // 227: portal.PortalService.ForgotPassword:output_type -> portal.PortalForgotPasswordResponse
+	13,  // 228: portal.PortalService.ResetPassword:output_type -> portal.PortalResetPasswordResponse
+	15,  // 229: portal.PortalService.GetPortalPublicConfig:output_type -> portal.GetPortalPublicConfigResponse
+	19,  // 230: portal.PortalService.GetProfile:output_type -> portal.GetProfileResponse
+	21,  // 231: portal.PortalService.UpdateProfile:output_type -> portal.UpdateProfileResponse
+	23,  // 232: portal.PortalService.ChangePassword:output_type -> portal.PortalChangePasswordResponse
+	48,  // 233: portal.PortalService.ListMyOrders:output_type -> portal.ListMyOrdersResponse
+	50,  // 234: portal.PortalService.GetMyOrder:output_type -> portal.GetMyOrderResponse
+	52,  // 235: portal.PortalService.CancelMyOrder:output_type -> portal.CancelMyOrderResponse
+	54,  // 236: portal.PortalService.PrintMyOrder:output_type -> portal.PrintMyOrderResponse
+	57,  // 237: portal.PortalService.ListMyServiceOrders:output_type -> portal.ListMyServiceOrdersResponse
+	61,  // 238: portal.PortalService.GetMyServiceOrder:output_type -> portal.GetMyServiceOrderResponse
+	60,  // 239: portal.PortalService.CreateMyServiceOrder:output_type -> portal.CreateMyServiceOrderResponse
+	63,  // 240: portal.PortalService.PrintMyServiceOrder:output_type -> portal.PrintMyServiceOrderResponse
+	69,  // 241: portal.PortalService.ListMyDailyReports:output_type -> portal.ListMyDailyReportsResponse
+	71,  // 242: portal.PortalService.GetMyDailyReport:output_type -> portal.GetMyDailyReportResponse
+	73,  // 243: portal.PortalService.CreateMyDailyReport:output_type -> portal.CreateMyDailyReportResponse
+	75,  // 244: portal.PortalService.UpdateMyDailyReport:output_type -> portal.UpdateMyDailyReportResponse
+	77,  // 245: portal.PortalService.FinalizeMyDailyReport:output_type -> portal.FinalizeMyDailyReportResponse
+	79,  // 246: portal.PortalService.PrintMyDailyReport:output_type -> portal.PrintMyDailyReportResponse
+	81,  // 247: portal.PortalService.UploadMyDailyReportPhoto:output_type -> portal.UploadMyDailyReportPhotoResponse
+	84,  // 248: portal.PortalService.ListMyContracts:output_type -> portal.ListMyContractsResponse
+	86,  // 249: portal.PortalService.GetMyContract:output_type -> portal.GetMyContractResponse
+	88,  // 250: portal.PortalService.RenewMyContract:output_type -> portal.RenewMyContractResponse
+	90,  // 251: portal.PortalService.UploadMyContractPhoto:output_type -> portal.UploadMyContractPhotoResponse
+	105, // 252: portal.PortalService.ListMyReceivables:output_type -> portal.ListMyReceivablesResponse
+	103, // 253: portal.PortalService.ListMyReceipts:output_type -> portal.ListMyReceiptsResponse
+	101, // 254: portal.PortalService.ConfirmMyOrderReceipt:output_type -> portal.ConfirmMyOrderReceiptResponse
+	95,  // 255: portal.PortalService.ConfirmMyAttendance:output_type -> portal.ConfirmMyAttendanceResponse
+	97,  // 256: portal.PortalService.ListMyAttendances:output_type -> portal.ListMyAttendancesResponse
+	99,  // 257: portal.PortalService.RequestMyReceipts:output_type -> portal.RequestMyReceiptsResponse
+	117, // 258: portal.PortalService.ListMyVehicles:output_type -> portal.ListMyVehiclesResponse
+	119, // 259: portal.PortalService.UpdateMyVehicle:output_type -> portal.UpdateMyVehicleResponse
+	122, // 260: portal.PortalService.ListMyFuelings:output_type -> portal.ListMyFuelingsResponse
+	107, // 261: portal.PortalService.GetDashboard:output_type -> portal.GetDashboardResponse
+	113, // 262: portal.PortalService.GetMySections:output_type -> portal.GetMySectionsResponse
+	126, // 263: portal.PortalService.ListMySupportCases:output_type -> portal.ListMySupportCasesResponse
+	128, // 264: portal.PortalService.GetMySupportCase:output_type -> portal.GetMySupportCaseResponse
+	130, // 265: portal.PortalService.LinkMySupportVisitor:output_type -> portal.LinkMySupportVisitorResponse
+	38,  // 266: portal.PortalService.GetPortalPartnerships:output_type -> portal.PortalPartnershipsResponse
+	38,  // 267: portal.PortalService.ListMyPartnerships:output_type -> portal.PortalPartnershipsResponse
+	45,  // 268: portal.PortalService.CreateMyAuthorization:output_type -> portal.CreateMyAuthorizationResponse
+	37,  // 269: portal.PortalService.CreateMyContract:output_type -> portal.CreateMyContractResponse
+	30,  // 270: portal.PortalService.ListPortalContractServices:output_type -> portal.PortalContractServicesResponse
+	30,  // 271: portal.PortalService.ListMyContractServices:output_type -> portal.PortalContractServicesResponse
+	45,  // 272: portal.PortalService.CreatePublicAuthorization:output_type -> portal.CreateMyAuthorizationResponse
+	37,  // 273: portal.PortalService.CreatePublicContract:output_type -> portal.CreateMyContractResponse
+	163, // 274: portal.PortalService.ListPublicBookingSlots:output_type -> portal.ListBookingSlotsResponse
+	160, // 275: portal.PortalService.ListPublicBookingProfessionals:output_type -> portal.ListBookingProfessionalsResponse
+	175, // 276: portal.PortalService.CreatePublicAppointment:output_type -> portal.CreateMyAppointmentResponse
+	109, // 277: portal.PortalService.UpdatePortalAddress:output_type -> portal.UpdatePortalAddressResponse
+	111, // 278: portal.PortalService.ShortenPortalLink:output_type -> portal.ShortenPortalLinkResponse
+	160, // 279: portal.PortalService.ListBookingProfessionals:output_type -> portal.ListBookingProfessionalsResponse
+	163, // 280: portal.PortalService.ListBookingSlots:output_type -> portal.ListBookingSlotsResponse
+	175, // 281: portal.PortalService.CreateMyAppointment:output_type -> portal.CreateMyAppointmentResponse
+	177, // 282: portal.PortalService.ListMyAppointments:output_type -> portal.ListMyAppointmentsResponse
+	179, // 283: portal.PortalService.CancelMyAppointment:output_type -> portal.CancelMyAppointmentResponse
+	181, // 284: portal.PortalService.RescheduleMyAppointment:output_type -> portal.RescheduleMyAppointmentResponse
+	166, // 285: portal.PortalService.ListMyResources:output_type -> portal.ListMyResourcesResponse
+	170, // 286: portal.PortalService.ListMyAgenda:output_type -> portal.ListMyAgendaResponse
+	173, // 287: portal.PortalService.UpdateMyAvailability:output_type -> portal.UpdateMyAvailabilityResponse
+	132, // 288: portal.PortalService.CreatePortalUser:output_type -> portal.CreatePortalUserResponse
+	135, // 289: portal.PortalService.ListPortalUserCandidates:output_type -> portal.ListPortalUserCandidatesResponse
+	138, // 290: portal.PortalService.CreatePortalUsersInBatch:output_type -> portal.CreatePortalUsersInBatchResponse
+	140, // 291: portal.PortalService.ListPortalUsers:output_type -> portal.ListPortalUsersResponse
+	142, // 292: portal.PortalService.GetPortalUser:output_type -> portal.GetPortalUserResponse
+	144, // 293: portal.PortalService.UpdatePortalUser:output_type -> portal.UpdatePortalUserResponse
+	146, // 294: portal.PortalService.DeletePortalUser:output_type -> portal.DeletePortalUserResponse
+	148, // 295: portal.PortalService.BlockPortalUser:output_type -> portal.BlockPortalUserResponse
+	150, // 296: portal.PortalService.LinkPortalUser:output_type -> portal.LinkPortalUserResponse
+	152, // 297: portal.PortalService.UnlinkPortalUser:output_type -> portal.UnlinkPortalUserResponse
+	1,   // 298: portal.PortalService.TrackMyAccess:output_type -> portal.TrackMyAccessResponse
+	3,   // 299: portal.PortalService.GetPortalUsageDashboard:output_type -> portal.PortalUsageDashboardResponse
+	225, // [225:300] is the sub-list for method output_type
+	150, // [150:225] is the sub-list for method input_type
+	150, // [150:150] is the sub-list for extension type_name
+	150, // [150:150] is the sub-list for extension extendee
+	0,   // [0:150] is the sub-list for field type_name
 }
 
 func init() { file_apps_portal_portal_proto_init() }
@@ -13032,7 +13435,7 @@ func file_apps_portal_portal_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_portal_portal_proto_rawDesc), len(file_apps_portal_portal_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   179,
+			NumMessages:   182,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

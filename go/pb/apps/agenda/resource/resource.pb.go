@@ -51,9 +51,14 @@ type Resource struct {
 	Exceptions           []*common.AvailabilityException `protobuf:"bytes,19,rep,name=exceptions,proto3" json:"exceptions,omitempty"`
 	// No portal, o cliente escolhe o dia e o turno (manhã ou tarde), e o atendimento é por ordem
 	// de chegada. As vagas de cada turno são as de simultaneousCapacity.
-	BooksByShift  bool `protobuf:"varint,20,opt,name=books_by_shift,json=booksByShift,proto3" json:"books_by_shift,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	BooksByShift bool `protobuf:"varint,20,opt,name=books_by_shift,json=booksByShift,proto3" json:"books_by_shift,omitempty"`
+	// Conta do Google Calendar do profissional. Preenchida, os atendimentos dele vão para ela, e não
+	// para a conta da agenda.
+	GoogleIntegrationId string `protobuf:"bytes,21,opt,name=google_integration_id,json=googleIntegrationId,proto3" json:"google_integration_id,omitempty"`
+	// Calendário dessa conta. Vazio: o principal.
+	GoogleCalendarId string `protobuf:"bytes,22,opt,name=google_calendar_id,json=googleCalendarId,proto3" json:"google_calendar_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Resource) Reset() {
@@ -224,6 +229,20 @@ func (x *Resource) GetBooksByShift() bool {
 		return x.BooksByShift
 	}
 	return false
+}
+
+func (x *Resource) GetGoogleIntegrationId() string {
+	if x != nil {
+		return x.GoogleIntegrationId
+	}
+	return ""
+}
+
+func (x *Resource) GetGoogleCalendarId() string {
+	if x != nil {
+		return x.GoogleCalendarId
+	}
+	return ""
 }
 
 type CreateResourceRequest struct {
@@ -742,7 +761,7 @@ var File_apps_agenda_resource_resource_proto protoreflect.FileDescriptor
 
 const file_apps_agenda_resource_resource_proto_rawDesc = "" +
 	"\n" +
-	"#apps/agenda/resource/resource.proto\x12\x0fagenda.resource\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fapps/agenda/common/common.proto\"\xc4\x06\n" +
+	"#apps/agenda/resource/resource.proto\x12\x0fagenda.resource\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fapps/agenda/common/common.proto\"\xa6\a\n" +
 	"\bResource\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x128\n" +
 	"\tcreatedAt\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x128\n" +
@@ -770,7 +789,9 @@ const file_apps_agenda_resource_resource_proto_rawDesc = "" +
 	"\n" +
 	"exceptions\x18\x13 \x03(\v2$.agenda.common.AvailabilityExceptionR\n" +
 	"exceptions\x12$\n" +
-	"\x0ebooks_by_shift\x18\x14 \x01(\bR\fbooksByShift:\x1b\xc0>\x01\xeaA\x15\x12\x13resource/{resource}\"N\n" +
+	"\x0ebooks_by_shift\x18\x14 \x01(\bR\fbooksByShift\x122\n" +
+	"\x15google_integration_id\x18\x15 \x01(\tR\x13googleIntegrationId\x12,\n" +
+	"\x12google_calendar_id\x18\x16 \x01(\tR\x10googleCalendarId:\x1b\xc0>\x01\xeaA\x15\x12\x13resource/{resource}\"N\n" +
 	"\x15CreateResourceRequest\x125\n" +
 	"\bresource\x18\x01 \x01(\v2\x19.agenda.resource.ResourceR\bresource\"O\n" +
 	"\x16CreateResourceResponse\x125\n" +

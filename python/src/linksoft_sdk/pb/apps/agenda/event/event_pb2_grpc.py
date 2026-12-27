@@ -64,6 +64,36 @@ class EventServiceStub:
                 request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsRequest.SerializeToString,
                 response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsResponse.FromString,
                 _registered_method=True)
+        self.Start = channel.unary_unary(
+                '/agenda.event.EventService/Start',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.StartEventRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.StartEventResponse.FromString,
+                _registered_method=True)
+        self.Complete = channel.unary_unary(
+                '/agenda.event.EventService/Complete',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventResponse.FromString,
+                _registered_method=True)
+        self.NoShow = channel.unary_unary(
+                '/agenda.event.EventService/NoShow',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventResponse.FromString,
+                _registered_method=True)
+        self.CreateSeries = channel.unary_unary(
+                '/agenda.event.EventService/CreateSeries',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesResponse.FromString,
+                _registered_method=True)
+        self.CancelSeries = channel.unary_unary(
+                '/agenda.event.EventService/CancelSeries',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesResponse.FromString,
+                _registered_method=True)
+        self.Dashboard = channel.unary_unary(
+                '/agenda.event.EventService/Dashboard',
+                request_serializer=apps_dot_agenda_dot_event_dot_event__pb2.DashboardRequest.SerializeToString,
+                response_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.DashboardResponse.FromString,
+                _registered_method=True)
 
 
 class EventServiceServicer:
@@ -129,6 +159,48 @@ class EventServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def Start(self, request, context):
+        """Marca que o atendimento começou.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Complete(self, request, context):
+        """Marca o atendimento como realizado.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def NoShow(self, request, context):
+        """Marca que o cliente não compareceu. O horário deixa de contar como ocupado.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CreateSeries(self, request, context):
+        """Marca o mesmo atendimento em várias datas: cada data vira um evento próprio.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CancelSeries(self, request, context):
+        """Cancela os eventos de uma série que ainda não aconteceram e encerra a repetição.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Dashboard(self, request, context):
+        """Indicadores da agenda num período: atendimentos, ocupação, tempo ocioso e valores.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_EventServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -181,6 +253,36 @@ def add_EventServiceServicer_to_server(servicer, server):
                     servicer.GetAvailableSlots,
                     request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsRequest.FromString,
                     response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsResponse.SerializeToString,
+            ),
+            'Start': grpc.unary_unary_rpc_method_handler(
+                    servicer.Start,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.StartEventRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.StartEventResponse.SerializeToString,
+            ),
+            'Complete': grpc.unary_unary_rpc_method_handler(
+                    servicer.Complete,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventResponse.SerializeToString,
+            ),
+            'NoShow': grpc.unary_unary_rpc_method_handler(
+                    servicer.NoShow,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventResponse.SerializeToString,
+            ),
+            'CreateSeries': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateSeries,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesResponse.SerializeToString,
+            ),
+            'CancelSeries': grpc.unary_unary_rpc_method_handler(
+                    servicer.CancelSeries,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesResponse.SerializeToString,
+            ),
+            'Dashboard': grpc.unary_unary_rpc_method_handler(
+                    servicer.Dashboard,
+                    request_deserializer=apps_dot_agenda_dot_event_dot_event__pb2.DashboardRequest.FromString,
+                    response_serializer=apps_dot_agenda_dot_event_dot_event__pb2.DashboardResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -453,6 +555,168 @@ class EventService:
             '/agenda.event.EventService/GetAvailableSlots',
             apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsRequest.SerializeToString,
             apps_dot_agenda_dot_event_dot_event__pb2.GetAvailableSlotsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Start(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/Start',
+            apps_dot_agenda_dot_event_dot_event__pb2.StartEventRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.StartEventResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Complete(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/Complete',
+            apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.CompleteEventResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def NoShow(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/NoShow',
+            apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.NoShowEventResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateSeries(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/CreateSeries',
+            apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.CreateSeriesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CancelSeries(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/CancelSeries',
+            apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.CancelSeriesResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def Dashboard(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/agenda.event.EventService/Dashboard',
+            apps_dot_agenda_dot_event_dot_event__pb2.DashboardRequest.SerializeToString,
+            apps_dot_agenda_dot_event_dot_event__pb2.DashboardResponse.FromString,
             options,
             channel_credentials,
             insecure,

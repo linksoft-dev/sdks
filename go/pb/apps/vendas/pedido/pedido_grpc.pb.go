@@ -66,6 +66,7 @@ const (
 	PedidoService_SincronizaNFe_FullMethodName                = "/pedido.PedidoService/SincronizaNFe"
 	PedidoService_SincronizaPessoa_FullMethodName             = "/pedido.PedidoService/SincronizaPessoa"
 	PedidoService_VinculaNFManual_FullMethodName              = "/pedido.PedidoService/VinculaNFManual"
+	PedidoService_CreateFromAgendaEvent_FullMethodName        = "/pedido.PedidoService/CreateFromAgendaEvent"
 	PedidoService_SendPaymentLink_FullMethodName              = "/pedido.PedidoService/SendPaymentLink"
 	PedidoService_SimulaCobranca_FullMethodName               = "/pedido.PedidoService/SimulaCobranca"
 	PedidoService_SimulaClienteSemComprar_FullMethodName      = "/pedido.PedidoService/SimulaClienteSemComprar"
@@ -174,6 +175,9 @@ type PedidoServiceClient interface {
 	SincronizaPessoa(ctx context.Context, in *SincronizaPessoaRequest, opts ...grpc.CallOption) (*SincronizaPessoaResponse, error)
 	// Permite vincular uma NF ao pedido manualmente
 	VinculaNFManual(ctx context.Context, in *VinculoNfManualRequest, opts ...grpc.CallOption) (*VinculoNfManualResponse, error)
+	// Gera o pedido de um atendimento da agenda, com o cliente, o serviço e o profissional dele.
+	// O atendimento que já tem pedido devolve o mesmo pedido.
+	CreateFromAgendaEvent(ctx context.Context, in *CreateFromAgendaEventRequest, opts ...grpc.CallOption) (*CreateFromAgendaEventResponse, error)
 	SendPaymentLink(ctx context.Context, in *SendPaymentLinkRequest, opts ...grpc.CallOption) (*SendPaymentLinkResponse, error)
 	// Mostra o que o envio automático cobraria num dia pelo plano informado, sem enviar nada.
 	SimulaCobranca(ctx context.Context, in *SimulaCobrancaRequest, opts ...grpc.CallOption) (*SimulaCobrancaResponse, error)
@@ -692,6 +696,16 @@ func (c *pedidoServiceClient) VinculaNFManual(ctx context.Context, in *VinculoNf
 	return out, nil
 }
 
+func (c *pedidoServiceClient) CreateFromAgendaEvent(ctx context.Context, in *CreateFromAgendaEventRequest, opts ...grpc.CallOption) (*CreateFromAgendaEventResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateFromAgendaEventResponse)
+	err := c.cc.Invoke(ctx, PedidoService_CreateFromAgendaEvent_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *pedidoServiceClient) SendPaymentLink(ctx context.Context, in *SendPaymentLinkRequest, opts ...grpc.CallOption) (*SendPaymentLinkResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SendPaymentLinkResponse)
@@ -987,6 +1001,9 @@ type PedidoServiceServer interface {
 	SincronizaPessoa(context.Context, *SincronizaPessoaRequest) (*SincronizaPessoaResponse, error)
 	// Permite vincular uma NF ao pedido manualmente
 	VinculaNFManual(context.Context, *VinculoNfManualRequest) (*VinculoNfManualResponse, error)
+	// Gera o pedido de um atendimento da agenda, com o cliente, o serviço e o profissional dele.
+	// O atendimento que já tem pedido devolve o mesmo pedido.
+	CreateFromAgendaEvent(context.Context, *CreateFromAgendaEventRequest) (*CreateFromAgendaEventResponse, error)
 	SendPaymentLink(context.Context, *SendPaymentLinkRequest) (*SendPaymentLinkResponse, error)
 	// Mostra o que o envio automático cobraria num dia pelo plano informado, sem enviar nada.
 	SimulaCobranca(context.Context, *SimulaCobrancaRequest) (*SimulaCobrancaResponse, error)
@@ -1182,6 +1199,9 @@ func (UnimplementedPedidoServiceServer) SincronizaPessoa(context.Context, *Sincr
 }
 func (UnimplementedPedidoServiceServer) VinculaNFManual(context.Context, *VinculoNfManualRequest) (*VinculoNfManualResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method VinculaNFManual not implemented")
+}
+func (UnimplementedPedidoServiceServer) CreateFromAgendaEvent(context.Context, *CreateFromAgendaEventRequest) (*CreateFromAgendaEventResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateFromAgendaEvent not implemented")
 }
 func (UnimplementedPedidoServiceServer) SendPaymentLink(context.Context, *SendPaymentLinkRequest) (*SendPaymentLinkResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SendPaymentLink not implemented")
@@ -2095,6 +2115,24 @@ func _PedidoService_VinculaNFManual_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PedidoService_CreateFromAgendaEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateFromAgendaEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PedidoServiceServer).CreateFromAgendaEvent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PedidoService_CreateFromAgendaEvent_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PedidoServiceServer).CreateFromAgendaEvent(ctx, req.(*CreateFromAgendaEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PedidoService_SendPaymentLink_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(SendPaymentLinkRequest)
 	if err := dec(in); err != nil {
@@ -2663,6 +2701,10 @@ var PedidoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "VinculaNFManual",
 			Handler:    _PedidoService_VinculaNFManual_Handler,
+		},
+		{
+			MethodName: "CreateFromAgendaEvent",
+			Handler:    _PedidoService_CreateFromAgendaEvent_Handler,
 		},
 		{
 			MethodName: "SendPaymentLink",

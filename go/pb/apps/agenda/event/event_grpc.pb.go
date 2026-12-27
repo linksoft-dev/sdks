@@ -29,6 +29,12 @@ const (
 	EventService_Confirm_FullMethodName           = "/agenda.event.EventService/Confirm"
 	EventService_CheckAvailability_FullMethodName = "/agenda.event.EventService/CheckAvailability"
 	EventService_GetAvailableSlots_FullMethodName = "/agenda.event.EventService/GetAvailableSlots"
+	EventService_Start_FullMethodName             = "/agenda.event.EventService/Start"
+	EventService_Complete_FullMethodName          = "/agenda.event.EventService/Complete"
+	EventService_NoShow_FullMethodName            = "/agenda.event.EventService/NoShow"
+	EventService_CreateSeries_FullMethodName      = "/agenda.event.EventService/CreateSeries"
+	EventService_CancelSeries_FullMethodName      = "/agenda.event.EventService/CancelSeries"
+	EventService_Dashboard_FullMethodName         = "/agenda.event.EventService/Dashboard"
 )
 
 // EventServiceClient is the client API for EventService service.
@@ -45,6 +51,18 @@ type EventServiceClient interface {
 	Confirm(ctx context.Context, in *ConfirmEventRequest, opts ...grpc.CallOption) (*ConfirmEventResponse, error)
 	CheckAvailability(ctx context.Context, in *CheckAvailabilityRequest, opts ...grpc.CallOption) (*CheckAvailabilityResponse, error)
 	GetAvailableSlots(ctx context.Context, in *GetAvailableSlotsRequest, opts ...grpc.CallOption) (*GetAvailableSlotsResponse, error)
+	// Marca que o atendimento começou.
+	Start(ctx context.Context, in *StartEventRequest, opts ...grpc.CallOption) (*StartEventResponse, error)
+	// Marca o atendimento como realizado.
+	Complete(ctx context.Context, in *CompleteEventRequest, opts ...grpc.CallOption) (*CompleteEventResponse, error)
+	// Marca que o cliente não compareceu. O horário deixa de contar como ocupado.
+	NoShow(ctx context.Context, in *NoShowEventRequest, opts ...grpc.CallOption) (*NoShowEventResponse, error)
+	// Marca o mesmo atendimento em várias datas: cada data vira um evento próprio.
+	CreateSeries(ctx context.Context, in *CreateSeriesRequest, opts ...grpc.CallOption) (*CreateSeriesResponse, error)
+	// Cancela os eventos de uma série que ainda não aconteceram e encerra a repetição.
+	CancelSeries(ctx context.Context, in *CancelSeriesRequest, opts ...grpc.CallOption) (*CancelSeriesResponse, error)
+	// Indicadores da agenda num período: atendimentos, ocupação, tempo ocioso e valores.
+	Dashboard(ctx context.Context, in *DashboardRequest, opts ...grpc.CallOption) (*DashboardResponse, error)
 }
 
 type eventServiceClient struct {
@@ -155,6 +173,66 @@ func (c *eventServiceClient) GetAvailableSlots(ctx context.Context, in *GetAvail
 	return out, nil
 }
 
+func (c *eventServiceClient) Start(ctx context.Context, in *StartEventRequest, opts ...grpc.CallOption) (*StartEventResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StartEventResponse)
+	err := c.cc.Invoke(ctx, EventService_Start_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventServiceClient) Complete(ctx context.Context, in *CompleteEventRequest, opts ...grpc.CallOption) (*CompleteEventResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CompleteEventResponse)
+	err := c.cc.Invoke(ctx, EventService_Complete_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventServiceClient) NoShow(ctx context.Context, in *NoShowEventRequest, opts ...grpc.CallOption) (*NoShowEventResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NoShowEventResponse)
+	err := c.cc.Invoke(ctx, EventService_NoShow_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventServiceClient) CreateSeries(ctx context.Context, in *CreateSeriesRequest, opts ...grpc.CallOption) (*CreateSeriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CreateSeriesResponse)
+	err := c.cc.Invoke(ctx, EventService_CreateSeries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventServiceClient) CancelSeries(ctx context.Context, in *CancelSeriesRequest, opts ...grpc.CallOption) (*CancelSeriesResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(CancelSeriesResponse)
+	err := c.cc.Invoke(ctx, EventService_CancelSeries_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *eventServiceClient) Dashboard(ctx context.Context, in *DashboardRequest, opts ...grpc.CallOption) (*DashboardResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(DashboardResponse)
+	err := c.cc.Invoke(ctx, EventService_Dashboard_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // EventServiceServer is the server API for EventService service.
 // All implementations must embed UnimplementedEventServiceServer
 // for forward compatibility.
@@ -169,6 +247,18 @@ type EventServiceServer interface {
 	Confirm(context.Context, *ConfirmEventRequest) (*ConfirmEventResponse, error)
 	CheckAvailability(context.Context, *CheckAvailabilityRequest) (*CheckAvailabilityResponse, error)
 	GetAvailableSlots(context.Context, *GetAvailableSlotsRequest) (*GetAvailableSlotsResponse, error)
+	// Marca que o atendimento começou.
+	Start(context.Context, *StartEventRequest) (*StartEventResponse, error)
+	// Marca o atendimento como realizado.
+	Complete(context.Context, *CompleteEventRequest) (*CompleteEventResponse, error)
+	// Marca que o cliente não compareceu. O horário deixa de contar como ocupado.
+	NoShow(context.Context, *NoShowEventRequest) (*NoShowEventResponse, error)
+	// Marca o mesmo atendimento em várias datas: cada data vira um evento próprio.
+	CreateSeries(context.Context, *CreateSeriesRequest) (*CreateSeriesResponse, error)
+	// Cancela os eventos de uma série que ainda não aconteceram e encerra a repetição.
+	CancelSeries(context.Context, *CancelSeriesRequest) (*CancelSeriesResponse, error)
+	// Indicadores da agenda num período: atendimentos, ocupação, tempo ocioso e valores.
+	Dashboard(context.Context, *DashboardRequest) (*DashboardResponse, error)
 	mustEmbedUnimplementedEventServiceServer()
 }
 
@@ -208,6 +298,24 @@ func (UnimplementedEventServiceServer) CheckAvailability(context.Context, *Check
 }
 func (UnimplementedEventServiceServer) GetAvailableSlots(context.Context, *GetAvailableSlotsRequest) (*GetAvailableSlotsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAvailableSlots not implemented")
+}
+func (UnimplementedEventServiceServer) Start(context.Context, *StartEventRequest) (*StartEventResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Start not implemented")
+}
+func (UnimplementedEventServiceServer) Complete(context.Context, *CompleteEventRequest) (*CompleteEventResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Complete not implemented")
+}
+func (UnimplementedEventServiceServer) NoShow(context.Context, *NoShowEventRequest) (*NoShowEventResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method NoShow not implemented")
+}
+func (UnimplementedEventServiceServer) CreateSeries(context.Context, *CreateSeriesRequest) (*CreateSeriesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CreateSeries not implemented")
+}
+func (UnimplementedEventServiceServer) CancelSeries(context.Context, *CancelSeriesRequest) (*CancelSeriesResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelSeries not implemented")
+}
+func (UnimplementedEventServiceServer) Dashboard(context.Context, *DashboardRequest) (*DashboardResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Dashboard not implemented")
 }
 func (UnimplementedEventServiceServer) mustEmbedUnimplementedEventServiceServer() {}
 func (UnimplementedEventServiceServer) testEmbeddedByValue()                      {}
@@ -410,6 +518,114 @@ func _EventService_GetAvailableSlots_Handler(srv interface{}, ctx context.Contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _EventService_Start_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).Start(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_Start_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).Start(ctx, req.(*StartEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventService_Complete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).Complete(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_Complete_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).Complete(ctx, req.(*CompleteEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventService_NoShow_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NoShowEventRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).NoShow(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_NoShow_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).NoShow(ctx, req.(*NoShowEventRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventService_CreateSeries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateSeriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).CreateSeries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_CreateSeries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).CreateSeries(ctx, req.(*CreateSeriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventService_CancelSeries_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelSeriesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).CancelSeries(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_CancelSeries_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).CancelSeries(ctx, req.(*CancelSeriesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _EventService_Dashboard_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DashboardRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(EventServiceServer).Dashboard(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: EventService_Dashboard_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(EventServiceServer).Dashboard(ctx, req.(*DashboardRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // EventService_ServiceDesc is the grpc.ServiceDesc for EventService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -456,6 +672,30 @@ var EventService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAvailableSlots",
 			Handler:    _EventService_GetAvailableSlots_Handler,
+		},
+		{
+			MethodName: "Start",
+			Handler:    _EventService_Start_Handler,
+		},
+		{
+			MethodName: "Complete",
+			Handler:    _EventService_Complete_Handler,
+		},
+		{
+			MethodName: "NoShow",
+			Handler:    _EventService_NoShow_Handler,
+		},
+		{
+			MethodName: "CreateSeries",
+			Handler:    _EventService_CreateSeries_Handler,
+		},
+		{
+			MethodName: "CancelSeries",
+			Handler:    _EventService_CancelSeries_Handler,
+		},
+		{
+			MethodName: "Dashboard",
+			Handler:    _EventService_Dashboard_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

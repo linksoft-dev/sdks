@@ -246,6 +246,11 @@ class PedidoServiceStub:
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualResponse.FromString,
                 _registered_method=True)
+        self.CreateFromAgendaEvent = channel.unary_unary(
+                '/pedido.PedidoService/CreateFromAgendaEvent',
+                request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventRequest.SerializeToString,
+                response_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventResponse.FromString,
+                _registered_method=True)
         self.SendPaymentLink = channel.unary_unary(
                 '/pedido.PedidoService/SendPaymentLink',
                 request_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.SendPaymentLinkRequest.SerializeToString,
@@ -666,6 +671,14 @@ class PedidoServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def CreateFromAgendaEvent(self, request, context):
+        """Gera o pedido de um atendimento da agenda, com o cliente, o serviço e o profissional dele.
+        O atendimento que já tem pedido devolve o mesmo pedido.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def SendPaymentLink(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -1051,6 +1064,11 @@ def add_PedidoServiceServicer_to_server(servicer, server):
                     servicer.VinculaNFManual,
                     request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualResponse.SerializeToString,
+            ),
+            'CreateFromAgendaEvent': grpc.unary_unary_rpc_method_handler(
+                    servicer.CreateFromAgendaEvent,
+                    request_deserializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventRequest.FromString,
+                    response_serializer=apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventResponse.SerializeToString,
             ),
             'SendPaymentLink': grpc.unary_unary_rpc_method_handler(
                     servicer.SendPaymentLink,
@@ -2401,6 +2419,33 @@ class PedidoService:
             '/pedido.PedidoService/VinculaNFManual',
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualRequest.SerializeToString,
             apps_dot_vendas_dot_pedido_dot_pedido__pb2.VinculoNfManualResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CreateFromAgendaEvent(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/pedido.PedidoService/CreateFromAgendaEvent',
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventRequest.SerializeToString,
+            apps_dot_vendas_dot_pedido_dot_pedido__pb2.CreateFromAgendaEventResponse.FromString,
             options,
             channel_credentials,
             insecure,

@@ -28,6 +28,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type BookingCharge int32
+
+const (
+	BookingCharge_BOOKING_CHARGE_NONE    BookingCharge = 0 // só marca o horário
+	BookingCharge_BOOKING_CHARGE_ORDER   BookingCharge = 1 // gera o pedido do serviço; o cliente paga pelo link ou no dia
+	BookingCharge_BOOKING_CHARGE_PREPAID BookingCharge = 2 // gera o pedido e só confirma o horário com o pagamento
+)
+
+// Enum value maps for BookingCharge.
+var (
+	BookingCharge_name = map[int32]string{
+		0: "BOOKING_CHARGE_NONE",
+		1: "BOOKING_CHARGE_ORDER",
+		2: "BOOKING_CHARGE_PREPAID",
+	}
+	BookingCharge_value = map[string]int32{
+		"BOOKING_CHARGE_NONE":    0,
+		"BOOKING_CHARGE_ORDER":   1,
+		"BOOKING_CHARGE_PREPAID": 2,
+	}
+)
+
+func (x BookingCharge) Enum() *BookingCharge {
+	p := new(BookingCharge)
+	*p = x
+	return p
+}
+
+func (x BookingCharge) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (BookingCharge) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_agenda_schedule_schedule_proto_enumTypes[0].Descriptor()
+}
+
+func (BookingCharge) Type() protoreflect.EnumType {
+	return &file_apps_agenda_schedule_schedule_proto_enumTypes[0]
+}
+
+func (x BookingCharge) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use BookingCharge.Descriptor instead.
+func (BookingCharge) EnumDescriptor() ([]byte, []int) {
+	return file_apps_agenda_schedule_schedule_proto_rawDescGZIP(), []int{0}
+}
+
 type Schedule struct {
 	state          protoimpl.MessageState          `protogen:"open.v1"`
 	Id             string                          `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -185,8 +234,21 @@ type ScheduleConfig struct {
 	Timezone             string                 `protobuf:"bytes,5,opt,name=timezone,proto3" json:"timezone,omitempty"`
 	// Nao atende nos feriados nacionais. A excecao anotada para a data manda sobre o feriado.
 	ClosedOnNationalHolidays bool `protobuf:"varint,6,opt,name=closed_on_national_holidays,json=closedOnNationalHolidays,proto3" json:"closed_on_national_holidays,omitempty"`
-	unknownFields            protoimpl.UnknownFields
-	sizeCache                protoimpl.SizeCache
+	// Avisa o cliente, pelo WhatsApp e por e-mail, quando o atendimento é marcado, confirmado,
+	// remarcado ou cancelado.
+	NotifyCustomer bool `protobuf:"varint,7,opt,name=notify_customer,json=notifyCustomer,proto3" json:"notify_customer,omitempty"`
+	// Antecedência, em horas, do lembrete enviado ao cliente. Zero: sem lembrete.
+	ReminderHoursBefore int32 `protobuf:"varint,8,opt,name=reminder_hours_before,json=reminderHoursBefore,proto3" json:"reminder_hours_before,omitempty"`
+	// Cobrança do atendimento que o cliente marca sozinho (portal, página aberta e atendimento).
+	BookingCharge BookingCharge `protobuf:"varint,9,opt,name=booking_charge,json=bookingCharge,proto3,enum=agenda.schedule.BookingCharge" json:"booking_charge,omitempty"`
+	// Minutos para pagar o atendimento marcado com pagamento antecipado. Sem o pagamento nesse
+	// prazo, o horário é liberado. Zero: 30 minutos.
+	PaymentHoldMinutes int32 `protobuf:"varint,10,opt,name=payment_hold_minutes,json=paymentHoldMinutes,proto3" json:"payment_hold_minutes,omitempty"`
+	// O atendimento que o cliente marca sozinho já nasce confirmado, sem esperar a equipe. Com
+	// pagamento antecipado, a confirmação continua vindo com o pagamento.
+	AutoConfirmBooking bool `protobuf:"varint,11,opt,name=auto_confirm_booking,json=autoConfirmBooking,proto3" json:"auto_confirm_booking,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ScheduleConfig) Reset() {
@@ -257,6 +319,41 @@ func (x *ScheduleConfig) GetTimezone() string {
 func (x *ScheduleConfig) GetClosedOnNationalHolidays() bool {
 	if x != nil {
 		return x.ClosedOnNationalHolidays
+	}
+	return false
+}
+
+func (x *ScheduleConfig) GetNotifyCustomer() bool {
+	if x != nil {
+		return x.NotifyCustomer
+	}
+	return false
+}
+
+func (x *ScheduleConfig) GetReminderHoursBefore() int32 {
+	if x != nil {
+		return x.ReminderHoursBefore
+	}
+	return 0
+}
+
+func (x *ScheduleConfig) GetBookingCharge() BookingCharge {
+	if x != nil {
+		return x.BookingCharge
+	}
+	return BookingCharge_BOOKING_CHARGE_NONE
+}
+
+func (x *ScheduleConfig) GetPaymentHoldMinutes() int32 {
+	if x != nil {
+		return x.PaymentHoldMinutes
+	}
+	return 0
+}
+
+func (x *ScheduleConfig) GetAutoConfirmBooking() bool {
+	if x != nil {
+		return x.AutoConfirmBooking
 	}
 	return false
 }
@@ -831,14 +928,20 @@ const file_apps_agenda_schedule_schedule_proto_rawDesc = "" +
 	"\n" +
 	"exceptions\x18\r \x03(\v2$.agenda.common.AvailabilityExceptionR\n" +
 	"exceptions\x12R\n" +
-	"\x0egoogleCalendar\x18\x14 \x01(\v2*.agenda.schedule.GoogleCalendarIntegrationR\x0egoogleCalendar:\x1b\xc0>\x01\xeaA\x15\x12\x13schedule/{schedule}\"\x95\x02\n" +
+	"\x0egoogleCalendar\x18\x14 \x01(\v2*.agenda.schedule.GoogleCalendarIntegrationR\x0egoogleCalendar:\x1b\xc0>\x01\xeaA\x15\x12\x13schedule/{schedule}\"\x9d\x04\n" +
 	"\x0eScheduleConfig\x122\n" +
 	"\x14defaultEventDuration\x18\x01 \x01(\x05R\x14defaultEventDuration\x12\"\n" +
 	"\fslotInterval\x18\x02 \x01(\x05R\fslotInterval\x12\"\n" +
 	"\fallowOverlap\x18\x03 \x01(\bR\fallowOverlap\x12,\n" +
 	"\x11blockPastBookings\x18\x04 \x01(\bR\x11blockPastBookings\x12\x1a\n" +
 	"\btimezone\x18\x05 \x01(\tR\btimezone\x12=\n" +
-	"\x1bclosed_on_national_holidays\x18\x06 \x01(\bR\x18closedOnNationalHolidays\"\xb3\x01\n" +
+	"\x1bclosed_on_national_holidays\x18\x06 \x01(\bR\x18closedOnNationalHolidays\x12'\n" +
+	"\x0fnotify_customer\x18\a \x01(\bR\x0enotifyCustomer\x122\n" +
+	"\x15reminder_hours_before\x18\b \x01(\x05R\x13reminderHoursBefore\x12E\n" +
+	"\x0ebooking_charge\x18\t \x01(\x0e2\x1e.agenda.schedule.BookingChargeR\rbookingCharge\x120\n" +
+	"\x14payment_hold_minutes\x18\n" +
+	" \x01(\x05R\x12paymentHoldMinutes\x120\n" +
+	"\x14auto_confirm_booking\x18\v \x01(\bR\x12autoConfirmBooking\"\xb3\x01\n" +
 	"\x19GoogleCalendarIntegration\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\x12$\n" +
 	"\rintegrationId\x18\x02 \x01(\tR\rintegrationId\x12\x1e\n" +
@@ -874,7 +977,11 @@ const file_apps_agenda_schedule_schedule_proto_rawDesc = "" +
 	"onlyActive\x12\x1f\n" +
 	"\x06filter\x18\x04 \x01(\v2\a.FilterR\x06filter\"U\n" +
 	"\x14ListScheduleResponse\x12=\n" +
-	"\fscheduleList\x18\x01 \x03(\v2\x19.agenda.schedule.ScheduleR\fscheduleList2\xde\x04\n" +
+	"\fscheduleList\x18\x01 \x03(\v2\x19.agenda.schedule.ScheduleR\fscheduleList*^\n" +
+	"\rBookingCharge\x12\x17\n" +
+	"\x13BOOKING_CHARGE_NONE\x10\x00\x12\x18\n" +
+	"\x14BOOKING_CHARGE_ORDER\x10\x01\x12\x1a\n" +
+	"\x16BOOKING_CHARGE_PREPAID\x10\x022\xde\x04\n" +
 	"\x0fScheduleService\x12t\n" +
 	"\x06Create\x12&.agenda.schedule.CreateScheduleRequest\x1a'.agenda.schedule.CreateScheduleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/api/schedules\x12y\n" +
 	"\x06Update\x12&.agenda.schedule.UpdateScheduleRequest\x1a'.agenda.schedule.UpdateScheduleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\x1a\x13/api/schedules/{id}\x12v\n" +
@@ -895,60 +1002,63 @@ func file_apps_agenda_schedule_schedule_proto_rawDescGZIP() []byte {
 	return file_apps_agenda_schedule_schedule_proto_rawDescData
 }
 
+var file_apps_agenda_schedule_schedule_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_apps_agenda_schedule_schedule_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_apps_agenda_schedule_schedule_proto_goTypes = []any{
-	(*Schedule)(nil),                     // 0: agenda.schedule.Schedule
-	(*ScheduleConfig)(nil),               // 1: agenda.schedule.ScheduleConfig
-	(*GoogleCalendarIntegration)(nil),    // 2: agenda.schedule.GoogleCalendarIntegration
-	(*CreateScheduleRequest)(nil),        // 3: agenda.schedule.CreateScheduleRequest
-	(*CreateScheduleResponse)(nil),       // 4: agenda.schedule.CreateScheduleResponse
-	(*UpdateScheduleRequest)(nil),        // 5: agenda.schedule.UpdateScheduleRequest
-	(*UpdateScheduleResponse)(nil),       // 6: agenda.schedule.UpdateScheduleResponse
-	(*DeleteScheduleRequest)(nil),        // 7: agenda.schedule.DeleteScheduleRequest
-	(*DeleteScheduleResponse)(nil),       // 8: agenda.schedule.DeleteScheduleResponse
-	(*GetScheduleRequest)(nil),           // 9: agenda.schedule.GetScheduleRequest
-	(*GetScheduleResponse)(nil),          // 10: agenda.schedule.GetScheduleResponse
-	(*ListScheduleRequest)(nil),          // 11: agenda.schedule.ListScheduleRequest
-	(*ListScheduleResponse)(nil),         // 12: agenda.schedule.ListScheduleResponse
-	(*timestamppb.Timestamp)(nil),        // 13: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),         // 14: metadata.BasicFields
-	(*common.AvailabilityRule)(nil),      // 15: agenda.common.AvailabilityRule
-	(*common.AvailabilityException)(nil), // 16: agenda.common.AvailabilityException
-	(*metadata.FieldMask)(nil),           // 17: metadata.FieldMask
-	(*filter.Filter)(nil),                // 18: Filter
+	(BookingCharge)(0),                   // 0: agenda.schedule.BookingCharge
+	(*Schedule)(nil),                     // 1: agenda.schedule.Schedule
+	(*ScheduleConfig)(nil),               // 2: agenda.schedule.ScheduleConfig
+	(*GoogleCalendarIntegration)(nil),    // 3: agenda.schedule.GoogleCalendarIntegration
+	(*CreateScheduleRequest)(nil),        // 4: agenda.schedule.CreateScheduleRequest
+	(*CreateScheduleResponse)(nil),       // 5: agenda.schedule.CreateScheduleResponse
+	(*UpdateScheduleRequest)(nil),        // 6: agenda.schedule.UpdateScheduleRequest
+	(*UpdateScheduleResponse)(nil),       // 7: agenda.schedule.UpdateScheduleResponse
+	(*DeleteScheduleRequest)(nil),        // 8: agenda.schedule.DeleteScheduleRequest
+	(*DeleteScheduleResponse)(nil),       // 9: agenda.schedule.DeleteScheduleResponse
+	(*GetScheduleRequest)(nil),           // 10: agenda.schedule.GetScheduleRequest
+	(*GetScheduleResponse)(nil),          // 11: agenda.schedule.GetScheduleResponse
+	(*ListScheduleRequest)(nil),          // 12: agenda.schedule.ListScheduleRequest
+	(*ListScheduleResponse)(nil),         // 13: agenda.schedule.ListScheduleResponse
+	(*timestamppb.Timestamp)(nil),        // 14: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),         // 15: metadata.BasicFields
+	(*common.AvailabilityRule)(nil),      // 16: agenda.common.AvailabilityRule
+	(*common.AvailabilityException)(nil), // 17: agenda.common.AvailabilityException
+	(*metadata.FieldMask)(nil),           // 18: metadata.FieldMask
+	(*filter.Filter)(nil),                // 19: Filter
 }
 var file_apps_agenda_schedule_schedule_proto_depIdxs = []int32{
-	13, // 0: agenda.schedule.Schedule.createdAt:type_name -> google.protobuf.Timestamp
-	13, // 1: agenda.schedule.Schedule.updatedAt:type_name -> google.protobuf.Timestamp
-	14, // 2: agenda.schedule.Schedule.fields:type_name -> metadata.BasicFields
-	15, // 3: agenda.schedule.Schedule.availability:type_name -> agenda.common.AvailabilityRule
-	1,  // 4: agenda.schedule.Schedule.config:type_name -> agenda.schedule.ScheduleConfig
-	16, // 5: agenda.schedule.Schedule.exceptions:type_name -> agenda.common.AvailabilityException
-	2,  // 6: agenda.schedule.Schedule.googleCalendar:type_name -> agenda.schedule.GoogleCalendarIntegration
-	13, // 7: agenda.schedule.GoogleCalendarIntegration.lastSync:type_name -> google.protobuf.Timestamp
-	0,  // 8: agenda.schedule.CreateScheduleRequest.schedule:type_name -> agenda.schedule.Schedule
-	0,  // 9: agenda.schedule.CreateScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
-	0,  // 10: agenda.schedule.UpdateScheduleRequest.schedule:type_name -> agenda.schedule.Schedule
-	17, // 11: agenda.schedule.UpdateScheduleRequest.updateMask:type_name -> metadata.FieldMask
-	0,  // 12: agenda.schedule.UpdateScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
-	0,  // 13: agenda.schedule.GetScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
-	18, // 14: agenda.schedule.ListScheduleRequest.filter:type_name -> Filter
-	0,  // 15: agenda.schedule.ListScheduleResponse.scheduleList:type_name -> agenda.schedule.Schedule
-	3,  // 16: agenda.schedule.ScheduleService.Create:input_type -> agenda.schedule.CreateScheduleRequest
-	5,  // 17: agenda.schedule.ScheduleService.Update:input_type -> agenda.schedule.UpdateScheduleRequest
-	7,  // 18: agenda.schedule.ScheduleService.Delete:input_type -> agenda.schedule.DeleteScheduleRequest
-	9,  // 19: agenda.schedule.ScheduleService.Get:input_type -> agenda.schedule.GetScheduleRequest
-	11, // 20: agenda.schedule.ScheduleService.List:input_type -> agenda.schedule.ListScheduleRequest
-	4,  // 21: agenda.schedule.ScheduleService.Create:output_type -> agenda.schedule.CreateScheduleResponse
-	6,  // 22: agenda.schedule.ScheduleService.Update:output_type -> agenda.schedule.UpdateScheduleResponse
-	8,  // 23: agenda.schedule.ScheduleService.Delete:output_type -> agenda.schedule.DeleteScheduleResponse
-	10, // 24: agenda.schedule.ScheduleService.Get:output_type -> agenda.schedule.GetScheduleResponse
-	12, // 25: agenda.schedule.ScheduleService.List:output_type -> agenda.schedule.ListScheduleResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	14, // 0: agenda.schedule.Schedule.createdAt:type_name -> google.protobuf.Timestamp
+	14, // 1: agenda.schedule.Schedule.updatedAt:type_name -> google.protobuf.Timestamp
+	15, // 2: agenda.schedule.Schedule.fields:type_name -> metadata.BasicFields
+	16, // 3: agenda.schedule.Schedule.availability:type_name -> agenda.common.AvailabilityRule
+	2,  // 4: agenda.schedule.Schedule.config:type_name -> agenda.schedule.ScheduleConfig
+	17, // 5: agenda.schedule.Schedule.exceptions:type_name -> agenda.common.AvailabilityException
+	3,  // 6: agenda.schedule.Schedule.googleCalendar:type_name -> agenda.schedule.GoogleCalendarIntegration
+	0,  // 7: agenda.schedule.ScheduleConfig.booking_charge:type_name -> agenda.schedule.BookingCharge
+	14, // 8: agenda.schedule.GoogleCalendarIntegration.lastSync:type_name -> google.protobuf.Timestamp
+	1,  // 9: agenda.schedule.CreateScheduleRequest.schedule:type_name -> agenda.schedule.Schedule
+	1,  // 10: agenda.schedule.CreateScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
+	1,  // 11: agenda.schedule.UpdateScheduleRequest.schedule:type_name -> agenda.schedule.Schedule
+	18, // 12: agenda.schedule.UpdateScheduleRequest.updateMask:type_name -> metadata.FieldMask
+	1,  // 13: agenda.schedule.UpdateScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
+	1,  // 14: agenda.schedule.GetScheduleResponse.schedule:type_name -> agenda.schedule.Schedule
+	19, // 15: agenda.schedule.ListScheduleRequest.filter:type_name -> Filter
+	1,  // 16: agenda.schedule.ListScheduleResponse.scheduleList:type_name -> agenda.schedule.Schedule
+	4,  // 17: agenda.schedule.ScheduleService.Create:input_type -> agenda.schedule.CreateScheduleRequest
+	6,  // 18: agenda.schedule.ScheduleService.Update:input_type -> agenda.schedule.UpdateScheduleRequest
+	8,  // 19: agenda.schedule.ScheduleService.Delete:input_type -> agenda.schedule.DeleteScheduleRequest
+	10, // 20: agenda.schedule.ScheduleService.Get:input_type -> agenda.schedule.GetScheduleRequest
+	12, // 21: agenda.schedule.ScheduleService.List:input_type -> agenda.schedule.ListScheduleRequest
+	5,  // 22: agenda.schedule.ScheduleService.Create:output_type -> agenda.schedule.CreateScheduleResponse
+	7,  // 23: agenda.schedule.ScheduleService.Update:output_type -> agenda.schedule.UpdateScheduleResponse
+	9,  // 24: agenda.schedule.ScheduleService.Delete:output_type -> agenda.schedule.DeleteScheduleResponse
+	11, // 25: agenda.schedule.ScheduleService.Get:output_type -> agenda.schedule.GetScheduleResponse
+	13, // 26: agenda.schedule.ScheduleService.List:output_type -> agenda.schedule.ListScheduleResponse
+	22, // [22:27] is the sub-list for method output_type
+	17, // [17:22] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_apps_agenda_schedule_schedule_proto_init() }
@@ -961,13 +1071,14 @@ func file_apps_agenda_schedule_schedule_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_agenda_schedule_schedule_proto_rawDesc), len(file_apps_agenda_schedule_schedule_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
 		GoTypes:           file_apps_agenda_schedule_schedule_proto_goTypes,
 		DependencyIndexes: file_apps_agenda_schedule_schedule_proto_depIdxs,
+		EnumInfos:         file_apps_agenda_schedule_schedule_proto_enumTypes,
 		MessageInfos:      file_apps_agenda_schedule_schedule_proto_msgTypes,
 	}.Build()
 	File_apps_agenda_schedule_schedule_proto = out.File

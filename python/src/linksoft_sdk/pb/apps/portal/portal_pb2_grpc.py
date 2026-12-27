@@ -311,6 +311,11 @@ class PortalServiceStub:
                 request_serializer=apps_dot_portal_dot_portal__pb2.CancelMyAppointmentRequest.SerializeToString,
                 response_deserializer=apps_dot_portal_dot_portal__pb2.CancelMyAppointmentResponse.FromString,
                 _registered_method=True)
+        self.RescheduleMyAppointment = channel.unary_unary(
+                '/portal.PortalService/RescheduleMyAppointment',
+                request_serializer=apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentRequest.SerializeToString,
+                response_deserializer=apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentResponse.FromString,
+                _registered_method=True)
         self.ListMyResources = channel.unary_unary(
                 '/portal.PortalService/ListMyResources',
                 request_serializer=apps_dot_portal_dot_portal__pb2.ListMyResourcesRequest.SerializeToString,
@@ -795,6 +800,13 @@ class PortalServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def RescheduleMyAppointment(self, request, context):
+        """Troca o horário de um atendimento do próprio cliente, com o mesmo profissional e serviço.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ListMyResources(self, request, context):
         """=== Agenda de quem atende ===
         Agendas pelas quais a pessoa logada responde: a dela, como profissional, e as dos
@@ -1192,6 +1204,11 @@ def add_PortalServiceServicer_to_server(servicer, server):
                     servicer.CancelMyAppointment,
                     request_deserializer=apps_dot_portal_dot_portal__pb2.CancelMyAppointmentRequest.FromString,
                     response_serializer=apps_dot_portal_dot_portal__pb2.CancelMyAppointmentResponse.SerializeToString,
+            ),
+            'RescheduleMyAppointment': grpc.unary_unary_rpc_method_handler(
+                    servicer.RescheduleMyAppointment,
+                    request_deserializer=apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentRequest.FromString,
+                    response_serializer=apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentResponse.SerializeToString,
             ),
             'ListMyResources': grpc.unary_unary_rpc_method_handler(
                     servicer.ListMyResources,
@@ -2864,6 +2881,33 @@ class PortalService:
             '/portal.PortalService/CancelMyAppointment',
             apps_dot_portal_dot_portal__pb2.CancelMyAppointmentRequest.SerializeToString,
             apps_dot_portal_dot_portal__pb2.CancelMyAppointmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RescheduleMyAppointment(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/portal.PortalService/RescheduleMyAppointment',
+            apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentRequest.SerializeToString,
+            apps_dot_portal_dot_portal__pb2.RescheduleMyAppointmentResponse.FromString,
             options,
             channel_credentials,
             insecure,

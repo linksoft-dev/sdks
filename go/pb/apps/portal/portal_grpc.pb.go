@@ -78,6 +78,7 @@ const (
 	PortalService_CreateMyAppointment_FullMethodName            = "/portal.PortalService/CreateMyAppointment"
 	PortalService_ListMyAppointments_FullMethodName             = "/portal.PortalService/ListMyAppointments"
 	PortalService_CancelMyAppointment_FullMethodName            = "/portal.PortalService/CancelMyAppointment"
+	PortalService_RescheduleMyAppointment_FullMethodName        = "/portal.PortalService/RescheduleMyAppointment"
 	PortalService_ListMyResources_FullMethodName                = "/portal.PortalService/ListMyResources"
 	PortalService_ListMyAgenda_FullMethodName                   = "/portal.PortalService/ListMyAgenda"
 	PortalService_UpdateMyAvailability_FullMethodName           = "/portal.PortalService/UpdateMyAvailability"
@@ -207,6 +208,8 @@ type PortalServiceClient interface {
 	CreateMyAppointment(ctx context.Context, in *CreateMyAppointmentRequest, opts ...grpc.CallOption) (*CreateMyAppointmentResponse, error)
 	ListMyAppointments(ctx context.Context, in *ListMyAppointmentsRequest, opts ...grpc.CallOption) (*ListMyAppointmentsResponse, error)
 	CancelMyAppointment(ctx context.Context, in *CancelMyAppointmentRequest, opts ...grpc.CallOption) (*CancelMyAppointmentResponse, error)
+	// Troca o horário de um atendimento do próprio cliente, com o mesmo profissional e serviço.
+	RescheduleMyAppointment(ctx context.Context, in *RescheduleMyAppointmentRequest, opts ...grpc.CallOption) (*RescheduleMyAppointmentResponse, error)
 	// === Agenda de quem atende ===
 	// Agendas pelas quais a pessoa logada responde: a dela, como profissional, e as dos
 	// credenciados quando quem entrou é o convênio.
@@ -832,6 +835,16 @@ func (c *portalServiceClient) CancelMyAppointment(ctx context.Context, in *Cance
 	return out, nil
 }
 
+func (c *portalServiceClient) RescheduleMyAppointment(ctx context.Context, in *RescheduleMyAppointmentRequest, opts ...grpc.CallOption) (*RescheduleMyAppointmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(RescheduleMyAppointmentResponse)
+	err := c.cc.Invoke(ctx, PortalService_RescheduleMyAppointment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *portalServiceClient) ListMyResources(ctx context.Context, in *ListMyResourcesRequest, opts ...grpc.CallOption) (*ListMyResourcesResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListMyResourcesResponse)
@@ -1094,6 +1107,8 @@ type PortalServiceServer interface {
 	CreateMyAppointment(context.Context, *CreateMyAppointmentRequest) (*CreateMyAppointmentResponse, error)
 	ListMyAppointments(context.Context, *ListMyAppointmentsRequest) (*ListMyAppointmentsResponse, error)
 	CancelMyAppointment(context.Context, *CancelMyAppointmentRequest) (*CancelMyAppointmentResponse, error)
+	// Troca o horário de um atendimento do próprio cliente, com o mesmo profissional e serviço.
+	RescheduleMyAppointment(context.Context, *RescheduleMyAppointmentRequest) (*RescheduleMyAppointmentResponse, error)
 	// === Agenda de quem atende ===
 	// Agendas pelas quais a pessoa logada responde: a dela, como profissional, e as dos
 	// credenciados quando quem entrou é o convênio.
@@ -1305,6 +1320,9 @@ func (UnimplementedPortalServiceServer) ListMyAppointments(context.Context, *Lis
 }
 func (UnimplementedPortalServiceServer) CancelMyAppointment(context.Context, *CancelMyAppointmentRequest) (*CancelMyAppointmentResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method CancelMyAppointment not implemented")
+}
+func (UnimplementedPortalServiceServer) RescheduleMyAppointment(context.Context, *RescheduleMyAppointmentRequest) (*RescheduleMyAppointmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method RescheduleMyAppointment not implemented")
 }
 func (UnimplementedPortalServiceServer) ListMyResources(context.Context, *ListMyResourcesRequest) (*ListMyResourcesResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListMyResources not implemented")
@@ -2434,6 +2452,24 @@ func _PortalService_CancelMyAppointment_Handler(srv interface{}, ctx context.Con
 	return interceptor(ctx, in, info, handler)
 }
 
+func _PortalService_RescheduleMyAppointment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RescheduleMyAppointmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(PortalServiceServer).RescheduleMyAppointment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: PortalService_RescheduleMyAppointment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(PortalServiceServer).RescheduleMyAppointment(ctx, req.(*RescheduleMyAppointmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _PortalService_ListMyResources_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListMyResourcesRequest)
 	if err := dec(in); err != nil {
@@ -2946,6 +2982,10 @@ var PortalService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CancelMyAppointment",
 			Handler:    _PortalService_CancelMyAppointment_Handler,
+		},
+		{
+			MethodName: "RescheduleMyAppointment",
+			Handler:    _PortalService_RescheduleMyAppointment_Handler,
 		},
 		{
 			MethodName: "ListMyResources",

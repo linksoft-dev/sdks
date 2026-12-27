@@ -17,7 +17,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Resource(_message.Message):
-    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "fields", "name", "description", "type", "color", "active", "availability", "simultaneousCapacity", "scheduleId", "scheduleName", "personId", "personName", "bookableOnPortal", "exceptions", "books_by_shift")
+    __slots__ = ("id", "createdAt", "updatedAt", "userId", "userName", "fields", "name", "description", "type", "color", "active", "availability", "simultaneousCapacity", "scheduleId", "scheduleName", "personId", "personName", "bookableOnPortal", "exceptions", "books_by_shift", "google_integration_id", "google_calendar_id")
     ID_FIELD_NUMBER: _ClassVar[int]
     CREATEDAT_FIELD_NUMBER: _ClassVar[int]
     UPDATEDAT_FIELD_NUMBER: _ClassVar[int]
@@ -38,6 +38,8 @@ class Resource(_message.Message):
     BOOKABLEONPORTAL_FIELD_NUMBER: _ClassVar[int]
     EXCEPTIONS_FIELD_NUMBER: _ClassVar[int]
     BOOKS_BY_SHIFT_FIELD_NUMBER: _ClassVar[int]
+    GOOGLE_INTEGRATION_ID_FIELD_NUMBER: _ClassVar[int]
+    GOOGLE_CALENDAR_ID_FIELD_NUMBER: _ClassVar[int]
     id: str
     createdAt: _timestamp_pb2.Timestamp
     updatedAt: _timestamp_pb2.Timestamp
@@ -58,7 +60,9 @@ class Resource(_message.Message):
     bookableOnPortal: bool
     exceptions: _containers.RepeatedCompositeFieldContainer[_common_pb2.AvailabilityException]
     books_by_shift: bool
-    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., color: _Optional[str] = ..., active: _Optional[bool] = ..., availability: _Optional[_Iterable[_Union[_common_pb2.AvailabilityRule, _Mapping]]] = ..., simultaneousCapacity: _Optional[int] = ..., scheduleId: _Optional[str] = ..., scheduleName: _Optional[str] = ..., personId: _Optional[str] = ..., personName: _Optional[str] = ..., bookableOnPortal: _Optional[bool] = ..., exceptions: _Optional[_Iterable[_Union[_common_pb2.AvailabilityException, _Mapping]]] = ..., books_by_shift: _Optional[bool] = ...) -> None: ...
+    google_integration_id: str
+    google_calendar_id: str
+    def __init__(self, id: _Optional[str] = ..., createdAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updatedAt: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., userId: _Optional[str] = ..., userName: _Optional[str] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., type: _Optional[_Union[_common_pb2.ResourceType, str]] = ..., color: _Optional[str] = ..., active: _Optional[bool] = ..., availability: _Optional[_Iterable[_Union[_common_pb2.AvailabilityRule, _Mapping]]] = ..., simultaneousCapacity: _Optional[int] = ..., scheduleId: _Optional[str] = ..., scheduleName: _Optional[str] = ..., personId: _Optional[str] = ..., personName: _Optional[str] = ..., bookableOnPortal: _Optional[bool] = ..., exceptions: _Optional[_Iterable[_Union[_common_pb2.AvailabilityException, _Mapping]]] = ..., books_by_shift: _Optional[bool] = ..., google_integration_id: _Optional[str] = ..., google_calendar_id: _Optional[str] = ...) -> None: ...
 
 class CreateResourceRequest(_message.Message):
     __slots__ = ("resource",)

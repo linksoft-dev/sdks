@@ -1187,7 +1187,7 @@ func (x PagamentoPaymentOrigin) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use PagamentoPaymentOrigin.Descriptor instead.
 func (PagamentoPaymentOrigin) EnumDescriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{151, 0}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{153, 0}
 }
 
 type DashboardVendasRequest struct {
@@ -2910,6 +2910,130 @@ func (x *CancelPedidoRequest) GetReason() string {
 	return ""
 }
 
+type CreateFromAgendaEventRequest struct {
+	state   protoimpl.MessageState `protogen:"open.v1"`
+	EventId string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
+	// Até quando o pedido pode ser pago pelo link. Vazio: sem prazo.
+	PaymentDeadline *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=payment_deadline,json=paymentDeadline,proto3" json:"payment_deadline,omitempty"`
+	// De onde veio o pedido. Só vale em chamada do sistema.
+	Origin *OriginInfo `protobuf:"bytes,3,opt,name=origin,proto3" json:"origin,omitempty"`
+	// O link de pagamento abre sem os dados do cliente. Só vale em chamada do sistema.
+	HideCustomer  bool `protobuf:"varint,4,opt,name=hide_customer,json=hideCustomer,proto3" json:"hide_customer,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateFromAgendaEventRequest) Reset() {
+	*x = CreateFromAgendaEventRequest{}
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[25]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFromAgendaEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFromAgendaEventRequest) ProtoMessage() {}
+
+func (x *CreateFromAgendaEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[25]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFromAgendaEventRequest.ProtoReflect.Descriptor instead.
+func (*CreateFromAgendaEventRequest) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{25}
+}
+
+func (x *CreateFromAgendaEventRequest) GetEventId() string {
+	if x != nil {
+		return x.EventId
+	}
+	return ""
+}
+
+func (x *CreateFromAgendaEventRequest) GetPaymentDeadline() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PaymentDeadline
+	}
+	return nil
+}
+
+func (x *CreateFromAgendaEventRequest) GetOrigin() *OriginInfo {
+	if x != nil {
+		return x.Origin
+	}
+	return nil
+}
+
+func (x *CreateFromAgendaEventRequest) GetHideCustomer() bool {
+	if x != nil {
+		return x.HideCustomer
+	}
+	return false
+}
+
+type CreateFromAgendaEventResponse struct {
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Pedido *Pedido                `protobuf:"bytes,1,opt,name=pedido,proto3" json:"pedido,omitempty"`
+	// O atendimento já tinha pedido: nada foi criado.
+	Reused        bool `protobuf:"varint,2,opt,name=reused,proto3" json:"reused,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateFromAgendaEventResponse) Reset() {
+	*x = CreateFromAgendaEventResponse{}
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[26]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFromAgendaEventResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFromAgendaEventResponse) ProtoMessage() {}
+
+func (x *CreateFromAgendaEventResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[26]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFromAgendaEventResponse.ProtoReflect.Descriptor instead.
+func (*CreateFromAgendaEventResponse) Descriptor() ([]byte, []int) {
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{26}
+}
+
+func (x *CreateFromAgendaEventResponse) GetPedido() *Pedido {
+	if x != nil {
+		return x.Pedido
+	}
+	return nil
+}
+
+func (x *CreateFromAgendaEventResponse) GetReused() bool {
+	if x != nil {
+		return x.Reused
+	}
+	return false
+}
+
 type CancelPedidoResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Pedido        *Pedido                `protobuf:"bytes,1,opt,name=pedido,proto3" json:"pedido,omitempty"`
@@ -2919,7 +3043,7 @@ type CancelPedidoResponse struct {
 
 func (x *CancelPedidoResponse) Reset() {
 	*x = CancelPedidoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[25]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2931,7 +3055,7 @@ func (x *CancelPedidoResponse) String() string {
 func (*CancelPedidoResponse) ProtoMessage() {}
 
 func (x *CancelPedidoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[25]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2944,7 +3068,7 @@ func (x *CancelPedidoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPedidoResponse.ProtoReflect.Descriptor instead.
 func (*CancelPedidoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{25}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *CancelPedidoResponse) GetPedido() *Pedido {
@@ -2967,7 +3091,7 @@ type ClonePedidoRequest struct {
 
 func (x *ClonePedidoRequest) Reset() {
 	*x = ClonePedidoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[26]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2979,7 +3103,7 @@ func (x *ClonePedidoRequest) String() string {
 func (*ClonePedidoRequest) ProtoMessage() {}
 
 func (x *ClonePedidoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[26]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2992,7 +3116,7 @@ func (x *ClonePedidoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClonePedidoRequest.ProtoReflect.Descriptor instead.
 func (*ClonePedidoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{26}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *ClonePedidoRequest) GetId() string {
@@ -3025,7 +3149,7 @@ type ClonePedidoResponse struct {
 
 func (x *ClonePedidoResponse) Reset() {
 	*x = ClonePedidoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[27]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3037,7 +3161,7 @@ func (x *ClonePedidoResponse) String() string {
 func (*ClonePedidoResponse) ProtoMessage() {}
 
 func (x *ClonePedidoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[27]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3050,7 +3174,7 @@ func (x *ClonePedidoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClonePedidoResponse.ProtoReflect.Descriptor instead.
 func (*ClonePedidoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{27}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *ClonePedidoResponse) GetPedido() *Pedido {
@@ -3076,7 +3200,7 @@ type ListRepurchasesRequest struct {
 
 func (x *ListRepurchasesRequest) Reset() {
 	*x = ListRepurchasesRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[28]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3088,7 +3212,7 @@ func (x *ListRepurchasesRequest) String() string {
 func (*ListRepurchasesRequest) ProtoMessage() {}
 
 func (x *ListRepurchasesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[28]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3101,7 +3225,7 @@ func (x *ListRepurchasesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepurchasesRequest.ProtoReflect.Descriptor instead.
 func (*ListRepurchasesRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{28}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ListRepurchasesRequest) GetFrom() *timestamppb.Timestamp {
@@ -3148,7 +3272,7 @@ type ListRepurchasesResponse struct {
 
 func (x *ListRepurchasesResponse) Reset() {
 	*x = ListRepurchasesResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[29]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3160,7 +3284,7 @@ func (x *ListRepurchasesResponse) String() string {
 func (*ListRepurchasesResponse) ProtoMessage() {}
 
 func (x *ListRepurchasesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[29]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3173,7 +3297,7 @@ func (x *ListRepurchasesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRepurchasesResponse.ProtoReflect.Descriptor instead.
 func (*ListRepurchasesResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{29}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListRepurchasesResponse) GetRepurchases() []*Repurchase {
@@ -3224,7 +3348,7 @@ type Repurchase struct {
 
 func (x *Repurchase) Reset() {
 	*x = Repurchase{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[30]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3236,7 +3360,7 @@ func (x *Repurchase) String() string {
 func (*Repurchase) ProtoMessage() {}
 
 func (x *Repurchase) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[30]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3249,7 +3373,7 @@ func (x *Repurchase) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Repurchase.ProtoReflect.Descriptor instead.
 func (*Repurchase) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{30}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *Repurchase) GetOrderId() string {
@@ -3431,7 +3555,7 @@ type RepurchaseEvent struct {
 
 func (x *RepurchaseEvent) Reset() {
 	*x = RepurchaseEvent{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[31]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3443,7 +3567,7 @@ func (x *RepurchaseEvent) String() string {
 func (*RepurchaseEvent) ProtoMessage() {}
 
 func (x *RepurchaseEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[31]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3456,7 +3580,7 @@ func (x *RepurchaseEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RepurchaseEvent.ProtoReflect.Descriptor instead.
 func (*RepurchaseEvent) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{31}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *RepurchaseEvent) GetAt() *timestamppb.Timestamp {
@@ -3503,7 +3627,7 @@ type SendRepurchaseReminderRequest struct {
 
 func (x *SendRepurchaseReminderRequest) Reset() {
 	*x = SendRepurchaseReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[32]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3515,7 +3639,7 @@ func (x *SendRepurchaseReminderRequest) String() string {
 func (*SendRepurchaseReminderRequest) ProtoMessage() {}
 
 func (x *SendRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[32]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3528,7 +3652,7 @@ func (x *SendRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendRepurchaseReminderRequest.ProtoReflect.Descriptor instead.
 func (*SendRepurchaseReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{32}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *SendRepurchaseReminderRequest) GetOrderId() string {
@@ -3596,7 +3720,7 @@ type SendRepurchaseReminderResponse struct {
 
 func (x *SendRepurchaseReminderResponse) Reset() {
 	*x = SendRepurchaseReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[33]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3608,7 +3732,7 @@ func (x *SendRepurchaseReminderResponse) String() string {
 func (*SendRepurchaseReminderResponse) ProtoMessage() {}
 
 func (x *SendRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[33]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3621,7 +3745,7 @@ func (x *SendRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendRepurchaseReminderResponse.ProtoReflect.Descriptor instead.
 func (*SendRepurchaseReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{33}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *SendRepurchaseReminderResponse) GetChannel() string {
@@ -3663,7 +3787,7 @@ type DismissRepurchaseReminderRequest struct {
 
 func (x *DismissRepurchaseReminderRequest) Reset() {
 	*x = DismissRepurchaseReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[34]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3675,7 +3799,7 @@ func (x *DismissRepurchaseReminderRequest) String() string {
 func (*DismissRepurchaseReminderRequest) ProtoMessage() {}
 
 func (x *DismissRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[34]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3688,7 +3812,7 @@ func (x *DismissRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DismissRepurchaseReminderRequest.ProtoReflect.Descriptor instead.
 func (*DismissRepurchaseReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{34}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *DismissRepurchaseReminderRequest) GetOrderId() string {
@@ -3720,7 +3844,7 @@ type DismissRepurchaseReminderResponse struct {
 
 func (x *DismissRepurchaseReminderResponse) Reset() {
 	*x = DismissRepurchaseReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[35]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3732,7 +3856,7 @@ func (x *DismissRepurchaseReminderResponse) String() string {
 func (*DismissRepurchaseReminderResponse) ProtoMessage() {}
 
 func (x *DismissRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[35]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3745,7 +3869,7 @@ func (x *DismissRepurchaseReminderResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DismissRepurchaseReminderResponse.ProtoReflect.Descriptor instead.
 func (*DismissRepurchaseReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{35}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{37}
 }
 
 type PostponeRepurchaseReminderRequest struct {
@@ -3760,7 +3884,7 @@ type PostponeRepurchaseReminderRequest struct {
 
 func (x *PostponeRepurchaseReminderRequest) Reset() {
 	*x = PostponeRepurchaseReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[36]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3772,7 +3896,7 @@ func (x *PostponeRepurchaseReminderRequest) String() string {
 func (*PostponeRepurchaseReminderRequest) ProtoMessage() {}
 
 func (x *PostponeRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[36]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3785,7 +3909,7 @@ func (x *PostponeRepurchaseReminderRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PostponeRepurchaseReminderRequest.ProtoReflect.Descriptor instead.
 func (*PostponeRepurchaseReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{36}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *PostponeRepurchaseReminderRequest) GetOrderId() string {
@@ -3819,7 +3943,7 @@ type PostponeRepurchaseReminderResponse struct {
 
 func (x *PostponeRepurchaseReminderResponse) Reset() {
 	*x = PostponeRepurchaseReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[37]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3831,7 +3955,7 @@ func (x *PostponeRepurchaseReminderResponse) String() string {
 func (*PostponeRepurchaseReminderResponse) ProtoMessage() {}
 
 func (x *PostponeRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[37]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3844,7 +3968,7 @@ func (x *PostponeRepurchaseReminderResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use PostponeRepurchaseReminderResponse.ProtoReflect.Descriptor instead.
 func (*PostponeRepurchaseReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{37}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PostponeRepurchaseReminderResponse) GetRepurchases() []*Repurchase {
@@ -3864,7 +3988,7 @@ type ReactivateRepurchaseReminderRequest struct {
 
 func (x *ReactivateRepurchaseReminderRequest) Reset() {
 	*x = ReactivateRepurchaseReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[38]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3876,7 +4000,7 @@ func (x *ReactivateRepurchaseReminderRequest) String() string {
 func (*ReactivateRepurchaseReminderRequest) ProtoMessage() {}
 
 func (x *ReactivateRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[38]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3889,7 +4013,7 @@ func (x *ReactivateRepurchaseReminderRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ReactivateRepurchaseReminderRequest.ProtoReflect.Descriptor instead.
 func (*ReactivateRepurchaseReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{38}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *ReactivateRepurchaseReminderRequest) GetOrderId() string {
@@ -3915,7 +4039,7 @@ type ReactivateRepurchaseReminderResponse struct {
 
 func (x *ReactivateRepurchaseReminderResponse) Reset() {
 	*x = ReactivateRepurchaseReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[39]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3927,7 +4051,7 @@ func (x *ReactivateRepurchaseReminderResponse) String() string {
 func (*ReactivateRepurchaseReminderResponse) ProtoMessage() {}
 
 func (x *ReactivateRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[39]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3940,7 +4064,7 @@ func (x *ReactivateRepurchaseReminderResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ReactivateRepurchaseReminderResponse.ProtoReflect.Descriptor instead.
 func (*ReactivateRepurchaseReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{39}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ReactivateRepurchaseReminderResponse) GetRepurchases() []*Repurchase {
@@ -3964,7 +4088,7 @@ type SuggestRepurchaseDaysRequest struct {
 
 func (x *SuggestRepurchaseDaysRequest) Reset() {
 	*x = SuggestRepurchaseDaysRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[40]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3976,7 +4100,7 @@ func (x *SuggestRepurchaseDaysRequest) String() string {
 func (*SuggestRepurchaseDaysRequest) ProtoMessage() {}
 
 func (x *SuggestRepurchaseDaysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[40]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3989,7 +4113,7 @@ func (x *SuggestRepurchaseDaysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestRepurchaseDaysRequest.ProtoReflect.Descriptor instead.
 func (*SuggestRepurchaseDaysRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{40}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *SuggestRepurchaseDaysRequest) GetCustomerId() string {
@@ -4034,7 +4158,7 @@ type SuggestRepurchaseDaysResponse struct {
 
 func (x *SuggestRepurchaseDaysResponse) Reset() {
 	*x = SuggestRepurchaseDaysResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[41]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4046,7 +4170,7 @@ func (x *SuggestRepurchaseDaysResponse) String() string {
 func (*SuggestRepurchaseDaysResponse) ProtoMessage() {}
 
 func (x *SuggestRepurchaseDaysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[41]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4059,7 +4183,7 @@ func (x *SuggestRepurchaseDaysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestRepurchaseDaysResponse.ProtoReflect.Descriptor instead.
 func (*SuggestRepurchaseDaysResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{41}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *SuggestRepurchaseDaysResponse) GetDays() int32 {
@@ -4093,7 +4217,7 @@ type PreviewRepurchaseReminderRequest struct {
 
 func (x *PreviewRepurchaseReminderRequest) Reset() {
 	*x = PreviewRepurchaseReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[42]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4105,7 +4229,7 @@ func (x *PreviewRepurchaseReminderRequest) String() string {
 func (*PreviewRepurchaseReminderRequest) ProtoMessage() {}
 
 func (x *PreviewRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[42]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4118,7 +4242,7 @@ func (x *PreviewRepurchaseReminderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRepurchaseReminderRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRepurchaseReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{42}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *PreviewRepurchaseReminderRequest) GetOrderId() string {
@@ -4150,7 +4274,7 @@ type PreviewRepurchaseReminderResponse struct {
 
 func (x *PreviewRepurchaseReminderResponse) Reset() {
 	*x = PreviewRepurchaseReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[43]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4162,7 +4286,7 @@ func (x *PreviewRepurchaseReminderResponse) String() string {
 func (*PreviewRepurchaseReminderResponse) ProtoMessage() {}
 
 func (x *PreviewRepurchaseReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[43]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4175,7 +4299,7 @@ func (x *PreviewRepurchaseReminderResponse) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use PreviewRepurchaseReminderResponse.ProtoReflect.Descriptor instead.
 func (*PreviewRepurchaseReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{43}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *PreviewRepurchaseReminderResponse) GetChannel() string {
@@ -4215,7 +4339,7 @@ type ConfirmOrderReceiptRequest struct {
 
 func (x *ConfirmOrderReceiptRequest) Reset() {
 	*x = ConfirmOrderReceiptRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[44]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4227,7 +4351,7 @@ func (x *ConfirmOrderReceiptRequest) String() string {
 func (*ConfirmOrderReceiptRequest) ProtoMessage() {}
 
 func (x *ConfirmOrderReceiptRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[44]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4240,7 +4364,7 @@ func (x *ConfirmOrderReceiptRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmOrderReceiptRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmOrderReceiptRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{44}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *ConfirmOrderReceiptRequest) GetId() string {
@@ -4259,7 +4383,7 @@ type ConfirmOrderReceiptResponse struct {
 
 func (x *ConfirmOrderReceiptResponse) Reset() {
 	*x = ConfirmOrderReceiptResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[45]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4271,7 +4395,7 @@ func (x *ConfirmOrderReceiptResponse) String() string {
 func (*ConfirmOrderReceiptResponse) ProtoMessage() {}
 
 func (x *ConfirmOrderReceiptResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[45]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4284,7 +4408,7 @@ func (x *ConfirmOrderReceiptResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmOrderReceiptResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmOrderReceiptResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{45}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ConfirmOrderReceiptResponse) GetPedido() *Pedido {
@@ -4307,7 +4431,7 @@ type AddFilesRequest struct {
 
 func (x *AddFilesRequest) Reset() {
 	*x = AddFilesRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[46]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4319,7 +4443,7 @@ func (x *AddFilesRequest) String() string {
 func (*AddFilesRequest) ProtoMessage() {}
 
 func (x *AddFilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[46]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4332,7 +4456,7 @@ func (x *AddFilesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFilesRequest.ProtoReflect.Descriptor instead.
 func (*AddFilesRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{46}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *AddFilesRequest) GetId() string {
@@ -4366,7 +4490,7 @@ type AddFilesResponse struct {
 
 func (x *AddFilesResponse) Reset() {
 	*x = AddFilesResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[47]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4378,7 +4502,7 @@ func (x *AddFilesResponse) String() string {
 func (*AddFilesResponse) ProtoMessage() {}
 
 func (x *AddFilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[47]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4391,7 +4515,7 @@ func (x *AddFilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddFilesResponse.ProtoReflect.Descriptor instead.
 func (*AddFilesResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{47}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *AddFilesResponse) GetPedido() *Pedido {
@@ -4413,7 +4537,7 @@ type RemoveFilesRequest struct {
 
 func (x *RemoveFilesRequest) Reset() {
 	*x = RemoveFilesRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[48]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4425,7 +4549,7 @@ func (x *RemoveFilesRequest) String() string {
 func (*RemoveFilesRequest) ProtoMessage() {}
 
 func (x *RemoveFilesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[48]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4438,7 +4562,7 @@ func (x *RemoveFilesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFilesRequest.ProtoReflect.Descriptor instead.
 func (*RemoveFilesRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{48}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *RemoveFilesRequest) GetId() string {
@@ -4471,7 +4595,7 @@ type RemoveFilesResponse struct {
 
 func (x *RemoveFilesResponse) Reset() {
 	*x = RemoveFilesResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[49]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4483,7 +4607,7 @@ func (x *RemoveFilesResponse) String() string {
 func (*RemoveFilesResponse) ProtoMessage() {}
 
 func (x *RemoveFilesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[49]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4496,7 +4620,7 @@ func (x *RemoveFilesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RemoveFilesResponse.ProtoReflect.Descriptor instead.
 func (*RemoveFilesResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{49}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *RemoveFilesResponse) GetPedido() *Pedido {
@@ -4519,7 +4643,7 @@ type SetFileApprovalRequest struct {
 
 func (x *SetFileApprovalRequest) Reset() {
 	*x = SetFileApprovalRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[50]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4531,7 +4655,7 @@ func (x *SetFileApprovalRequest) String() string {
 func (*SetFileApprovalRequest) ProtoMessage() {}
 
 func (x *SetFileApprovalRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[50]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4544,7 +4668,7 @@ func (x *SetFileApprovalRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFileApprovalRequest.ProtoReflect.Descriptor instead.
 func (*SetFileApprovalRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{50}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SetFileApprovalRequest) GetId() string {
@@ -4584,7 +4708,7 @@ type SetFileApprovalResponse struct {
 
 func (x *SetFileApprovalResponse) Reset() {
 	*x = SetFileApprovalResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[51]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4596,7 +4720,7 @@ func (x *SetFileApprovalResponse) String() string {
 func (*SetFileApprovalResponse) ProtoMessage() {}
 
 func (x *SetFileApprovalResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[51]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4609,7 +4733,7 @@ func (x *SetFileApprovalResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetFileApprovalResponse.ProtoReflect.Descriptor instead.
 func (*SetFileApprovalResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{51}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *SetFileApprovalResponse) GetPedido() *Pedido {
@@ -4631,7 +4755,7 @@ type ExportOrdersRequest struct {
 
 func (x *ExportOrdersRequest) Reset() {
 	*x = ExportOrdersRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[52]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4643,7 +4767,7 @@ func (x *ExportOrdersRequest) String() string {
 func (*ExportOrdersRequest) ProtoMessage() {}
 
 func (x *ExportOrdersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[52]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4656,7 +4780,7 @@ func (x *ExportOrdersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportOrdersRequest.ProtoReflect.Descriptor instead.
 func (*ExportOrdersRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{52}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *ExportOrdersRequest) GetFormat() exports.ExportFormat {
@@ -4696,7 +4820,7 @@ type ExportOrdersResponse struct {
 
 func (x *ExportOrdersResponse) Reset() {
 	*x = ExportOrdersResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[53]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4708,7 +4832,7 @@ func (x *ExportOrdersResponse) String() string {
 func (*ExportOrdersResponse) ProtoMessage() {}
 
 func (x *ExportOrdersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[53]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4721,7 +4845,7 @@ func (x *ExportOrdersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExportOrdersResponse.ProtoReflect.Descriptor instead.
 func (*ExportOrdersResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{53}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ExportOrdersResponse) GetExport() *exports.ExportResponse {
@@ -4740,7 +4864,7 @@ type SendReviewEmailRequest struct {
 
 func (x *SendReviewEmailRequest) Reset() {
 	*x = SendReviewEmailRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[54]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4752,7 +4876,7 @@ func (x *SendReviewEmailRequest) String() string {
 func (*SendReviewEmailRequest) ProtoMessage() {}
 
 func (x *SendReviewEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[54]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4765,7 +4889,7 @@ func (x *SendReviewEmailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendReviewEmailRequest.ProtoReflect.Descriptor instead.
 func (*SendReviewEmailRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{54}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *SendReviewEmailRequest) GetId() string {
@@ -4784,7 +4908,7 @@ type SendReviewEmailResponse struct {
 
 func (x *SendReviewEmailResponse) Reset() {
 	*x = SendReviewEmailResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[55]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4796,7 +4920,7 @@ func (x *SendReviewEmailResponse) String() string {
 func (*SendReviewEmailResponse) ProtoMessage() {}
 
 func (x *SendReviewEmailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[55]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4809,7 +4933,7 @@ func (x *SendReviewEmailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendReviewEmailResponse.ProtoReflect.Descriptor instead.
 func (*SendReviewEmailResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{55}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *SendReviewEmailResponse) GetSentCount() int32 {
@@ -4828,7 +4952,7 @@ type GetPedidoRequest struct {
 
 func (x *GetPedidoRequest) Reset() {
 	*x = GetPedidoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[56]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4840,7 +4964,7 @@ func (x *GetPedidoRequest) String() string {
 func (*GetPedidoRequest) ProtoMessage() {}
 
 func (x *GetPedidoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[56]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4853,7 +4977,7 @@ func (x *GetPedidoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPedidoRequest.ProtoReflect.Descriptor instead.
 func (*GetPedidoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{56}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *GetPedidoRequest) GetId() string {
@@ -4872,7 +4996,7 @@ type GetPedidoResponse struct {
 
 func (x *GetPedidoResponse) Reset() {
 	*x = GetPedidoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[57]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4884,7 +5008,7 @@ func (x *GetPedidoResponse) String() string {
 func (*GetPedidoResponse) ProtoMessage() {}
 
 func (x *GetPedidoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[57]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4897,7 +5021,7 @@ func (x *GetPedidoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetPedidoResponse.ProtoReflect.Descriptor instead.
 func (*GetPedidoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{57}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetPedidoResponse) GetPedido() *Pedido {
@@ -4919,7 +5043,7 @@ type GenerateFromOrcamentoRequest struct {
 
 func (x *GenerateFromOrcamentoRequest) Reset() {
 	*x = GenerateFromOrcamentoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[58]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4931,7 +5055,7 @@ func (x *GenerateFromOrcamentoRequest) String() string {
 func (*GenerateFromOrcamentoRequest) ProtoMessage() {}
 
 func (x *GenerateFromOrcamentoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[58]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4944,7 +5068,7 @@ func (x *GenerateFromOrcamentoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateFromOrcamentoRequest.ProtoReflect.Descriptor instead.
 func (*GenerateFromOrcamentoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{58}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GenerateFromOrcamentoRequest) GetId() string {
@@ -4978,7 +5102,7 @@ type OrcamentoItemSerial struct {
 
 func (x *OrcamentoItemSerial) Reset() {
 	*x = OrcamentoItemSerial{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[59]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4990,7 +5114,7 @@ func (x *OrcamentoItemSerial) String() string {
 func (*OrcamentoItemSerial) ProtoMessage() {}
 
 func (x *OrcamentoItemSerial) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[59]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5003,7 +5127,7 @@ func (x *OrcamentoItemSerial) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrcamentoItemSerial.ProtoReflect.Descriptor instead.
 func (*OrcamentoItemSerial) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{59}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *OrcamentoItemSerial) GetOrcamentoProdutoId() string {
@@ -5029,7 +5153,7 @@ type GenerateFromOrcamentoResponse struct {
 
 func (x *GenerateFromOrcamentoResponse) Reset() {
 	*x = GenerateFromOrcamentoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[60]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5041,7 +5165,7 @@ func (x *GenerateFromOrcamentoResponse) String() string {
 func (*GenerateFromOrcamentoResponse) ProtoMessage() {}
 
 func (x *GenerateFromOrcamentoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[60]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5054,7 +5178,7 @@ func (x *GenerateFromOrcamentoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateFromOrcamentoResponse.ProtoReflect.Descriptor instead.
 func (*GenerateFromOrcamentoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{60}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *GenerateFromOrcamentoResponse) GetPedido() *Pedido {
@@ -5073,7 +5197,7 @@ type ListPedidoResponse struct {
 
 func (x *ListPedidoResponse) Reset() {
 	*x = ListPedidoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[61]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5085,7 +5209,7 @@ func (x *ListPedidoResponse) String() string {
 func (*ListPedidoResponse) ProtoMessage() {}
 
 func (x *ListPedidoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[61]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5098,7 +5222,7 @@ func (x *ListPedidoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPedidoResponse.ProtoReflect.Descriptor instead.
 func (*ListPedidoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{61}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *ListPedidoResponse) GetPedidoList() []*Pedido {
@@ -5120,7 +5244,7 @@ type AddProductRequest struct {
 
 func (x *AddProductRequest) Reset() {
 	*x = AddProductRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[62]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5132,7 +5256,7 @@ func (x *AddProductRequest) String() string {
 func (*AddProductRequest) ProtoMessage() {}
 
 func (x *AddProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[62]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5145,7 +5269,7 @@ func (x *AddProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddProductRequest.ProtoReflect.Descriptor instead.
 func (*AddProductRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{62}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AddProductRequest) GetParentId() string {
@@ -5186,7 +5310,7 @@ type AddProductResponse struct {
 
 func (x *AddProductResponse) Reset() {
 	*x = AddProductResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[63]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5198,7 +5322,7 @@ func (x *AddProductResponse) String() string {
 func (*AddProductResponse) ProtoMessage() {}
 
 func (x *AddProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[63]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5211,7 +5335,7 @@ func (x *AddProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddProductResponse.ProtoReflect.Descriptor instead.
 func (*AddProductResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{63}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AddProductResponse) GetPedido() *Pedido {
@@ -5239,7 +5363,7 @@ type UpdateProductRequest struct {
 
 func (x *UpdateProductRequest) Reset() {
 	*x = UpdateProductRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[64]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5251,7 +5375,7 @@ func (x *UpdateProductRequest) String() string {
 func (*UpdateProductRequest) ProtoMessage() {}
 
 func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[64]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5264,7 +5388,7 @@ func (x *UpdateProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductRequest.ProtoReflect.Descriptor instead.
 func (*UpdateProductRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{64}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *UpdateProductRequest) GetParentId() string {
@@ -5298,7 +5422,7 @@ type UpdateProductResponse struct {
 
 func (x *UpdateProductResponse) Reset() {
 	*x = UpdateProductResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[65]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5310,7 +5434,7 @@ func (x *UpdateProductResponse) String() string {
 func (*UpdateProductResponse) ProtoMessage() {}
 
 func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[65]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5323,7 +5447,7 @@ func (x *UpdateProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateProductResponse.ProtoReflect.Descriptor instead.
 func (*UpdateProductResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{65}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateProductResponse) GetPedido() *Pedido {
@@ -5350,7 +5474,7 @@ type DeleteProductRequest struct {
 
 func (x *DeleteProductRequest) Reset() {
 	*x = DeleteProductRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[66]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5362,7 +5486,7 @@ func (x *DeleteProductRequest) String() string {
 func (*DeleteProductRequest) ProtoMessage() {}
 
 func (x *DeleteProductRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[66]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5375,7 +5499,7 @@ func (x *DeleteProductRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProductRequest.ProtoReflect.Descriptor instead.
 func (*DeleteProductRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{66}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *DeleteProductRequest) GetParentId() string {
@@ -5401,7 +5525,7 @@ type DeleteProductResponse struct {
 
 func (x *DeleteProductResponse) Reset() {
 	*x = DeleteProductResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[67]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +5537,7 @@ func (x *DeleteProductResponse) String() string {
 func (*DeleteProductResponse) ProtoMessage() {}
 
 func (x *DeleteProductResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[67]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +5550,7 @@ func (x *DeleteProductResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteProductResponse.ProtoReflect.Descriptor instead.
 func (*DeleteProductResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{67}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DeleteProductResponse) GetPedido() *Pedido {
@@ -5448,7 +5572,7 @@ type AddServiceRequest struct {
 
 func (x *AddServiceRequest) Reset() {
 	*x = AddServiceRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[68]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5460,7 +5584,7 @@ func (x *AddServiceRequest) String() string {
 func (*AddServiceRequest) ProtoMessage() {}
 
 func (x *AddServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[68]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5473,7 +5597,7 @@ func (x *AddServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddServiceRequest.ProtoReflect.Descriptor instead.
 func (*AddServiceRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{68}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *AddServiceRequest) GetParentId() string {
@@ -5514,7 +5638,7 @@ type AddServiceResponse struct {
 
 func (x *AddServiceResponse) Reset() {
 	*x = AddServiceResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[69]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5526,7 +5650,7 @@ func (x *AddServiceResponse) String() string {
 func (*AddServiceResponse) ProtoMessage() {}
 
 func (x *AddServiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[69]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5539,7 +5663,7 @@ func (x *AddServiceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddServiceResponse.ProtoReflect.Descriptor instead.
 func (*AddServiceResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{69}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *AddServiceResponse) GetPedido() *Pedido {
@@ -5567,7 +5691,7 @@ type UpdateServiceRequest struct {
 
 func (x *UpdateServiceRequest) Reset() {
 	*x = UpdateServiceRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[70]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5579,7 +5703,7 @@ func (x *UpdateServiceRequest) String() string {
 func (*UpdateServiceRequest) ProtoMessage() {}
 
 func (x *UpdateServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[70]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5592,7 +5716,7 @@ func (x *UpdateServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateServiceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateServiceRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{70}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *UpdateServiceRequest) GetParentId() string {
@@ -5626,7 +5750,7 @@ type UpdateServiceResponse struct {
 
 func (x *UpdateServiceResponse) Reset() {
 	*x = UpdateServiceResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[71]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5638,7 +5762,7 @@ func (x *UpdateServiceResponse) String() string {
 func (*UpdateServiceResponse) ProtoMessage() {}
 
 func (x *UpdateServiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[71]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5651,7 +5775,7 @@ func (x *UpdateServiceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateServiceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateServiceResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{71}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *UpdateServiceResponse) GetPedido() *Pedido {
@@ -5679,7 +5803,7 @@ type DeleteServiceRequest struct {
 
 func (x *DeleteServiceRequest) Reset() {
 	*x = DeleteServiceRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[72]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5691,7 +5815,7 @@ func (x *DeleteServiceRequest) String() string {
 func (*DeleteServiceRequest) ProtoMessage() {}
 
 func (x *DeleteServiceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[72]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5704,7 +5828,7 @@ func (x *DeleteServiceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteServiceRequest.ProtoReflect.Descriptor instead.
 func (*DeleteServiceRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{72}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *DeleteServiceRequest) GetParentId() string {
@@ -5737,7 +5861,7 @@ type DeleteServiceResponse struct {
 
 func (x *DeleteServiceResponse) Reset() {
 	*x = DeleteServiceResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[73]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5749,7 +5873,7 @@ func (x *DeleteServiceResponse) String() string {
 func (*DeleteServiceResponse) ProtoMessage() {}
 
 func (x *DeleteServiceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[73]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5762,7 +5886,7 @@ func (x *DeleteServiceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteServiceResponse.ProtoReflect.Descriptor instead.
 func (*DeleteServiceResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{73}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *DeleteServiceResponse) GetPedido() *Pedido {
@@ -5787,7 +5911,7 @@ type AddPaymentRequest struct {
 
 func (x *AddPaymentRequest) Reset() {
 	*x = AddPaymentRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[74]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5799,7 +5923,7 @@ func (x *AddPaymentRequest) String() string {
 func (*AddPaymentRequest) ProtoMessage() {}
 
 func (x *AddPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[74]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5812,7 +5936,7 @@ func (x *AddPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPaymentRequest.ProtoReflect.Descriptor instead.
 func (*AddPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{74}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *AddPaymentRequest) GetParentId() string {
@@ -5855,7 +5979,7 @@ type AddPaymentResponse struct {
 
 func (x *AddPaymentResponse) Reset() {
 	*x = AddPaymentResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[75]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5867,7 +5991,7 @@ func (x *AddPaymentResponse) String() string {
 func (*AddPaymentResponse) ProtoMessage() {}
 
 func (x *AddPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[75]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5880,7 +6004,7 @@ func (x *AddPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPaymentResponse.ProtoReflect.Descriptor instead.
 func (*AddPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{75}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *AddPaymentResponse) GetPedido() *Pedido {
@@ -5921,7 +6045,7 @@ type DeletePaymentRequest struct {
 
 func (x *DeletePaymentRequest) Reset() {
 	*x = DeletePaymentRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[76]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5933,7 +6057,7 @@ func (x *DeletePaymentRequest) String() string {
 func (*DeletePaymentRequest) ProtoMessage() {}
 
 func (x *DeletePaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[76]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5946,7 +6070,7 @@ func (x *DeletePaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePaymentRequest.ProtoReflect.Descriptor instead.
 func (*DeletePaymentRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{76}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *DeletePaymentRequest) GetParentId() string {
@@ -5972,7 +6096,7 @@ type DeletePaymentResponse struct {
 
 func (x *DeletePaymentResponse) Reset() {
 	*x = DeletePaymentResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[77]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5984,7 +6108,7 @@ func (x *DeletePaymentResponse) String() string {
 func (*DeletePaymentResponse) ProtoMessage() {}
 
 func (x *DeletePaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[77]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5997,7 +6121,7 @@ func (x *DeletePaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePaymentResponse.ProtoReflect.Descriptor instead.
 func (*DeletePaymentResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{77}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *DeletePaymentResponse) GetPedido() *Pedido {
@@ -6020,7 +6144,7 @@ type CancelPaymentRequest struct {
 
 func (x *CancelPaymentRequest) Reset() {
 	*x = CancelPaymentRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[78]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6032,7 +6156,7 @@ func (x *CancelPaymentRequest) String() string {
 func (*CancelPaymentRequest) ProtoMessage() {}
 
 func (x *CancelPaymentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[78]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6045,7 +6169,7 @@ func (x *CancelPaymentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPaymentRequest.ProtoReflect.Descriptor instead.
 func (*CancelPaymentRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{78}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *CancelPaymentRequest) GetParentId() string {
@@ -6092,7 +6216,7 @@ type CancelPaymentResponse struct {
 
 func (x *CancelPaymentResponse) Reset() {
 	*x = CancelPaymentResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[79]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6104,7 +6228,7 @@ func (x *CancelPaymentResponse) String() string {
 func (*CancelPaymentResponse) ProtoMessage() {}
 
 func (x *CancelPaymentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[79]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6117,7 +6241,7 @@ func (x *CancelPaymentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelPaymentResponse.ProtoReflect.Descriptor instead.
 func (*CancelPaymentResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{79}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{81}
 }
 
 func (x *CancelPaymentResponse) GetPedido() *Pedido {
@@ -6143,7 +6267,7 @@ type ChangePaymentMethodRequest struct {
 
 func (x *ChangePaymentMethodRequest) Reset() {
 	*x = ChangePaymentMethodRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[80]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6155,7 +6279,7 @@ func (x *ChangePaymentMethodRequest) String() string {
 func (*ChangePaymentMethodRequest) ProtoMessage() {}
 
 func (x *ChangePaymentMethodRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[80]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6168,7 +6292,7 @@ func (x *ChangePaymentMethodRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePaymentMethodRequest.ProtoReflect.Descriptor instead.
 func (*ChangePaymentMethodRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{80}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{82}
 }
 
 func (x *ChangePaymentMethodRequest) GetParentId() string {
@@ -6222,7 +6346,7 @@ type ChangePaymentMethodResponse struct {
 
 func (x *ChangePaymentMethodResponse) Reset() {
 	*x = ChangePaymentMethodResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[81]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6234,7 +6358,7 @@ func (x *ChangePaymentMethodResponse) String() string {
 func (*ChangePaymentMethodResponse) ProtoMessage() {}
 
 func (x *ChangePaymentMethodResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[81]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6247,7 +6371,7 @@ func (x *ChangePaymentMethodResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePaymentMethodResponse.ProtoReflect.Descriptor instead.
 func (*ChangePaymentMethodResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{81}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{83}
 }
 
 func (x *ChangePaymentMethodResponse) GetPedido() *Pedido {
@@ -6268,7 +6392,7 @@ type ChangePaymentDateRequest struct {
 
 func (x *ChangePaymentDateRequest) Reset() {
 	*x = ChangePaymentDateRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[82]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[84]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6280,7 +6404,7 @@ func (x *ChangePaymentDateRequest) String() string {
 func (*ChangePaymentDateRequest) ProtoMessage() {}
 
 func (x *ChangePaymentDateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[82]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[84]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6293,7 +6417,7 @@ func (x *ChangePaymentDateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePaymentDateRequest.ProtoReflect.Descriptor instead.
 func (*ChangePaymentDateRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{82}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{84}
 }
 
 func (x *ChangePaymentDateRequest) GetParentId() string {
@@ -6326,7 +6450,7 @@ type ChangePaymentDateResponse struct {
 
 func (x *ChangePaymentDateResponse) Reset() {
 	*x = ChangePaymentDateResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[83]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[85]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6338,7 +6462,7 @@ func (x *ChangePaymentDateResponse) String() string {
 func (*ChangePaymentDateResponse) ProtoMessage() {}
 
 func (x *ChangePaymentDateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[83]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[85]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6351,7 +6475,7 @@ func (x *ChangePaymentDateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangePaymentDateResponse.ProtoReflect.Descriptor instead.
 func (*ChangePaymentDateResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{83}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{85}
 }
 
 func (x *ChangePaymentDateResponse) GetPedido() *Pedido {
@@ -6376,7 +6500,7 @@ type SuggestPaymentCorrectionRequest struct {
 
 func (x *SuggestPaymentCorrectionRequest) Reset() {
 	*x = SuggestPaymentCorrectionRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[84]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[86]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6388,7 +6512,7 @@ func (x *SuggestPaymentCorrectionRequest) String() string {
 func (*SuggestPaymentCorrectionRequest) ProtoMessage() {}
 
 func (x *SuggestPaymentCorrectionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[84]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[86]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6401,7 +6525,7 @@ func (x *SuggestPaymentCorrectionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestPaymentCorrectionRequest.ProtoReflect.Descriptor instead.
 func (*SuggestPaymentCorrectionRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{84}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{86}
 }
 
 func (x *SuggestPaymentCorrectionRequest) GetStart() *timestamppb.Timestamp {
@@ -6456,7 +6580,7 @@ type PaymentCorrectionTarget struct {
 
 func (x *PaymentCorrectionTarget) Reset() {
 	*x = PaymentCorrectionTarget{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[85]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[87]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6468,7 +6592,7 @@ func (x *PaymentCorrectionTarget) String() string {
 func (*PaymentCorrectionTarget) ProtoMessage() {}
 
 func (x *PaymentCorrectionTarget) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[85]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[87]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6481,7 +6605,7 @@ func (x *PaymentCorrectionTarget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentCorrectionTarget.ProtoReflect.Descriptor instead.
 func (*PaymentCorrectionTarget) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{85}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{87}
 }
 
 func (x *PaymentCorrectionTarget) GetPaymentMethodId() string {
@@ -6508,7 +6632,7 @@ type SuggestPaymentCorrectionResponse struct {
 
 func (x *SuggestPaymentCorrectionResponse) Reset() {
 	*x = SuggestPaymentCorrectionResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[86]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[88]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6520,7 +6644,7 @@ func (x *SuggestPaymentCorrectionResponse) String() string {
 func (*SuggestPaymentCorrectionResponse) ProtoMessage() {}
 
 func (x *SuggestPaymentCorrectionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[86]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[88]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6533,7 +6657,7 @@ func (x *SuggestPaymentCorrectionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuggestPaymentCorrectionResponse.ProtoReflect.Descriptor instead.
 func (*SuggestPaymentCorrectionResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{86}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{88}
 }
 
 func (x *SuggestPaymentCorrectionResponse) GetSummaries() []*PaymentCorrectionSummary {
@@ -6564,7 +6688,7 @@ type PaymentCorrectionSummary struct {
 
 func (x *PaymentCorrectionSummary) Reset() {
 	*x = PaymentCorrectionSummary{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[87]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[89]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6576,7 +6700,7 @@ func (x *PaymentCorrectionSummary) String() string {
 func (*PaymentCorrectionSummary) ProtoMessage() {}
 
 func (x *PaymentCorrectionSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[87]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[89]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6589,7 +6713,7 @@ func (x *PaymentCorrectionSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentCorrectionSummary.ProtoReflect.Descriptor instead.
 func (*PaymentCorrectionSummary) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{87}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{89}
 }
 
 func (x *PaymentCorrectionSummary) GetPaymentMethodId() string {
@@ -6652,7 +6776,7 @@ type PaymentCorrectionItem struct {
 
 func (x *PaymentCorrectionItem) Reset() {
 	*x = PaymentCorrectionItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[88]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[90]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6664,7 +6788,7 @@ func (x *PaymentCorrectionItem) String() string {
 func (*PaymentCorrectionItem) ProtoMessage() {}
 
 func (x *PaymentCorrectionItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[88]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[90]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6677,7 +6801,7 @@ func (x *PaymentCorrectionItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentCorrectionItem.ProtoReflect.Descriptor instead.
 func (*PaymentCorrectionItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{88}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{90}
 }
 
 func (x *PaymentCorrectionItem) GetPedidoId() string {
@@ -6759,7 +6883,7 @@ type EffectuatePaymentsRequest struct {
 
 func (x *EffectuatePaymentsRequest) Reset() {
 	*x = EffectuatePaymentsRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[89]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[91]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6771,7 +6895,7 @@ func (x *EffectuatePaymentsRequest) String() string {
 func (*EffectuatePaymentsRequest) ProtoMessage() {}
 
 func (x *EffectuatePaymentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[89]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[91]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6784,7 +6908,7 @@ func (x *EffectuatePaymentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectuatePaymentsRequest.ProtoReflect.Descriptor instead.
 func (*EffectuatePaymentsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{89}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{91}
 }
 
 func (x *EffectuatePaymentsRequest) GetParentId() string {
@@ -6803,7 +6927,7 @@ type EffectuatePaymentsResponse struct {
 
 func (x *EffectuatePaymentsResponse) Reset() {
 	*x = EffectuatePaymentsResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[90]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[92]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6815,7 +6939,7 @@ func (x *EffectuatePaymentsResponse) String() string {
 func (*EffectuatePaymentsResponse) ProtoMessage() {}
 
 func (x *EffectuatePaymentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[90]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[92]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6828,7 +6952,7 @@ func (x *EffectuatePaymentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EffectuatePaymentsResponse.ProtoReflect.Descriptor instead.
 func (*EffectuatePaymentsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{90}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{92}
 }
 
 func (x *EffectuatePaymentsResponse) GetPedido() *Pedido {
@@ -6858,7 +6982,7 @@ type SendByEmailRequest struct {
 
 func (x *SendByEmailRequest) Reset() {
 	*x = SendByEmailRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[91]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[93]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6870,7 +6994,7 @@ func (x *SendByEmailRequest) String() string {
 func (*SendByEmailRequest) ProtoMessage() {}
 
 func (x *SendByEmailRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[91]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[93]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6883,7 +7007,7 @@ func (x *SendByEmailRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendByEmailRequest.ProtoReflect.Descriptor instead.
 func (*SendByEmailRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{91}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{93}
 }
 
 func (x *SendByEmailRequest) GetPedidoId() string {
@@ -6953,7 +7077,7 @@ type SendByEmailResponse struct {
 
 func (x *SendByEmailResponse) Reset() {
 	*x = SendByEmailResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[92]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[94]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6965,7 +7089,7 @@ func (x *SendByEmailResponse) String() string {
 func (*SendByEmailResponse) ProtoMessage() {}
 
 func (x *SendByEmailResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[92]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[94]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6978,7 +7102,7 @@ func (x *SendByEmailResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendByEmailResponse.ProtoReflect.Descriptor instead.
 func (*SendByEmailResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{92}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{94}
 }
 
 func (x *SendByEmailResponse) GetResult() string {
@@ -7011,7 +7135,7 @@ type SendReminderRequest struct {
 
 func (x *SendReminderRequest) Reset() {
 	*x = SendReminderRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[93]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[95]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7023,7 +7147,7 @@ func (x *SendReminderRequest) String() string {
 func (*SendReminderRequest) ProtoMessage() {}
 
 func (x *SendReminderRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[93]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[95]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7036,7 +7160,7 @@ func (x *SendReminderRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendReminderRequest.ProtoReflect.Descriptor instead.
 func (*SendReminderRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{93}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{95}
 }
 
 func (x *SendReminderRequest) GetId() string {
@@ -7056,7 +7180,7 @@ type SendReminderResponse struct {
 
 func (x *SendReminderResponse) Reset() {
 	*x = SendReminderResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[94]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[96]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7068,7 +7192,7 @@ func (x *SendReminderResponse) String() string {
 func (*SendReminderResponse) ProtoMessage() {}
 
 func (x *SendReminderResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[94]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[96]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7081,7 +7205,7 @@ func (x *SendReminderResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendReminderResponse.ProtoReflect.Descriptor instead.
 func (*SendReminderResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{94}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{96}
 }
 
 func (x *SendReminderResponse) GetEvent() *PedidoEvent {
@@ -7108,7 +7232,7 @@ type AplicaTabelaPrecoRequest struct {
 
 func (x *AplicaTabelaPrecoRequest) Reset() {
 	*x = AplicaTabelaPrecoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[95]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[97]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7120,7 +7244,7 @@ func (x *AplicaTabelaPrecoRequest) String() string {
 func (*AplicaTabelaPrecoRequest) ProtoMessage() {}
 
 func (x *AplicaTabelaPrecoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[95]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[97]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7133,7 +7257,7 @@ func (x *AplicaTabelaPrecoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AplicaTabelaPrecoRequest.ProtoReflect.Descriptor instead.
 func (*AplicaTabelaPrecoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{95}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{97}
 }
 
 func (x *AplicaTabelaPrecoRequest) GetPedidoId() string {
@@ -7159,7 +7283,7 @@ type AplicaTabelaPrecoResponse struct {
 
 func (x *AplicaTabelaPrecoResponse) Reset() {
 	*x = AplicaTabelaPrecoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[96]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[98]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7171,7 +7295,7 @@ func (x *AplicaTabelaPrecoResponse) String() string {
 func (*AplicaTabelaPrecoResponse) ProtoMessage() {}
 
 func (x *AplicaTabelaPrecoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[96]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[98]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7184,7 +7308,7 @@ func (x *AplicaTabelaPrecoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AplicaTabelaPrecoResponse.ProtoReflect.Descriptor instead.
 func (*AplicaTabelaPrecoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{96}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{98}
 }
 
 func (x *AplicaTabelaPrecoResponse) GetPedido() *Pedido {
@@ -7205,7 +7329,7 @@ type RecalcularComissaoRequest struct {
 
 func (x *RecalcularComissaoRequest) Reset() {
 	*x = RecalcularComissaoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[97]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[99]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7217,7 +7341,7 @@ func (x *RecalcularComissaoRequest) String() string {
 func (*RecalcularComissaoRequest) ProtoMessage() {}
 
 func (x *RecalcularComissaoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[97]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[99]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7230,7 +7354,7 @@ func (x *RecalcularComissaoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalcularComissaoRequest.ProtoReflect.Descriptor instead.
 func (*RecalcularComissaoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{97}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{99}
 }
 
 func (x *RecalcularComissaoRequest) GetIds() []string {
@@ -7266,7 +7390,7 @@ type RecalcularComissaoResponse struct {
 
 func (x *RecalcularComissaoResponse) Reset() {
 	*x = RecalcularComissaoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[98]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[100]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7278,7 +7402,7 @@ func (x *RecalcularComissaoResponse) String() string {
 func (*RecalcularComissaoResponse) ProtoMessage() {}
 
 func (x *RecalcularComissaoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[98]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[100]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7291,7 +7415,7 @@ func (x *RecalcularComissaoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalcularComissaoResponse.ProtoReflect.Descriptor instead.
 func (*RecalcularComissaoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{98}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{100}
 }
 
 func (x *RecalcularComissaoResponse) GetPedidos() []*Pedido {
@@ -7333,7 +7457,7 @@ type CommissionRecalculationNotice struct {
 
 func (x *CommissionRecalculationNotice) Reset() {
 	*x = CommissionRecalculationNotice{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[99]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[101]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7345,7 +7469,7 @@ func (x *CommissionRecalculationNotice) String() string {
 func (*CommissionRecalculationNotice) ProtoMessage() {}
 
 func (x *CommissionRecalculationNotice) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[99]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[101]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7358,7 +7482,7 @@ func (x *CommissionRecalculationNotice) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CommissionRecalculationNotice.ProtoReflect.Descriptor instead.
 func (*CommissionRecalculationNotice) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{99}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{101}
 }
 
 func (x *CommissionRecalculationNotice) GetOrderId() string {
@@ -7391,7 +7515,7 @@ type RenumberRequest struct {
 
 func (x *RenumberRequest) Reset() {
 	*x = RenumberRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[100]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[102]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7403,7 +7527,7 @@ func (x *RenumberRequest) String() string {
 func (*RenumberRequest) ProtoMessage() {}
 
 func (x *RenumberRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[100]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[102]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7416,7 +7540,7 @@ func (x *RenumberRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenumberRequest.ProtoReflect.Descriptor instead.
 func (*RenumberRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{100}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{102}
 }
 
 func (x *RenumberRequest) GetStartNumber() int32 {
@@ -7436,7 +7560,7 @@ type RenumberResponse struct {
 
 func (x *RenumberResponse) Reset() {
 	*x = RenumberResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[101]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[103]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7448,7 +7572,7 @@ func (x *RenumberResponse) String() string {
 func (*RenumberResponse) ProtoMessage() {}
 
 func (x *RenumberResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[101]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[103]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7461,7 +7585,7 @@ func (x *RenumberResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RenumberResponse.ProtoReflect.Descriptor instead.
 func (*RenumberResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{101}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{103}
 }
 
 func (x *RenumberResponse) GetRenumbered() int32 {
@@ -7490,7 +7614,7 @@ type RecalculateItemCostRequest struct {
 
 func (x *RecalculateItemCostRequest) Reset() {
 	*x = RecalculateItemCostRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[102]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[104]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7502,7 +7626,7 @@ func (x *RecalculateItemCostRequest) String() string {
 func (*RecalculateItemCostRequest) ProtoMessage() {}
 
 func (x *RecalculateItemCostRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[102]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[104]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7515,7 +7639,7 @@ func (x *RecalculateItemCostRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalculateItemCostRequest.ProtoReflect.Descriptor instead.
 func (*RecalculateItemCostRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{102}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{104}
 }
 
 func (x *RecalculateItemCostRequest) GetProductId() string {
@@ -7560,7 +7684,7 @@ type RecalculateItemCostResponse struct {
 
 func (x *RecalculateItemCostResponse) Reset() {
 	*x = RecalculateItemCostResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[103]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[105]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7572,7 +7696,7 @@ func (x *RecalculateItemCostResponse) String() string {
 func (*RecalculateItemCostResponse) ProtoMessage() {}
 
 func (x *RecalculateItemCostResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[103]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[105]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7585,7 +7709,7 @@ func (x *RecalculateItemCostResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RecalculateItemCostResponse.ProtoReflect.Descriptor instead.
 func (*RecalculateItemCostResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{103}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{105}
 }
 
 func (x *RecalculateItemCostResponse) GetOrders() int32 {
@@ -7659,7 +7783,7 @@ type Billing struct {
 
 func (x *Billing) Reset() {
 	*x = Billing{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[104]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[106]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7671,7 +7795,7 @@ func (x *Billing) String() string {
 func (*Billing) ProtoMessage() {}
 
 func (x *Billing) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[104]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[106]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7684,7 +7808,7 @@ func (x *Billing) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Billing.ProtoReflect.Descriptor instead.
 func (*Billing) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{104}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{106}
 }
 
 // Deprecated: Marked as deprecated in apps/vendas/pedido/pedido.proto.
@@ -7782,7 +7906,7 @@ type BillingAutoCharge struct {
 
 func (x *BillingAutoCharge) Reset() {
 	*x = BillingAutoCharge{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[105]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[107]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7794,7 +7918,7 @@ func (x *BillingAutoCharge) String() string {
 func (*BillingAutoCharge) ProtoMessage() {}
 
 func (x *BillingAutoCharge) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[105]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[107]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7807,7 +7931,7 @@ func (x *BillingAutoCharge) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BillingAutoCharge.ProtoReflect.Descriptor instead.
 func (*BillingAutoCharge) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{105}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{107}
 }
 
 func (x *BillingAutoCharge) GetEnabled() bool {
@@ -7885,7 +8009,7 @@ type ReportRequest struct {
 
 func (x *ReportRequest) Reset() {
 	*x = ReportRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[106]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[108]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7897,7 +8021,7 @@ func (x *ReportRequest) String() string {
 func (*ReportRequest) ProtoMessage() {}
 
 func (x *ReportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[106]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[108]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7910,7 +8034,7 @@ func (x *ReportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportRequest.ProtoReflect.Descriptor instead.
 func (*ReportRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{106}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{108}
 }
 
 func (x *ReportRequest) GetListRequest() *ListPedidoRequest {
@@ -7950,7 +8074,7 @@ type ReportResponse struct {
 
 func (x *ReportResponse) Reset() {
 	*x = ReportResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[107]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[109]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -7962,7 +8086,7 @@ func (x *ReportResponse) String() string {
 func (*ReportResponse) ProtoMessage() {}
 
 func (x *ReportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[107]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[109]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -7975,7 +8099,7 @@ func (x *ReportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReportResponse.ProtoReflect.Descriptor instead.
 func (*ReportResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{107}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{109}
 }
 
 func (x *ReportResponse) GetResponse() *report.Response {
@@ -7998,7 +8122,7 @@ type DeviceInfo struct {
 
 func (x *DeviceInfo) Reset() {
 	*x = DeviceInfo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[108]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[110]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8010,7 +8134,7 @@ func (x *DeviceInfo) String() string {
 func (*DeviceInfo) ProtoMessage() {}
 
 func (x *DeviceInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[108]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[110]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8023,7 +8147,7 @@ func (x *DeviceInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeviceInfo.ProtoReflect.Descriptor instead.
 func (*DeviceInfo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{108}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{110}
 }
 
 func (x *DeviceInfo) GetDeviceId() string {
@@ -8075,7 +8199,7 @@ type OriginInfo struct {
 
 func (x *OriginInfo) Reset() {
 	*x = OriginInfo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[109]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[111]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8087,7 +8211,7 @@ func (x *OriginInfo) String() string {
 func (*OriginInfo) ProtoMessage() {}
 
 func (x *OriginInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[109]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[111]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8100,7 +8224,7 @@ func (x *OriginInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OriginInfo.ProtoReflect.Descriptor instead.
 func (*OriginInfo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{109}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{111}
 }
 
 func (x *OriginInfo) GetName() string {
@@ -8190,7 +8314,7 @@ type OrderTag struct {
 
 func (x *OrderTag) Reset() {
 	*x = OrderTag{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[110]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[112]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8202,7 +8326,7 @@ func (x *OrderTag) String() string {
 func (*OrderTag) ProtoMessage() {}
 
 func (x *OrderTag) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[110]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[112]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8215,7 +8339,7 @@ func (x *OrderTag) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderTag.ProtoReflect.Descriptor instead.
 func (*OrderTag) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{110}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{112}
 }
 
 func (x *OrderTag) GetValue() string {
@@ -8248,7 +8372,7 @@ type OrderAcompanhamento struct {
 
 func (x *OrderAcompanhamento) Reset() {
 	*x = OrderAcompanhamento{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[111]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[113]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8260,7 +8384,7 @@ func (x *OrderAcompanhamento) String() string {
 func (*OrderAcompanhamento) ProtoMessage() {}
 
 func (x *OrderAcompanhamento) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[111]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[113]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8273,7 +8397,7 @@ func (x *OrderAcompanhamento) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrderAcompanhamento.ProtoReflect.Descriptor instead.
 func (*OrderAcompanhamento) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{111}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{113}
 }
 
 func (x *OrderAcompanhamento) GetId() string {
@@ -8322,7 +8446,7 @@ type SetAcompanhamentoRequest struct {
 
 func (x *SetAcompanhamentoRequest) Reset() {
 	*x = SetAcompanhamentoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[112]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[114]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8334,7 +8458,7 @@ func (x *SetAcompanhamentoRequest) String() string {
 func (*SetAcompanhamentoRequest) ProtoMessage() {}
 
 func (x *SetAcompanhamentoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[112]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[114]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8347,7 +8471,7 @@ func (x *SetAcompanhamentoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAcompanhamentoRequest.ProtoReflect.Descriptor instead.
 func (*SetAcompanhamentoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{112}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{114}
 }
 
 func (x *SetAcompanhamentoRequest) GetId() string {
@@ -8384,7 +8508,7 @@ type SetAcompanhamentoResponse struct {
 
 func (x *SetAcompanhamentoResponse) Reset() {
 	*x = SetAcompanhamentoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[113]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[115]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8396,7 +8520,7 @@ func (x *SetAcompanhamentoResponse) String() string {
 func (*SetAcompanhamentoResponse) ProtoMessage() {}
 
 func (x *SetAcompanhamentoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[113]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[115]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8409,7 +8533,7 @@ func (x *SetAcompanhamentoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetAcompanhamentoResponse.ProtoReflect.Descriptor instead.
 func (*SetAcompanhamentoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{113}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{115}
 }
 
 func (x *SetAcompanhamentoResponse) GetAcompanhamento() *OrderAcompanhamento {
@@ -8640,7 +8764,7 @@ type Pedido struct {
 
 func (x *Pedido) Reset() {
 	*x = Pedido{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[114]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[116]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -8652,7 +8776,7 @@ func (x *Pedido) String() string {
 func (*Pedido) ProtoMessage() {}
 
 func (x *Pedido) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[114]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[116]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -8665,7 +8789,7 @@ func (x *Pedido) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pedido.ProtoReflect.Descriptor instead.
 func (*Pedido) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{114}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{116}
 }
 
 func (x *Pedido) GetCreatedAt() *timestamppb.Timestamp {
@@ -9633,7 +9757,7 @@ type ScheduledDelivery struct {
 
 func (x *ScheduledDelivery) Reset() {
 	*x = ScheduledDelivery{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[115]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[117]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9645,7 +9769,7 @@ func (x *ScheduledDelivery) String() string {
 func (*ScheduledDelivery) ProtoMessage() {}
 
 func (x *ScheduledDelivery) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[115]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[117]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9658,7 +9782,7 @@ func (x *ScheduledDelivery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduledDelivery.ProtoReflect.Descriptor instead.
 func (*ScheduledDelivery) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{115}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{117}
 }
 
 func (x *ScheduledDelivery) GetId() string {
@@ -9699,7 +9823,7 @@ type ScheduledDeliveryItem struct {
 
 func (x *ScheduledDeliveryItem) Reset() {
 	*x = ScheduledDeliveryItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[116]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[118]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9711,7 +9835,7 @@ func (x *ScheduledDeliveryItem) String() string {
 func (*ScheduledDeliveryItem) ProtoMessage() {}
 
 func (x *ScheduledDeliveryItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[116]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[118]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9724,7 +9848,7 @@ func (x *ScheduledDeliveryItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScheduledDeliveryItem.ProtoReflect.Descriptor instead.
 func (*ScheduledDeliveryItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{116}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{118}
 }
 
 func (x *ScheduledDeliveryItem) GetItemId() string {
@@ -9759,7 +9883,7 @@ type PartialNfe struct {
 
 func (x *PartialNfe) Reset() {
 	*x = PartialNfe{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[117]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[119]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9771,7 +9895,7 @@ func (x *PartialNfe) String() string {
 func (*PartialNfe) ProtoMessage() {}
 
 func (x *PartialNfe) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[117]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[119]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9784,7 +9908,7 @@ func (x *PartialNfe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartialNfe.ProtoReflect.Descriptor instead.
 func (*PartialNfe) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{117}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{119}
 }
 
 func (x *PartialNfe) GetId() string {
@@ -9860,7 +9984,7 @@ type PartialNfeItem struct {
 
 func (x *PartialNfeItem) Reset() {
 	*x = PartialNfeItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[118]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[120]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9872,7 +9996,7 @@ func (x *PartialNfeItem) String() string {
 func (*PartialNfeItem) ProtoMessage() {}
 
 func (x *PartialNfeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[118]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[120]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9885,7 +10009,7 @@ func (x *PartialNfeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PartialNfeItem.ProtoReflect.Descriptor instead.
 func (*PartialNfeItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{118}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{120}
 }
 
 func (x *PartialNfeItem) GetItemId() string {
@@ -9913,7 +10037,7 @@ type SetDeliveryScheduleRequest struct {
 
 func (x *SetDeliveryScheduleRequest) Reset() {
 	*x = SetDeliveryScheduleRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[119]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[121]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9925,7 +10049,7 @@ func (x *SetDeliveryScheduleRequest) String() string {
 func (*SetDeliveryScheduleRequest) ProtoMessage() {}
 
 func (x *SetDeliveryScheduleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[119]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[121]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9938,7 +10062,7 @@ func (x *SetDeliveryScheduleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDeliveryScheduleRequest.ProtoReflect.Descriptor instead.
 func (*SetDeliveryScheduleRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{119}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{121}
 }
 
 func (x *SetDeliveryScheduleRequest) GetId() string {
@@ -9964,7 +10088,7 @@ type SetDeliveryScheduleResponse struct {
 
 func (x *SetDeliveryScheduleResponse) Reset() {
 	*x = SetDeliveryScheduleResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[120]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[122]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -9976,7 +10100,7 @@ func (x *SetDeliveryScheduleResponse) String() string {
 func (*SetDeliveryScheduleResponse) ProtoMessage() {}
 
 func (x *SetDeliveryScheduleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[120]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[122]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -9989,7 +10113,7 @@ func (x *SetDeliveryScheduleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDeliveryScheduleResponse.ProtoReflect.Descriptor instead.
 func (*SetDeliveryScheduleResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{120}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{122}
 }
 
 func (x *SetDeliveryScheduleResponse) GetDeliveries() []*ScheduledDelivery {
@@ -10011,7 +10135,7 @@ type CustomerPurchase struct {
 
 func (x *CustomerPurchase) Reset() {
 	*x = CustomerPurchase{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[121]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[123]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10023,7 +10147,7 @@ func (x *CustomerPurchase) String() string {
 func (*CustomerPurchase) ProtoMessage() {}
 
 func (x *CustomerPurchase) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[121]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[123]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10036,7 +10160,7 @@ func (x *CustomerPurchase) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CustomerPurchase.ProtoReflect.Descriptor instead.
 func (*CustomerPurchase) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{121}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{123}
 }
 
 func (x *CustomerPurchase) GetCommitmentNumber() string {
@@ -10070,7 +10194,7 @@ type QrCodeDocumento struct {
 
 func (x *QrCodeDocumento) Reset() {
 	*x = QrCodeDocumento{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[122]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[124]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10082,7 +10206,7 @@ func (x *QrCodeDocumento) String() string {
 func (*QrCodeDocumento) ProtoMessage() {}
 
 func (x *QrCodeDocumento) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[122]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[124]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10095,7 +10219,7 @@ func (x *QrCodeDocumento) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QrCodeDocumento.ProtoReflect.Descriptor instead.
 func (*QrCodeDocumento) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{122}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{124}
 }
 
 func (x *QrCodeDocumento) GetAtivo() bool {
@@ -10136,7 +10260,7 @@ type PedidoWebhook struct {
 
 func (x *PedidoWebhook) Reset() {
 	*x = PedidoWebhook{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[123]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[125]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10148,7 +10272,7 @@ func (x *PedidoWebhook) String() string {
 func (*PedidoWebhook) ProtoMessage() {}
 
 func (x *PedidoWebhook) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[123]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[125]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10161,7 +10285,7 @@ func (x *PedidoWebhook) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PedidoWebhook.ProtoReflect.Descriptor instead.
 func (*PedidoWebhook) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{123}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{125}
 }
 
 func (x *PedidoWebhook) GetId() string {
@@ -10234,7 +10358,7 @@ type Warranty struct {
 
 func (x *Warranty) Reset() {
 	*x = Warranty{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[124]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[126]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10246,7 +10370,7 @@ func (x *Warranty) String() string {
 func (*Warranty) ProtoMessage() {}
 
 func (x *Warranty) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[124]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[126]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10259,7 +10383,7 @@ func (x *Warranty) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Warranty.ProtoReflect.Descriptor instead.
 func (*Warranty) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{124}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{126}
 }
 
 func (x *Warranty) GetActiveUntil() *timestamppb.Timestamp {
@@ -10298,7 +10422,7 @@ type OnlineTransactionLink struct {
 
 func (x *OnlineTransactionLink) Reset() {
 	*x = OnlineTransactionLink{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[125]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[127]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10310,7 +10434,7 @@ func (x *OnlineTransactionLink) String() string {
 func (*OnlineTransactionLink) ProtoMessage() {}
 
 func (x *OnlineTransactionLink) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[125]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[127]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10323,7 +10447,7 @@ func (x *OnlineTransactionLink) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OnlineTransactionLink.ProtoReflect.Descriptor instead.
 func (*OnlineTransactionLink) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{125}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{127}
 }
 
 func (x *OnlineTransactionLink) GetId() string {
@@ -10394,7 +10518,7 @@ type TransactionsOnline struct {
 
 func (x *TransactionsOnline) Reset() {
 	*x = TransactionsOnline{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[126]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[128]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10406,7 +10530,7 @@ func (x *TransactionsOnline) String() string {
 func (*TransactionsOnline) ProtoMessage() {}
 
 func (x *TransactionsOnline) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[126]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[128]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10419,7 +10543,7 @@ func (x *TransactionsOnline) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TransactionsOnline.ProtoReflect.Descriptor instead.
 func (*TransactionsOnline) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{126}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{128}
 }
 
 func (x *TransactionsOnline) GetCheckoutUrl() string {
@@ -10488,7 +10612,7 @@ type PaymentMethod struct {
 
 func (x *PaymentMethod) Reset() {
 	*x = PaymentMethod{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[127]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[129]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10500,7 +10624,7 @@ func (x *PaymentMethod) String() string {
 func (*PaymentMethod) ProtoMessage() {}
 
 func (x *PaymentMethod) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[127]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[129]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10513,7 +10637,7 @@ func (x *PaymentMethod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentMethod.ProtoReflect.Descriptor instead.
 func (*PaymentMethod) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{127}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{129}
 }
 
 func (x *PaymentMethod) GetPaymentMethodId() string {
@@ -10545,7 +10669,7 @@ type CheckoutPaymentSelection struct {
 
 func (x *CheckoutPaymentSelection) Reset() {
 	*x = CheckoutPaymentSelection{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[128]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[130]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10557,7 +10681,7 @@ func (x *CheckoutPaymentSelection) String() string {
 func (*CheckoutPaymentSelection) ProtoMessage() {}
 
 func (x *CheckoutPaymentSelection) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[128]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[130]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10570,7 +10694,7 @@ func (x *CheckoutPaymentSelection) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckoutPaymentSelection.ProtoReflect.Descriptor instead.
 func (*CheckoutPaymentSelection) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{128}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{130}
 }
 
 func (x *CheckoutPaymentSelection) GetPaymentMethodId() string {
@@ -10671,7 +10795,7 @@ type OrdemServico struct {
 
 func (x *OrdemServico) Reset() {
 	*x = OrdemServico{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[129]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[131]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10683,7 +10807,7 @@ func (x *OrdemServico) String() string {
 func (*OrdemServico) ProtoMessage() {}
 
 func (x *OrdemServico) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[129]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[131]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -10696,7 +10820,7 @@ func (x *OrdemServico) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use OrdemServico.ProtoReflect.Descriptor instead.
 func (*OrdemServico) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{129}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{131}
 }
 
 func (x *OrdemServico) GetSituacao() string {
@@ -10977,7 +11101,7 @@ type Contract struct {
 
 func (x *Contract) Reset() {
 	*x = Contract{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[130]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[132]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -10989,7 +11113,7 @@ func (x *Contract) String() string {
 func (*Contract) ProtoMessage() {}
 
 func (x *Contract) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[130]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[132]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11002,7 +11126,7 @@ func (x *Contract) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Contract.ProtoReflect.Descriptor instead.
 func (*Contract) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{130}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{132}
 }
 
 func (x *Contract) GetNumber() string {
@@ -11270,7 +11394,7 @@ type ContractReadjustment struct {
 
 func (x *ContractReadjustment) Reset() {
 	*x = ContractReadjustment{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[131]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[133]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11282,7 +11406,7 @@ func (x *ContractReadjustment) String() string {
 func (*ContractReadjustment) ProtoMessage() {}
 
 func (x *ContractReadjustment) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[131]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[133]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11295,7 +11419,7 @@ func (x *ContractReadjustment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContractReadjustment.ProtoReflect.Descriptor instead.
 func (*ContractReadjustment) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{131}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{133}
 }
 
 func (x *ContractReadjustment) GetPlanId() string {
@@ -11398,7 +11522,7 @@ type ContractServicesChange struct {
 
 func (x *ContractServicesChange) Reset() {
 	*x = ContractServicesChange{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[132]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[134]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11410,7 +11534,7 @@ func (x *ContractServicesChange) String() string {
 func (*ContractServicesChange) ProtoMessage() {}
 
 func (x *ContractServicesChange) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[132]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[134]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11423,7 +11547,7 @@ func (x *ContractServicesChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContractServicesChange.ProtoReflect.Descriptor instead.
 func (*ContractServicesChange) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{132}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{134}
 }
 
 func (x *ContractServicesChange) GetServicos() []*Servico {
@@ -11508,7 +11632,7 @@ type ChangeContractServicesRequest struct {
 
 func (x *ChangeContractServicesRequest) Reset() {
 	*x = ChangeContractServicesRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[133]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[135]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11520,7 +11644,7 @@ func (x *ChangeContractServicesRequest) String() string {
 func (*ChangeContractServicesRequest) ProtoMessage() {}
 
 func (x *ChangeContractServicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[133]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[135]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11533,7 +11657,7 @@ func (x *ChangeContractServicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeContractServicesRequest.ProtoReflect.Descriptor instead.
 func (*ChangeContractServicesRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{133}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{135}
 }
 
 func (x *ChangeContractServicesRequest) GetId() string {
@@ -11595,7 +11719,7 @@ type ChangeContractServicesResponse struct {
 
 func (x *ChangeContractServicesResponse) Reset() {
 	*x = ChangeContractServicesResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[134]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[136]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11607,7 +11731,7 @@ func (x *ChangeContractServicesResponse) String() string {
 func (*ChangeContractServicesResponse) ProtoMessage() {}
 
 func (x *ChangeContractServicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[134]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[136]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11620,7 +11744,7 @@ func (x *ChangeContractServicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeContractServicesResponse.ProtoReflect.Descriptor instead.
 func (*ChangeContractServicesResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{134}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{136}
 }
 
 func (x *ChangeContractServicesResponse) GetChange() *ContractServicesChange {
@@ -11650,7 +11774,7 @@ type ContractReadjustmentApplied struct {
 
 func (x *ContractReadjustmentApplied) Reset() {
 	*x = ContractReadjustmentApplied{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[135]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[137]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11662,7 +11786,7 @@ func (x *ContractReadjustmentApplied) String() string {
 func (*ContractReadjustmentApplied) ProtoMessage() {}
 
 func (x *ContractReadjustmentApplied) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[135]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[137]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11675,7 +11799,7 @@ func (x *ContractReadjustmentApplied) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ContractReadjustmentApplied.ProtoReflect.Descriptor instead.
 func (*ContractReadjustmentApplied) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{135}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{137}
 }
 
 func (x *ContractReadjustmentApplied) GetDate() *timestamppb.Timestamp {
@@ -11725,7 +11849,7 @@ type ChangeContractStatusRequest struct {
 
 func (x *ChangeContractStatusRequest) Reset() {
 	*x = ChangeContractStatusRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[136]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[138]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11737,7 +11861,7 @@ func (x *ChangeContractStatusRequest) String() string {
 func (*ChangeContractStatusRequest) ProtoMessage() {}
 
 func (x *ChangeContractStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[136]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[138]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11750,7 +11874,7 @@ func (x *ChangeContractStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeContractStatusRequest.ProtoReflect.Descriptor instead.
 func (*ChangeContractStatusRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{136}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{138}
 }
 
 func (x *ChangeContractStatusRequest) GetId() string {
@@ -11783,7 +11907,7 @@ type ChangeContractStatusResponse struct {
 
 func (x *ChangeContractStatusResponse) Reset() {
 	*x = ChangeContractStatusResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[137]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[139]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11795,7 +11919,7 @@ func (x *ChangeContractStatusResponse) String() string {
 func (*ChangeContractStatusResponse) ProtoMessage() {}
 
 func (x *ChangeContractStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[137]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[139]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11808,7 +11932,7 @@ func (x *ChangeContractStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeContractStatusResponse.ProtoReflect.Descriptor instead.
 func (*ChangeContractStatusResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{137}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{139}
 }
 
 func (x *ChangeContractStatusResponse) GetPedido() *Pedido {
@@ -11833,7 +11957,7 @@ type ReleaseCycleRequest struct {
 
 func (x *ReleaseCycleRequest) Reset() {
 	*x = ReleaseCycleRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[138]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[140]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11845,7 +11969,7 @@ func (x *ReleaseCycleRequest) String() string {
 func (*ReleaseCycleRequest) ProtoMessage() {}
 
 func (x *ReleaseCycleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[138]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[140]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11858,7 +11982,7 @@ func (x *ReleaseCycleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseCycleRequest.ProtoReflect.Descriptor instead.
 func (*ReleaseCycleRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{138}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{140}
 }
 
 func (x *ReleaseCycleRequest) GetId() string {
@@ -11891,7 +12015,7 @@ type ReleaseCycleResponse struct {
 
 func (x *ReleaseCycleResponse) Reset() {
 	*x = ReleaseCycleResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[139]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[141]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11903,7 +12027,7 @@ func (x *ReleaseCycleResponse) String() string {
 func (*ReleaseCycleResponse) ProtoMessage() {}
 
 func (x *ReleaseCycleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[139]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[141]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11916,7 +12040,7 @@ func (x *ReleaseCycleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReleaseCycleResponse.ProtoReflect.Descriptor instead.
 func (*ReleaseCycleResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{139}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{141}
 }
 
 func (x *ReleaseCycleResponse) GetPedido() *Pedido {
@@ -11935,7 +12059,7 @@ type ExtendTrialRequest struct {
 
 func (x *ExtendTrialRequest) Reset() {
 	*x = ExtendTrialRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[140]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[142]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11947,7 +12071,7 @@ func (x *ExtendTrialRequest) String() string {
 func (*ExtendTrialRequest) ProtoMessage() {}
 
 func (x *ExtendTrialRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[140]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[142]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -11960,7 +12084,7 @@ func (x *ExtendTrialRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendTrialRequest.ProtoReflect.Descriptor instead.
 func (*ExtendTrialRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{140}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{142}
 }
 
 func (x *ExtendTrialRequest) GetId() string {
@@ -11980,7 +12104,7 @@ type ExtendTrialResponse struct {
 
 func (x *ExtendTrialResponse) Reset() {
 	*x = ExtendTrialResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[141]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[143]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -11992,7 +12116,7 @@ func (x *ExtendTrialResponse) String() string {
 func (*ExtendTrialResponse) ProtoMessage() {}
 
 func (x *ExtendTrialResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[141]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[143]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12005,7 +12129,7 @@ func (x *ExtendTrialResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ExtendTrialResponse.ProtoReflect.Descriptor instead.
 func (*ExtendTrialResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{141}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{143}
 }
 
 func (x *ExtendTrialResponse) GetPedido() *Pedido {
@@ -12035,7 +12159,7 @@ type AdjustDueDateRequest struct {
 
 func (x *AdjustDueDateRequest) Reset() {
 	*x = AdjustDueDateRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[142]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[144]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12047,7 +12171,7 @@ func (x *AdjustDueDateRequest) String() string {
 func (*AdjustDueDateRequest) ProtoMessage() {}
 
 func (x *AdjustDueDateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[142]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[144]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12060,7 +12184,7 @@ func (x *AdjustDueDateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustDueDateRequest.ProtoReflect.Descriptor instead.
 func (*AdjustDueDateRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{142}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{144}
 }
 
 func (x *AdjustDueDateRequest) GetId() string {
@@ -12086,7 +12210,7 @@ type AdjustDueDateResponse struct {
 
 func (x *AdjustDueDateResponse) Reset() {
 	*x = AdjustDueDateResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[143]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[145]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12098,7 +12222,7 @@ func (x *AdjustDueDateResponse) String() string {
 func (*AdjustDueDateResponse) ProtoMessage() {}
 
 func (x *AdjustDueDateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[143]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[145]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12111,7 +12235,7 @@ func (x *AdjustDueDateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdjustDueDateResponse.ProtoReflect.Descriptor instead.
 func (*AdjustDueDateResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{143}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{145}
 }
 
 func (x *AdjustDueDateResponse) GetPedido() *Pedido {
@@ -12135,7 +12259,7 @@ type BatchInfo struct {
 
 func (x *BatchInfo) Reset() {
 	*x = BatchInfo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[144]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[146]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12147,7 +12271,7 @@ func (x *BatchInfo) String() string {
 func (*BatchInfo) ProtoMessage() {}
 
 func (x *BatchInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[144]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[146]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12160,7 +12284,7 @@ func (x *BatchInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchInfo.ProtoReflect.Descriptor instead.
 func (*BatchInfo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{144}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{146}
 }
 
 func (x *BatchInfo) GetId() string {
@@ -12209,7 +12333,7 @@ type SerialInfo struct {
 
 func (x *SerialInfo) Reset() {
 	*x = SerialInfo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[145]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[147]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12221,7 +12345,7 @@ func (x *SerialInfo) String() string {
 func (*SerialInfo) ProtoMessage() {}
 
 func (x *SerialInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[145]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[147]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12234,7 +12358,7 @@ func (x *SerialInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SerialInfo.ProtoReflect.Descriptor instead.
 func (*SerialInfo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{145}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{147}
 }
 
 func (x *SerialInfo) GetIds() []string {
@@ -12378,7 +12502,7 @@ type Produto struct {
 
 func (x *Produto) Reset() {
 	*x = Produto{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[146]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[148]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12390,7 +12514,7 @@ func (x *Produto) String() string {
 func (*Produto) ProtoMessage() {}
 
 func (x *Produto) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[146]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[148]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12403,7 +12527,7 @@ func (x *Produto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Produto.ProtoReflect.Descriptor instead.
 func (*Produto) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{146}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{148}
 }
 
 func (x *Produto) GetId() string {
@@ -12999,7 +13123,7 @@ type ItemProducao struct {
 
 func (x *ItemProducao) Reset() {
 	*x = ItemProducao{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[147]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[149]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13011,7 +13135,7 @@ func (x *ItemProducao) String() string {
 func (*ItemProducao) ProtoMessage() {}
 
 func (x *ItemProducao) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[147]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[149]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13024,7 +13148,7 @@ func (x *ItemProducao) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemProducao.ProtoReflect.Descriptor instead.
 func (*ItemProducao) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{147}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{149}
 }
 
 func (x *ItemProducao) GetEnviado() bool {
@@ -13153,7 +13277,7 @@ type Servico struct {
 
 func (x *Servico) Reset() {
 	*x = Servico{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[148]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[150]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13165,7 +13289,7 @@ func (x *Servico) String() string {
 func (*Servico) ProtoMessage() {}
 
 func (x *Servico) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[148]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[150]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13178,7 +13302,7 @@ func (x *Servico) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Servico.ProtoReflect.Descriptor instead.
 func (*Servico) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{148}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{150}
 }
 
 func (x *Servico) GetId() string {
@@ -13501,7 +13625,7 @@ type ProdutoServicoNfse struct {
 
 func (x *ProdutoServicoNfse) Reset() {
 	*x = ProdutoServicoNfse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[149]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[151]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13513,7 +13637,7 @@ func (x *ProdutoServicoNfse) String() string {
 func (*ProdutoServicoNfse) ProtoMessage() {}
 
 func (x *ProdutoServicoNfse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[149]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[151]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13526,7 +13650,7 @@ func (x *ProdutoServicoNfse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ProdutoServicoNfse.ProtoReflect.Descriptor instead.
 func (*ProdutoServicoNfse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{149}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{151}
 }
 
 func (x *ProdutoServicoNfse) GetCodigoServicoCodigo() string {
@@ -13574,7 +13698,7 @@ type ComposicaoServico struct {
 
 func (x *ComposicaoServico) Reset() {
 	*x = ComposicaoServico{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[150]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[152]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13586,7 +13710,7 @@ func (x *ComposicaoServico) String() string {
 func (*ComposicaoServico) ProtoMessage() {}
 
 func (x *ComposicaoServico) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[150]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[152]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13599,7 +13723,7 @@ func (x *ComposicaoServico) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ComposicaoServico.ProtoReflect.Descriptor instead.
 func (*ComposicaoServico) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{150}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{152}
 }
 
 func (x *ComposicaoServico) GetId() string {
@@ -13716,7 +13840,7 @@ type Pagamento struct {
 
 func (x *Pagamento) Reset() {
 	*x = Pagamento{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[151]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[153]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13728,7 +13852,7 @@ func (x *Pagamento) String() string {
 func (*Pagamento) ProtoMessage() {}
 
 func (x *Pagamento) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[151]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[153]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13741,7 +13865,7 @@ func (x *Pagamento) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pagamento.ProtoReflect.Descriptor instead.
 func (*Pagamento) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{151}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{153}
 }
 
 func (x *Pagamento) GetId() string {
@@ -14051,7 +14175,7 @@ type Parcelas struct {
 
 func (x *Parcelas) Reset() {
 	*x = Parcelas{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[152]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[154]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14063,7 +14187,7 @@ func (x *Parcelas) String() string {
 func (*Parcelas) ProtoMessage() {}
 
 func (x *Parcelas) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[152]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[154]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14076,7 +14200,7 @@ func (x *Parcelas) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Parcelas.ProtoReflect.Descriptor instead.
 func (*Parcelas) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{152}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{154}
 }
 
 func (x *Parcelas) GetId() string {
@@ -14203,7 +14327,7 @@ type Pessoa struct {
 
 func (x *Pessoa) Reset() {
 	*x = Pessoa{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[153]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[155]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14215,7 +14339,7 @@ func (x *Pessoa) String() string {
 func (*Pessoa) ProtoMessage() {}
 
 func (x *Pessoa) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[153]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[155]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14228,7 +14352,7 @@ func (x *Pessoa) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pessoa.ProtoReflect.Descriptor instead.
 func (*Pessoa) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{153}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{155}
 }
 
 func (x *Pessoa) GetId() string {
@@ -14439,7 +14563,7 @@ type Dfe struct {
 
 func (x *Dfe) Reset() {
 	*x = Dfe{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[154]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[156]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14451,7 +14575,7 @@ func (x *Dfe) String() string {
 func (*Dfe) ProtoMessage() {}
 
 func (x *Dfe) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[154]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[156]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14464,7 +14588,7 @@ func (x *Dfe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Dfe.ProtoReflect.Descriptor instead.
 func (*Dfe) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{154}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{156}
 }
 
 func (x *Dfe) GetNfe() *Nfe {
@@ -14508,7 +14632,7 @@ type EmissaoAutomatica struct {
 
 func (x *EmissaoAutomatica) Reset() {
 	*x = EmissaoAutomatica{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[155]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[157]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14520,7 +14644,7 @@ func (x *EmissaoAutomatica) String() string {
 func (*EmissaoAutomatica) ProtoMessage() {}
 
 func (x *EmissaoAutomatica) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[155]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[157]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14533,7 +14657,7 @@ func (x *EmissaoAutomatica) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EmissaoAutomatica.ProtoReflect.Descriptor instead.
 func (*EmissaoAutomatica) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{155}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{157}
 }
 
 func (x *EmissaoAutomatica) GetMomento() MomentoEmissao {
@@ -14576,7 +14700,7 @@ type Nfe struct {
 
 func (x *Nfe) Reset() {
 	*x = Nfe{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[156]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[158]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14588,7 +14712,7 @@ func (x *Nfe) String() string {
 func (*Nfe) ProtoMessage() {}
 
 func (x *Nfe) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[156]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[158]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14601,7 +14725,7 @@ func (x *Nfe) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Nfe.ProtoReflect.Descriptor instead.
 func (*Nfe) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{156}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{158}
 }
 
 func (x *Nfe) GetId() string {
@@ -14691,7 +14815,7 @@ type Nfce struct {
 
 func (x *Nfce) Reset() {
 	*x = Nfce{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[157]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[159]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14703,7 +14827,7 @@ func (x *Nfce) String() string {
 func (*Nfce) ProtoMessage() {}
 
 func (x *Nfce) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[157]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[159]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14716,7 +14840,7 @@ func (x *Nfce) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Nfce.ProtoReflect.Descriptor instead.
 func (*Nfce) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{157}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{159}
 }
 
 func (x *Nfce) GetNfceNumero() int32 {
@@ -14791,7 +14915,7 @@ type Nfse struct {
 
 func (x *Nfse) Reset() {
 	*x = Nfse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[158]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[160]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14803,7 +14927,7 @@ func (x *Nfse) String() string {
 func (*Nfse) ProtoMessage() {}
 
 func (x *Nfse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[158]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[160]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14816,7 +14940,7 @@ func (x *Nfse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Nfse.ProtoReflect.Descriptor instead.
 func (*Nfse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{158}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{160}
 }
 
 func (x *Nfse) GetId() string {
@@ -14882,7 +15006,7 @@ type LicenciamentoModel struct {
 
 func (x *LicenciamentoModel) Reset() {
 	*x = LicenciamentoModel{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[159]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[161]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14894,7 +15018,7 @@ func (x *LicenciamentoModel) String() string {
 func (*LicenciamentoModel) ProtoMessage() {}
 
 func (x *LicenciamentoModel) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[159]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[161]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14907,7 +15031,7 @@ func (x *LicenciamentoModel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LicenciamentoModel.ProtoReflect.Descriptor instead.
 func (*LicenciamentoModel) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{159}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{161}
 }
 
 func (x *LicenciamentoModel) GetTipoContrato() string {
@@ -14962,7 +15086,7 @@ type PedidoVinculado struct {
 
 func (x *PedidoVinculado) Reset() {
 	*x = PedidoVinculado{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[160]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[162]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14974,7 +15098,7 @@ func (x *PedidoVinculado) String() string {
 func (*PedidoVinculado) ProtoMessage() {}
 
 func (x *PedidoVinculado) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[160]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[162]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14987,7 +15111,7 @@ func (x *PedidoVinculado) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PedidoVinculado.ProtoReflect.Descriptor instead.
 func (*PedidoVinculado) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{160}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{162}
 }
 
 func (x *PedidoVinculado) GetId() string {
@@ -15072,7 +15196,7 @@ type DescontoAplicadosModel struct {
 
 func (x *DescontoAplicadosModel) Reset() {
 	*x = DescontoAplicadosModel{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[161]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[163]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15084,7 +15208,7 @@ func (x *DescontoAplicadosModel) String() string {
 func (*DescontoAplicadosModel) ProtoMessage() {}
 
 func (x *DescontoAplicadosModel) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[161]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[163]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15097,7 +15221,7 @@ func (x *DescontoAplicadosModel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescontoAplicadosModel.ProtoReflect.Descriptor instead.
 func (*DescontoAplicadosModel) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{161}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{163}
 }
 
 func (x *DescontoAplicadosModel) GetId() string {
@@ -15179,7 +15303,7 @@ type CupomAplicadoModel struct {
 
 func (x *CupomAplicadoModel) Reset() {
 	*x = CupomAplicadoModel{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[162]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[164]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15191,7 +15315,7 @@ func (x *CupomAplicadoModel) String() string {
 func (*CupomAplicadoModel) ProtoMessage() {}
 
 func (x *CupomAplicadoModel) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[162]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[164]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15204,7 +15328,7 @@ func (x *CupomAplicadoModel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CupomAplicadoModel.ProtoReflect.Descriptor instead.
 func (*CupomAplicadoModel) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{162}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{164}
 }
 
 func (x *CupomAplicadoModel) GetCupomId() string {
@@ -15263,7 +15387,7 @@ type DescontoItemAplicado struct {
 
 func (x *DescontoItemAplicado) Reset() {
 	*x = DescontoItemAplicado{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[163]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[165]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15275,7 +15399,7 @@ func (x *DescontoItemAplicado) String() string {
 func (*DescontoItemAplicado) ProtoMessage() {}
 
 func (x *DescontoItemAplicado) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[163]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[165]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15288,7 +15412,7 @@ func (x *DescontoItemAplicado) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DescontoItemAplicado.ProtoReflect.Descriptor instead.
 func (*DescontoItemAplicado) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{163}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{165}
 }
 
 func (x *DescontoItemAplicado) GetItemId() string {
@@ -15328,7 +15452,7 @@ type CashbackAplicadosModel struct {
 
 func (x *CashbackAplicadosModel) Reset() {
 	*x = CashbackAplicadosModel{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[164]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[166]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15340,7 +15464,7 @@ func (x *CashbackAplicadosModel) String() string {
 func (*CashbackAplicadosModel) ProtoMessage() {}
 
 func (x *CashbackAplicadosModel) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[164]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[166]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15353,7 +15477,7 @@ func (x *CashbackAplicadosModel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CashbackAplicadosModel.ProtoReflect.Descriptor instead.
 func (*CashbackAplicadosModel) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{164}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{166}
 }
 
 func (x *CashbackAplicadosModel) GetId() string {
@@ -15432,7 +15556,7 @@ type Partnership struct {
 
 func (x *Partnership) Reset() {
 	*x = Partnership{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[165]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[167]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15444,7 +15568,7 @@ func (x *Partnership) String() string {
 func (*Partnership) ProtoMessage() {}
 
 func (x *Partnership) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[165]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[167]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15457,7 +15581,7 @@ func (x *Partnership) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Partnership.ProtoReflect.Descriptor instead.
 func (*Partnership) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{165}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{167}
 }
 
 func (x *Partnership) GetPartnershipId() string {
@@ -15543,7 +15667,7 @@ type ConfirmationOrderReceipt struct {
 
 func (x *ConfirmationOrderReceipt) Reset() {
 	*x = ConfirmationOrderReceipt{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[166]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[168]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15555,7 +15679,7 @@ func (x *ConfirmationOrderReceipt) String() string {
 func (*ConfirmationOrderReceipt) ProtoMessage() {}
 
 func (x *ConfirmationOrderReceipt) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[166]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[168]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15568,7 +15692,7 @@ func (x *ConfirmationOrderReceipt) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmationOrderReceipt.ProtoReflect.Descriptor instead.
 func (*ConfirmationOrderReceipt) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{166}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{168}
 }
 
 func (x *ConfirmationOrderReceipt) GetDateTime() *timestamppb.Timestamp {
@@ -15609,7 +15733,7 @@ type CuponsSorteio struct {
 
 func (x *CuponsSorteio) Reset() {
 	*x = CuponsSorteio{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[167]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[169]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15621,7 +15745,7 @@ func (x *CuponsSorteio) String() string {
 func (*CuponsSorteio) ProtoMessage() {}
 
 func (x *CuponsSorteio) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[167]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[169]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15634,7 +15758,7 @@ func (x *CuponsSorteio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CuponsSorteio.ProtoReflect.Descriptor instead.
 func (*CuponsSorteio) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{167}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{169}
 }
 
 func (x *CuponsSorteio) GetId() string {
@@ -15662,7 +15786,7 @@ type DfeDanfeRequest struct {
 
 func (x *DfeDanfeRequest) Reset() {
 	*x = DfeDanfeRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[168]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[170]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15674,7 +15798,7 @@ func (x *DfeDanfeRequest) String() string {
 func (*DfeDanfeRequest) ProtoMessage() {}
 
 func (x *DfeDanfeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[168]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[170]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15687,7 +15811,7 @@ func (x *DfeDanfeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DfeDanfeRequest.ProtoReflect.Descriptor instead.
 func (*DfeDanfeRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{168}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{170}
 }
 
 func (x *DfeDanfeRequest) GetId() string {
@@ -15720,7 +15844,7 @@ type DfeDanfeResponse struct {
 
 func (x *DfeDanfeResponse) Reset() {
 	*x = DfeDanfeResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[169]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[171]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15732,7 +15856,7 @@ func (x *DfeDanfeResponse) String() string {
 func (*DfeDanfeResponse) ProtoMessage() {}
 
 func (x *DfeDanfeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[169]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[171]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15745,7 +15869,7 @@ func (x *DfeDanfeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DfeDanfeResponse.ProtoReflect.Descriptor instead.
 func (*DfeDanfeResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{169}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{171}
 }
 
 func (x *DfeDanfeResponse) GetResponse() *report.Response {
@@ -15770,7 +15894,7 @@ type LeDocumentoIaRequest struct {
 
 func (x *LeDocumentoIaRequest) Reset() {
 	*x = LeDocumentoIaRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[170]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[172]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15782,7 +15906,7 @@ func (x *LeDocumentoIaRequest) String() string {
 func (*LeDocumentoIaRequest) ProtoMessage() {}
 
 func (x *LeDocumentoIaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[170]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[172]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15795,7 +15919,7 @@ func (x *LeDocumentoIaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeDocumentoIaRequest.ProtoReflect.Descriptor instead.
 func (*LeDocumentoIaRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{170}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{172}
 }
 
 func (x *LeDocumentoIaRequest) GetImagem() []byte {
@@ -15850,7 +15974,7 @@ type LeDocumentoIaResponse struct {
 
 func (x *LeDocumentoIaResponse) Reset() {
 	*x = LeDocumentoIaResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[171]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[173]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15862,7 +15986,7 @@ func (x *LeDocumentoIaResponse) String() string {
 func (*LeDocumentoIaResponse) ProtoMessage() {}
 
 func (x *LeDocumentoIaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[171]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[173]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15875,7 +15999,7 @@ func (x *LeDocumentoIaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LeDocumentoIaResponse.ProtoReflect.Descriptor instead.
 func (*LeDocumentoIaResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{171}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{173}
 }
 
 func (x *LeDocumentoIaResponse) GetPedido() *Pedido {
@@ -15916,7 +16040,7 @@ type ImportRequest struct {
 
 func (x *ImportRequest) Reset() {
 	*x = ImportRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[172]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[174]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15928,7 +16052,7 @@ func (x *ImportRequest) String() string {
 func (*ImportRequest) ProtoMessage() {}
 
 func (x *ImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[172]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[174]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15941,7 +16065,7 @@ func (x *ImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportRequest.ProtoReflect.Descriptor instead.
 func (*ImportRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{172}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{174}
 }
 
 func (x *ImportRequest) GetData() string {
@@ -16065,7 +16189,7 @@ type ImportResponse struct {
 
 func (x *ImportResponse) Reset() {
 	*x = ImportResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[173]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[175]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16077,7 +16201,7 @@ func (x *ImportResponse) String() string {
 func (*ImportResponse) ProtoMessage() {}
 
 func (x *ImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[173]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[175]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16090,7 +16214,7 @@ func (x *ImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportResponse.ProtoReflect.Descriptor instead.
 func (*ImportResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{173}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{175}
 }
 
 func (x *ImportResponse) GetReport() *imports.ImportResponse {
@@ -16131,7 +16255,7 @@ type SendPaymentLinkRequest struct {
 
 func (x *SendPaymentLinkRequest) Reset() {
 	*x = SendPaymentLinkRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[174]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[176]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16143,7 +16267,7 @@ func (x *SendPaymentLinkRequest) String() string {
 func (*SendPaymentLinkRequest) ProtoMessage() {}
 
 func (x *SendPaymentLinkRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[174]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[176]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16156,7 +16280,7 @@ func (x *SendPaymentLinkRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendPaymentLinkRequest.ProtoReflect.Descriptor instead.
 func (*SendPaymentLinkRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{174}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{176}
 }
 
 func (x *SendPaymentLinkRequest) GetIds() []string {
@@ -16253,7 +16377,7 @@ type SimulaClienteSemComprarRequest struct {
 
 func (x *SimulaClienteSemComprarRequest) Reset() {
 	*x = SimulaClienteSemComprarRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[175]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[177]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16265,7 +16389,7 @@ func (x *SimulaClienteSemComprarRequest) String() string {
 func (*SimulaClienteSemComprarRequest) ProtoMessage() {}
 
 func (x *SimulaClienteSemComprarRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[175]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[177]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16278,7 +16402,7 @@ func (x *SimulaClienteSemComprarRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaClienteSemComprarRequest.ProtoReflect.Descriptor instead.
 func (*SimulaClienteSemComprarRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{175}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{177}
 }
 
 func (x *SimulaClienteSemComprarRequest) GetInactivityRule() *inactivityrule.InactivityRule {
@@ -16299,7 +16423,7 @@ type SimulaClienteSemComprarResponse struct {
 
 func (x *SimulaClienteSemComprarResponse) Reset() {
 	*x = SimulaClienteSemComprarResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[176]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[178]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16311,7 +16435,7 @@ func (x *SimulaClienteSemComprarResponse) String() string {
 func (*SimulaClienteSemComprarResponse) ProtoMessage() {}
 
 func (x *SimulaClienteSemComprarResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[176]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[178]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16324,7 +16448,7 @@ func (x *SimulaClienteSemComprarResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaClienteSemComprarResponse.ProtoReflect.Descriptor instead.
 func (*SimulaClienteSemComprarResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{176}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{178}
 }
 
 func (x *SimulaClienteSemComprarResponse) GetTotal() int32 {
@@ -16357,7 +16481,7 @@ type SimulaClienteSemComprarItem struct {
 
 func (x *SimulaClienteSemComprarItem) Reset() {
 	*x = SimulaClienteSemComprarItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[177]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[179]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16369,7 +16493,7 @@ func (x *SimulaClienteSemComprarItem) String() string {
 func (*SimulaClienteSemComprarItem) ProtoMessage() {}
 
 func (x *SimulaClienteSemComprarItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[177]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[179]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16382,7 +16506,7 @@ func (x *SimulaClienteSemComprarItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaClienteSemComprarItem.ProtoReflect.Descriptor instead.
 func (*SimulaClienteSemComprarItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{177}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{179}
 }
 
 func (x *SimulaClienteSemComprarItem) GetPessoaId() string {
@@ -16448,7 +16572,7 @@ type SimulaCobrancaRequest struct {
 
 func (x *SimulaCobrancaRequest) Reset() {
 	*x = SimulaCobrancaRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[178]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[180]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16460,7 +16584,7 @@ func (x *SimulaCobrancaRequest) String() string {
 func (*SimulaCobrancaRequest) ProtoMessage() {}
 
 func (x *SimulaCobrancaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[178]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[180]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16473,7 +16597,7 @@ func (x *SimulaCobrancaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaCobrancaRequest.ProtoReflect.Descriptor instead.
 func (*SimulaCobrancaRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{178}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{180}
 }
 
 func (x *SimulaCobrancaRequest) GetBillingPlan() *billingplan.BillingPlan {
@@ -16513,7 +16637,7 @@ type SimulaCobrancaResponse struct {
 
 func (x *SimulaCobrancaResponse) Reset() {
 	*x = SimulaCobrancaResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[179]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[181]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16525,7 +16649,7 @@ func (x *SimulaCobrancaResponse) String() string {
 func (*SimulaCobrancaResponse) ProtoMessage() {}
 
 func (x *SimulaCobrancaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[179]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[181]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16538,7 +16662,7 @@ func (x *SimulaCobrancaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaCobrancaResponse.ProtoReflect.Descriptor instead.
 func (*SimulaCobrancaResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{179}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{181}
 }
 
 func (x *SimulaCobrancaResponse) GetItens() []*SimulaCobrancaItem {
@@ -16602,7 +16726,7 @@ type SimulaCobrancaItem struct {
 
 func (x *SimulaCobrancaItem) Reset() {
 	*x = SimulaCobrancaItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[180]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[182]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16614,7 +16738,7 @@ func (x *SimulaCobrancaItem) String() string {
 func (*SimulaCobrancaItem) ProtoMessage() {}
 
 func (x *SimulaCobrancaItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[180]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[182]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16627,7 +16751,7 @@ func (x *SimulaCobrancaItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SimulaCobrancaItem.ProtoReflect.Descriptor instead.
 func (*SimulaCobrancaItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{180}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{182}
 }
 
 func (x *SimulaCobrancaItem) GetDocumentoId() string {
@@ -16719,7 +16843,7 @@ type SendPaymentLinkResponse struct {
 
 func (x *SendPaymentLinkResponse) Reset() {
 	*x = SendPaymentLinkResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[181]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[183]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16731,7 +16855,7 @@ func (x *SendPaymentLinkResponse) String() string {
 func (*SendPaymentLinkResponse) ProtoMessage() {}
 
 func (x *SendPaymentLinkResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[181]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[183]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16744,7 +16868,7 @@ func (x *SendPaymentLinkResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendPaymentLinkResponse.ProtoReflect.Descriptor instead.
 func (*SendPaymentLinkResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{181}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{183}
 }
 
 func (x *SendPaymentLinkResponse) GetPedidos() []*Pedido {
@@ -16771,7 +16895,7 @@ type GenerateBoletosRequest struct {
 
 func (x *GenerateBoletosRequest) Reset() {
 	*x = GenerateBoletosRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[182]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[184]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16783,7 +16907,7 @@ func (x *GenerateBoletosRequest) String() string {
 func (*GenerateBoletosRequest) ProtoMessage() {}
 
 func (x *GenerateBoletosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[182]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[184]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16796,7 +16920,7 @@ func (x *GenerateBoletosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateBoletosRequest.ProtoReflect.Descriptor instead.
 func (*GenerateBoletosRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{182}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{184}
 }
 
 func (x *GenerateBoletosRequest) GetIds() []string {
@@ -16822,7 +16946,7 @@ type GenerateBoletosResponse struct {
 
 func (x *GenerateBoletosResponse) Reset() {
 	*x = GenerateBoletosResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[183]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[185]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16834,7 +16958,7 @@ func (x *GenerateBoletosResponse) String() string {
 func (*GenerateBoletosResponse) ProtoMessage() {}
 
 func (x *GenerateBoletosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[183]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[185]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16847,7 +16971,7 @@ func (x *GenerateBoletosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateBoletosResponse.ProtoReflect.Descriptor instead.
 func (*GenerateBoletosResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{183}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{185}
 }
 
 func (x *GenerateBoletosResponse) GetBoletos() []*GeneratedBoleto {
@@ -16870,7 +16994,7 @@ type GeneratedBoleto struct {
 
 func (x *GeneratedBoleto) Reset() {
 	*x = GeneratedBoleto{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[184]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[186]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16882,7 +17006,7 @@ func (x *GeneratedBoleto) String() string {
 func (*GeneratedBoleto) ProtoMessage() {}
 
 func (x *GeneratedBoleto) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[184]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[186]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16895,7 +17019,7 @@ func (x *GeneratedBoleto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GeneratedBoleto.ProtoReflect.Descriptor instead.
 func (*GeneratedBoleto) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{184}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{186}
 }
 
 func (x *GeneratedBoleto) GetId() string {
@@ -16936,7 +17060,7 @@ type WhatsappWebEnvio struct {
 
 func (x *WhatsappWebEnvio) Reset() {
 	*x = WhatsappWebEnvio{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[185]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[187]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16948,7 +17072,7 @@ func (x *WhatsappWebEnvio) String() string {
 func (*WhatsappWebEnvio) ProtoMessage() {}
 
 func (x *WhatsappWebEnvio) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[185]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[187]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16961,7 +17085,7 @@ func (x *WhatsappWebEnvio) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use WhatsappWebEnvio.ProtoReflect.Descriptor instead.
 func (*WhatsappWebEnvio) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{185}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{187}
 }
 
 func (x *WhatsappWebEnvio) GetNumero() string {
@@ -16991,7 +17115,7 @@ type MesclaPedidosRequest struct {
 
 func (x *MesclaPedidosRequest) Reset() {
 	*x = MesclaPedidosRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[186]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[188]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17003,7 +17127,7 @@ func (x *MesclaPedidosRequest) String() string {
 func (*MesclaPedidosRequest) ProtoMessage() {}
 
 func (x *MesclaPedidosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[186]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[188]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17016,7 +17140,7 @@ func (x *MesclaPedidosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MesclaPedidosRequest.ProtoReflect.Descriptor instead.
 func (*MesclaPedidosRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{186}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{188}
 }
 
 func (x *MesclaPedidosRequest) GetTipo() string {
@@ -17056,7 +17180,7 @@ type MesclaPedidosResponse struct {
 
 func (x *MesclaPedidosResponse) Reset() {
 	*x = MesclaPedidosResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[187]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[189]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17068,7 +17192,7 @@ func (x *MesclaPedidosResponse) String() string {
 func (*MesclaPedidosResponse) ProtoMessage() {}
 
 func (x *MesclaPedidosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[187]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[189]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17081,7 +17205,7 @@ func (x *MesclaPedidosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MesclaPedidosResponse.ProtoReflect.Descriptor instead.
 func (*MesclaPedidosResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{187}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{189}
 }
 
 func (x *MesclaPedidosResponse) GetPedido() *Pedido {
@@ -17102,7 +17226,7 @@ type AddPedidoVinculadoRequest struct {
 
 func (x *AddPedidoVinculadoRequest) Reset() {
 	*x = AddPedidoVinculadoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[188]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[190]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17114,7 +17238,7 @@ func (x *AddPedidoVinculadoRequest) String() string {
 func (*AddPedidoVinculadoRequest) ProtoMessage() {}
 
 func (x *AddPedidoVinculadoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[188]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[190]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17127,7 +17251,7 @@ func (x *AddPedidoVinculadoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPedidoVinculadoRequest.ProtoReflect.Descriptor instead.
 func (*AddPedidoVinculadoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{188}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{190}
 }
 
 func (x *AddPedidoVinculadoRequest) GetId() string {
@@ -17153,7 +17277,7 @@ type AddPedidoVinculadoResponse struct {
 
 func (x *AddPedidoVinculadoResponse) Reset() {
 	*x = AddPedidoVinculadoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[189]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[191]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17165,7 +17289,7 @@ func (x *AddPedidoVinculadoResponse) String() string {
 func (*AddPedidoVinculadoResponse) ProtoMessage() {}
 
 func (x *AddPedidoVinculadoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[189]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[191]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17178,7 +17302,7 @@ func (x *AddPedidoVinculadoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AddPedidoVinculadoResponse.ProtoReflect.Descriptor instead.
 func (*AddPedidoVinculadoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{189}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{191}
 }
 
 func (x *AddPedidoVinculadoResponse) GetPedido() *Pedido {
@@ -17199,7 +17323,7 @@ type DeletePedidoVinculadoRequest struct {
 
 func (x *DeletePedidoVinculadoRequest) Reset() {
 	*x = DeletePedidoVinculadoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[190]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[192]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17211,7 +17335,7 @@ func (x *DeletePedidoVinculadoRequest) String() string {
 func (*DeletePedidoVinculadoRequest) ProtoMessage() {}
 
 func (x *DeletePedidoVinculadoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[190]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[192]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17224,7 +17348,7 @@ func (x *DeletePedidoVinculadoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePedidoVinculadoRequest.ProtoReflect.Descriptor instead.
 func (*DeletePedidoVinculadoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{190}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{192}
 }
 
 func (x *DeletePedidoVinculadoRequest) GetId() string {
@@ -17250,7 +17374,7 @@ type DeletePedidoVinculadoResponse struct {
 
 func (x *DeletePedidoVinculadoResponse) Reset() {
 	*x = DeletePedidoVinculadoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[191]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[193]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17262,7 +17386,7 @@ func (x *DeletePedidoVinculadoResponse) String() string {
 func (*DeletePedidoVinculadoResponse) ProtoMessage() {}
 
 func (x *DeletePedidoVinculadoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[191]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[193]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17275,7 +17399,7 @@ func (x *DeletePedidoVinculadoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeletePedidoVinculadoResponse.ProtoReflect.Descriptor instead.
 func (*DeletePedidoVinculadoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{191}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{193}
 }
 
 func (x *DeletePedidoVinculadoResponse) GetPedido() *Pedido {
@@ -17304,7 +17428,7 @@ type EnviaNFeRequest struct {
 
 func (x *EnviaNFeRequest) Reset() {
 	*x = EnviaNFeRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[192]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[194]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17316,7 +17440,7 @@ func (x *EnviaNFeRequest) String() string {
 func (*EnviaNFeRequest) ProtoMessage() {}
 
 func (x *EnviaNFeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[192]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[194]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17329,7 +17453,7 @@ func (x *EnviaNFeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnviaNFeRequest.ProtoReflect.Descriptor instead.
 func (*EnviaNFeRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{192}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{194}
 }
 
 func (x *EnviaNFeRequest) GetIds() []string {
@@ -17385,7 +17509,7 @@ type EnviaNFeItem struct {
 
 func (x *EnviaNFeItem) Reset() {
 	*x = EnviaNFeItem{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[193]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[195]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17397,7 +17521,7 @@ func (x *EnviaNFeItem) String() string {
 func (*EnviaNFeItem) ProtoMessage() {}
 
 func (x *EnviaNFeItem) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[193]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[195]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17410,7 +17534,7 @@ func (x *EnviaNFeItem) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnviaNFeItem.ProtoReflect.Descriptor instead.
 func (*EnviaNFeItem) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{193}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{195}
 }
 
 func (x *EnviaNFeItem) GetPedidoId() string {
@@ -17443,7 +17567,7 @@ type EnviaNFeResponse struct {
 
 func (x *EnviaNFeResponse) Reset() {
 	*x = EnviaNFeResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[194]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[196]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17455,7 +17579,7 @@ func (x *EnviaNFeResponse) String() string {
 func (*EnviaNFeResponse) ProtoMessage() {}
 
 func (x *EnviaNFeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[194]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[196]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17468,7 +17592,7 @@ func (x *EnviaNFeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnviaNFeResponse.ProtoReflect.Descriptor instead.
 func (*EnviaNFeResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{194}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{196}
 }
 
 func (x *EnviaNFeResponse) GetPedido() *Pedido {
@@ -17488,7 +17612,7 @@ type SincronizaNFeRequest struct {
 
 func (x *SincronizaNFeRequest) Reset() {
 	*x = SincronizaNFeRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[195]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[197]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17500,7 +17624,7 @@ func (x *SincronizaNFeRequest) String() string {
 func (*SincronizaNFeRequest) ProtoMessage() {}
 
 func (x *SincronizaNFeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[195]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[197]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17513,7 +17637,7 @@ func (x *SincronizaNFeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SincronizaNFeRequest.ProtoReflect.Descriptor instead.
 func (*SincronizaNFeRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{195}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{197}
 }
 
 func (x *SincronizaNFeRequest) GetId() string {
@@ -17532,7 +17656,7 @@ type SincronizaNFeResponse struct {
 
 func (x *SincronizaNFeResponse) Reset() {
 	*x = SincronizaNFeResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[196]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[198]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17544,7 +17668,7 @@ func (x *SincronizaNFeResponse) String() string {
 func (*SincronizaNFeResponse) ProtoMessage() {}
 
 func (x *SincronizaNFeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[196]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[198]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17557,7 +17681,7 @@ func (x *SincronizaNFeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SincronizaNFeResponse.ProtoReflect.Descriptor instead.
 func (*SincronizaNFeResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{196}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{198}
 }
 
 func (x *SincronizaNFeResponse) GetPedido() *Pedido {
@@ -17577,7 +17701,7 @@ type SincronizaPessoaRequest struct {
 
 func (x *SincronizaPessoaRequest) Reset() {
 	*x = SincronizaPessoaRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[197]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[199]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17589,7 +17713,7 @@ func (x *SincronizaPessoaRequest) String() string {
 func (*SincronizaPessoaRequest) ProtoMessage() {}
 
 func (x *SincronizaPessoaRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[197]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[199]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17602,7 +17726,7 @@ func (x *SincronizaPessoaRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SincronizaPessoaRequest.ProtoReflect.Descriptor instead.
 func (*SincronizaPessoaRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{197}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{199}
 }
 
 func (x *SincronizaPessoaRequest) GetId() string {
@@ -17621,7 +17745,7 @@ type SincronizaPessoaResponse struct {
 
 func (x *SincronizaPessoaResponse) Reset() {
 	*x = SincronizaPessoaResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[198]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[200]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17633,7 +17757,7 @@ func (x *SincronizaPessoaResponse) String() string {
 func (*SincronizaPessoaResponse) ProtoMessage() {}
 
 func (x *SincronizaPessoaResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[198]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[200]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17646,7 +17770,7 @@ func (x *SincronizaPessoaResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SincronizaPessoaResponse.ProtoReflect.Descriptor instead.
 func (*SincronizaPessoaResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{198}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{200}
 }
 
 func (x *SincronizaPessoaResponse) GetPedido() *Pedido {
@@ -17668,7 +17792,7 @@ type VinculoNfManualRequest struct {
 
 func (x *VinculoNfManualRequest) Reset() {
 	*x = VinculoNfManualRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[199]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[201]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17680,7 +17804,7 @@ func (x *VinculoNfManualRequest) String() string {
 func (*VinculoNfManualRequest) ProtoMessage() {}
 
 func (x *VinculoNfManualRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[199]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[201]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17693,7 +17817,7 @@ func (x *VinculoNfManualRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VinculoNfManualRequest.ProtoReflect.Descriptor instead.
 func (*VinculoNfManualRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{199}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{201}
 }
 
 func (x *VinculoNfManualRequest) GetId() string {
@@ -17726,7 +17850,7 @@ type VinculoNfManualResponse struct {
 
 func (x *VinculoNfManualResponse) Reset() {
 	*x = VinculoNfManualResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[200]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[202]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17738,7 +17862,7 @@ func (x *VinculoNfManualResponse) String() string {
 func (*VinculoNfManualResponse) ProtoMessage() {}
 
 func (x *VinculoNfManualResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[200]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[202]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17751,7 +17875,7 @@ func (x *VinculoNfManualResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VinculoNfManualResponse.ProtoReflect.Descriptor instead.
 func (*VinculoNfManualResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{200}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{202}
 }
 
 func (x *VinculoNfManualResponse) GetPedido() *Pedido {
@@ -17775,7 +17899,7 @@ type PrintPedidoRequest struct {
 
 func (x *PrintPedidoRequest) Reset() {
 	*x = PrintPedidoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[201]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[203]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17787,7 +17911,7 @@ func (x *PrintPedidoRequest) String() string {
 func (*PrintPedidoRequest) ProtoMessage() {}
 
 func (x *PrintPedidoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[201]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[203]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17800,7 +17924,7 @@ func (x *PrintPedidoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrintPedidoRequest.ProtoReflect.Descriptor instead.
 func (*PrintPedidoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{201}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{203}
 }
 
 func (x *PrintPedidoRequest) GetIds() []string {
@@ -17847,7 +17971,7 @@ type PrintPedidoResponse struct {
 
 func (x *PrintPedidoResponse) Reset() {
 	*x = PrintPedidoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[202]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[204]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17859,7 +17983,7 @@ func (x *PrintPedidoResponse) String() string {
 func (*PrintPedidoResponse) ProtoMessage() {}
 
 func (x *PrintPedidoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[202]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[204]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17872,7 +17996,7 @@ func (x *PrintPedidoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PrintPedidoResponse.ProtoReflect.Descriptor instead.
 func (*PrintPedidoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{202}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{204}
 }
 
 func (x *PrintPedidoResponse) GetResponse() *report.Response {
@@ -17895,7 +18019,7 @@ type CorrecaoMovimentacaoRequest struct {
 
 func (x *CorrecaoMovimentacaoRequest) Reset() {
 	*x = CorrecaoMovimentacaoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[203]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[205]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17907,7 +18031,7 @@ func (x *CorrecaoMovimentacaoRequest) String() string {
 func (*CorrecaoMovimentacaoRequest) ProtoMessage() {}
 
 func (x *CorrecaoMovimentacaoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[203]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[205]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17920,7 +18044,7 @@ func (x *CorrecaoMovimentacaoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CorrecaoMovimentacaoRequest.ProtoReflect.Descriptor instead.
 func (*CorrecaoMovimentacaoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{203}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{205}
 }
 
 func (x *CorrecaoMovimentacaoRequest) GetIds() []string {
@@ -17966,7 +18090,7 @@ type CorrecaoMovimentacaoResponse struct {
 
 func (x *CorrecaoMovimentacaoResponse) Reset() {
 	*x = CorrecaoMovimentacaoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[204]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[206]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -17978,7 +18102,7 @@ func (x *CorrecaoMovimentacaoResponse) String() string {
 func (*CorrecaoMovimentacaoResponse) ProtoMessage() {}
 
 func (x *CorrecaoMovimentacaoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[204]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[206]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -17991,7 +18115,7 @@ func (x *CorrecaoMovimentacaoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CorrecaoMovimentacaoResponse.ProtoReflect.Descriptor instead.
 func (*CorrecaoMovimentacaoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{204}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{206}
 }
 
 // Informações de entrega do pedido para ecommerce
@@ -18031,7 +18155,7 @@ type DeliveryInfo struct {
 
 func (x *DeliveryInfo) Reset() {
 	*x = DeliveryInfo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[205]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[207]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18043,7 +18167,7 @@ func (x *DeliveryInfo) String() string {
 func (*DeliveryInfo) ProtoMessage() {}
 
 func (x *DeliveryInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[205]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[207]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18056,7 +18180,7 @@ func (x *DeliveryInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeliveryInfo.ProtoReflect.Descriptor instead.
 func (*DeliveryInfo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{205}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{207}
 }
 
 func (x *DeliveryInfo) GetDeliveryMethod() DeliveryMethod {
@@ -18233,7 +18357,7 @@ type DeliveryStatusHistory struct {
 
 func (x *DeliveryStatusHistory) Reset() {
 	*x = DeliveryStatusHistory{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[206]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[208]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18245,7 +18369,7 @@ func (x *DeliveryStatusHistory) String() string {
 func (*DeliveryStatusHistory) ProtoMessage() {}
 
 func (x *DeliveryStatusHistory) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[206]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[208]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18258,7 +18382,7 @@ func (x *DeliveryStatusHistory) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeliveryStatusHistory.ProtoReflect.Descriptor instead.
 func (*DeliveryStatusHistory) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{206}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{208}
 }
 
 func (x *DeliveryStatusHistory) GetStatus() string {
@@ -18309,7 +18433,7 @@ type DeliveryAddress struct {
 
 func (x *DeliveryAddress) Reset() {
 	*x = DeliveryAddress{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[207]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[209]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18321,7 +18445,7 @@ func (x *DeliveryAddress) String() string {
 func (*DeliveryAddress) ProtoMessage() {}
 
 func (x *DeliveryAddress) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[207]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[209]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18334,7 +18458,7 @@ func (x *DeliveryAddress) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeliveryAddress.ProtoReflect.Descriptor instead.
 func (*DeliveryAddress) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{207}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{209}
 }
 
 func (x *DeliveryAddress) GetRecipientName() string {
@@ -18425,7 +18549,7 @@ type ReorderItemsRequest struct {
 
 func (x *ReorderItemsRequest) Reset() {
 	*x = ReorderItemsRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[208]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[210]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18437,7 +18561,7 @@ func (x *ReorderItemsRequest) String() string {
 func (*ReorderItemsRequest) ProtoMessage() {}
 
 func (x *ReorderItemsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[208]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[210]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18450,7 +18574,7 @@ func (x *ReorderItemsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderItemsRequest.ProtoReflect.Descriptor instead.
 func (*ReorderItemsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{208}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{210}
 }
 
 func (x *ReorderItemsRequest) GetId() string {
@@ -18483,7 +18607,7 @@ type ReorderItemsResponse struct {
 
 func (x *ReorderItemsResponse) Reset() {
 	*x = ReorderItemsResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[209]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[211]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18495,7 +18619,7 @@ func (x *ReorderItemsResponse) String() string {
 func (*ReorderItemsResponse) ProtoMessage() {}
 
 func (x *ReorderItemsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[209]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[211]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18508,7 +18632,7 @@ func (x *ReorderItemsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReorderItemsResponse.ProtoReflect.Descriptor instead.
 func (*ReorderItemsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{209}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{211}
 }
 
 func (x *ReorderItemsResponse) GetPedido() *Pedido {
@@ -18531,7 +18655,7 @@ type DashboardGrupoRequest struct {
 
 func (x *DashboardGrupoRequest) Reset() {
 	*x = DashboardGrupoRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[210]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[212]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18543,7 +18667,7 @@ func (x *DashboardGrupoRequest) String() string {
 func (*DashboardGrupoRequest) ProtoMessage() {}
 
 func (x *DashboardGrupoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[210]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[212]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18556,7 +18680,7 @@ func (x *DashboardGrupoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardGrupoRequest.ProtoReflect.Descriptor instead.
 func (*DashboardGrupoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{210}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{212}
 }
 
 func (x *DashboardGrupoRequest) GetMes() string {
@@ -18597,7 +18721,7 @@ type ResumoVendasEmpresa struct {
 
 func (x *ResumoVendasEmpresa) Reset() {
 	*x = ResumoVendasEmpresa{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[211]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[213]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18609,7 +18733,7 @@ func (x *ResumoVendasEmpresa) String() string {
 func (*ResumoVendasEmpresa) ProtoMessage() {}
 
 func (x *ResumoVendasEmpresa) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[211]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[213]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18622,7 +18746,7 @@ func (x *ResumoVendasEmpresa) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoVendasEmpresa.ProtoReflect.Descriptor instead.
 func (*ResumoVendasEmpresa) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{211}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{213}
 }
 
 func (x *ResumoVendasEmpresa) GetOrgId() string {
@@ -18692,7 +18816,7 @@ type DashboardGrupoResponse struct {
 
 func (x *DashboardGrupoResponse) Reset() {
 	*x = DashboardGrupoResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[212]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[214]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18704,7 +18828,7 @@ func (x *DashboardGrupoResponse) String() string {
 func (*DashboardGrupoResponse) ProtoMessage() {}
 
 func (x *DashboardGrupoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[212]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[214]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18717,7 +18841,7 @@ func (x *DashboardGrupoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardGrupoResponse.ProtoReflect.Descriptor instead.
 func (*DashboardGrupoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{212}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{214}
 }
 
 func (x *DashboardGrupoResponse) GetMes() string {
@@ -18752,7 +18876,7 @@ type DashboardOrcamentosRequest struct {
 
 func (x *DashboardOrcamentosRequest) Reset() {
 	*x = DashboardOrcamentosRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[213]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[215]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18764,7 +18888,7 @@ func (x *DashboardOrcamentosRequest) String() string {
 func (*DashboardOrcamentosRequest) ProtoMessage() {}
 
 func (x *DashboardOrcamentosRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[213]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[215]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18777,7 +18901,7 @@ func (x *DashboardOrcamentosRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOrcamentosRequest.ProtoReflect.Descriptor instead.
 func (*DashboardOrcamentosRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{213}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{215}
 }
 
 func (x *DashboardOrcamentosRequest) GetFrom() *timestamppb.Timestamp {
@@ -18834,7 +18958,7 @@ type DashboardOrcamentosTotais struct {
 
 func (x *DashboardOrcamentosTotais) Reset() {
 	*x = DashboardOrcamentosTotais{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[214]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[216]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -18846,7 +18970,7 @@ func (x *DashboardOrcamentosTotais) String() string {
 func (*DashboardOrcamentosTotais) ProtoMessage() {}
 
 func (x *DashboardOrcamentosTotais) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[214]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[216]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -18859,7 +18983,7 @@ func (x *DashboardOrcamentosTotais) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOrcamentosTotais.ProtoReflect.Descriptor instead.
 func (*DashboardOrcamentosTotais) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{214}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{216}
 }
 
 func (x *DashboardOrcamentosTotais) GetOrcamentos() int32 {
@@ -19038,7 +19162,7 @@ type DashboardOrcamentosGrupo struct {
 
 func (x *DashboardOrcamentosGrupo) Reset() {
 	*x = DashboardOrcamentosGrupo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[215]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[217]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19050,7 +19174,7 @@ func (x *DashboardOrcamentosGrupo) String() string {
 func (*DashboardOrcamentosGrupo) ProtoMessage() {}
 
 func (x *DashboardOrcamentosGrupo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[215]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[217]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19063,7 +19187,7 @@ func (x *DashboardOrcamentosGrupo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOrcamentosGrupo.ProtoReflect.Descriptor instead.
 func (*DashboardOrcamentosGrupo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{215}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{217}
 }
 
 func (x *DashboardOrcamentosGrupo) GetKey() string {
@@ -19170,7 +19294,7 @@ type DashboardOrcamentosPeriodo struct {
 
 func (x *DashboardOrcamentosPeriodo) Reset() {
 	*x = DashboardOrcamentosPeriodo{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[216]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[218]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19182,7 +19306,7 @@ func (x *DashboardOrcamentosPeriodo) String() string {
 func (*DashboardOrcamentosPeriodo) ProtoMessage() {}
 
 func (x *DashboardOrcamentosPeriodo) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[216]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[218]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19195,7 +19319,7 @@ func (x *DashboardOrcamentosPeriodo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOrcamentosPeriodo.ProtoReflect.Descriptor instead.
 func (*DashboardOrcamentosPeriodo) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{216}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{218}
 }
 
 func (x *DashboardOrcamentosPeriodo) GetPeriodo() string {
@@ -19248,7 +19372,7 @@ type DashboardOrcamentosResponse struct {
 
 func (x *DashboardOrcamentosResponse) Reset() {
 	*x = DashboardOrcamentosResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[217]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[219]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19260,7 +19384,7 @@ func (x *DashboardOrcamentosResponse) String() string {
 func (*DashboardOrcamentosResponse) ProtoMessage() {}
 
 func (x *DashboardOrcamentosResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[217]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[219]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19273,7 +19397,7 @@ func (x *DashboardOrcamentosResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DashboardOrcamentosResponse.ProtoReflect.Descriptor instead.
 func (*DashboardOrcamentosResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{217}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{219}
 }
 
 func (x *DashboardOrcamentosResponse) GetTotais() *DashboardOrcamentosTotais {
@@ -19337,7 +19461,7 @@ type FaixaResumoVendas struct {
 
 func (x *FaixaResumoVendas) Reset() {
 	*x = FaixaResumoVendas{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[218]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[220]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19349,7 +19473,7 @@ func (x *FaixaResumoVendas) String() string {
 func (*FaixaResumoVendas) ProtoMessage() {}
 
 func (x *FaixaResumoVendas) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[218]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[220]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19362,7 +19486,7 @@ func (x *FaixaResumoVendas) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use FaixaResumoVendas.ProtoReflect.Descriptor instead.
 func (*FaixaResumoVendas) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{218}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{220}
 }
 
 func (x *FaixaResumoVendas) GetChave() string {
@@ -19399,7 +19523,7 @@ type ResumoVendasPorVendedorRequest struct {
 
 func (x *ResumoVendasPorVendedorRequest) Reset() {
 	*x = ResumoVendasPorVendedorRequest{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[219]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[221]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19411,7 +19535,7 @@ func (x *ResumoVendasPorVendedorRequest) String() string {
 func (*ResumoVendasPorVendedorRequest) ProtoMessage() {}
 
 func (x *ResumoVendasPorVendedorRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[219]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[221]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19424,7 +19548,7 @@ func (x *ResumoVendasPorVendedorRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoVendasPorVendedorRequest.ProtoReflect.Descriptor instead.
 func (*ResumoVendasPorVendedorRequest) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{219}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{221}
 }
 
 func (x *ResumoVendasPorVendedorRequest) GetSellerIds() []string {
@@ -19469,7 +19593,7 @@ type TotalVendasVendedor struct {
 
 func (x *TotalVendasVendedor) Reset() {
 	*x = TotalVendasVendedor{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[220]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[222]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19481,7 +19605,7 @@ func (x *TotalVendasVendedor) String() string {
 func (*TotalVendasVendedor) ProtoMessage() {}
 
 func (x *TotalVendasVendedor) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[220]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[222]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19494,7 +19618,7 @@ func (x *TotalVendasVendedor) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TotalVendasVendedor.ProtoReflect.Descriptor instead.
 func (*TotalVendasVendedor) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{220}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{222}
 }
 
 func (x *TotalVendasVendedor) GetSellerId() string {
@@ -19541,7 +19665,7 @@ type ResumoVendasPorVendedorResponse struct {
 
 func (x *ResumoVendasPorVendedorResponse) Reset() {
 	*x = ResumoVendasPorVendedorResponse{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[221]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[223]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19553,7 +19677,7 @@ func (x *ResumoVendasPorVendedorResponse) String() string {
 func (*ResumoVendasPorVendedorResponse) ProtoMessage() {}
 
 func (x *ResumoVendasPorVendedorResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[221]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[223]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19566,7 +19690,7 @@ func (x *ResumoVendasPorVendedorResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoVendasPorVendedorResponse.ProtoReflect.Descriptor instead.
 func (*ResumoVendasPorVendedorResponse) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{221}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{223}
 }
 
 func (x *ResumoVendasPorVendedorResponse) GetTotais() []*TotalVendasVendedor {
@@ -19586,7 +19710,7 @@ type Contract_LastAccess struct {
 
 func (x *Contract_LastAccess) Reset() {
 	*x = Contract_LastAccess{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[223]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[225]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19598,7 +19722,7 @@ func (x *Contract_LastAccess) String() string {
 func (*Contract_LastAccess) ProtoMessage() {}
 
 func (x *Contract_LastAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[223]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[225]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19611,7 +19735,7 @@ func (x *Contract_LastAccess) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Contract_LastAccess.ProtoReflect.Descriptor instead.
 func (*Contract_LastAccess) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{130, 0}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{132, 0}
 }
 
 func (x *Contract_LastAccess) GetLastDate() *timestamppb.Timestamp {
@@ -19638,7 +19762,7 @@ type LicenciamentoModel_UltimoAcesso struct {
 
 func (x *LicenciamentoModel_UltimoAcesso) Reset() {
 	*x = LicenciamentoModel_UltimoAcesso{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[224]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19650,7 +19774,7 @@ func (x *LicenciamentoModel_UltimoAcesso) String() string {
 func (*LicenciamentoModel_UltimoAcesso) ProtoMessage() {}
 
 func (x *LicenciamentoModel_UltimoAcesso) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[224]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19663,7 +19787,7 @@ func (x *LicenciamentoModel_UltimoAcesso) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LicenciamentoModel_UltimoAcesso.ProtoReflect.Descriptor instead.
 func (*LicenciamentoModel_UltimoAcesso) Descriptor() ([]byte, []int) {
-	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{159, 0}
+	return file_apps_vendas_pedido_pedido_proto_rawDescGZIP(), []int{161, 0}
 }
 
 func (x *LicenciamentoModel_UltimoAcesso) GetLastDate() *timestamppb.Timestamp {
@@ -19833,7 +19957,15 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\tsource_id\x18( \x01(\tR\bsourceId\"=\n" +
 	"\x13CancelPedidoRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\">\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xd1\x01\n" +
+	"\x1cCreateFromAgendaEventRequest\x12\x19\n" +
+	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12E\n" +
+	"\x10payment_deadline\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0fpaymentDeadline\x12*\n" +
+	"\x06origin\x18\x03 \x01(\v2\x12.pedido.OriginInfoR\x06origin\x12#\n" +
+	"\rhide_customer\x18\x04 \x01(\bR\fhideCustomer\"_\n" +
+	"\x1dCreateFromAgendaEventResponse\x12&\n" +
+	"\x06pedido\x18\x01 \x01(\v2\x0e.pedido.PedidoR\x06pedido\x12\x16\n" +
+	"\x06reused\x18\x02 \x01(\bR\x06reused\">\n" +
 	"\x14CancelPedidoResponse\x12&\n" +
 	"\x06pedido\x18\x01 \x01(\v2\x0e.pedido.PedidoR\x06pedido\"j\n" +
 	"\x12ClonePedidoRequest\x12\x0e\n" +
@@ -21528,7 +21660,7 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x16DELIVERY_METHOD_CUSTOM\x10\a*H\n" +
 	"\fBaseApuracao\x12\x1b\n" +
 	"\x17BASE_APURACAO_DOCUMENTO\x10\x00\x12\x1b\n" +
-	"\x17BASE_APURACAO_PAGAMENTO\x10\x012\x9eC\n" +
+	"\x17BASE_APURACAO_PAGAMENTO\x10\x012\xabD\n" +
 	"\rPedidoService\x12\\\n" +
 	"\x06Create\x12\x1b.pedido.CreatePedidoRequest\x1a\x1c.pedido.CreatePedidoResponse\"\x17\x82\xd3\xe4\x93\x02\x11:\x01*\"\f/api/pedidos\x12v\n" +
 	"\x0fCreateValidated\x12\x1b.pedido.CreatePedidoRequest\x1a\x1c.pedido.CreatePedidoResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/pedidos/create-validated\x12u\n" +
@@ -21578,7 +21710,8 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x13SetDeliverySchedule\x12\".pedido.SetDeliveryScheduleRequest\x1a#.pedido.SetDeliveryScheduleResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/pedidos/{id}/delivery-schedule\x12y\n" +
 	"\rSincronizaNFe\x12\x1c.pedido.SincronizaNFeRequest\x1a\x1d.pedido.SincronizaNFeResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/pedidos/{id}/sincroniza-nfe\x12\x85\x01\n" +
 	"\x10SincronizaPessoa\x12\x1f.pedido.SincronizaPessoaRequest\x1a .pedido.SincronizaPessoaResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/pedidos/{id}/sincroniza-pessoa\x12\x82\x01\n" +
-	"\x0fVinculaNFManual\x12\x1e.pedido.VinculoNfManualRequest\x1a\x1f.pedido.VinculoNfManualResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/pedidos/{id}/vincula-nf-manual\x12}\n" +
+	"\x0fVinculaNFManual\x12\x1e.pedido.VinculoNfManualRequest\x1a\x1f.pedido.VinculoNfManualResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/pedidos/{id}/vincula-nf-manual\x12\x8a\x01\n" +
+	"\x15CreateFromAgendaEvent\x12$.pedido.CreateFromAgendaEventRequest\x1a%.pedido.CreateFromAgendaEventResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/pedidos/agenda-event\x12}\n" +
 	"\x0fSendPaymentLink\x12\x1e.pedido.SendPaymentLinkRequest\x1a\x1f.pedido.SendPaymentLinkResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/pedidos/send-payment-link\x12x\n" +
 	"\x0eSimulaCobranca\x12\x1d.pedido.SimulaCobrancaRequest\x1a\x1e.pedido.SimulaCobrancaResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/pedidos/simula-cobranca\x12\x9e\x01\n" +
 	"\x17SimulaClienteSemComprar\x12&.pedido.SimulaClienteSemComprarRequest\x1a'.pedido.SimulaClienteSemComprarResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/pedidos/simula-cliente-sem-comprar\x12\x90\x01\n" +
@@ -21616,7 +21749,7 @@ func file_apps_vendas_pedido_pedido_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_vendas_pedido_pedido_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
-var file_apps_vendas_pedido_pedido_proto_msgTypes = make([]protoimpl.MessageInfo, 225)
+var file_apps_vendas_pedido_pedido_proto_msgTypes = make([]protoimpl.MessageInfo, 227)
 var file_apps_vendas_pedido_pedido_proto_goTypes = []any{
 	(RepurchaseStatus)(0),                        // 0: pedido.RepurchaseStatus
 	(RespostaCliente)(0),                         // 1: pedido.RespostaCliente
@@ -21662,226 +21795,228 @@ var file_apps_vendas_pedido_pedido_proto_goTypes = []any{
 	(*DeletePedidoResponse)(nil),                 // 41: pedido.DeletePedidoResponse
 	(*ListPedidoRequest)(nil),                    // 42: pedido.ListPedidoRequest
 	(*CancelPedidoRequest)(nil),                  // 43: pedido.CancelPedidoRequest
-	(*CancelPedidoResponse)(nil),                 // 44: pedido.CancelPedidoResponse
-	(*ClonePedidoRequest)(nil),                   // 45: pedido.ClonePedidoRequest
-	(*ClonePedidoResponse)(nil),                  // 46: pedido.ClonePedidoResponse
-	(*ListRepurchasesRequest)(nil),               // 47: pedido.ListRepurchasesRequest
-	(*ListRepurchasesResponse)(nil),              // 48: pedido.ListRepurchasesResponse
-	(*Repurchase)(nil),                           // 49: pedido.Repurchase
-	(*RepurchaseEvent)(nil),                      // 50: pedido.RepurchaseEvent
-	(*SendRepurchaseReminderRequest)(nil),        // 51: pedido.SendRepurchaseReminderRequest
-	(*SendRepurchaseReminderResponse)(nil),       // 52: pedido.SendRepurchaseReminderResponse
-	(*DismissRepurchaseReminderRequest)(nil),     // 53: pedido.DismissRepurchaseReminderRequest
-	(*DismissRepurchaseReminderResponse)(nil),    // 54: pedido.DismissRepurchaseReminderResponse
-	(*PostponeRepurchaseReminderRequest)(nil),    // 55: pedido.PostponeRepurchaseReminderRequest
-	(*PostponeRepurchaseReminderResponse)(nil),   // 56: pedido.PostponeRepurchaseReminderResponse
-	(*ReactivateRepurchaseReminderRequest)(nil),  // 57: pedido.ReactivateRepurchaseReminderRequest
-	(*ReactivateRepurchaseReminderResponse)(nil), // 58: pedido.ReactivateRepurchaseReminderResponse
-	(*SuggestRepurchaseDaysRequest)(nil),         // 59: pedido.SuggestRepurchaseDaysRequest
-	(*SuggestRepurchaseDaysResponse)(nil),        // 60: pedido.SuggestRepurchaseDaysResponse
-	(*PreviewRepurchaseReminderRequest)(nil),     // 61: pedido.PreviewRepurchaseReminderRequest
-	(*PreviewRepurchaseReminderResponse)(nil),    // 62: pedido.PreviewRepurchaseReminderResponse
-	(*ConfirmOrderReceiptRequest)(nil),           // 63: pedido.ConfirmOrderReceiptRequest
-	(*ConfirmOrderReceiptResponse)(nil),          // 64: pedido.ConfirmOrderReceiptResponse
-	(*AddFilesRequest)(nil),                      // 65: pedido.AddFilesRequest
-	(*AddFilesResponse)(nil),                     // 66: pedido.AddFilesResponse
-	(*RemoveFilesRequest)(nil),                   // 67: pedido.RemoveFilesRequest
-	(*RemoveFilesResponse)(nil),                  // 68: pedido.RemoveFilesResponse
-	(*SetFileApprovalRequest)(nil),               // 69: pedido.SetFileApprovalRequest
-	(*SetFileApprovalResponse)(nil),              // 70: pedido.SetFileApprovalResponse
-	(*ExportOrdersRequest)(nil),                  // 71: pedido.ExportOrdersRequest
-	(*ExportOrdersResponse)(nil),                 // 72: pedido.ExportOrdersResponse
-	(*SendReviewEmailRequest)(nil),               // 73: pedido.SendReviewEmailRequest
-	(*SendReviewEmailResponse)(nil),              // 74: pedido.SendReviewEmailResponse
-	(*GetPedidoRequest)(nil),                     // 75: pedido.GetPedidoRequest
-	(*GetPedidoResponse)(nil),                    // 76: pedido.GetPedidoResponse
-	(*GenerateFromOrcamentoRequest)(nil),         // 77: pedido.GenerateFromOrcamentoRequest
-	(*OrcamentoItemSerial)(nil),                  // 78: pedido.OrcamentoItemSerial
-	(*GenerateFromOrcamentoResponse)(nil),        // 79: pedido.GenerateFromOrcamentoResponse
-	(*ListPedidoResponse)(nil),                   // 80: pedido.ListPedidoResponse
-	(*AddProductRequest)(nil),                    // 81: pedido.AddProductRequest
-	(*AddProductResponse)(nil),                   // 82: pedido.AddProductResponse
-	(*UpdateProductRequest)(nil),                 // 83: pedido.UpdateProductRequest
-	(*UpdateProductResponse)(nil),                // 84: pedido.UpdateProductResponse
-	(*DeleteProductRequest)(nil),                 // 85: pedido.DeleteProductRequest
-	(*DeleteProductResponse)(nil),                // 86: pedido.DeleteProductResponse
-	(*AddServiceRequest)(nil),                    // 87: pedido.AddServiceRequest
-	(*AddServiceResponse)(nil),                   // 88: pedido.AddServiceResponse
-	(*UpdateServiceRequest)(nil),                 // 89: pedido.UpdateServiceRequest
-	(*UpdateServiceResponse)(nil),                // 90: pedido.UpdateServiceResponse
-	(*DeleteServiceRequest)(nil),                 // 91: pedido.DeleteServiceRequest
-	(*DeleteServiceResponse)(nil),                // 92: pedido.DeleteServiceResponse
-	(*AddPaymentRequest)(nil),                    // 93: pedido.AddPaymentRequest
-	(*AddPaymentResponse)(nil),                   // 94: pedido.AddPaymentResponse
-	(*DeletePaymentRequest)(nil),                 // 95: pedido.DeletePaymentRequest
-	(*DeletePaymentResponse)(nil),                // 96: pedido.DeletePaymentResponse
-	(*CancelPaymentRequest)(nil),                 // 97: pedido.CancelPaymentRequest
-	(*CancelPaymentResponse)(nil),                // 98: pedido.CancelPaymentResponse
-	(*ChangePaymentMethodRequest)(nil),           // 99: pedido.ChangePaymentMethodRequest
-	(*ChangePaymentMethodResponse)(nil),          // 100: pedido.ChangePaymentMethodResponse
-	(*ChangePaymentDateRequest)(nil),             // 101: pedido.ChangePaymentDateRequest
-	(*ChangePaymentDateResponse)(nil),            // 102: pedido.ChangePaymentDateResponse
-	(*SuggestPaymentCorrectionRequest)(nil),      // 103: pedido.SuggestPaymentCorrectionRequest
-	(*PaymentCorrectionTarget)(nil),              // 104: pedido.PaymentCorrectionTarget
-	(*SuggestPaymentCorrectionResponse)(nil),     // 105: pedido.SuggestPaymentCorrectionResponse
-	(*PaymentCorrectionSummary)(nil),             // 106: pedido.PaymentCorrectionSummary
-	(*PaymentCorrectionItem)(nil),                // 107: pedido.PaymentCorrectionItem
-	(*EffectuatePaymentsRequest)(nil),            // 108: pedido.EffectuatePaymentsRequest
-	(*EffectuatePaymentsResponse)(nil),           // 109: pedido.EffectuatePaymentsResponse
-	(*SendByEmailRequest)(nil),                   // 110: pedido.SendByEmailRequest
-	(*SendByEmailResponse)(nil),                  // 111: pedido.SendByEmailResponse
-	(*SendReminderRequest)(nil),                  // 112: pedido.SendReminderRequest
-	(*SendReminderResponse)(nil),                 // 113: pedido.SendReminderResponse
-	(*AplicaTabelaPrecoRequest)(nil),             // 114: pedido.AplicaTabelaPrecoRequest
-	(*AplicaTabelaPrecoResponse)(nil),            // 115: pedido.AplicaTabelaPrecoResponse
-	(*RecalcularComissaoRequest)(nil),            // 116: pedido.RecalcularComissaoRequest
-	(*RecalcularComissaoResponse)(nil),           // 117: pedido.RecalcularComissaoResponse
-	(*CommissionRecalculationNotice)(nil),        // 118: pedido.CommissionRecalculationNotice
-	(*RenumberRequest)(nil),                      // 119: pedido.RenumberRequest
-	(*RenumberResponse)(nil),                     // 120: pedido.RenumberResponse
-	(*RecalculateItemCostRequest)(nil),           // 121: pedido.RecalculateItemCostRequest
-	(*RecalculateItemCostResponse)(nil),          // 122: pedido.RecalculateItemCostResponse
-	(*Billing)(nil),                              // 123: pedido.Billing
-	(*BillingAutoCharge)(nil),                    // 124: pedido.BillingAutoCharge
-	(*ReportRequest)(nil),                        // 125: pedido.ReportRequest
-	(*ReportResponse)(nil),                       // 126: pedido.ReportResponse
-	(*DeviceInfo)(nil),                           // 127: pedido.DeviceInfo
-	(*OriginInfo)(nil),                           // 128: pedido.OriginInfo
-	(*OrderTag)(nil),                             // 129: pedido.OrderTag
-	(*OrderAcompanhamento)(nil),                  // 130: pedido.OrderAcompanhamento
-	(*SetAcompanhamentoRequest)(nil),             // 131: pedido.SetAcompanhamentoRequest
-	(*SetAcompanhamentoResponse)(nil),            // 132: pedido.SetAcompanhamentoResponse
-	(*Pedido)(nil),                               // 133: pedido.Pedido
-	(*ScheduledDelivery)(nil),                    // 134: pedido.ScheduledDelivery
-	(*ScheduledDeliveryItem)(nil),                // 135: pedido.ScheduledDeliveryItem
-	(*PartialNfe)(nil),                           // 136: pedido.PartialNfe
-	(*PartialNfeItem)(nil),                       // 137: pedido.PartialNfeItem
-	(*SetDeliveryScheduleRequest)(nil),           // 138: pedido.SetDeliveryScheduleRequest
-	(*SetDeliveryScheduleResponse)(nil),          // 139: pedido.SetDeliveryScheduleResponse
-	(*CustomerPurchase)(nil),                     // 140: pedido.CustomerPurchase
-	(*QrCodeDocumento)(nil),                      // 141: pedido.QrCodeDocumento
-	(*PedidoWebhook)(nil),                        // 142: pedido.PedidoWebhook
-	(*Warranty)(nil),                             // 143: pedido.Warranty
-	(*OnlineTransactionLink)(nil),                // 144: pedido.OnlineTransactionLink
-	(*TransactionsOnline)(nil),                   // 145: pedido.TransactionsOnline
-	(*PaymentMethod)(nil),                        // 146: pedido.PaymentMethod
-	(*CheckoutPaymentSelection)(nil),             // 147: pedido.CheckoutPaymentSelection
-	(*OrdemServico)(nil),                         // 148: pedido.OrdemServico
-	(*Contract)(nil),                             // 149: pedido.Contract
-	(*ContractReadjustment)(nil),                 // 150: pedido.ContractReadjustment
-	(*ContractServicesChange)(nil),               // 151: pedido.ContractServicesChange
-	(*ChangeContractServicesRequest)(nil),        // 152: pedido.ChangeContractServicesRequest
-	(*ChangeContractServicesResponse)(nil),       // 153: pedido.ChangeContractServicesResponse
-	(*ContractReadjustmentApplied)(nil),          // 154: pedido.ContractReadjustmentApplied
-	(*ChangeContractStatusRequest)(nil),          // 155: pedido.ChangeContractStatusRequest
-	(*ChangeContractStatusResponse)(nil),         // 156: pedido.ChangeContractStatusResponse
-	(*ReleaseCycleRequest)(nil),                  // 157: pedido.ReleaseCycleRequest
-	(*ReleaseCycleResponse)(nil),                 // 158: pedido.ReleaseCycleResponse
-	(*ExtendTrialRequest)(nil),                   // 159: pedido.ExtendTrialRequest
-	(*ExtendTrialResponse)(nil),                  // 160: pedido.ExtendTrialResponse
-	(*AdjustDueDateRequest)(nil),                 // 161: pedido.AdjustDueDateRequest
-	(*AdjustDueDateResponse)(nil),                // 162: pedido.AdjustDueDateResponse
-	(*BatchInfo)(nil),                            // 163: pedido.BatchInfo
-	(*SerialInfo)(nil),                           // 164: pedido.SerialInfo
-	(*Produto)(nil),                              // 165: pedido.Produto
-	(*ItemProducao)(nil),                         // 166: pedido.ItemProducao
-	(*Servico)(nil),                              // 167: pedido.Servico
-	(*ProdutoServicoNfse)(nil),                   // 168: pedido.ProdutoServicoNfse
-	(*ComposicaoServico)(nil),                    // 169: pedido.ComposicaoServico
-	(*Pagamento)(nil),                            // 170: pedido.Pagamento
-	(*Parcelas)(nil),                             // 171: pedido.Parcelas
-	(*Pessoa)(nil),                               // 172: pedido.Pessoa
-	(*Dfe)(nil),                                  // 173: pedido.Dfe
-	(*EmissaoAutomatica)(nil),                    // 174: pedido.EmissaoAutomatica
-	(*Nfe)(nil),                                  // 175: pedido.Nfe
-	(*Nfce)(nil),                                 // 176: pedido.Nfce
-	(*Nfse)(nil),                                 // 177: pedido.Nfse
-	(*LicenciamentoModel)(nil),                   // 178: pedido.LicenciamentoModel
-	(*PedidoVinculado)(nil),                      // 179: pedido.PedidoVinculado
-	(*DescontoAplicadosModel)(nil),               // 180: pedido.DescontoAplicadosModel
-	(*CupomAplicadoModel)(nil),                   // 181: pedido.CupomAplicadoModel
-	(*DescontoItemAplicado)(nil),                 // 182: pedido.DescontoItemAplicado
-	(*CashbackAplicadosModel)(nil),               // 183: pedido.CashbackAplicadosModel
-	(*Partnership)(nil),                          // 184: pedido.Partnership
-	(*ConfirmationOrderReceipt)(nil),             // 185: pedido.ConfirmationOrderReceipt
-	(*CuponsSorteio)(nil),                        // 186: pedido.CuponsSorteio
-	(*DfeDanfeRequest)(nil),                      // 187: pedido.DfeDanfeRequest
-	(*DfeDanfeResponse)(nil),                     // 188: pedido.DfeDanfeResponse
-	(*LeDocumentoIaRequest)(nil),                 // 189: pedido.LeDocumentoIaRequest
-	(*LeDocumentoIaResponse)(nil),                // 190: pedido.LeDocumentoIaResponse
-	(*ImportRequest)(nil),                        // 191: pedido.ImportRequest
-	(*ImportResponse)(nil),                       // 192: pedido.ImportResponse
-	(*SendPaymentLinkRequest)(nil),               // 193: pedido.SendPaymentLinkRequest
-	(*SimulaClienteSemComprarRequest)(nil),       // 194: pedido.SimulaClienteSemComprarRequest
-	(*SimulaClienteSemComprarResponse)(nil),      // 195: pedido.SimulaClienteSemComprarResponse
-	(*SimulaClienteSemComprarItem)(nil),          // 196: pedido.SimulaClienteSemComprarItem
-	(*SimulaCobrancaRequest)(nil),                // 197: pedido.SimulaCobrancaRequest
-	(*SimulaCobrancaResponse)(nil),               // 198: pedido.SimulaCobrancaResponse
-	(*SimulaCobrancaItem)(nil),                   // 199: pedido.SimulaCobrancaItem
-	(*SendPaymentLinkResponse)(nil),              // 200: pedido.SendPaymentLinkResponse
-	(*GenerateBoletosRequest)(nil),               // 201: pedido.GenerateBoletosRequest
-	(*GenerateBoletosResponse)(nil),              // 202: pedido.GenerateBoletosResponse
-	(*GeneratedBoleto)(nil),                      // 203: pedido.GeneratedBoleto
-	(*WhatsappWebEnvio)(nil),                     // 204: pedido.WhatsappWebEnvio
-	(*MesclaPedidosRequest)(nil),                 // 205: pedido.MesclaPedidosRequest
-	(*MesclaPedidosResponse)(nil),                // 206: pedido.MesclaPedidosResponse
-	(*AddPedidoVinculadoRequest)(nil),            // 207: pedido.AddPedidoVinculadoRequest
-	(*AddPedidoVinculadoResponse)(nil),           // 208: pedido.AddPedidoVinculadoResponse
-	(*DeletePedidoVinculadoRequest)(nil),         // 209: pedido.DeletePedidoVinculadoRequest
-	(*DeletePedidoVinculadoResponse)(nil),        // 210: pedido.DeletePedidoVinculadoResponse
-	(*EnviaNFeRequest)(nil),                      // 211: pedido.EnviaNFeRequest
-	(*EnviaNFeItem)(nil),                         // 212: pedido.EnviaNFeItem
-	(*EnviaNFeResponse)(nil),                     // 213: pedido.EnviaNFeResponse
-	(*SincronizaNFeRequest)(nil),                 // 214: pedido.SincronizaNFeRequest
-	(*SincronizaNFeResponse)(nil),                // 215: pedido.SincronizaNFeResponse
-	(*SincronizaPessoaRequest)(nil),              // 216: pedido.SincronizaPessoaRequest
-	(*SincronizaPessoaResponse)(nil),             // 217: pedido.SincronizaPessoaResponse
-	(*VinculoNfManualRequest)(nil),               // 218: pedido.VinculoNfManualRequest
-	(*VinculoNfManualResponse)(nil),              // 219: pedido.VinculoNfManualResponse
-	(*PrintPedidoRequest)(nil),                   // 220: pedido.PrintPedidoRequest
-	(*PrintPedidoResponse)(nil),                  // 221: pedido.PrintPedidoResponse
-	(*CorrecaoMovimentacaoRequest)(nil),          // 222: pedido.CorrecaoMovimentacaoRequest
-	(*CorrecaoMovimentacaoResponse)(nil),         // 223: pedido.CorrecaoMovimentacaoResponse
-	(*DeliveryInfo)(nil),                         // 224: pedido.DeliveryInfo
-	(*DeliveryStatusHistory)(nil),                // 225: pedido.DeliveryStatusHistory
-	(*DeliveryAddress)(nil),                      // 226: pedido.DeliveryAddress
-	(*ReorderItemsRequest)(nil),                  // 227: pedido.ReorderItemsRequest
-	(*ReorderItemsResponse)(nil),                 // 228: pedido.ReorderItemsResponse
-	(*DashboardGrupoRequest)(nil),                // 229: pedido.DashboardGrupoRequest
-	(*ResumoVendasEmpresa)(nil),                  // 230: pedido.ResumoVendasEmpresa
-	(*DashboardGrupoResponse)(nil),               // 231: pedido.DashboardGrupoResponse
-	(*DashboardOrcamentosRequest)(nil),           // 232: pedido.DashboardOrcamentosRequest
-	(*DashboardOrcamentosTotais)(nil),            // 233: pedido.DashboardOrcamentosTotais
-	(*DashboardOrcamentosGrupo)(nil),             // 234: pedido.DashboardOrcamentosGrupo
-	(*DashboardOrcamentosPeriodo)(nil),           // 235: pedido.DashboardOrcamentosPeriodo
-	(*DashboardOrcamentosResponse)(nil),          // 236: pedido.DashboardOrcamentosResponse
-	(*FaixaResumoVendas)(nil),                    // 237: pedido.FaixaResumoVendas
-	(*ResumoVendasPorVendedorRequest)(nil),       // 238: pedido.ResumoVendasPorVendedorRequest
-	(*TotalVendasVendedor)(nil),                  // 239: pedido.TotalVendasVendedor
-	(*ResumoVendasPorVendedorResponse)(nil),      // 240: pedido.ResumoVendasPorVendedorResponse
-	nil,                                          // 241: pedido.Pedido.CustomFieldsEntry
-	(*Contract_LastAccess)(nil),                  // 242: pedido.Contract.LastAccess
-	(*LicenciamentoModel_UltimoAcesso)(nil),      // 243: pedido.LicenciamentoModel.UltimoAcesso
-	(*metadata.FieldMask)(nil),                   // 244: metadata.FieldMask
-	(metadata.Boolean)(0),                        // 245: metadata.Boolean
-	(*timestamppb.Timestamp)(nil),                // 246: google.protobuf.Timestamp
-	(*filter.Filter)(nil),                        // 247: Filter
-	(*filemanager.File)(nil),                     // 248: filemanager.File
-	(filemanager.FileApprovalStatus)(0),          // 249: filemanager.FileApprovalStatus
-	(exports.ExportFormat)(0),                    // 250: exports.ExportFormat
-	(*exports.ExportResponse)(nil),               // 251: exports.ExportResponse
-	(*PedidoEvent)(nil),                          // 252: pedido.PedidoEvent
-	(*report.Response)(nil),                      // 253: report.Response
-	(*metadata.BasicFields)(nil),                 // 254: metadata.BasicFields
-	(*Otica)(nil),                                // 255: pedido.Otica
-	(*Farmacia)(nil),                             // 256: pedido.Farmacia
-	(*model.Reservation)(nil),                    // 257: rentcarmodel.Reservation
-	(*ConsumptionControl)(nil),                   // 258: pedido.ConsumptionControl
-	(readjustmentplan.TipoReajuste)(0),           // 259: readjustmentplan.TipoReajuste
-	(*imports.ImportResponse)(nil),               // 260: imports.ImportResponse
-	(*inactivityrule.InactivityRule)(nil),        // 261: inactivityrule.InactivityRule
-	(*billingplan.BillingPlan)(nil),              // 262: billingplan.BillingPlan
-	(*structpb.Struct)(nil),                      // 263: google.protobuf.Struct
+	(*CreateFromAgendaEventRequest)(nil),         // 44: pedido.CreateFromAgendaEventRequest
+	(*CreateFromAgendaEventResponse)(nil),        // 45: pedido.CreateFromAgendaEventResponse
+	(*CancelPedidoResponse)(nil),                 // 46: pedido.CancelPedidoResponse
+	(*ClonePedidoRequest)(nil),                   // 47: pedido.ClonePedidoRequest
+	(*ClonePedidoResponse)(nil),                  // 48: pedido.ClonePedidoResponse
+	(*ListRepurchasesRequest)(nil),               // 49: pedido.ListRepurchasesRequest
+	(*ListRepurchasesResponse)(nil),              // 50: pedido.ListRepurchasesResponse
+	(*Repurchase)(nil),                           // 51: pedido.Repurchase
+	(*RepurchaseEvent)(nil),                      // 52: pedido.RepurchaseEvent
+	(*SendRepurchaseReminderRequest)(nil),        // 53: pedido.SendRepurchaseReminderRequest
+	(*SendRepurchaseReminderResponse)(nil),       // 54: pedido.SendRepurchaseReminderResponse
+	(*DismissRepurchaseReminderRequest)(nil),     // 55: pedido.DismissRepurchaseReminderRequest
+	(*DismissRepurchaseReminderResponse)(nil),    // 56: pedido.DismissRepurchaseReminderResponse
+	(*PostponeRepurchaseReminderRequest)(nil),    // 57: pedido.PostponeRepurchaseReminderRequest
+	(*PostponeRepurchaseReminderResponse)(nil),   // 58: pedido.PostponeRepurchaseReminderResponse
+	(*ReactivateRepurchaseReminderRequest)(nil),  // 59: pedido.ReactivateRepurchaseReminderRequest
+	(*ReactivateRepurchaseReminderResponse)(nil), // 60: pedido.ReactivateRepurchaseReminderResponse
+	(*SuggestRepurchaseDaysRequest)(nil),         // 61: pedido.SuggestRepurchaseDaysRequest
+	(*SuggestRepurchaseDaysResponse)(nil),        // 62: pedido.SuggestRepurchaseDaysResponse
+	(*PreviewRepurchaseReminderRequest)(nil),     // 63: pedido.PreviewRepurchaseReminderRequest
+	(*PreviewRepurchaseReminderResponse)(nil),    // 64: pedido.PreviewRepurchaseReminderResponse
+	(*ConfirmOrderReceiptRequest)(nil),           // 65: pedido.ConfirmOrderReceiptRequest
+	(*ConfirmOrderReceiptResponse)(nil),          // 66: pedido.ConfirmOrderReceiptResponse
+	(*AddFilesRequest)(nil),                      // 67: pedido.AddFilesRequest
+	(*AddFilesResponse)(nil),                     // 68: pedido.AddFilesResponse
+	(*RemoveFilesRequest)(nil),                   // 69: pedido.RemoveFilesRequest
+	(*RemoveFilesResponse)(nil),                  // 70: pedido.RemoveFilesResponse
+	(*SetFileApprovalRequest)(nil),               // 71: pedido.SetFileApprovalRequest
+	(*SetFileApprovalResponse)(nil),              // 72: pedido.SetFileApprovalResponse
+	(*ExportOrdersRequest)(nil),                  // 73: pedido.ExportOrdersRequest
+	(*ExportOrdersResponse)(nil),                 // 74: pedido.ExportOrdersResponse
+	(*SendReviewEmailRequest)(nil),               // 75: pedido.SendReviewEmailRequest
+	(*SendReviewEmailResponse)(nil),              // 76: pedido.SendReviewEmailResponse
+	(*GetPedidoRequest)(nil),                     // 77: pedido.GetPedidoRequest
+	(*GetPedidoResponse)(nil),                    // 78: pedido.GetPedidoResponse
+	(*GenerateFromOrcamentoRequest)(nil),         // 79: pedido.GenerateFromOrcamentoRequest
+	(*OrcamentoItemSerial)(nil),                  // 80: pedido.OrcamentoItemSerial
+	(*GenerateFromOrcamentoResponse)(nil),        // 81: pedido.GenerateFromOrcamentoResponse
+	(*ListPedidoResponse)(nil),                   // 82: pedido.ListPedidoResponse
+	(*AddProductRequest)(nil),                    // 83: pedido.AddProductRequest
+	(*AddProductResponse)(nil),                   // 84: pedido.AddProductResponse
+	(*UpdateProductRequest)(nil),                 // 85: pedido.UpdateProductRequest
+	(*UpdateProductResponse)(nil),                // 86: pedido.UpdateProductResponse
+	(*DeleteProductRequest)(nil),                 // 87: pedido.DeleteProductRequest
+	(*DeleteProductResponse)(nil),                // 88: pedido.DeleteProductResponse
+	(*AddServiceRequest)(nil),                    // 89: pedido.AddServiceRequest
+	(*AddServiceResponse)(nil),                   // 90: pedido.AddServiceResponse
+	(*UpdateServiceRequest)(nil),                 // 91: pedido.UpdateServiceRequest
+	(*UpdateServiceResponse)(nil),                // 92: pedido.UpdateServiceResponse
+	(*DeleteServiceRequest)(nil),                 // 93: pedido.DeleteServiceRequest
+	(*DeleteServiceResponse)(nil),                // 94: pedido.DeleteServiceResponse
+	(*AddPaymentRequest)(nil),                    // 95: pedido.AddPaymentRequest
+	(*AddPaymentResponse)(nil),                   // 96: pedido.AddPaymentResponse
+	(*DeletePaymentRequest)(nil),                 // 97: pedido.DeletePaymentRequest
+	(*DeletePaymentResponse)(nil),                // 98: pedido.DeletePaymentResponse
+	(*CancelPaymentRequest)(nil),                 // 99: pedido.CancelPaymentRequest
+	(*CancelPaymentResponse)(nil),                // 100: pedido.CancelPaymentResponse
+	(*ChangePaymentMethodRequest)(nil),           // 101: pedido.ChangePaymentMethodRequest
+	(*ChangePaymentMethodResponse)(nil),          // 102: pedido.ChangePaymentMethodResponse
+	(*ChangePaymentDateRequest)(nil),             // 103: pedido.ChangePaymentDateRequest
+	(*ChangePaymentDateResponse)(nil),            // 104: pedido.ChangePaymentDateResponse
+	(*SuggestPaymentCorrectionRequest)(nil),      // 105: pedido.SuggestPaymentCorrectionRequest
+	(*PaymentCorrectionTarget)(nil),              // 106: pedido.PaymentCorrectionTarget
+	(*SuggestPaymentCorrectionResponse)(nil),     // 107: pedido.SuggestPaymentCorrectionResponse
+	(*PaymentCorrectionSummary)(nil),             // 108: pedido.PaymentCorrectionSummary
+	(*PaymentCorrectionItem)(nil),                // 109: pedido.PaymentCorrectionItem
+	(*EffectuatePaymentsRequest)(nil),            // 110: pedido.EffectuatePaymentsRequest
+	(*EffectuatePaymentsResponse)(nil),           // 111: pedido.EffectuatePaymentsResponse
+	(*SendByEmailRequest)(nil),                   // 112: pedido.SendByEmailRequest
+	(*SendByEmailResponse)(nil),                  // 113: pedido.SendByEmailResponse
+	(*SendReminderRequest)(nil),                  // 114: pedido.SendReminderRequest
+	(*SendReminderResponse)(nil),                 // 115: pedido.SendReminderResponse
+	(*AplicaTabelaPrecoRequest)(nil),             // 116: pedido.AplicaTabelaPrecoRequest
+	(*AplicaTabelaPrecoResponse)(nil),            // 117: pedido.AplicaTabelaPrecoResponse
+	(*RecalcularComissaoRequest)(nil),            // 118: pedido.RecalcularComissaoRequest
+	(*RecalcularComissaoResponse)(nil),           // 119: pedido.RecalcularComissaoResponse
+	(*CommissionRecalculationNotice)(nil),        // 120: pedido.CommissionRecalculationNotice
+	(*RenumberRequest)(nil),                      // 121: pedido.RenumberRequest
+	(*RenumberResponse)(nil),                     // 122: pedido.RenumberResponse
+	(*RecalculateItemCostRequest)(nil),           // 123: pedido.RecalculateItemCostRequest
+	(*RecalculateItemCostResponse)(nil),          // 124: pedido.RecalculateItemCostResponse
+	(*Billing)(nil),                              // 125: pedido.Billing
+	(*BillingAutoCharge)(nil),                    // 126: pedido.BillingAutoCharge
+	(*ReportRequest)(nil),                        // 127: pedido.ReportRequest
+	(*ReportResponse)(nil),                       // 128: pedido.ReportResponse
+	(*DeviceInfo)(nil),                           // 129: pedido.DeviceInfo
+	(*OriginInfo)(nil),                           // 130: pedido.OriginInfo
+	(*OrderTag)(nil),                             // 131: pedido.OrderTag
+	(*OrderAcompanhamento)(nil),                  // 132: pedido.OrderAcompanhamento
+	(*SetAcompanhamentoRequest)(nil),             // 133: pedido.SetAcompanhamentoRequest
+	(*SetAcompanhamentoResponse)(nil),            // 134: pedido.SetAcompanhamentoResponse
+	(*Pedido)(nil),                               // 135: pedido.Pedido
+	(*ScheduledDelivery)(nil),                    // 136: pedido.ScheduledDelivery
+	(*ScheduledDeliveryItem)(nil),                // 137: pedido.ScheduledDeliveryItem
+	(*PartialNfe)(nil),                           // 138: pedido.PartialNfe
+	(*PartialNfeItem)(nil),                       // 139: pedido.PartialNfeItem
+	(*SetDeliveryScheduleRequest)(nil),           // 140: pedido.SetDeliveryScheduleRequest
+	(*SetDeliveryScheduleResponse)(nil),          // 141: pedido.SetDeliveryScheduleResponse
+	(*CustomerPurchase)(nil),                     // 142: pedido.CustomerPurchase
+	(*QrCodeDocumento)(nil),                      // 143: pedido.QrCodeDocumento
+	(*PedidoWebhook)(nil),                        // 144: pedido.PedidoWebhook
+	(*Warranty)(nil),                             // 145: pedido.Warranty
+	(*OnlineTransactionLink)(nil),                // 146: pedido.OnlineTransactionLink
+	(*TransactionsOnline)(nil),                   // 147: pedido.TransactionsOnline
+	(*PaymentMethod)(nil),                        // 148: pedido.PaymentMethod
+	(*CheckoutPaymentSelection)(nil),             // 149: pedido.CheckoutPaymentSelection
+	(*OrdemServico)(nil),                         // 150: pedido.OrdemServico
+	(*Contract)(nil),                             // 151: pedido.Contract
+	(*ContractReadjustment)(nil),                 // 152: pedido.ContractReadjustment
+	(*ContractServicesChange)(nil),               // 153: pedido.ContractServicesChange
+	(*ChangeContractServicesRequest)(nil),        // 154: pedido.ChangeContractServicesRequest
+	(*ChangeContractServicesResponse)(nil),       // 155: pedido.ChangeContractServicesResponse
+	(*ContractReadjustmentApplied)(nil),          // 156: pedido.ContractReadjustmentApplied
+	(*ChangeContractStatusRequest)(nil),          // 157: pedido.ChangeContractStatusRequest
+	(*ChangeContractStatusResponse)(nil),         // 158: pedido.ChangeContractStatusResponse
+	(*ReleaseCycleRequest)(nil),                  // 159: pedido.ReleaseCycleRequest
+	(*ReleaseCycleResponse)(nil),                 // 160: pedido.ReleaseCycleResponse
+	(*ExtendTrialRequest)(nil),                   // 161: pedido.ExtendTrialRequest
+	(*ExtendTrialResponse)(nil),                  // 162: pedido.ExtendTrialResponse
+	(*AdjustDueDateRequest)(nil),                 // 163: pedido.AdjustDueDateRequest
+	(*AdjustDueDateResponse)(nil),                // 164: pedido.AdjustDueDateResponse
+	(*BatchInfo)(nil),                            // 165: pedido.BatchInfo
+	(*SerialInfo)(nil),                           // 166: pedido.SerialInfo
+	(*Produto)(nil),                              // 167: pedido.Produto
+	(*ItemProducao)(nil),                         // 168: pedido.ItemProducao
+	(*Servico)(nil),                              // 169: pedido.Servico
+	(*ProdutoServicoNfse)(nil),                   // 170: pedido.ProdutoServicoNfse
+	(*ComposicaoServico)(nil),                    // 171: pedido.ComposicaoServico
+	(*Pagamento)(nil),                            // 172: pedido.Pagamento
+	(*Parcelas)(nil),                             // 173: pedido.Parcelas
+	(*Pessoa)(nil),                               // 174: pedido.Pessoa
+	(*Dfe)(nil),                                  // 175: pedido.Dfe
+	(*EmissaoAutomatica)(nil),                    // 176: pedido.EmissaoAutomatica
+	(*Nfe)(nil),                                  // 177: pedido.Nfe
+	(*Nfce)(nil),                                 // 178: pedido.Nfce
+	(*Nfse)(nil),                                 // 179: pedido.Nfse
+	(*LicenciamentoModel)(nil),                   // 180: pedido.LicenciamentoModel
+	(*PedidoVinculado)(nil),                      // 181: pedido.PedidoVinculado
+	(*DescontoAplicadosModel)(nil),               // 182: pedido.DescontoAplicadosModel
+	(*CupomAplicadoModel)(nil),                   // 183: pedido.CupomAplicadoModel
+	(*DescontoItemAplicado)(nil),                 // 184: pedido.DescontoItemAplicado
+	(*CashbackAplicadosModel)(nil),               // 185: pedido.CashbackAplicadosModel
+	(*Partnership)(nil),                          // 186: pedido.Partnership
+	(*ConfirmationOrderReceipt)(nil),             // 187: pedido.ConfirmationOrderReceipt
+	(*CuponsSorteio)(nil),                        // 188: pedido.CuponsSorteio
+	(*DfeDanfeRequest)(nil),                      // 189: pedido.DfeDanfeRequest
+	(*DfeDanfeResponse)(nil),                     // 190: pedido.DfeDanfeResponse
+	(*LeDocumentoIaRequest)(nil),                 // 191: pedido.LeDocumentoIaRequest
+	(*LeDocumentoIaResponse)(nil),                // 192: pedido.LeDocumentoIaResponse
+	(*ImportRequest)(nil),                        // 193: pedido.ImportRequest
+	(*ImportResponse)(nil),                       // 194: pedido.ImportResponse
+	(*SendPaymentLinkRequest)(nil),               // 195: pedido.SendPaymentLinkRequest
+	(*SimulaClienteSemComprarRequest)(nil),       // 196: pedido.SimulaClienteSemComprarRequest
+	(*SimulaClienteSemComprarResponse)(nil),      // 197: pedido.SimulaClienteSemComprarResponse
+	(*SimulaClienteSemComprarItem)(nil),          // 198: pedido.SimulaClienteSemComprarItem
+	(*SimulaCobrancaRequest)(nil),                // 199: pedido.SimulaCobrancaRequest
+	(*SimulaCobrancaResponse)(nil),               // 200: pedido.SimulaCobrancaResponse
+	(*SimulaCobrancaItem)(nil),                   // 201: pedido.SimulaCobrancaItem
+	(*SendPaymentLinkResponse)(nil),              // 202: pedido.SendPaymentLinkResponse
+	(*GenerateBoletosRequest)(nil),               // 203: pedido.GenerateBoletosRequest
+	(*GenerateBoletosResponse)(nil),              // 204: pedido.GenerateBoletosResponse
+	(*GeneratedBoleto)(nil),                      // 205: pedido.GeneratedBoleto
+	(*WhatsappWebEnvio)(nil),                     // 206: pedido.WhatsappWebEnvio
+	(*MesclaPedidosRequest)(nil),                 // 207: pedido.MesclaPedidosRequest
+	(*MesclaPedidosResponse)(nil),                // 208: pedido.MesclaPedidosResponse
+	(*AddPedidoVinculadoRequest)(nil),            // 209: pedido.AddPedidoVinculadoRequest
+	(*AddPedidoVinculadoResponse)(nil),           // 210: pedido.AddPedidoVinculadoResponse
+	(*DeletePedidoVinculadoRequest)(nil),         // 211: pedido.DeletePedidoVinculadoRequest
+	(*DeletePedidoVinculadoResponse)(nil),        // 212: pedido.DeletePedidoVinculadoResponse
+	(*EnviaNFeRequest)(nil),                      // 213: pedido.EnviaNFeRequest
+	(*EnviaNFeItem)(nil),                         // 214: pedido.EnviaNFeItem
+	(*EnviaNFeResponse)(nil),                     // 215: pedido.EnviaNFeResponse
+	(*SincronizaNFeRequest)(nil),                 // 216: pedido.SincronizaNFeRequest
+	(*SincronizaNFeResponse)(nil),                // 217: pedido.SincronizaNFeResponse
+	(*SincronizaPessoaRequest)(nil),              // 218: pedido.SincronizaPessoaRequest
+	(*SincronizaPessoaResponse)(nil),             // 219: pedido.SincronizaPessoaResponse
+	(*VinculoNfManualRequest)(nil),               // 220: pedido.VinculoNfManualRequest
+	(*VinculoNfManualResponse)(nil),              // 221: pedido.VinculoNfManualResponse
+	(*PrintPedidoRequest)(nil),                   // 222: pedido.PrintPedidoRequest
+	(*PrintPedidoResponse)(nil),                  // 223: pedido.PrintPedidoResponse
+	(*CorrecaoMovimentacaoRequest)(nil),          // 224: pedido.CorrecaoMovimentacaoRequest
+	(*CorrecaoMovimentacaoResponse)(nil),         // 225: pedido.CorrecaoMovimentacaoResponse
+	(*DeliveryInfo)(nil),                         // 226: pedido.DeliveryInfo
+	(*DeliveryStatusHistory)(nil),                // 227: pedido.DeliveryStatusHistory
+	(*DeliveryAddress)(nil),                      // 228: pedido.DeliveryAddress
+	(*ReorderItemsRequest)(nil),                  // 229: pedido.ReorderItemsRequest
+	(*ReorderItemsResponse)(nil),                 // 230: pedido.ReorderItemsResponse
+	(*DashboardGrupoRequest)(nil),                // 231: pedido.DashboardGrupoRequest
+	(*ResumoVendasEmpresa)(nil),                  // 232: pedido.ResumoVendasEmpresa
+	(*DashboardGrupoResponse)(nil),               // 233: pedido.DashboardGrupoResponse
+	(*DashboardOrcamentosRequest)(nil),           // 234: pedido.DashboardOrcamentosRequest
+	(*DashboardOrcamentosTotais)(nil),            // 235: pedido.DashboardOrcamentosTotais
+	(*DashboardOrcamentosGrupo)(nil),             // 236: pedido.DashboardOrcamentosGrupo
+	(*DashboardOrcamentosPeriodo)(nil),           // 237: pedido.DashboardOrcamentosPeriodo
+	(*DashboardOrcamentosResponse)(nil),          // 238: pedido.DashboardOrcamentosResponse
+	(*FaixaResumoVendas)(nil),                    // 239: pedido.FaixaResumoVendas
+	(*ResumoVendasPorVendedorRequest)(nil),       // 240: pedido.ResumoVendasPorVendedorRequest
+	(*TotalVendasVendedor)(nil),                  // 241: pedido.TotalVendasVendedor
+	(*ResumoVendasPorVendedorResponse)(nil),      // 242: pedido.ResumoVendasPorVendedorResponse
+	nil,                                          // 243: pedido.Pedido.CustomFieldsEntry
+	(*Contract_LastAccess)(nil),                  // 244: pedido.Contract.LastAccess
+	(*LicenciamentoModel_UltimoAcesso)(nil),      // 245: pedido.LicenciamentoModel.UltimoAcesso
+	(*metadata.FieldMask)(nil),                   // 246: metadata.FieldMask
+	(metadata.Boolean)(0),                        // 247: metadata.Boolean
+	(*timestamppb.Timestamp)(nil),                // 248: google.protobuf.Timestamp
+	(*filter.Filter)(nil),                        // 249: Filter
+	(*filemanager.File)(nil),                     // 250: filemanager.File
+	(filemanager.FileApprovalStatus)(0),          // 251: filemanager.FileApprovalStatus
+	(exports.ExportFormat)(0),                    // 252: exports.ExportFormat
+	(*exports.ExportResponse)(nil),               // 253: exports.ExportResponse
+	(*PedidoEvent)(nil),                          // 254: pedido.PedidoEvent
+	(*report.Response)(nil),                      // 255: report.Response
+	(*metadata.BasicFields)(nil),                 // 256: metadata.BasicFields
+	(*Otica)(nil),                                // 257: pedido.Otica
+	(*Farmacia)(nil),                             // 258: pedido.Farmacia
+	(*model.Reservation)(nil),                    // 259: rentcarmodel.Reservation
+	(*ConsumptionControl)(nil),                   // 260: pedido.ConsumptionControl
+	(readjustmentplan.TipoReajuste)(0),           // 261: readjustmentplan.TipoReajuste
+	(*imports.ImportResponse)(nil),               // 262: imports.ImportResponse
+	(*inactivityrule.InactivityRule)(nil),        // 263: inactivityrule.InactivityRule
+	(*billingplan.BillingPlan)(nil),              // 264: billingplan.BillingPlan
+	(*structpb.Struct)(nil),                      // 265: google.protobuf.Struct
 }
 var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	21,  // 0: pedido.GetQuickProdutosResponse.maisVendidos:type_name -> pedido.QuickProduto
@@ -21891,461 +22026,466 @@ var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	26,  // 4: pedido.EnviarProducaoResponse.jobs:type_name -> pedido.ProducaoJob
 	28,  // 5: pedido.ConfirmarImpressaoProducaoRequest.itens:type_name -> pedido.ConfirmacaoImpressaoItem
 	34,  // 6: pedido.WarrantyDashboardResponse.breakdownMensal:type_name -> pedido.WarrantyDashboardMes
-	133, // 7: pedido.CreatePedidoRequest.pedido:type_name -> pedido.Pedido
-	133, // 8: pedido.CreatePedidoResponse.pedido:type_name -> pedido.Pedido
-	133, // 9: pedido.UpdatePedidoRequest.pedido:type_name -> pedido.Pedido
-	244, // 10: pedido.UpdatePedidoRequest.update_mask:type_name -> metadata.FieldMask
-	133, // 11: pedido.UpdatePedidoResponse.pedido:type_name -> pedido.Pedido
-	133, // 12: pedido.ListPedidoRequest.pedido:type_name -> pedido.Pedido
-	245, // 13: pedido.ListPedidoRequest.merged:type_name -> metadata.Boolean
-	245, // 14: pedido.ListPedidoRequest.seller_only:type_name -> metadata.Boolean
-	245, // 15: pedido.ListPedidoRequest.generated_nfe:type_name -> metadata.Boolean
-	245, // 16: pedido.ListPedidoRequest.generated_nfce:type_name -> metadata.Boolean
-	246, // 17: pedido.ListPedidoRequest.due_date_gte:type_name -> google.protobuf.Timestamp
-	246, // 18: pedido.ListPedidoRequest.due_date_lte:type_name -> google.protobuf.Timestamp
-	246, // 19: pedido.ListPedidoRequest.created_at_gte:type_name -> google.protobuf.Timestamp
-	246, // 20: pedido.ListPedidoRequest.created_at_lte:type_name -> google.protobuf.Timestamp
-	246, // 21: pedido.ListPedidoRequest.closeDateGte:type_name -> google.protobuf.Timestamp
-	246, // 22: pedido.ListPedidoRequest.closeDateLte:type_name -> google.protobuf.Timestamp
-	246, // 23: pedido.ListPedidoRequest.deliveryDateGte:type_name -> google.protobuf.Timestamp
-	246, // 24: pedido.ListPedidoRequest.deliveryDateLte:type_name -> google.protobuf.Timestamp
-	246, // 25: pedido.ListPedidoRequest.recurrenceDateGte:type_name -> google.protobuf.Timestamp
-	246, // 26: pedido.ListPedidoRequest.recurrenceDateLte:type_name -> google.protobuf.Timestamp
-	246, // 27: pedido.ListPedidoRequest.dataHoraRegistroGte:type_name -> google.protobuf.Timestamp
-	246, // 28: pedido.ListPedidoRequest.dataHoraRegistroLte:type_name -> google.protobuf.Timestamp
-	247, // 29: pedido.ListPedidoRequest.filter:type_name -> Filter
-	133, // 30: pedido.CancelPedidoResponse.pedido:type_name -> pedido.Pedido
-	133, // 31: pedido.ClonePedidoResponse.pedido:type_name -> pedido.Pedido
-	246, // 32: pedido.ListRepurchasesRequest.from:type_name -> google.protobuf.Timestamp
-	246, // 33: pedido.ListRepurchasesRequest.to:type_name -> google.protobuf.Timestamp
-	0,   // 34: pedido.ListRepurchasesRequest.statuses:type_name -> pedido.RepurchaseStatus
-	49,  // 35: pedido.ListRepurchasesResponse.repurchases:type_name -> pedido.Repurchase
-	246, // 36: pedido.Repurchase.purchased_at:type_name -> google.protobuf.Timestamp
-	246, // 37: pedido.Repurchase.remind_at:type_name -> google.protobuf.Timestamp
-	0,   // 38: pedido.Repurchase.status:type_name -> pedido.RepurchaseStatus
-	246, // 39: pedido.Repurchase.handled_at:type_name -> google.protobuf.Timestamp
-	50,  // 40: pedido.Repurchase.history:type_name -> pedido.RepurchaseEvent
-	246, // 41: pedido.RepurchaseEvent.at:type_name -> google.protobuf.Timestamp
-	49,  // 42: pedido.PostponeRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
-	49,  // 43: pedido.ReactivateRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
-	133, // 44: pedido.ConfirmOrderReceiptResponse.pedido:type_name -> pedido.Pedido
-	248, // 45: pedido.AddFilesRequest.files:type_name -> filemanager.File
-	133, // 46: pedido.AddFilesResponse.pedido:type_name -> pedido.Pedido
-	133, // 47: pedido.RemoveFilesResponse.pedido:type_name -> pedido.Pedido
-	249, // 48: pedido.SetFileApprovalRequest.status:type_name -> filemanager.FileApprovalStatus
-	133, // 49: pedido.SetFileApprovalResponse.pedido:type_name -> pedido.Pedido
-	250, // 50: pedido.ExportOrdersRequest.format:type_name -> exports.ExportFormat
-	247, // 51: pedido.ExportOrdersRequest.filter:type_name -> Filter
-	251, // 52: pedido.ExportOrdersResponse.export:type_name -> exports.ExportResponse
-	133, // 53: pedido.GetPedidoResponse.pedido:type_name -> pedido.Pedido
-	3,   // 54: pedido.GenerateFromOrcamentoRequest.type:type_name -> pedido.TipoMovimentacao
-	78,  // 55: pedido.GenerateFromOrcamentoRequest.itens_serial:type_name -> pedido.OrcamentoItemSerial
-	164, // 56: pedido.OrcamentoItemSerial.serial:type_name -> pedido.SerialInfo
-	133, // 57: pedido.GenerateFromOrcamentoResponse.pedido:type_name -> pedido.Pedido
-	133, // 58: pedido.ListPedidoResponse.pedidoList:type_name -> pedido.Pedido
-	3,   // 59: pedido.AddProductRequest.type:type_name -> pedido.TipoMovimentacao
-	165, // 60: pedido.AddProductRequest.product:type_name -> pedido.Produto
-	133, // 61: pedido.AddProductResponse.pedido:type_name -> pedido.Pedido
-	165, // 62: pedido.AddProductResponse.product:type_name -> pedido.Produto
-	165, // 63: pedido.UpdateProductRequest.product:type_name -> pedido.Produto
-	133, // 64: pedido.UpdateProductResponse.pedido:type_name -> pedido.Pedido
-	165, // 65: pedido.UpdateProductResponse.product:type_name -> pedido.Produto
-	133, // 66: pedido.DeleteProductResponse.pedido:type_name -> pedido.Pedido
-	3,   // 67: pedido.AddServiceRequest.type:type_name -> pedido.TipoMovimentacao
-	167, // 68: pedido.AddServiceRequest.service:type_name -> pedido.Servico
-	133, // 69: pedido.AddServiceResponse.pedido:type_name -> pedido.Pedido
-	167, // 70: pedido.AddServiceResponse.service:type_name -> pedido.Servico
-	167, // 71: pedido.UpdateServiceRequest.service:type_name -> pedido.Servico
-	133, // 72: pedido.UpdateServiceResponse.pedido:type_name -> pedido.Pedido
-	167, // 73: pedido.UpdateServiceResponse.service:type_name -> pedido.Servico
-	133, // 74: pedido.DeleteServiceResponse.pedido:type_name -> pedido.Pedido
-	170, // 75: pedido.AddPaymentRequest.payments:type_name -> pedido.Pagamento
-	133, // 76: pedido.AddPaymentResponse.pedido:type_name -> pedido.Pedido
-	170, // 77: pedido.AddPaymentResponse.pagamento:type_name -> pedido.Pagamento
-	133, // 78: pedido.AddPaymentResponse.pedidos:type_name -> pedido.Pedido
-	133, // 79: pedido.DeletePaymentResponse.pedido:type_name -> pedido.Pedido
-	133, // 80: pedido.CancelPaymentResponse.pedido:type_name -> pedido.Pedido
-	133, // 81: pedido.ChangePaymentMethodResponse.pedido:type_name -> pedido.Pedido
-	246, // 82: pedido.ChangePaymentDateRequest.paid_at:type_name -> google.protobuf.Timestamp
-	133, // 83: pedido.ChangePaymentDateResponse.pedido:type_name -> pedido.Pedido
-	246, // 84: pedido.SuggestPaymentCorrectionRequest.start:type_name -> google.protobuf.Timestamp
-	246, // 85: pedido.SuggestPaymentCorrectionRequest.end:type_name -> google.protobuf.Timestamp
-	104, // 86: pedido.SuggestPaymentCorrectionRequest.targets:type_name -> pedido.PaymentCorrectionTarget
-	106, // 87: pedido.SuggestPaymentCorrectionResponse.summaries:type_name -> pedido.PaymentCorrectionSummary
-	107, // 88: pedido.SuggestPaymentCorrectionResponse.items:type_name -> pedido.PaymentCorrectionItem
-	246, // 89: pedido.PaymentCorrectionItem.paid_at:type_name -> google.protobuf.Timestamp
-	133, // 90: pedido.EffectuatePaymentsResponse.pedido:type_name -> pedido.Pedido
-	252, // 91: pedido.SendReminderResponse.event:type_name -> pedido.PedidoEvent
-	133, // 92: pedido.AplicaTabelaPrecoResponse.pedido:type_name -> pedido.Pedido
-	133, // 93: pedido.RecalcularComissaoResponse.pedidos:type_name -> pedido.Pedido
-	118, // 94: pedido.RecalcularComissaoResponse.notices:type_name -> pedido.CommissionRecalculationNotice
-	246, // 95: pedido.Billing.next_billing_date:type_name -> google.protobuf.Timestamp
-	246, // 96: pedido.Billing.last_billing_date:type_name -> google.protobuf.Timestamp
-	124, // 97: pedido.Billing.auto_charge:type_name -> pedido.BillingAutoCharge
-	246, // 98: pedido.BillingAutoCharge.last_attempt_at:type_name -> google.protobuf.Timestamp
-	42,  // 99: pedido.ReportRequest.list_request:type_name -> pedido.ListPedidoRequest
-	2,   // 100: pedido.ReportRequest.reportType:type_name -> pedido.ReportType
-	253, // 101: pedido.ReportResponse.response:type_name -> report.Response
-	6,   // 102: pedido.DeviceInfo.app_type:type_name -> pedido.AppType
-	5,   // 103: pedido.OriginInfo.origin_type:type_name -> pedido.Origin
-	246, // 104: pedido.OrderAcompanhamento.entered_at:type_name -> google.protobuf.Timestamp
-	130, // 105: pedido.SetAcompanhamentoResponse.acompanhamento:type_name -> pedido.OrderAcompanhamento
-	246, // 106: pedido.SetAcompanhamentoResponse.data_hora_entrega:type_name -> google.protobuf.Timestamp
-	246, // 107: pedido.Pedido.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 108: pedido.Pedido.updatedAt:type_name -> google.protobuf.Timestamp
-	254, // 109: pedido.Pedido.fields:type_name -> metadata.BasicFields
-	129, // 110: pedido.Pedido.tags:type_name -> pedido.OrderTag
-	246, // 111: pedido.Pedido.importadoEm:type_name -> google.protobuf.Timestamp
-	172, // 112: pedido.Pedido.pessoa:type_name -> pedido.Pessoa
-	172, // 113: pedido.Pedido.vendedor:type_name -> pedido.Pessoa
-	246, // 114: pedido.Pedido.dataHoraRegistro:type_name -> google.protobuf.Timestamp
-	246, // 115: pedido.Pedido.dataHoraFechamento:type_name -> google.protobuf.Timestamp
-	246, // 116: pedido.Pedido.previsaoEntrega:type_name -> google.protobuf.Timestamp
-	246, // 117: pedido.Pedido.dataHoraInicio:type_name -> google.protobuf.Timestamp
-	246, // 118: pedido.Pedido.dataHoraEntrega:type_name -> google.protobuf.Timestamp
-	246, // 119: pedido.Pedido.nfeDataHoraEmissao:type_name -> google.protobuf.Timestamp
-	246, // 120: pedido.Pedido.nfceDataHoraEmissao:type_name -> google.protobuf.Timestamp
-	246, // 121: pedido.Pedido.cancelamentoDataHora:type_name -> google.protobuf.Timestamp
-	165, // 122: pedido.Pedido.produtos:type_name -> pedido.Produto
-	167, // 123: pedido.Pedido.servicos:type_name -> pedido.Servico
-	170, // 124: pedido.Pedido.pagamentos:type_name -> pedido.Pagamento
-	145, // 125: pedido.Pedido.transactions_online:type_name -> pedido.TransactionsOnline
-	179, // 126: pedido.Pedido.pedidosVinculados:type_name -> pedido.PedidoVinculado
-	180, // 127: pedido.Pedido.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
-	183, // 128: pedido.Pedido.cashbackAplicado:type_name -> pedido.CashbackAplicadosModel
-	178, // 129: pedido.Pedido.licenciamento:type_name -> pedido.LicenciamentoModel
-	148, // 130: pedido.Pedido.os:type_name -> pedido.OrdemServico
-	255, // 131: pedido.Pedido.otica:type_name -> pedido.Otica
-	256, // 132: pedido.Pedido.farmacia:type_name -> pedido.Farmacia
-	184, // 133: pedido.Pedido.partnership:type_name -> pedido.Partnership
-	186, // 134: pedido.Pedido.cuponsSorteios:type_name -> pedido.CuponsSorteio
-	257, // 135: pedido.Pedido.rentCar:type_name -> rentcarmodel.Reservation
-	149, // 136: pedido.Pedido.contract:type_name -> pedido.Contract
-	248, // 137: pedido.Pedido.files:type_name -> filemanager.File
-	185, // 138: pedido.Pedido.confirmation_receipt:type_name -> pedido.ConfirmationOrderReceipt
-	128, // 139: pedido.Pedido.origin:type_name -> pedido.OriginInfo
-	123, // 140: pedido.Pedido.billing:type_name -> pedido.Billing
-	224, // 141: pedido.Pedido.delivery:type_name -> pedido.DeliveryInfo
-	147, // 142: pedido.Pedido.checkout_payment_selection:type_name -> pedido.CheckoutPaymentSelection
-	173, // 143: pedido.Pedido.dfe:type_name -> pedido.Dfe
-	258, // 144: pedido.Pedido.consumption_control:type_name -> pedido.ConsumptionControl
-	252, // 145: pedido.Pedido.events:type_name -> pedido.PedidoEvent
-	246, // 146: pedido.Pedido.dataFimGarantia:type_name -> google.protobuf.Timestamp
-	143, // 147: pedido.Pedido.warranty:type_name -> pedido.Warranty
-	246, // 148: pedido.Pedido.recompra_em:type_name -> google.protobuf.Timestamp
-	246, // 149: pedido.Pedido.recompra_ate:type_name -> google.protobuf.Timestamp
-	133, // 150: pedido.Pedido.recorrencias:type_name -> pedido.Pedido
-	142, // 151: pedido.Pedido.webhooks:type_name -> pedido.PedidoWebhook
-	130, // 152: pedido.Pedido.acompanhamento:type_name -> pedido.OrderAcompanhamento
-	181, // 153: pedido.Pedido.cupomAplicado:type_name -> pedido.CupomAplicadoModel
-	246, // 154: pedido.Pedido.validade:type_name -> google.protobuf.Timestamp
-	141, // 155: pedido.Pedido.qr_code_documento:type_name -> pedido.QrCodeDocumento
-	1,   // 156: pedido.Pedido.resposta_cliente:type_name -> pedido.RespostaCliente
-	241, // 157: pedido.Pedido.custom_fields:type_name -> pedido.Pedido.CustomFieldsEntry
-	127, // 158: pedido.Pedido.device_info:type_name -> pedido.DeviceInfo
-	7,   // 159: pedido.Pedido.sync_status:type_name -> pedido.SyncStatus
-	246, // 160: pedido.Pedido.last_synced_at:type_name -> google.protobuf.Timestamp
-	140, // 161: pedido.Pedido.customer_purchase:type_name -> pedido.CustomerPurchase
-	134, // 162: pedido.Pedido.delivery_schedule:type_name -> pedido.ScheduledDelivery
-	136, // 163: pedido.Pedido.partial_nfes:type_name -> pedido.PartialNfe
-	136, // 164: pedido.Pedido.partial_nfces:type_name -> pedido.PartialNfe
-	175, // 165: pedido.Pedido.nfe_devolucao:type_name -> pedido.Nfe
-	175, // 166: pedido.Pedido.nfce_devolucao:type_name -> pedido.Nfe
-	246, // 167: pedido.ScheduledDelivery.date:type_name -> google.protobuf.Timestamp
-	135, // 168: pedido.ScheduledDelivery.items:type_name -> pedido.ScheduledDeliveryItem
-	246, // 169: pedido.PartialNfe.issued_at:type_name -> google.protobuf.Timestamp
-	137, // 170: pedido.PartialNfe.items:type_name -> pedido.PartialNfeItem
-	134, // 171: pedido.SetDeliveryScheduleRequest.deliveries:type_name -> pedido.ScheduledDelivery
-	134, // 172: pedido.SetDeliveryScheduleResponse.deliveries:type_name -> pedido.ScheduledDelivery
-	246, // 173: pedido.PedidoWebhook.last_attempt_at:type_name -> google.protobuf.Timestamp
-	246, // 174: pedido.Warranty.active_until:type_name -> google.protobuf.Timestamp
-	146, // 175: pedido.OnlineTransactionLink.payment_methods:type_name -> pedido.PaymentMethod
-	246, // 176: pedido.OnlineTransactionLink.preferred_due_date:type_name -> google.protobuf.Timestamp
-	246, // 177: pedido.OnlineTransactionLink.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
-	246, // 178: pedido.TransactionsOnline.preferred_due_date:type_name -> google.protobuf.Timestamp
-	246, // 179: pedido.TransactionsOnline.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
-	146, // 180: pedido.TransactionsOnline.payment_methods:type_name -> pedido.PaymentMethod
-	144, // 181: pedido.TransactionsOnline.links:type_name -> pedido.OnlineTransactionLink
-	9,   // 182: pedido.CheckoutPaymentSelection.charge_mode:type_name -> pedido.CheckoutPaymentChargeMode
-	10,  // 183: pedido.CheckoutPaymentSelection.context:type_name -> pedido.CheckoutPaymentContext
-	246, // 184: pedido.CheckoutPaymentSelection.selected_at:type_name -> google.protobuf.Timestamp
-	246, // 185: pedido.OrdemServico.data_compra:type_name -> google.protobuf.Timestamp
-	11,  // 186: pedido.Contract.type:type_name -> pedido.ContractType
-	4,   // 187: pedido.Contract.recurrence_type:type_name -> pedido.RecurrenceType
-	246, // 188: pedido.Contract.recurrence_due_date:type_name -> google.protobuf.Timestamp
-	12,  // 189: pedido.Contract.status:type_name -> pedido.ContractStatus
-	242, // 190: pedido.Contract.last_access:type_name -> pedido.Contract.LastAccess
-	246, // 191: pedido.Contract.start_date:type_name -> google.protobuf.Timestamp
-	246, // 192: pedido.Contract.released_at:type_name -> google.protobuf.Timestamp
-	246, // 193: pedido.Contract.previous_due_date:type_name -> google.protobuf.Timestamp
-	246, // 194: pedido.Contract.released_until:type_name -> google.protobuf.Timestamp
-	246, // 195: pedido.Contract.trial_ends_at:type_name -> google.protobuf.Timestamp
-	150, // 196: pedido.Contract.readjustment:type_name -> pedido.ContractReadjustment
-	154, // 197: pedido.Contract.readjustment_applied:type_name -> pedido.ContractReadjustmentApplied
-	246, // 198: pedido.Contract.due_date:type_name -> google.protobuf.Timestamp
-	151, // 199: pedido.Contract.services_change:type_name -> pedido.ContractServicesChange
-	246, // 200: pedido.Contract.canceled_at:type_name -> google.protobuf.Timestamp
-	259, // 201: pedido.ContractReadjustment.type:type_name -> readjustmentplan.TipoReajuste
-	246, // 202: pedido.ContractReadjustment.next_date:type_name -> google.protobuf.Timestamp
-	246, // 203: pedido.ContractReadjustment.notice_sent_for:type_name -> google.protobuf.Timestamp
-	246, // 204: pedido.ContractReadjustment.reminder_sent_for:type_name -> google.protobuf.Timestamp
-	246, // 205: pedido.ContractReadjustment.last_date:type_name -> google.protobuf.Timestamp
-	167, // 206: pedido.ContractServicesChange.servicos:type_name -> pedido.Servico
-	246, // 207: pedido.ContractServicesChange.effective_at:type_name -> google.protobuf.Timestamp
-	246, // 208: pedido.ContractServicesChange.changed_at:type_name -> google.protobuf.Timestamp
-	4,   // 209: pedido.ContractServicesChange.recurrence_type:type_name -> pedido.RecurrenceType
-	167, // 210: pedido.ChangeContractServicesRequest.servicos:type_name -> pedido.Servico
-	4,   // 211: pedido.ChangeContractServicesRequest.recurrence_type:type_name -> pedido.RecurrenceType
-	151, // 212: pedido.ChangeContractServicesResponse.change:type_name -> pedido.ContractServicesChange
-	246, // 213: pedido.ContractReadjustmentApplied.date:type_name -> google.protobuf.Timestamp
-	12,  // 214: pedido.ChangeContractStatusRequest.status:type_name -> pedido.ContractStatus
-	133, // 215: pedido.ChangeContractStatusResponse.pedido:type_name -> pedido.Pedido
-	246, // 216: pedido.ReleaseCycleRequest.released_until:type_name -> google.protobuf.Timestamp
-	133, // 217: pedido.ReleaseCycleResponse.pedido:type_name -> pedido.Pedido
-	133, // 218: pedido.ExtendTrialResponse.pedido:type_name -> pedido.Pedido
-	246, // 219: pedido.AdjustDueDateRequest.due_date:type_name -> google.protobuf.Timestamp
-	133, // 220: pedido.AdjustDueDateResponse.pedido:type_name -> pedido.Pedido
-	246, // 221: pedido.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
-	246, // 222: pedido.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
-	246, // 223: pedido.Produto.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 224: pedido.Produto.updatedAt:type_name -> google.protobuf.Timestamp
-	180, // 225: pedido.Produto.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
-	165, // 226: pedido.Produto.composicao:type_name -> pedido.Produto
-	163, // 227: pedido.Produto.batch:type_name -> pedido.BatchInfo
-	246, // 228: pedido.Produto.review_date:type_name -> google.protobuf.Timestamp
-	164, // 229: pedido.Produto.serial:type_name -> pedido.SerialInfo
-	246, // 230: pedido.Produto.dataFimGarantia:type_name -> google.protobuf.Timestamp
-	246, // 231: pedido.Produto.recompra_em:type_name -> google.protobuf.Timestamp
-	168, // 232: pedido.Produto.servico_nfse:type_name -> pedido.ProdutoServicoNfse
-	8,   // 233: pedido.Produto.tipoGarantia:type_name -> pedido.TipoGarantia
-	166, // 234: pedido.Produto.producao:type_name -> pedido.ItemProducao
-	246, // 235: pedido.ItemProducao.dataHoraEnvio:type_name -> google.protobuf.Timestamp
-	246, // 236: pedido.ItemProducao.dataHoraImpressao:type_name -> google.protobuf.Timestamp
-	246, // 237: pedido.ItemProducao.dataHoraEntrega:type_name -> google.protobuf.Timestamp
-	246, // 238: pedido.Servico.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 239: pedido.Servico.updatedAt:type_name -> google.protobuf.Timestamp
-	180, // 240: pedido.Servico.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
-	169, // 241: pedido.Servico.composicao:type_name -> pedido.ComposicaoServico
-	246, // 242: pedido.Servico.dataFimGarantia:type_name -> google.protobuf.Timestamp
-	13,  // 243: pedido.Servico.categoria:type_name -> pedido.ServicoCategoria
-	246, // 244: pedido.Servico.hora_inicio:type_name -> google.protobuf.Timestamp
-	246, // 245: pedido.Servico.hora_fim:type_name -> google.protobuf.Timestamp
-	246, // 246: pedido.Servico.recompra_em:type_name -> google.protobuf.Timestamp
-	246, // 247: pedido.Servico.discount_until:type_name -> google.protobuf.Timestamp
-	246, // 248: pedido.Pagamento.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 249: pedido.Pagamento.updatedAt:type_name -> google.protobuf.Timestamp
-	171, // 250: pedido.Pagamento.parcelas:type_name -> pedido.Parcelas
-	246, // 251: pedido.Pagamento.dataHoraCancelamento:type_name -> google.protobuf.Timestamp
-	18,  // 252: pedido.Pagamento.origin:type_name -> pedido.Pagamento.paymentOrigin
-	246, // 253: pedido.Parcelas.vencimento:type_name -> google.protobuf.Timestamp
-	170, // 254: pedido.Parcelas.pedidoPagamento:type_name -> pedido.Pagamento
-	175, // 255: pedido.Dfe.nfe:type_name -> pedido.Nfe
-	176, // 256: pedido.Dfe.nfce:type_name -> pedido.Nfce
-	177, // 257: pedido.Dfe.nfse:type_name -> pedido.Nfse
-	174, // 258: pedido.Dfe.emissao_automatica:type_name -> pedido.EmissaoAutomatica
-	14,  // 259: pedido.EmissaoAutomatica.momento:type_name -> pedido.MomentoEmissao
-	246, // 260: pedido.Nfe.dataHoraEmissao:type_name -> google.protobuf.Timestamp
-	243, // 261: pedido.LicenciamentoModel.ultimoAcesso:type_name -> pedido.LicenciamentoModel.UltimoAcesso
-	246, // 262: pedido.PedidoVinculado.data:type_name -> google.protobuf.Timestamp
-	246, // 263: pedido.DescontoAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 264: pedido.DescontoAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
-	182, // 265: pedido.DescontoAplicadosModel.itens:type_name -> pedido.DescontoItemAplicado
-	246, // 266: pedido.CupomAplicadoModel.aplicadoEm:type_name -> google.protobuf.Timestamp
-	182, // 267: pedido.CupomAplicadoModel.itens:type_name -> pedido.DescontoItemAplicado
-	246, // 268: pedido.CashbackAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
-	246, // 269: pedido.CashbackAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
-	246, // 270: pedido.ConfirmationOrderReceipt.date_time:type_name -> google.protobuf.Timestamp
-	15,  // 271: pedido.DfeDanfeRequest.format:type_name -> pedido.DanfeFormat
-	253, // 272: pedido.DfeDanfeResponse.response:type_name -> report.Response
-	133, // 273: pedido.LeDocumentoIaResponse.pedido:type_name -> pedido.Pedido
-	133, // 274: pedido.ImportRequest.orders:type_name -> pedido.Pedido
-	260, // 275: pedido.ImportResponse.report:type_name -> imports.ImportResponse
-	133, // 276: pedido.SendPaymentLinkRequest.pedidos:type_name -> pedido.Pedido
-	261, // 277: pedido.SimulaClienteSemComprarRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
-	196, // 278: pedido.SimulaClienteSemComprarResponse.clientes:type_name -> pedido.SimulaClienteSemComprarItem
-	246, // 279: pedido.SimulaClienteSemComprarItem.ultima_venda:type_name -> google.protobuf.Timestamp
-	262, // 280: pedido.SimulaCobrancaRequest.billing_plan:type_name -> billingplan.BillingPlan
-	246, // 281: pedido.SimulaCobrancaRequest.data:type_name -> google.protobuf.Timestamp
-	199, // 282: pedido.SimulaCobrancaResponse.itens:type_name -> pedido.SimulaCobrancaItem
-	246, // 283: pedido.SimulaCobrancaResponse.data:type_name -> google.protobuf.Timestamp
-	246, // 284: pedido.SimulaCobrancaItem.referencia:type_name -> google.protobuf.Timestamp
-	133, // 285: pedido.SendPaymentLinkResponse.pedidos:type_name -> pedido.Pedido
-	204, // 286: pedido.SendPaymentLinkResponse.whatsapp_web:type_name -> pedido.WhatsappWebEnvio
-	203, // 287: pedido.GenerateBoletosResponse.boletos:type_name -> pedido.GeneratedBoleto
-	133, // 288: pedido.MesclaPedidosResponse.pedido:type_name -> pedido.Pedido
-	179, // 289: pedido.AddPedidoVinculadoRequest.pedido_vinculado:type_name -> pedido.PedidoVinculado
-	133, // 290: pedido.AddPedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
-	133, // 291: pedido.DeletePedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
-	212, // 292: pedido.EnviaNFeRequest.items:type_name -> pedido.EnviaNFeItem
-	133, // 293: pedido.EnviaNFeResponse.pedido:type_name -> pedido.Pedido
-	133, // 294: pedido.SincronizaNFeResponse.pedido:type_name -> pedido.Pedido
-	133, // 295: pedido.SincronizaPessoaResponse.pedido:type_name -> pedido.Pedido
-	133, // 296: pedido.VinculoNfManualResponse.pedido:type_name -> pedido.Pedido
-	253, // 297: pedido.PrintPedidoResponse.response:type_name -> report.Response
-	16,  // 298: pedido.DeliveryInfo.delivery_method:type_name -> pedido.DeliveryMethod
-	246, // 299: pedido.DeliveryInfo.estimated_delivery_date:type_name -> google.protobuf.Timestamp
-	225, // 300: pedido.DeliveryInfo.status_history:type_name -> pedido.DeliveryStatusHistory
-	226, // 301: pedido.DeliveryInfo.address:type_name -> pedido.DeliveryAddress
-	246, // 302: pedido.DeliveryInfo.pickup_scheduled_date:type_name -> google.protobuf.Timestamp
-	246, // 303: pedido.DeliveryStatusHistory.timestamp:type_name -> google.protobuf.Timestamp
-	133, // 304: pedido.ReorderItemsResponse.pedido:type_name -> pedido.Pedido
-	230, // 305: pedido.DashboardGrupoResponse.empresas:type_name -> pedido.ResumoVendasEmpresa
-	230, // 306: pedido.DashboardGrupoResponse.total:type_name -> pedido.ResumoVendasEmpresa
-	246, // 307: pedido.DashboardOrcamentosRequest.from:type_name -> google.protobuf.Timestamp
-	246, // 308: pedido.DashboardOrcamentosRequest.to:type_name -> google.protobuf.Timestamp
-	233, // 309: pedido.DashboardOrcamentosResponse.totais:type_name -> pedido.DashboardOrcamentosTotais
-	234, // 310: pedido.DashboardOrcamentosResponse.vendedores:type_name -> pedido.DashboardOrcamentosGrupo
-	234, // 311: pedido.DashboardOrcamentosResponse.motivos_perda:type_name -> pedido.DashboardOrcamentosGrupo
-	234, // 312: pedido.DashboardOrcamentosResponse.respostas:type_name -> pedido.DashboardOrcamentosGrupo
-	234, // 313: pedido.DashboardOrcamentosResponse.idades:type_name -> pedido.DashboardOrcamentosGrupo
-	234, // 314: pedido.DashboardOrcamentosResponse.clientes:type_name -> pedido.DashboardOrcamentosGrupo
-	235, // 315: pedido.DashboardOrcamentosResponse.periodos:type_name -> pedido.DashboardOrcamentosPeriodo
-	246, // 316: pedido.FaixaResumoVendas.inicio:type_name -> google.protobuf.Timestamp
-	246, // 317: pedido.FaixaResumoVendas.fim:type_name -> google.protobuf.Timestamp
-	237, // 318: pedido.ResumoVendasPorVendedorRequest.faixas:type_name -> pedido.FaixaResumoVendas
-	17,  // 319: pedido.ResumoVendasPorVendedorRequest.base:type_name -> pedido.BaseApuracao
-	239, // 320: pedido.ResumoVendasPorVendedorResponse.totais:type_name -> pedido.TotalVendasVendedor
-	246, // 321: pedido.Contract.LastAccess.last_date:type_name -> google.protobuf.Timestamp
-	246, // 322: pedido.LicenciamentoModel.UltimoAcesso.lastDate:type_name -> google.protobuf.Timestamp
-	36,  // 323: pedido.PedidoService.Create:input_type -> pedido.CreatePedidoRequest
-	36,  // 324: pedido.PedidoService.CreateValidated:input_type -> pedido.CreatePedidoRequest
-	189, // 325: pedido.PedidoService.LeDocumentoIa:input_type -> pedido.LeDocumentoIaRequest
-	38,  // 326: pedido.PedidoService.Update:input_type -> pedido.UpdatePedidoRequest
-	131, // 327: pedido.PedidoService.SetAcompanhamento:input_type -> pedido.SetAcompanhamentoRequest
-	227, // 328: pedido.PedidoService.ReorderItems:input_type -> pedido.ReorderItemsRequest
-	40,  // 329: pedido.PedidoService.Delete:input_type -> pedido.DeletePedidoRequest
-	75,  // 330: pedido.PedidoService.Get:input_type -> pedido.GetPedidoRequest
-	42,  // 331: pedido.PedidoService.List:input_type -> pedido.ListPedidoRequest
-	125, // 332: pedido.PedidoService.Report:input_type -> pedido.ReportRequest
-	220, // 333: pedido.PedidoService.Print:input_type -> pedido.PrintPedidoRequest
-	77,  // 334: pedido.PedidoService.GenerateFromOrcamento:input_type -> pedido.GenerateFromOrcamentoRequest
-	43,  // 335: pedido.PedidoService.Cancel:input_type -> pedido.CancelPedidoRequest
-	45,  // 336: pedido.PedidoService.Clone:input_type -> pedido.ClonePedidoRequest
-	47,  // 337: pedido.PedidoService.ListRepurchases:input_type -> pedido.ListRepurchasesRequest
-	51,  // 338: pedido.PedidoService.SendRepurchaseReminder:input_type -> pedido.SendRepurchaseReminderRequest
-	53,  // 339: pedido.PedidoService.DismissRepurchaseReminder:input_type -> pedido.DismissRepurchaseReminderRequest
-	55,  // 340: pedido.PedidoService.PostponeRepurchaseReminder:input_type -> pedido.PostponeRepurchaseReminderRequest
-	57,  // 341: pedido.PedidoService.ReactivateRepurchaseReminder:input_type -> pedido.ReactivateRepurchaseReminderRequest
-	61,  // 342: pedido.PedidoService.PreviewRepurchaseReminder:input_type -> pedido.PreviewRepurchaseReminderRequest
-	59,  // 343: pedido.PedidoService.SuggestRepurchaseDays:input_type -> pedido.SuggestRepurchaseDaysRequest
-	81,  // 344: pedido.PedidoService.AddProduct:input_type -> pedido.AddProductRequest
-	83,  // 345: pedido.PedidoService.UpdateProduct:input_type -> pedido.UpdateProductRequest
-	85,  // 346: pedido.PedidoService.DeleteProduct:input_type -> pedido.DeleteProductRequest
-	87,  // 347: pedido.PedidoService.AddService:input_type -> pedido.AddServiceRequest
-	89,  // 348: pedido.PedidoService.UpdateService:input_type -> pedido.UpdateServiceRequest
-	91,  // 349: pedido.PedidoService.DeleteService:input_type -> pedido.DeleteServiceRequest
-	93,  // 350: pedido.PedidoService.AddPayment:input_type -> pedido.AddPaymentRequest
-	95,  // 351: pedido.PedidoService.DeletePayment:input_type -> pedido.DeletePaymentRequest
-	97,  // 352: pedido.PedidoService.CancelPayment:input_type -> pedido.CancelPaymentRequest
-	99,  // 353: pedido.PedidoService.ChangePaymentMethod:input_type -> pedido.ChangePaymentMethodRequest
-	101, // 354: pedido.PedidoService.ChangePaymentDate:input_type -> pedido.ChangePaymentDateRequest
-	103, // 355: pedido.PedidoService.SuggestPaymentCorrection:input_type -> pedido.SuggestPaymentCorrectionRequest
-	108, // 356: pedido.PedidoService.EffectuatePayments:input_type -> pedido.EffectuatePaymentsRequest
-	110, // 357: pedido.PedidoService.SendByEmail:input_type -> pedido.SendByEmailRequest
-	114, // 358: pedido.PedidoService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
-	187, // 359: pedido.PedidoService.DfeDanfe:input_type -> pedido.DfeDanfeRequest
-	191, // 360: pedido.PedidoService.Import:input_type -> pedido.ImportRequest
-	205, // 361: pedido.PedidoService.MesclaPedidos:input_type -> pedido.MesclaPedidosRequest
-	207, // 362: pedido.PedidoService.AddPedidoVinculado:input_type -> pedido.AddPedidoVinculadoRequest
-	209, // 363: pedido.PedidoService.DeletePedidoVinculado:input_type -> pedido.DeletePedidoVinculadoRequest
-	211, // 364: pedido.PedidoService.EnviaNFe:input_type -> pedido.EnviaNFeRequest
-	138, // 365: pedido.PedidoService.SetDeliverySchedule:input_type -> pedido.SetDeliveryScheduleRequest
-	214, // 366: pedido.PedidoService.SincronizaNFe:input_type -> pedido.SincronizaNFeRequest
-	216, // 367: pedido.PedidoService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
-	218, // 368: pedido.PedidoService.VinculaNFManual:input_type -> pedido.VinculoNfManualRequest
-	193, // 369: pedido.PedidoService.SendPaymentLink:input_type -> pedido.SendPaymentLinkRequest
-	197, // 370: pedido.PedidoService.SimulaCobranca:input_type -> pedido.SimulaCobrancaRequest
-	194, // 371: pedido.PedidoService.SimulaClienteSemComprar:input_type -> pedido.SimulaClienteSemComprarRequest
-	222, // 372: pedido.PedidoService.CorrecaoMovimentacao:input_type -> pedido.CorrecaoMovimentacaoRequest
-	63,  // 373: pedido.PedidoService.ConfirmOrderReceipt:input_type -> pedido.ConfirmOrderReceiptRequest
-	65,  // 374: pedido.PedidoService.AddFiles:input_type -> pedido.AddFilesRequest
-	67,  // 375: pedido.PedidoService.RemoveFiles:input_type -> pedido.RemoveFilesRequest
-	69,  // 376: pedido.PedidoService.SetFileApproval:input_type -> pedido.SetFileApprovalRequest
-	71,  // 377: pedido.PedidoService.Export:input_type -> pedido.ExportOrdersRequest
-	73,  // 378: pedido.PedidoService.SendReviewEmail:input_type -> pedido.SendReviewEmailRequest
-	33,  // 379: pedido.PedidoService.WarrantyDashboard:input_type -> pedido.WarrantyDashboardRequest
-	116, // 380: pedido.PedidoService.RecalcularComissao:input_type -> pedido.RecalcularComissaoRequest
-	119, // 381: pedido.PedidoService.Renumber:input_type -> pedido.RenumberRequest
-	121, // 382: pedido.PedidoService.RecalculateItemCost:input_type -> pedido.RecalculateItemCostRequest
-	23,  // 383: pedido.PedidoService.EnviarProducao:input_type -> pedido.EnviarProducaoRequest
-	29,  // 384: pedido.PedidoService.ConfirmarImpressaoProducao:input_type -> pedido.ConfirmarImpressaoProducaoRequest
-	31,  // 385: pedido.PedidoService.MarcarItemEntregue:input_type -> pedido.MarcarItemEntregueRequest
-	20,  // 386: pedido.PedidoService.GetQuickProdutos:input_type -> pedido.GetQuickProdutosRequest
-	229, // 387: pedido.PedidoService.DashboardGrupo:input_type -> pedido.DashboardGrupoRequest
-	19,  // 388: pedido.PedidoService.Dashboard:input_type -> pedido.DashboardVendasRequest
-	238, // 389: pedido.PedidoService.ResumoVendasPorVendedor:input_type -> pedido.ResumoVendasPorVendedorRequest
-	37,  // 390: pedido.PedidoService.Create:output_type -> pedido.CreatePedidoResponse
-	37,  // 391: pedido.PedidoService.CreateValidated:output_type -> pedido.CreatePedidoResponse
-	190, // 392: pedido.PedidoService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
-	39,  // 393: pedido.PedidoService.Update:output_type -> pedido.UpdatePedidoResponse
-	132, // 394: pedido.PedidoService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
-	228, // 395: pedido.PedidoService.ReorderItems:output_type -> pedido.ReorderItemsResponse
-	41,  // 396: pedido.PedidoService.Delete:output_type -> pedido.DeletePedidoResponse
-	76,  // 397: pedido.PedidoService.Get:output_type -> pedido.GetPedidoResponse
-	80,  // 398: pedido.PedidoService.List:output_type -> pedido.ListPedidoResponse
-	126, // 399: pedido.PedidoService.Report:output_type -> pedido.ReportResponse
-	221, // 400: pedido.PedidoService.Print:output_type -> pedido.PrintPedidoResponse
-	79,  // 401: pedido.PedidoService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
-	44,  // 402: pedido.PedidoService.Cancel:output_type -> pedido.CancelPedidoResponse
-	46,  // 403: pedido.PedidoService.Clone:output_type -> pedido.ClonePedidoResponse
-	48,  // 404: pedido.PedidoService.ListRepurchases:output_type -> pedido.ListRepurchasesResponse
-	52,  // 405: pedido.PedidoService.SendRepurchaseReminder:output_type -> pedido.SendRepurchaseReminderResponse
-	54,  // 406: pedido.PedidoService.DismissRepurchaseReminder:output_type -> pedido.DismissRepurchaseReminderResponse
-	56,  // 407: pedido.PedidoService.PostponeRepurchaseReminder:output_type -> pedido.PostponeRepurchaseReminderResponse
-	58,  // 408: pedido.PedidoService.ReactivateRepurchaseReminder:output_type -> pedido.ReactivateRepurchaseReminderResponse
-	62,  // 409: pedido.PedidoService.PreviewRepurchaseReminder:output_type -> pedido.PreviewRepurchaseReminderResponse
-	60,  // 410: pedido.PedidoService.SuggestRepurchaseDays:output_type -> pedido.SuggestRepurchaseDaysResponse
-	82,  // 411: pedido.PedidoService.AddProduct:output_type -> pedido.AddProductResponse
-	84,  // 412: pedido.PedidoService.UpdateProduct:output_type -> pedido.UpdateProductResponse
-	86,  // 413: pedido.PedidoService.DeleteProduct:output_type -> pedido.DeleteProductResponse
-	88,  // 414: pedido.PedidoService.AddService:output_type -> pedido.AddServiceResponse
-	90,  // 415: pedido.PedidoService.UpdateService:output_type -> pedido.UpdateServiceResponse
-	92,  // 416: pedido.PedidoService.DeleteService:output_type -> pedido.DeleteServiceResponse
-	94,  // 417: pedido.PedidoService.AddPayment:output_type -> pedido.AddPaymentResponse
-	96,  // 418: pedido.PedidoService.DeletePayment:output_type -> pedido.DeletePaymentResponse
-	98,  // 419: pedido.PedidoService.CancelPayment:output_type -> pedido.CancelPaymentResponse
-	100, // 420: pedido.PedidoService.ChangePaymentMethod:output_type -> pedido.ChangePaymentMethodResponse
-	102, // 421: pedido.PedidoService.ChangePaymentDate:output_type -> pedido.ChangePaymentDateResponse
-	105, // 422: pedido.PedidoService.SuggestPaymentCorrection:output_type -> pedido.SuggestPaymentCorrectionResponse
-	109, // 423: pedido.PedidoService.EffectuatePayments:output_type -> pedido.EffectuatePaymentsResponse
-	111, // 424: pedido.PedidoService.SendByEmail:output_type -> pedido.SendByEmailResponse
-	115, // 425: pedido.PedidoService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
-	188, // 426: pedido.PedidoService.DfeDanfe:output_type -> pedido.DfeDanfeResponse
-	192, // 427: pedido.PedidoService.Import:output_type -> pedido.ImportResponse
-	206, // 428: pedido.PedidoService.MesclaPedidos:output_type -> pedido.MesclaPedidosResponse
-	208, // 429: pedido.PedidoService.AddPedidoVinculado:output_type -> pedido.AddPedidoVinculadoResponse
-	210, // 430: pedido.PedidoService.DeletePedidoVinculado:output_type -> pedido.DeletePedidoVinculadoResponse
-	213, // 431: pedido.PedidoService.EnviaNFe:output_type -> pedido.EnviaNFeResponse
-	139, // 432: pedido.PedidoService.SetDeliverySchedule:output_type -> pedido.SetDeliveryScheduleResponse
-	215, // 433: pedido.PedidoService.SincronizaNFe:output_type -> pedido.SincronizaNFeResponse
-	217, // 434: pedido.PedidoService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
-	219, // 435: pedido.PedidoService.VinculaNFManual:output_type -> pedido.VinculoNfManualResponse
-	200, // 436: pedido.PedidoService.SendPaymentLink:output_type -> pedido.SendPaymentLinkResponse
-	198, // 437: pedido.PedidoService.SimulaCobranca:output_type -> pedido.SimulaCobrancaResponse
-	195, // 438: pedido.PedidoService.SimulaClienteSemComprar:output_type -> pedido.SimulaClienteSemComprarResponse
-	223, // 439: pedido.PedidoService.CorrecaoMovimentacao:output_type -> pedido.CorrecaoMovimentacaoResponse
-	64,  // 440: pedido.PedidoService.ConfirmOrderReceipt:output_type -> pedido.ConfirmOrderReceiptResponse
-	66,  // 441: pedido.PedidoService.AddFiles:output_type -> pedido.AddFilesResponse
-	68,  // 442: pedido.PedidoService.RemoveFiles:output_type -> pedido.RemoveFilesResponse
-	70,  // 443: pedido.PedidoService.SetFileApproval:output_type -> pedido.SetFileApprovalResponse
-	72,  // 444: pedido.PedidoService.Export:output_type -> pedido.ExportOrdersResponse
-	74,  // 445: pedido.PedidoService.SendReviewEmail:output_type -> pedido.SendReviewEmailResponse
-	35,  // 446: pedido.PedidoService.WarrantyDashboard:output_type -> pedido.WarrantyDashboardResponse
-	117, // 447: pedido.PedidoService.RecalcularComissao:output_type -> pedido.RecalcularComissaoResponse
-	120, // 448: pedido.PedidoService.Renumber:output_type -> pedido.RenumberResponse
-	122, // 449: pedido.PedidoService.RecalculateItemCost:output_type -> pedido.RecalculateItemCostResponse
-	27,  // 450: pedido.PedidoService.EnviarProducao:output_type -> pedido.EnviarProducaoResponse
-	30,  // 451: pedido.PedidoService.ConfirmarImpressaoProducao:output_type -> pedido.ConfirmarImpressaoProducaoResponse
-	32,  // 452: pedido.PedidoService.MarcarItemEntregue:output_type -> pedido.MarcarItemEntregueResponse
-	22,  // 453: pedido.PedidoService.GetQuickProdutos:output_type -> pedido.GetQuickProdutosResponse
-	231, // 454: pedido.PedidoService.DashboardGrupo:output_type -> pedido.DashboardGrupoResponse
-	263, // 455: pedido.PedidoService.Dashboard:output_type -> google.protobuf.Struct
-	240, // 456: pedido.PedidoService.ResumoVendasPorVendedor:output_type -> pedido.ResumoVendasPorVendedorResponse
-	390, // [390:457] is the sub-list for method output_type
-	323, // [323:390] is the sub-list for method input_type
-	323, // [323:323] is the sub-list for extension type_name
-	323, // [323:323] is the sub-list for extension extendee
-	0,   // [0:323] is the sub-list for field type_name
+	135, // 7: pedido.CreatePedidoRequest.pedido:type_name -> pedido.Pedido
+	135, // 8: pedido.CreatePedidoResponse.pedido:type_name -> pedido.Pedido
+	135, // 9: pedido.UpdatePedidoRequest.pedido:type_name -> pedido.Pedido
+	246, // 10: pedido.UpdatePedidoRequest.update_mask:type_name -> metadata.FieldMask
+	135, // 11: pedido.UpdatePedidoResponse.pedido:type_name -> pedido.Pedido
+	135, // 12: pedido.ListPedidoRequest.pedido:type_name -> pedido.Pedido
+	247, // 13: pedido.ListPedidoRequest.merged:type_name -> metadata.Boolean
+	247, // 14: pedido.ListPedidoRequest.seller_only:type_name -> metadata.Boolean
+	247, // 15: pedido.ListPedidoRequest.generated_nfe:type_name -> metadata.Boolean
+	247, // 16: pedido.ListPedidoRequest.generated_nfce:type_name -> metadata.Boolean
+	248, // 17: pedido.ListPedidoRequest.due_date_gte:type_name -> google.protobuf.Timestamp
+	248, // 18: pedido.ListPedidoRequest.due_date_lte:type_name -> google.protobuf.Timestamp
+	248, // 19: pedido.ListPedidoRequest.created_at_gte:type_name -> google.protobuf.Timestamp
+	248, // 20: pedido.ListPedidoRequest.created_at_lte:type_name -> google.protobuf.Timestamp
+	248, // 21: pedido.ListPedidoRequest.closeDateGte:type_name -> google.protobuf.Timestamp
+	248, // 22: pedido.ListPedidoRequest.closeDateLte:type_name -> google.protobuf.Timestamp
+	248, // 23: pedido.ListPedidoRequest.deliveryDateGte:type_name -> google.protobuf.Timestamp
+	248, // 24: pedido.ListPedidoRequest.deliveryDateLte:type_name -> google.protobuf.Timestamp
+	248, // 25: pedido.ListPedidoRequest.recurrenceDateGte:type_name -> google.protobuf.Timestamp
+	248, // 26: pedido.ListPedidoRequest.recurrenceDateLte:type_name -> google.protobuf.Timestamp
+	248, // 27: pedido.ListPedidoRequest.dataHoraRegistroGte:type_name -> google.protobuf.Timestamp
+	248, // 28: pedido.ListPedidoRequest.dataHoraRegistroLte:type_name -> google.protobuf.Timestamp
+	249, // 29: pedido.ListPedidoRequest.filter:type_name -> Filter
+	248, // 30: pedido.CreateFromAgendaEventRequest.payment_deadline:type_name -> google.protobuf.Timestamp
+	130, // 31: pedido.CreateFromAgendaEventRequest.origin:type_name -> pedido.OriginInfo
+	135, // 32: pedido.CreateFromAgendaEventResponse.pedido:type_name -> pedido.Pedido
+	135, // 33: pedido.CancelPedidoResponse.pedido:type_name -> pedido.Pedido
+	135, // 34: pedido.ClonePedidoResponse.pedido:type_name -> pedido.Pedido
+	248, // 35: pedido.ListRepurchasesRequest.from:type_name -> google.protobuf.Timestamp
+	248, // 36: pedido.ListRepurchasesRequest.to:type_name -> google.protobuf.Timestamp
+	0,   // 37: pedido.ListRepurchasesRequest.statuses:type_name -> pedido.RepurchaseStatus
+	51,  // 38: pedido.ListRepurchasesResponse.repurchases:type_name -> pedido.Repurchase
+	248, // 39: pedido.Repurchase.purchased_at:type_name -> google.protobuf.Timestamp
+	248, // 40: pedido.Repurchase.remind_at:type_name -> google.protobuf.Timestamp
+	0,   // 41: pedido.Repurchase.status:type_name -> pedido.RepurchaseStatus
+	248, // 42: pedido.Repurchase.handled_at:type_name -> google.protobuf.Timestamp
+	52,  // 43: pedido.Repurchase.history:type_name -> pedido.RepurchaseEvent
+	248, // 44: pedido.RepurchaseEvent.at:type_name -> google.protobuf.Timestamp
+	51,  // 45: pedido.PostponeRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
+	51,  // 46: pedido.ReactivateRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
+	135, // 47: pedido.ConfirmOrderReceiptResponse.pedido:type_name -> pedido.Pedido
+	250, // 48: pedido.AddFilesRequest.files:type_name -> filemanager.File
+	135, // 49: pedido.AddFilesResponse.pedido:type_name -> pedido.Pedido
+	135, // 50: pedido.RemoveFilesResponse.pedido:type_name -> pedido.Pedido
+	251, // 51: pedido.SetFileApprovalRequest.status:type_name -> filemanager.FileApprovalStatus
+	135, // 52: pedido.SetFileApprovalResponse.pedido:type_name -> pedido.Pedido
+	252, // 53: pedido.ExportOrdersRequest.format:type_name -> exports.ExportFormat
+	249, // 54: pedido.ExportOrdersRequest.filter:type_name -> Filter
+	253, // 55: pedido.ExportOrdersResponse.export:type_name -> exports.ExportResponse
+	135, // 56: pedido.GetPedidoResponse.pedido:type_name -> pedido.Pedido
+	3,   // 57: pedido.GenerateFromOrcamentoRequest.type:type_name -> pedido.TipoMovimentacao
+	80,  // 58: pedido.GenerateFromOrcamentoRequest.itens_serial:type_name -> pedido.OrcamentoItemSerial
+	166, // 59: pedido.OrcamentoItemSerial.serial:type_name -> pedido.SerialInfo
+	135, // 60: pedido.GenerateFromOrcamentoResponse.pedido:type_name -> pedido.Pedido
+	135, // 61: pedido.ListPedidoResponse.pedidoList:type_name -> pedido.Pedido
+	3,   // 62: pedido.AddProductRequest.type:type_name -> pedido.TipoMovimentacao
+	167, // 63: pedido.AddProductRequest.product:type_name -> pedido.Produto
+	135, // 64: pedido.AddProductResponse.pedido:type_name -> pedido.Pedido
+	167, // 65: pedido.AddProductResponse.product:type_name -> pedido.Produto
+	167, // 66: pedido.UpdateProductRequest.product:type_name -> pedido.Produto
+	135, // 67: pedido.UpdateProductResponse.pedido:type_name -> pedido.Pedido
+	167, // 68: pedido.UpdateProductResponse.product:type_name -> pedido.Produto
+	135, // 69: pedido.DeleteProductResponse.pedido:type_name -> pedido.Pedido
+	3,   // 70: pedido.AddServiceRequest.type:type_name -> pedido.TipoMovimentacao
+	169, // 71: pedido.AddServiceRequest.service:type_name -> pedido.Servico
+	135, // 72: pedido.AddServiceResponse.pedido:type_name -> pedido.Pedido
+	169, // 73: pedido.AddServiceResponse.service:type_name -> pedido.Servico
+	169, // 74: pedido.UpdateServiceRequest.service:type_name -> pedido.Servico
+	135, // 75: pedido.UpdateServiceResponse.pedido:type_name -> pedido.Pedido
+	169, // 76: pedido.UpdateServiceResponse.service:type_name -> pedido.Servico
+	135, // 77: pedido.DeleteServiceResponse.pedido:type_name -> pedido.Pedido
+	172, // 78: pedido.AddPaymentRequest.payments:type_name -> pedido.Pagamento
+	135, // 79: pedido.AddPaymentResponse.pedido:type_name -> pedido.Pedido
+	172, // 80: pedido.AddPaymentResponse.pagamento:type_name -> pedido.Pagamento
+	135, // 81: pedido.AddPaymentResponse.pedidos:type_name -> pedido.Pedido
+	135, // 82: pedido.DeletePaymentResponse.pedido:type_name -> pedido.Pedido
+	135, // 83: pedido.CancelPaymentResponse.pedido:type_name -> pedido.Pedido
+	135, // 84: pedido.ChangePaymentMethodResponse.pedido:type_name -> pedido.Pedido
+	248, // 85: pedido.ChangePaymentDateRequest.paid_at:type_name -> google.protobuf.Timestamp
+	135, // 86: pedido.ChangePaymentDateResponse.pedido:type_name -> pedido.Pedido
+	248, // 87: pedido.SuggestPaymentCorrectionRequest.start:type_name -> google.protobuf.Timestamp
+	248, // 88: pedido.SuggestPaymentCorrectionRequest.end:type_name -> google.protobuf.Timestamp
+	106, // 89: pedido.SuggestPaymentCorrectionRequest.targets:type_name -> pedido.PaymentCorrectionTarget
+	108, // 90: pedido.SuggestPaymentCorrectionResponse.summaries:type_name -> pedido.PaymentCorrectionSummary
+	109, // 91: pedido.SuggestPaymentCorrectionResponse.items:type_name -> pedido.PaymentCorrectionItem
+	248, // 92: pedido.PaymentCorrectionItem.paid_at:type_name -> google.protobuf.Timestamp
+	135, // 93: pedido.EffectuatePaymentsResponse.pedido:type_name -> pedido.Pedido
+	254, // 94: pedido.SendReminderResponse.event:type_name -> pedido.PedidoEvent
+	135, // 95: pedido.AplicaTabelaPrecoResponse.pedido:type_name -> pedido.Pedido
+	135, // 96: pedido.RecalcularComissaoResponse.pedidos:type_name -> pedido.Pedido
+	120, // 97: pedido.RecalcularComissaoResponse.notices:type_name -> pedido.CommissionRecalculationNotice
+	248, // 98: pedido.Billing.next_billing_date:type_name -> google.protobuf.Timestamp
+	248, // 99: pedido.Billing.last_billing_date:type_name -> google.protobuf.Timestamp
+	126, // 100: pedido.Billing.auto_charge:type_name -> pedido.BillingAutoCharge
+	248, // 101: pedido.BillingAutoCharge.last_attempt_at:type_name -> google.protobuf.Timestamp
+	42,  // 102: pedido.ReportRequest.list_request:type_name -> pedido.ListPedidoRequest
+	2,   // 103: pedido.ReportRequest.reportType:type_name -> pedido.ReportType
+	255, // 104: pedido.ReportResponse.response:type_name -> report.Response
+	6,   // 105: pedido.DeviceInfo.app_type:type_name -> pedido.AppType
+	5,   // 106: pedido.OriginInfo.origin_type:type_name -> pedido.Origin
+	248, // 107: pedido.OrderAcompanhamento.entered_at:type_name -> google.protobuf.Timestamp
+	132, // 108: pedido.SetAcompanhamentoResponse.acompanhamento:type_name -> pedido.OrderAcompanhamento
+	248, // 109: pedido.SetAcompanhamentoResponse.data_hora_entrega:type_name -> google.protobuf.Timestamp
+	248, // 110: pedido.Pedido.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 111: pedido.Pedido.updatedAt:type_name -> google.protobuf.Timestamp
+	256, // 112: pedido.Pedido.fields:type_name -> metadata.BasicFields
+	131, // 113: pedido.Pedido.tags:type_name -> pedido.OrderTag
+	248, // 114: pedido.Pedido.importadoEm:type_name -> google.protobuf.Timestamp
+	174, // 115: pedido.Pedido.pessoa:type_name -> pedido.Pessoa
+	174, // 116: pedido.Pedido.vendedor:type_name -> pedido.Pessoa
+	248, // 117: pedido.Pedido.dataHoraRegistro:type_name -> google.protobuf.Timestamp
+	248, // 118: pedido.Pedido.dataHoraFechamento:type_name -> google.protobuf.Timestamp
+	248, // 119: pedido.Pedido.previsaoEntrega:type_name -> google.protobuf.Timestamp
+	248, // 120: pedido.Pedido.dataHoraInicio:type_name -> google.protobuf.Timestamp
+	248, // 121: pedido.Pedido.dataHoraEntrega:type_name -> google.protobuf.Timestamp
+	248, // 122: pedido.Pedido.nfeDataHoraEmissao:type_name -> google.protobuf.Timestamp
+	248, // 123: pedido.Pedido.nfceDataHoraEmissao:type_name -> google.protobuf.Timestamp
+	248, // 124: pedido.Pedido.cancelamentoDataHora:type_name -> google.protobuf.Timestamp
+	167, // 125: pedido.Pedido.produtos:type_name -> pedido.Produto
+	169, // 126: pedido.Pedido.servicos:type_name -> pedido.Servico
+	172, // 127: pedido.Pedido.pagamentos:type_name -> pedido.Pagamento
+	147, // 128: pedido.Pedido.transactions_online:type_name -> pedido.TransactionsOnline
+	181, // 129: pedido.Pedido.pedidosVinculados:type_name -> pedido.PedidoVinculado
+	182, // 130: pedido.Pedido.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
+	185, // 131: pedido.Pedido.cashbackAplicado:type_name -> pedido.CashbackAplicadosModel
+	180, // 132: pedido.Pedido.licenciamento:type_name -> pedido.LicenciamentoModel
+	150, // 133: pedido.Pedido.os:type_name -> pedido.OrdemServico
+	257, // 134: pedido.Pedido.otica:type_name -> pedido.Otica
+	258, // 135: pedido.Pedido.farmacia:type_name -> pedido.Farmacia
+	186, // 136: pedido.Pedido.partnership:type_name -> pedido.Partnership
+	188, // 137: pedido.Pedido.cuponsSorteios:type_name -> pedido.CuponsSorteio
+	259, // 138: pedido.Pedido.rentCar:type_name -> rentcarmodel.Reservation
+	151, // 139: pedido.Pedido.contract:type_name -> pedido.Contract
+	250, // 140: pedido.Pedido.files:type_name -> filemanager.File
+	187, // 141: pedido.Pedido.confirmation_receipt:type_name -> pedido.ConfirmationOrderReceipt
+	130, // 142: pedido.Pedido.origin:type_name -> pedido.OriginInfo
+	125, // 143: pedido.Pedido.billing:type_name -> pedido.Billing
+	226, // 144: pedido.Pedido.delivery:type_name -> pedido.DeliveryInfo
+	149, // 145: pedido.Pedido.checkout_payment_selection:type_name -> pedido.CheckoutPaymentSelection
+	175, // 146: pedido.Pedido.dfe:type_name -> pedido.Dfe
+	260, // 147: pedido.Pedido.consumption_control:type_name -> pedido.ConsumptionControl
+	254, // 148: pedido.Pedido.events:type_name -> pedido.PedidoEvent
+	248, // 149: pedido.Pedido.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	145, // 150: pedido.Pedido.warranty:type_name -> pedido.Warranty
+	248, // 151: pedido.Pedido.recompra_em:type_name -> google.protobuf.Timestamp
+	248, // 152: pedido.Pedido.recompra_ate:type_name -> google.protobuf.Timestamp
+	135, // 153: pedido.Pedido.recorrencias:type_name -> pedido.Pedido
+	144, // 154: pedido.Pedido.webhooks:type_name -> pedido.PedidoWebhook
+	132, // 155: pedido.Pedido.acompanhamento:type_name -> pedido.OrderAcompanhamento
+	183, // 156: pedido.Pedido.cupomAplicado:type_name -> pedido.CupomAplicadoModel
+	248, // 157: pedido.Pedido.validade:type_name -> google.protobuf.Timestamp
+	143, // 158: pedido.Pedido.qr_code_documento:type_name -> pedido.QrCodeDocumento
+	1,   // 159: pedido.Pedido.resposta_cliente:type_name -> pedido.RespostaCliente
+	243, // 160: pedido.Pedido.custom_fields:type_name -> pedido.Pedido.CustomFieldsEntry
+	129, // 161: pedido.Pedido.device_info:type_name -> pedido.DeviceInfo
+	7,   // 162: pedido.Pedido.sync_status:type_name -> pedido.SyncStatus
+	248, // 163: pedido.Pedido.last_synced_at:type_name -> google.protobuf.Timestamp
+	142, // 164: pedido.Pedido.customer_purchase:type_name -> pedido.CustomerPurchase
+	136, // 165: pedido.Pedido.delivery_schedule:type_name -> pedido.ScheduledDelivery
+	138, // 166: pedido.Pedido.partial_nfes:type_name -> pedido.PartialNfe
+	138, // 167: pedido.Pedido.partial_nfces:type_name -> pedido.PartialNfe
+	177, // 168: pedido.Pedido.nfe_devolucao:type_name -> pedido.Nfe
+	177, // 169: pedido.Pedido.nfce_devolucao:type_name -> pedido.Nfe
+	248, // 170: pedido.ScheduledDelivery.date:type_name -> google.protobuf.Timestamp
+	137, // 171: pedido.ScheduledDelivery.items:type_name -> pedido.ScheduledDeliveryItem
+	248, // 172: pedido.PartialNfe.issued_at:type_name -> google.protobuf.Timestamp
+	139, // 173: pedido.PartialNfe.items:type_name -> pedido.PartialNfeItem
+	136, // 174: pedido.SetDeliveryScheduleRequest.deliveries:type_name -> pedido.ScheduledDelivery
+	136, // 175: pedido.SetDeliveryScheduleResponse.deliveries:type_name -> pedido.ScheduledDelivery
+	248, // 176: pedido.PedidoWebhook.last_attempt_at:type_name -> google.protobuf.Timestamp
+	248, // 177: pedido.Warranty.active_until:type_name -> google.protobuf.Timestamp
+	148, // 178: pedido.OnlineTransactionLink.payment_methods:type_name -> pedido.PaymentMethod
+	248, // 179: pedido.OnlineTransactionLink.preferred_due_date:type_name -> google.protobuf.Timestamp
+	248, // 180: pedido.OnlineTransactionLink.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
+	248, // 181: pedido.TransactionsOnline.preferred_due_date:type_name -> google.protobuf.Timestamp
+	248, // 182: pedido.TransactionsOnline.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
+	148, // 183: pedido.TransactionsOnline.payment_methods:type_name -> pedido.PaymentMethod
+	146, // 184: pedido.TransactionsOnline.links:type_name -> pedido.OnlineTransactionLink
+	9,   // 185: pedido.CheckoutPaymentSelection.charge_mode:type_name -> pedido.CheckoutPaymentChargeMode
+	10,  // 186: pedido.CheckoutPaymentSelection.context:type_name -> pedido.CheckoutPaymentContext
+	248, // 187: pedido.CheckoutPaymentSelection.selected_at:type_name -> google.protobuf.Timestamp
+	248, // 188: pedido.OrdemServico.data_compra:type_name -> google.protobuf.Timestamp
+	11,  // 189: pedido.Contract.type:type_name -> pedido.ContractType
+	4,   // 190: pedido.Contract.recurrence_type:type_name -> pedido.RecurrenceType
+	248, // 191: pedido.Contract.recurrence_due_date:type_name -> google.protobuf.Timestamp
+	12,  // 192: pedido.Contract.status:type_name -> pedido.ContractStatus
+	244, // 193: pedido.Contract.last_access:type_name -> pedido.Contract.LastAccess
+	248, // 194: pedido.Contract.start_date:type_name -> google.protobuf.Timestamp
+	248, // 195: pedido.Contract.released_at:type_name -> google.protobuf.Timestamp
+	248, // 196: pedido.Contract.previous_due_date:type_name -> google.protobuf.Timestamp
+	248, // 197: pedido.Contract.released_until:type_name -> google.protobuf.Timestamp
+	248, // 198: pedido.Contract.trial_ends_at:type_name -> google.protobuf.Timestamp
+	152, // 199: pedido.Contract.readjustment:type_name -> pedido.ContractReadjustment
+	156, // 200: pedido.Contract.readjustment_applied:type_name -> pedido.ContractReadjustmentApplied
+	248, // 201: pedido.Contract.due_date:type_name -> google.protobuf.Timestamp
+	153, // 202: pedido.Contract.services_change:type_name -> pedido.ContractServicesChange
+	248, // 203: pedido.Contract.canceled_at:type_name -> google.protobuf.Timestamp
+	261, // 204: pedido.ContractReadjustment.type:type_name -> readjustmentplan.TipoReajuste
+	248, // 205: pedido.ContractReadjustment.next_date:type_name -> google.protobuf.Timestamp
+	248, // 206: pedido.ContractReadjustment.notice_sent_for:type_name -> google.protobuf.Timestamp
+	248, // 207: pedido.ContractReadjustment.reminder_sent_for:type_name -> google.protobuf.Timestamp
+	248, // 208: pedido.ContractReadjustment.last_date:type_name -> google.protobuf.Timestamp
+	169, // 209: pedido.ContractServicesChange.servicos:type_name -> pedido.Servico
+	248, // 210: pedido.ContractServicesChange.effective_at:type_name -> google.protobuf.Timestamp
+	248, // 211: pedido.ContractServicesChange.changed_at:type_name -> google.protobuf.Timestamp
+	4,   // 212: pedido.ContractServicesChange.recurrence_type:type_name -> pedido.RecurrenceType
+	169, // 213: pedido.ChangeContractServicesRequest.servicos:type_name -> pedido.Servico
+	4,   // 214: pedido.ChangeContractServicesRequest.recurrence_type:type_name -> pedido.RecurrenceType
+	153, // 215: pedido.ChangeContractServicesResponse.change:type_name -> pedido.ContractServicesChange
+	248, // 216: pedido.ContractReadjustmentApplied.date:type_name -> google.protobuf.Timestamp
+	12,  // 217: pedido.ChangeContractStatusRequest.status:type_name -> pedido.ContractStatus
+	135, // 218: pedido.ChangeContractStatusResponse.pedido:type_name -> pedido.Pedido
+	248, // 219: pedido.ReleaseCycleRequest.released_until:type_name -> google.protobuf.Timestamp
+	135, // 220: pedido.ReleaseCycleResponse.pedido:type_name -> pedido.Pedido
+	135, // 221: pedido.ExtendTrialResponse.pedido:type_name -> pedido.Pedido
+	248, // 222: pedido.AdjustDueDateRequest.due_date:type_name -> google.protobuf.Timestamp
+	135, // 223: pedido.AdjustDueDateResponse.pedido:type_name -> pedido.Pedido
+	248, // 224: pedido.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
+	248, // 225: pedido.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
+	248, // 226: pedido.Produto.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 227: pedido.Produto.updatedAt:type_name -> google.protobuf.Timestamp
+	182, // 228: pedido.Produto.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
+	167, // 229: pedido.Produto.composicao:type_name -> pedido.Produto
+	165, // 230: pedido.Produto.batch:type_name -> pedido.BatchInfo
+	248, // 231: pedido.Produto.review_date:type_name -> google.protobuf.Timestamp
+	166, // 232: pedido.Produto.serial:type_name -> pedido.SerialInfo
+	248, // 233: pedido.Produto.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	248, // 234: pedido.Produto.recompra_em:type_name -> google.protobuf.Timestamp
+	170, // 235: pedido.Produto.servico_nfse:type_name -> pedido.ProdutoServicoNfse
+	8,   // 236: pedido.Produto.tipoGarantia:type_name -> pedido.TipoGarantia
+	168, // 237: pedido.Produto.producao:type_name -> pedido.ItemProducao
+	248, // 238: pedido.ItemProducao.dataHoraEnvio:type_name -> google.protobuf.Timestamp
+	248, // 239: pedido.ItemProducao.dataHoraImpressao:type_name -> google.protobuf.Timestamp
+	248, // 240: pedido.ItemProducao.dataHoraEntrega:type_name -> google.protobuf.Timestamp
+	248, // 241: pedido.Servico.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 242: pedido.Servico.updatedAt:type_name -> google.protobuf.Timestamp
+	182, // 243: pedido.Servico.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
+	171, // 244: pedido.Servico.composicao:type_name -> pedido.ComposicaoServico
+	248, // 245: pedido.Servico.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	13,  // 246: pedido.Servico.categoria:type_name -> pedido.ServicoCategoria
+	248, // 247: pedido.Servico.hora_inicio:type_name -> google.protobuf.Timestamp
+	248, // 248: pedido.Servico.hora_fim:type_name -> google.protobuf.Timestamp
+	248, // 249: pedido.Servico.recompra_em:type_name -> google.protobuf.Timestamp
+	248, // 250: pedido.Servico.discount_until:type_name -> google.protobuf.Timestamp
+	248, // 251: pedido.Pagamento.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 252: pedido.Pagamento.updatedAt:type_name -> google.protobuf.Timestamp
+	173, // 253: pedido.Pagamento.parcelas:type_name -> pedido.Parcelas
+	248, // 254: pedido.Pagamento.dataHoraCancelamento:type_name -> google.protobuf.Timestamp
+	18,  // 255: pedido.Pagamento.origin:type_name -> pedido.Pagamento.paymentOrigin
+	248, // 256: pedido.Parcelas.vencimento:type_name -> google.protobuf.Timestamp
+	172, // 257: pedido.Parcelas.pedidoPagamento:type_name -> pedido.Pagamento
+	177, // 258: pedido.Dfe.nfe:type_name -> pedido.Nfe
+	178, // 259: pedido.Dfe.nfce:type_name -> pedido.Nfce
+	179, // 260: pedido.Dfe.nfse:type_name -> pedido.Nfse
+	176, // 261: pedido.Dfe.emissao_automatica:type_name -> pedido.EmissaoAutomatica
+	14,  // 262: pedido.EmissaoAutomatica.momento:type_name -> pedido.MomentoEmissao
+	248, // 263: pedido.Nfe.dataHoraEmissao:type_name -> google.protobuf.Timestamp
+	245, // 264: pedido.LicenciamentoModel.ultimoAcesso:type_name -> pedido.LicenciamentoModel.UltimoAcesso
+	248, // 265: pedido.PedidoVinculado.data:type_name -> google.protobuf.Timestamp
+	248, // 266: pedido.DescontoAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 267: pedido.DescontoAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
+	184, // 268: pedido.DescontoAplicadosModel.itens:type_name -> pedido.DescontoItemAplicado
+	248, // 269: pedido.CupomAplicadoModel.aplicadoEm:type_name -> google.protobuf.Timestamp
+	184, // 270: pedido.CupomAplicadoModel.itens:type_name -> pedido.DescontoItemAplicado
+	248, // 271: pedido.CashbackAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
+	248, // 272: pedido.CashbackAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
+	248, // 273: pedido.ConfirmationOrderReceipt.date_time:type_name -> google.protobuf.Timestamp
+	15,  // 274: pedido.DfeDanfeRequest.format:type_name -> pedido.DanfeFormat
+	255, // 275: pedido.DfeDanfeResponse.response:type_name -> report.Response
+	135, // 276: pedido.LeDocumentoIaResponse.pedido:type_name -> pedido.Pedido
+	135, // 277: pedido.ImportRequest.orders:type_name -> pedido.Pedido
+	262, // 278: pedido.ImportResponse.report:type_name -> imports.ImportResponse
+	135, // 279: pedido.SendPaymentLinkRequest.pedidos:type_name -> pedido.Pedido
+	263, // 280: pedido.SimulaClienteSemComprarRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	198, // 281: pedido.SimulaClienteSemComprarResponse.clientes:type_name -> pedido.SimulaClienteSemComprarItem
+	248, // 282: pedido.SimulaClienteSemComprarItem.ultima_venda:type_name -> google.protobuf.Timestamp
+	264, // 283: pedido.SimulaCobrancaRequest.billing_plan:type_name -> billingplan.BillingPlan
+	248, // 284: pedido.SimulaCobrancaRequest.data:type_name -> google.protobuf.Timestamp
+	201, // 285: pedido.SimulaCobrancaResponse.itens:type_name -> pedido.SimulaCobrancaItem
+	248, // 286: pedido.SimulaCobrancaResponse.data:type_name -> google.protobuf.Timestamp
+	248, // 287: pedido.SimulaCobrancaItem.referencia:type_name -> google.protobuf.Timestamp
+	135, // 288: pedido.SendPaymentLinkResponse.pedidos:type_name -> pedido.Pedido
+	206, // 289: pedido.SendPaymentLinkResponse.whatsapp_web:type_name -> pedido.WhatsappWebEnvio
+	205, // 290: pedido.GenerateBoletosResponse.boletos:type_name -> pedido.GeneratedBoleto
+	135, // 291: pedido.MesclaPedidosResponse.pedido:type_name -> pedido.Pedido
+	181, // 292: pedido.AddPedidoVinculadoRequest.pedido_vinculado:type_name -> pedido.PedidoVinculado
+	135, // 293: pedido.AddPedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
+	135, // 294: pedido.DeletePedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
+	214, // 295: pedido.EnviaNFeRequest.items:type_name -> pedido.EnviaNFeItem
+	135, // 296: pedido.EnviaNFeResponse.pedido:type_name -> pedido.Pedido
+	135, // 297: pedido.SincronizaNFeResponse.pedido:type_name -> pedido.Pedido
+	135, // 298: pedido.SincronizaPessoaResponse.pedido:type_name -> pedido.Pedido
+	135, // 299: pedido.VinculoNfManualResponse.pedido:type_name -> pedido.Pedido
+	255, // 300: pedido.PrintPedidoResponse.response:type_name -> report.Response
+	16,  // 301: pedido.DeliveryInfo.delivery_method:type_name -> pedido.DeliveryMethod
+	248, // 302: pedido.DeliveryInfo.estimated_delivery_date:type_name -> google.protobuf.Timestamp
+	227, // 303: pedido.DeliveryInfo.status_history:type_name -> pedido.DeliveryStatusHistory
+	228, // 304: pedido.DeliveryInfo.address:type_name -> pedido.DeliveryAddress
+	248, // 305: pedido.DeliveryInfo.pickup_scheduled_date:type_name -> google.protobuf.Timestamp
+	248, // 306: pedido.DeliveryStatusHistory.timestamp:type_name -> google.protobuf.Timestamp
+	135, // 307: pedido.ReorderItemsResponse.pedido:type_name -> pedido.Pedido
+	232, // 308: pedido.DashboardGrupoResponse.empresas:type_name -> pedido.ResumoVendasEmpresa
+	232, // 309: pedido.DashboardGrupoResponse.total:type_name -> pedido.ResumoVendasEmpresa
+	248, // 310: pedido.DashboardOrcamentosRequest.from:type_name -> google.protobuf.Timestamp
+	248, // 311: pedido.DashboardOrcamentosRequest.to:type_name -> google.protobuf.Timestamp
+	235, // 312: pedido.DashboardOrcamentosResponse.totais:type_name -> pedido.DashboardOrcamentosTotais
+	236, // 313: pedido.DashboardOrcamentosResponse.vendedores:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 314: pedido.DashboardOrcamentosResponse.motivos_perda:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 315: pedido.DashboardOrcamentosResponse.respostas:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 316: pedido.DashboardOrcamentosResponse.idades:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 317: pedido.DashboardOrcamentosResponse.clientes:type_name -> pedido.DashboardOrcamentosGrupo
+	237, // 318: pedido.DashboardOrcamentosResponse.periodos:type_name -> pedido.DashboardOrcamentosPeriodo
+	248, // 319: pedido.FaixaResumoVendas.inicio:type_name -> google.protobuf.Timestamp
+	248, // 320: pedido.FaixaResumoVendas.fim:type_name -> google.protobuf.Timestamp
+	239, // 321: pedido.ResumoVendasPorVendedorRequest.faixas:type_name -> pedido.FaixaResumoVendas
+	17,  // 322: pedido.ResumoVendasPorVendedorRequest.base:type_name -> pedido.BaseApuracao
+	241, // 323: pedido.ResumoVendasPorVendedorResponse.totais:type_name -> pedido.TotalVendasVendedor
+	248, // 324: pedido.Contract.LastAccess.last_date:type_name -> google.protobuf.Timestamp
+	248, // 325: pedido.LicenciamentoModel.UltimoAcesso.lastDate:type_name -> google.protobuf.Timestamp
+	36,  // 326: pedido.PedidoService.Create:input_type -> pedido.CreatePedidoRequest
+	36,  // 327: pedido.PedidoService.CreateValidated:input_type -> pedido.CreatePedidoRequest
+	191, // 328: pedido.PedidoService.LeDocumentoIa:input_type -> pedido.LeDocumentoIaRequest
+	38,  // 329: pedido.PedidoService.Update:input_type -> pedido.UpdatePedidoRequest
+	133, // 330: pedido.PedidoService.SetAcompanhamento:input_type -> pedido.SetAcompanhamentoRequest
+	229, // 331: pedido.PedidoService.ReorderItems:input_type -> pedido.ReorderItemsRequest
+	40,  // 332: pedido.PedidoService.Delete:input_type -> pedido.DeletePedidoRequest
+	77,  // 333: pedido.PedidoService.Get:input_type -> pedido.GetPedidoRequest
+	42,  // 334: pedido.PedidoService.List:input_type -> pedido.ListPedidoRequest
+	127, // 335: pedido.PedidoService.Report:input_type -> pedido.ReportRequest
+	222, // 336: pedido.PedidoService.Print:input_type -> pedido.PrintPedidoRequest
+	79,  // 337: pedido.PedidoService.GenerateFromOrcamento:input_type -> pedido.GenerateFromOrcamentoRequest
+	43,  // 338: pedido.PedidoService.Cancel:input_type -> pedido.CancelPedidoRequest
+	47,  // 339: pedido.PedidoService.Clone:input_type -> pedido.ClonePedidoRequest
+	49,  // 340: pedido.PedidoService.ListRepurchases:input_type -> pedido.ListRepurchasesRequest
+	53,  // 341: pedido.PedidoService.SendRepurchaseReminder:input_type -> pedido.SendRepurchaseReminderRequest
+	55,  // 342: pedido.PedidoService.DismissRepurchaseReminder:input_type -> pedido.DismissRepurchaseReminderRequest
+	57,  // 343: pedido.PedidoService.PostponeRepurchaseReminder:input_type -> pedido.PostponeRepurchaseReminderRequest
+	59,  // 344: pedido.PedidoService.ReactivateRepurchaseReminder:input_type -> pedido.ReactivateRepurchaseReminderRequest
+	63,  // 345: pedido.PedidoService.PreviewRepurchaseReminder:input_type -> pedido.PreviewRepurchaseReminderRequest
+	61,  // 346: pedido.PedidoService.SuggestRepurchaseDays:input_type -> pedido.SuggestRepurchaseDaysRequest
+	83,  // 347: pedido.PedidoService.AddProduct:input_type -> pedido.AddProductRequest
+	85,  // 348: pedido.PedidoService.UpdateProduct:input_type -> pedido.UpdateProductRequest
+	87,  // 349: pedido.PedidoService.DeleteProduct:input_type -> pedido.DeleteProductRequest
+	89,  // 350: pedido.PedidoService.AddService:input_type -> pedido.AddServiceRequest
+	91,  // 351: pedido.PedidoService.UpdateService:input_type -> pedido.UpdateServiceRequest
+	93,  // 352: pedido.PedidoService.DeleteService:input_type -> pedido.DeleteServiceRequest
+	95,  // 353: pedido.PedidoService.AddPayment:input_type -> pedido.AddPaymentRequest
+	97,  // 354: pedido.PedidoService.DeletePayment:input_type -> pedido.DeletePaymentRequest
+	99,  // 355: pedido.PedidoService.CancelPayment:input_type -> pedido.CancelPaymentRequest
+	101, // 356: pedido.PedidoService.ChangePaymentMethod:input_type -> pedido.ChangePaymentMethodRequest
+	103, // 357: pedido.PedidoService.ChangePaymentDate:input_type -> pedido.ChangePaymentDateRequest
+	105, // 358: pedido.PedidoService.SuggestPaymentCorrection:input_type -> pedido.SuggestPaymentCorrectionRequest
+	110, // 359: pedido.PedidoService.EffectuatePayments:input_type -> pedido.EffectuatePaymentsRequest
+	112, // 360: pedido.PedidoService.SendByEmail:input_type -> pedido.SendByEmailRequest
+	116, // 361: pedido.PedidoService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
+	189, // 362: pedido.PedidoService.DfeDanfe:input_type -> pedido.DfeDanfeRequest
+	193, // 363: pedido.PedidoService.Import:input_type -> pedido.ImportRequest
+	207, // 364: pedido.PedidoService.MesclaPedidos:input_type -> pedido.MesclaPedidosRequest
+	209, // 365: pedido.PedidoService.AddPedidoVinculado:input_type -> pedido.AddPedidoVinculadoRequest
+	211, // 366: pedido.PedidoService.DeletePedidoVinculado:input_type -> pedido.DeletePedidoVinculadoRequest
+	213, // 367: pedido.PedidoService.EnviaNFe:input_type -> pedido.EnviaNFeRequest
+	140, // 368: pedido.PedidoService.SetDeliverySchedule:input_type -> pedido.SetDeliveryScheduleRequest
+	216, // 369: pedido.PedidoService.SincronizaNFe:input_type -> pedido.SincronizaNFeRequest
+	218, // 370: pedido.PedidoService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
+	220, // 371: pedido.PedidoService.VinculaNFManual:input_type -> pedido.VinculoNfManualRequest
+	44,  // 372: pedido.PedidoService.CreateFromAgendaEvent:input_type -> pedido.CreateFromAgendaEventRequest
+	195, // 373: pedido.PedidoService.SendPaymentLink:input_type -> pedido.SendPaymentLinkRequest
+	199, // 374: pedido.PedidoService.SimulaCobranca:input_type -> pedido.SimulaCobrancaRequest
+	196, // 375: pedido.PedidoService.SimulaClienteSemComprar:input_type -> pedido.SimulaClienteSemComprarRequest
+	224, // 376: pedido.PedidoService.CorrecaoMovimentacao:input_type -> pedido.CorrecaoMovimentacaoRequest
+	65,  // 377: pedido.PedidoService.ConfirmOrderReceipt:input_type -> pedido.ConfirmOrderReceiptRequest
+	67,  // 378: pedido.PedidoService.AddFiles:input_type -> pedido.AddFilesRequest
+	69,  // 379: pedido.PedidoService.RemoveFiles:input_type -> pedido.RemoveFilesRequest
+	71,  // 380: pedido.PedidoService.SetFileApproval:input_type -> pedido.SetFileApprovalRequest
+	73,  // 381: pedido.PedidoService.Export:input_type -> pedido.ExportOrdersRequest
+	75,  // 382: pedido.PedidoService.SendReviewEmail:input_type -> pedido.SendReviewEmailRequest
+	33,  // 383: pedido.PedidoService.WarrantyDashboard:input_type -> pedido.WarrantyDashboardRequest
+	118, // 384: pedido.PedidoService.RecalcularComissao:input_type -> pedido.RecalcularComissaoRequest
+	121, // 385: pedido.PedidoService.Renumber:input_type -> pedido.RenumberRequest
+	123, // 386: pedido.PedidoService.RecalculateItemCost:input_type -> pedido.RecalculateItemCostRequest
+	23,  // 387: pedido.PedidoService.EnviarProducao:input_type -> pedido.EnviarProducaoRequest
+	29,  // 388: pedido.PedidoService.ConfirmarImpressaoProducao:input_type -> pedido.ConfirmarImpressaoProducaoRequest
+	31,  // 389: pedido.PedidoService.MarcarItemEntregue:input_type -> pedido.MarcarItemEntregueRequest
+	20,  // 390: pedido.PedidoService.GetQuickProdutos:input_type -> pedido.GetQuickProdutosRequest
+	231, // 391: pedido.PedidoService.DashboardGrupo:input_type -> pedido.DashboardGrupoRequest
+	19,  // 392: pedido.PedidoService.Dashboard:input_type -> pedido.DashboardVendasRequest
+	240, // 393: pedido.PedidoService.ResumoVendasPorVendedor:input_type -> pedido.ResumoVendasPorVendedorRequest
+	37,  // 394: pedido.PedidoService.Create:output_type -> pedido.CreatePedidoResponse
+	37,  // 395: pedido.PedidoService.CreateValidated:output_type -> pedido.CreatePedidoResponse
+	192, // 396: pedido.PedidoService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
+	39,  // 397: pedido.PedidoService.Update:output_type -> pedido.UpdatePedidoResponse
+	134, // 398: pedido.PedidoService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
+	230, // 399: pedido.PedidoService.ReorderItems:output_type -> pedido.ReorderItemsResponse
+	41,  // 400: pedido.PedidoService.Delete:output_type -> pedido.DeletePedidoResponse
+	78,  // 401: pedido.PedidoService.Get:output_type -> pedido.GetPedidoResponse
+	82,  // 402: pedido.PedidoService.List:output_type -> pedido.ListPedidoResponse
+	128, // 403: pedido.PedidoService.Report:output_type -> pedido.ReportResponse
+	223, // 404: pedido.PedidoService.Print:output_type -> pedido.PrintPedidoResponse
+	81,  // 405: pedido.PedidoService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
+	46,  // 406: pedido.PedidoService.Cancel:output_type -> pedido.CancelPedidoResponse
+	48,  // 407: pedido.PedidoService.Clone:output_type -> pedido.ClonePedidoResponse
+	50,  // 408: pedido.PedidoService.ListRepurchases:output_type -> pedido.ListRepurchasesResponse
+	54,  // 409: pedido.PedidoService.SendRepurchaseReminder:output_type -> pedido.SendRepurchaseReminderResponse
+	56,  // 410: pedido.PedidoService.DismissRepurchaseReminder:output_type -> pedido.DismissRepurchaseReminderResponse
+	58,  // 411: pedido.PedidoService.PostponeRepurchaseReminder:output_type -> pedido.PostponeRepurchaseReminderResponse
+	60,  // 412: pedido.PedidoService.ReactivateRepurchaseReminder:output_type -> pedido.ReactivateRepurchaseReminderResponse
+	64,  // 413: pedido.PedidoService.PreviewRepurchaseReminder:output_type -> pedido.PreviewRepurchaseReminderResponse
+	62,  // 414: pedido.PedidoService.SuggestRepurchaseDays:output_type -> pedido.SuggestRepurchaseDaysResponse
+	84,  // 415: pedido.PedidoService.AddProduct:output_type -> pedido.AddProductResponse
+	86,  // 416: pedido.PedidoService.UpdateProduct:output_type -> pedido.UpdateProductResponse
+	88,  // 417: pedido.PedidoService.DeleteProduct:output_type -> pedido.DeleteProductResponse
+	90,  // 418: pedido.PedidoService.AddService:output_type -> pedido.AddServiceResponse
+	92,  // 419: pedido.PedidoService.UpdateService:output_type -> pedido.UpdateServiceResponse
+	94,  // 420: pedido.PedidoService.DeleteService:output_type -> pedido.DeleteServiceResponse
+	96,  // 421: pedido.PedidoService.AddPayment:output_type -> pedido.AddPaymentResponse
+	98,  // 422: pedido.PedidoService.DeletePayment:output_type -> pedido.DeletePaymentResponse
+	100, // 423: pedido.PedidoService.CancelPayment:output_type -> pedido.CancelPaymentResponse
+	102, // 424: pedido.PedidoService.ChangePaymentMethod:output_type -> pedido.ChangePaymentMethodResponse
+	104, // 425: pedido.PedidoService.ChangePaymentDate:output_type -> pedido.ChangePaymentDateResponse
+	107, // 426: pedido.PedidoService.SuggestPaymentCorrection:output_type -> pedido.SuggestPaymentCorrectionResponse
+	111, // 427: pedido.PedidoService.EffectuatePayments:output_type -> pedido.EffectuatePaymentsResponse
+	113, // 428: pedido.PedidoService.SendByEmail:output_type -> pedido.SendByEmailResponse
+	117, // 429: pedido.PedidoService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
+	190, // 430: pedido.PedidoService.DfeDanfe:output_type -> pedido.DfeDanfeResponse
+	194, // 431: pedido.PedidoService.Import:output_type -> pedido.ImportResponse
+	208, // 432: pedido.PedidoService.MesclaPedidos:output_type -> pedido.MesclaPedidosResponse
+	210, // 433: pedido.PedidoService.AddPedidoVinculado:output_type -> pedido.AddPedidoVinculadoResponse
+	212, // 434: pedido.PedidoService.DeletePedidoVinculado:output_type -> pedido.DeletePedidoVinculadoResponse
+	215, // 435: pedido.PedidoService.EnviaNFe:output_type -> pedido.EnviaNFeResponse
+	141, // 436: pedido.PedidoService.SetDeliverySchedule:output_type -> pedido.SetDeliveryScheduleResponse
+	217, // 437: pedido.PedidoService.SincronizaNFe:output_type -> pedido.SincronizaNFeResponse
+	219, // 438: pedido.PedidoService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
+	221, // 439: pedido.PedidoService.VinculaNFManual:output_type -> pedido.VinculoNfManualResponse
+	45,  // 440: pedido.PedidoService.CreateFromAgendaEvent:output_type -> pedido.CreateFromAgendaEventResponse
+	202, // 441: pedido.PedidoService.SendPaymentLink:output_type -> pedido.SendPaymentLinkResponse
+	200, // 442: pedido.PedidoService.SimulaCobranca:output_type -> pedido.SimulaCobrancaResponse
+	197, // 443: pedido.PedidoService.SimulaClienteSemComprar:output_type -> pedido.SimulaClienteSemComprarResponse
+	225, // 444: pedido.PedidoService.CorrecaoMovimentacao:output_type -> pedido.CorrecaoMovimentacaoResponse
+	66,  // 445: pedido.PedidoService.ConfirmOrderReceipt:output_type -> pedido.ConfirmOrderReceiptResponse
+	68,  // 446: pedido.PedidoService.AddFiles:output_type -> pedido.AddFilesResponse
+	70,  // 447: pedido.PedidoService.RemoveFiles:output_type -> pedido.RemoveFilesResponse
+	72,  // 448: pedido.PedidoService.SetFileApproval:output_type -> pedido.SetFileApprovalResponse
+	74,  // 449: pedido.PedidoService.Export:output_type -> pedido.ExportOrdersResponse
+	76,  // 450: pedido.PedidoService.SendReviewEmail:output_type -> pedido.SendReviewEmailResponse
+	35,  // 451: pedido.PedidoService.WarrantyDashboard:output_type -> pedido.WarrantyDashboardResponse
+	119, // 452: pedido.PedidoService.RecalcularComissao:output_type -> pedido.RecalcularComissaoResponse
+	122, // 453: pedido.PedidoService.Renumber:output_type -> pedido.RenumberResponse
+	124, // 454: pedido.PedidoService.RecalculateItemCost:output_type -> pedido.RecalculateItemCostResponse
+	27,  // 455: pedido.PedidoService.EnviarProducao:output_type -> pedido.EnviarProducaoResponse
+	30,  // 456: pedido.PedidoService.ConfirmarImpressaoProducao:output_type -> pedido.ConfirmarImpressaoProducaoResponse
+	32,  // 457: pedido.PedidoService.MarcarItemEntregue:output_type -> pedido.MarcarItemEntregueResponse
+	22,  // 458: pedido.PedidoService.GetQuickProdutos:output_type -> pedido.GetQuickProdutosResponse
+	233, // 459: pedido.PedidoService.DashboardGrupo:output_type -> pedido.DashboardGrupoResponse
+	265, // 460: pedido.PedidoService.Dashboard:output_type -> google.protobuf.Struct
+	242, // 461: pedido.PedidoService.ResumoVendasPorVendedor:output_type -> pedido.ResumoVendasPorVendedorResponse
+	394, // [394:462] is the sub-list for method output_type
+	326, // [326:394] is the sub-list for method input_type
+	326, // [326:326] is the sub-list for extension type_name
+	326, // [326:326] is the sub-list for extension extendee
+	0,   // [0:326] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_pedido_pedido_proto_init() }
@@ -22356,17 +22496,17 @@ func file_apps_vendas_pedido_pedido_proto_init() {
 	file_apps_vendas_pedido_pedido_otica_proto_init()
 	file_apps_vendas_pedido_pedido_farmacia_proto_init()
 	file_apps_vendas_pedido_pedido_mesa_proto_init()
-	file_apps_vendas_pedido_pedido_proto_msgTypes[126].OneofWrappers = []any{}
-	file_apps_vendas_pedido_pedido_proto_msgTypes[131].OneofWrappers = []any{}
+	file_apps_vendas_pedido_pedido_proto_msgTypes[128].OneofWrappers = []any{}
 	file_apps_vendas_pedido_pedido_proto_msgTypes[133].OneofWrappers = []any{}
-	file_apps_vendas_pedido_pedido_proto_msgTypes[146].OneofWrappers = []any{}
+	file_apps_vendas_pedido_pedido_proto_msgTypes[135].OneofWrappers = []any{}
+	file_apps_vendas_pedido_pedido_proto_msgTypes[148].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_pedido_pedido_proto_rawDesc), len(file_apps_vendas_pedido_pedido_proto_rawDesc)),
 			NumEnums:      19,
-			NumMessages:   225,
+			NumMessages:   227,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

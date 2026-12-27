@@ -5,6 +5,7 @@ from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from linksoft_sdk.pb.filter import filter_pb2 as _filter_pb2
 from linksoft_sdk.pb.apps.filemanager import filemanager_pb2 as _filemanager_pb2
 from linksoft_sdk.pb.apps.config import config_pb2 as _config_pb2
+from linksoft_sdk.pb.apps.agenda.event import event_pb2 as _event_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
@@ -1764,9 +1765,19 @@ class CreatePublicAppointmentRequest(_message.Message):
     captcha_token: str
     def __init__(self, org_id: _Optional[str] = ..., appointment: _Optional[_Union[CreateMyAppointmentRequest, _Mapping]] = ..., customer: _Optional[_Union[PortalCustomer, _Mapping]] = ..., captcha_token: _Optional[str] = ...) -> None: ...
 
+class BookingActor(_message.Message):
+    __slots__ = ("person_id", "case_id")
+    PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    CASE_ID_FIELD_NUMBER: _ClassVar[int]
+    person_id: str
+    case_id: str
+    def __init__(self, person_id: _Optional[str] = ..., case_id: _Optional[str] = ...) -> None: ...
+
 class ListBookingProfessionalsRequest(_message.Message):
-    __slots__ = ()
-    def __init__(self) -> None: ...
+    __slots__ = ("actor",)
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
+    actor: BookingActor
+    def __init__(self, actor: _Optional[_Union[BookingActor, _Mapping]] = ...) -> None: ...
 
 class ListBookingProfessionalsResponse(_message.Message):
     __slots__ = ("professionals",)
@@ -1785,14 +1796,18 @@ class BookingSlot(_message.Message):
     def __init__(self, startTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., endTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., shift: _Optional[str] = ...) -> None: ...
 
 class ListBookingSlotsRequest(_message.Message):
-    __slots__ = ("resourceId", "date", "durationMinutes")
+    __slots__ = ("resourceId", "date", "durationMinutes", "actor", "service_id")
     RESOURCEID_FIELD_NUMBER: _ClassVar[int]
     DATE_FIELD_NUMBER: _ClassVar[int]
     DURATIONMINUTES_FIELD_NUMBER: _ClassVar[int]
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
+    SERVICE_ID_FIELD_NUMBER: _ClassVar[int]
     resourceId: str
     date: str
     durationMinutes: int
-    def __init__(self, resourceId: _Optional[str] = ..., date: _Optional[str] = ..., durationMinutes: _Optional[int] = ...) -> None: ...
+    actor: BookingActor
+    service_id: str
+    def __init__(self, resourceId: _Optional[str] = ..., date: _Optional[str] = ..., durationMinutes: _Optional[int] = ..., actor: _Optional[_Union[BookingActor, _Mapping]] = ..., service_id: _Optional[str] = ...) -> None: ...
 
 class ListBookingSlotsResponse(_message.Message):
     __slots__ = ("slots", "closed_reason")
@@ -1803,7 +1818,7 @@ class ListBookingSlotsResponse(_message.Message):
     def __init__(self, slots: _Optional[_Iterable[_Union[BookingSlot, _Mapping]]] = ..., closed_reason: _Optional[str] = ...) -> None: ...
 
 class PortalAppointment(_message.Message):
-    __slots__ = ("id", "title", "professionalName", "scheduleName", "startTime", "endTime", "status", "location", "notes", "cancelable")
+    __slots__ = ("id", "title", "professionalName", "scheduleName", "startTime", "endTime", "status", "location", "notes", "cancelable", "service_name", "resource_id", "service_id", "series_id", "reschedulable", "order_id", "order_number", "amount", "paid_amount", "checkout_url", "payment_deadline")
     ID_FIELD_NUMBER: _ClassVar[int]
     TITLE_FIELD_NUMBER: _ClassVar[int]
     PROFESSIONALNAME_FIELD_NUMBER: _ClassVar[int]
@@ -1814,6 +1829,17 @@ class PortalAppointment(_message.Message):
     LOCATION_FIELD_NUMBER: _ClassVar[int]
     NOTES_FIELD_NUMBER: _ClassVar[int]
     CANCELABLE_FIELD_NUMBER: _ClassVar[int]
+    SERVICE_NAME_FIELD_NUMBER: _ClassVar[int]
+    RESOURCE_ID_FIELD_NUMBER: _ClassVar[int]
+    SERVICE_ID_FIELD_NUMBER: _ClassVar[int]
+    SERIES_ID_FIELD_NUMBER: _ClassVar[int]
+    RESCHEDULABLE_FIELD_NUMBER: _ClassVar[int]
+    ORDER_ID_FIELD_NUMBER: _ClassVar[int]
+    ORDER_NUMBER_FIELD_NUMBER: _ClassVar[int]
+    AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    PAID_AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    CHECKOUT_URL_FIELD_NUMBER: _ClassVar[int]
+    PAYMENT_DEADLINE_FIELD_NUMBER: _ClassVar[int]
     id: str
     title: str
     professionalName: str
@@ -1824,7 +1850,18 @@ class PortalAppointment(_message.Message):
     location: str
     notes: str
     cancelable: bool
-    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., professionalName: _Optional[str] = ..., scheduleName: _Optional[str] = ..., startTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., endTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[str] = ..., location: _Optional[str] = ..., notes: _Optional[str] = ..., cancelable: _Optional[bool] = ...) -> None: ...
+    service_name: str
+    resource_id: str
+    service_id: str
+    series_id: str
+    reschedulable: bool
+    order_id: str
+    order_number: int
+    amount: float
+    paid_amount: float
+    checkout_url: str
+    payment_deadline: _timestamp_pb2.Timestamp
+    def __init__(self, id: _Optional[str] = ..., title: _Optional[str] = ..., professionalName: _Optional[str] = ..., scheduleName: _Optional[str] = ..., startTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., endTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., status: _Optional[str] = ..., location: _Optional[str] = ..., notes: _Optional[str] = ..., cancelable: _Optional[bool] = ..., service_name: _Optional[str] = ..., resource_id: _Optional[str] = ..., service_id: _Optional[str] = ..., series_id: _Optional[str] = ..., reschedulable: _Optional[bool] = ..., order_id: _Optional[str] = ..., order_number: _Optional[int] = ..., amount: _Optional[float] = ..., paid_amount: _Optional[float] = ..., checkout_url: _Optional[str] = ..., payment_deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ListMyResourcesRequest(_message.Message):
     __slots__ = ()
@@ -1919,30 +1956,40 @@ class UpdateMyAvailabilityResponse(_message.Message):
     def __init__(self, resource: _Optional[_Union[PortalResource, _Mapping]] = ...) -> None: ...
 
 class CreateMyAppointmentRequest(_message.Message):
-    __slots__ = ("resourceId", "startTime", "durationMinutes", "notes", "service_id")
+    __slots__ = ("resourceId", "startTime", "durationMinutes", "notes", "service_id", "actor", "recurrence")
     RESOURCEID_FIELD_NUMBER: _ClassVar[int]
     STARTTIME_FIELD_NUMBER: _ClassVar[int]
     DURATIONMINUTES_FIELD_NUMBER: _ClassVar[int]
     NOTES_FIELD_NUMBER: _ClassVar[int]
     SERVICE_ID_FIELD_NUMBER: _ClassVar[int]
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
+    RECURRENCE_FIELD_NUMBER: _ClassVar[int]
     resourceId: str
     startTime: _timestamp_pb2.Timestamp
     durationMinutes: int
     notes: str
     service_id: str
-    def __init__(self, resourceId: _Optional[str] = ..., startTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., durationMinutes: _Optional[int] = ..., notes: _Optional[str] = ..., service_id: _Optional[str] = ...) -> None: ...
+    actor: BookingActor
+    recurrence: _event_pb2.Recurrence
+    def __init__(self, resourceId: _Optional[str] = ..., startTime: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., durationMinutes: _Optional[int] = ..., notes: _Optional[str] = ..., service_id: _Optional[str] = ..., actor: _Optional[_Union[BookingActor, _Mapping]] = ..., recurrence: _Optional[_Union[_event_pb2.Recurrence, _Mapping]] = ...) -> None: ...
 
 class CreateMyAppointmentResponse(_message.Message):
-    __slots__ = ("appointment",)
+    __slots__ = ("appointment", "repeated_count", "skipped")
     APPOINTMENT_FIELD_NUMBER: _ClassVar[int]
+    REPEATED_COUNT_FIELD_NUMBER: _ClassVar[int]
+    SKIPPED_FIELD_NUMBER: _ClassVar[int]
     appointment: PortalAppointment
-    def __init__(self, appointment: _Optional[_Union[PortalAppointment, _Mapping]] = ...) -> None: ...
+    repeated_count: int
+    skipped: _containers.RepeatedCompositeFieldContainer[_event_pb2.SkippedOccurrence]
+    def __init__(self, appointment: _Optional[_Union[PortalAppointment, _Mapping]] = ..., repeated_count: _Optional[int] = ..., skipped: _Optional[_Iterable[_Union[_event_pb2.SkippedOccurrence, _Mapping]]] = ...) -> None: ...
 
 class ListMyAppointmentsRequest(_message.Message):
-    __slots__ = ("includePast",)
+    __slots__ = ("includePast", "actor")
     INCLUDEPAST_FIELD_NUMBER: _ClassVar[int]
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
     includePast: bool
-    def __init__(self, includePast: _Optional[bool] = ...) -> None: ...
+    actor: BookingActor
+    def __init__(self, includePast: _Optional[bool] = ..., actor: _Optional[_Union[BookingActor, _Mapping]] = ...) -> None: ...
 
 class ListMyAppointmentsResponse(_message.Message):
     __slots__ = ("appointments",)
@@ -1951,14 +1998,36 @@ class ListMyAppointmentsResponse(_message.Message):
     def __init__(self, appointments: _Optional[_Iterable[_Union[PortalAppointment, _Mapping]]] = ...) -> None: ...
 
 class CancelMyAppointmentRequest(_message.Message):
-    __slots__ = ("id", "reason")
+    __slots__ = ("id", "reason", "actor", "whole_series")
     ID_FIELD_NUMBER: _ClassVar[int]
     REASON_FIELD_NUMBER: _ClassVar[int]
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
+    WHOLE_SERIES_FIELD_NUMBER: _ClassVar[int]
     id: str
     reason: str
-    def __init__(self, id: _Optional[str] = ..., reason: _Optional[str] = ...) -> None: ...
+    actor: BookingActor
+    whole_series: bool
+    def __init__(self, id: _Optional[str] = ..., reason: _Optional[str] = ..., actor: _Optional[_Union[BookingActor, _Mapping]] = ..., whole_series: _Optional[bool] = ...) -> None: ...
 
 class CancelMyAppointmentResponse(_message.Message):
+    __slots__ = ("appointment", "series_cancelled")
+    APPOINTMENT_FIELD_NUMBER: _ClassVar[int]
+    SERIES_CANCELLED_FIELD_NUMBER: _ClassVar[int]
+    appointment: PortalAppointment
+    series_cancelled: int
+    def __init__(self, appointment: _Optional[_Union[PortalAppointment, _Mapping]] = ..., series_cancelled: _Optional[int] = ...) -> None: ...
+
+class RescheduleMyAppointmentRequest(_message.Message):
+    __slots__ = ("id", "start_time", "actor")
+    ID_FIELD_NUMBER: _ClassVar[int]
+    START_TIME_FIELD_NUMBER: _ClassVar[int]
+    ACTOR_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    start_time: _timestamp_pb2.Timestamp
+    actor: BookingActor
+    def __init__(self, id: _Optional[str] = ..., start_time: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., actor: _Optional[_Union[BookingActor, _Mapping]] = ...) -> None: ...
+
+class RescheduleMyAppointmentResponse(_message.Message):
     __slots__ = ("appointment",)
     APPOINTMENT_FIELD_NUMBER: _ClassVar[int]
     appointment: PortalAppointment

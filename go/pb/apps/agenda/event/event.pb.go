@@ -37,6 +37,7 @@ const (
 	EventStatus_EVENT_STATUS_IN_PROGRESS EventStatus = 3
 	EventStatus_EVENT_STATUS_COMPLETED   EventStatus = 4
 	EventStatus_EVENT_STATUS_CANCELLED   EventStatus = 5
+	EventStatus_EVENT_STATUS_NO_SHOW     EventStatus = 6
 )
 
 // Enum value maps for EventStatus.
@@ -48,6 +49,7 @@ var (
 		3: "EVENT_STATUS_IN_PROGRESS",
 		4: "EVENT_STATUS_COMPLETED",
 		5: "EVENT_STATUS_CANCELLED",
+		6: "EVENT_STATUS_NO_SHOW",
 	}
 	EventStatus_value = map[string]int32{
 		"EVENT_STATUS_UNSPECIFIED": 0,
@@ -56,6 +58,7 @@ var (
 		"EVENT_STATUS_IN_PROGRESS": 3,
 		"EVENT_STATUS_COMPLETED":   4,
 		"EVENT_STATUS_CANCELLED":   5,
+		"EVENT_STATUS_NO_SHOW":     6,
 	}
 )
 
@@ -86,6 +89,336 @@ func (EventStatus) EnumDescriptor() ([]byte, []int) {
 	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{0}
 }
 
+// Por onde o atendimento foi marcado.
+type EventOrigin int32
+
+const (
+	EventOrigin_EVENT_ORIGIN_UNSPECIFIED EventOrigin = 0 // pela equipe, na tela ou pela API
+	EventOrigin_EVENT_ORIGIN_PORTAL      EventOrigin = 1 // pelo cliente, no portal
+	EventOrigin_EVENT_ORIGIN_PUBLIC_PAGE EventOrigin = 2 // pelo cliente, na página aberta de agendamento
+	EventOrigin_EVENT_ORIGIN_SUPPORT     EventOrigin = 3 // pelo atendimento (assistente virtual)
+)
+
+// Enum value maps for EventOrigin.
+var (
+	EventOrigin_name = map[int32]string{
+		0: "EVENT_ORIGIN_UNSPECIFIED",
+		1: "EVENT_ORIGIN_PORTAL",
+		2: "EVENT_ORIGIN_PUBLIC_PAGE",
+		3: "EVENT_ORIGIN_SUPPORT",
+	}
+	EventOrigin_value = map[string]int32{
+		"EVENT_ORIGIN_UNSPECIFIED": 0,
+		"EVENT_ORIGIN_PORTAL":      1,
+		"EVENT_ORIGIN_PUBLIC_PAGE": 2,
+		"EVENT_ORIGIN_SUPPORT":     3,
+	}
+)
+
+func (x EventOrigin) Enum() *EventOrigin {
+	p := new(EventOrigin)
+	*p = x
+	return p
+}
+
+func (x EventOrigin) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EventOrigin) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_agenda_event_event_proto_enumTypes[1].Descriptor()
+}
+
+func (EventOrigin) Type() protoreflect.EnumType {
+	return &file_apps_agenda_event_event_proto_enumTypes[1]
+}
+
+func (x EventOrigin) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EventOrigin.Descriptor instead.
+func (EventOrigin) EnumDescriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{1}
+}
+
+type EventSaleStatus int32
+
+const (
+	EventSaleStatus_EVENT_SALE_STATUS_UNSPECIFIED EventSaleStatus = 0
+	EventSaleStatus_EVENT_SALE_STATUS_PENDING     EventSaleStatus = 1 // aguardando pagamento
+	EventSaleStatus_EVENT_SALE_STATUS_PAID        EventSaleStatus = 2 // documento fechado
+	EventSaleStatus_EVENT_SALE_STATUS_CANCELLED   EventSaleStatus = 3 // documento cancelado
+)
+
+// Enum value maps for EventSaleStatus.
+var (
+	EventSaleStatus_name = map[int32]string{
+		0: "EVENT_SALE_STATUS_UNSPECIFIED",
+		1: "EVENT_SALE_STATUS_PENDING",
+		2: "EVENT_SALE_STATUS_PAID",
+		3: "EVENT_SALE_STATUS_CANCELLED",
+	}
+	EventSaleStatus_value = map[string]int32{
+		"EVENT_SALE_STATUS_UNSPECIFIED": 0,
+		"EVENT_SALE_STATUS_PENDING":     1,
+		"EVENT_SALE_STATUS_PAID":        2,
+		"EVENT_SALE_STATUS_CANCELLED":   3,
+	}
+)
+
+func (x EventSaleStatus) Enum() *EventSaleStatus {
+	p := new(EventSaleStatus)
+	*p = x
+	return p
+}
+
+func (x EventSaleStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (EventSaleStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_agenda_event_event_proto_enumTypes[2].Descriptor()
+}
+
+func (EventSaleStatus) Type() protoreflect.EnumType {
+	return &file_apps_agenda_event_event_proto_enumTypes[2]
+}
+
+func (x EventSaleStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use EventSaleStatus.Descriptor instead.
+func (EventSaleStatus) EnumDescriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{2}
+}
+
+type RecurrenceFrequency int32
+
+const (
+	RecurrenceFrequency_RECURRENCE_FREQUENCY_UNSPECIFIED RecurrenceFrequency = 0
+	RecurrenceFrequency_RECURRENCE_FREQUENCY_WEEKLY      RecurrenceFrequency = 1 // mesmo dia da semana
+	RecurrenceFrequency_RECURRENCE_FREQUENCY_MONTHLY     RecurrenceFrequency = 2 // mesmo dia do mês
+)
+
+// Enum value maps for RecurrenceFrequency.
+var (
+	RecurrenceFrequency_name = map[int32]string{
+		0: "RECURRENCE_FREQUENCY_UNSPECIFIED",
+		1: "RECURRENCE_FREQUENCY_WEEKLY",
+		2: "RECURRENCE_FREQUENCY_MONTHLY",
+	}
+	RecurrenceFrequency_value = map[string]int32{
+		"RECURRENCE_FREQUENCY_UNSPECIFIED": 0,
+		"RECURRENCE_FREQUENCY_WEEKLY":      1,
+		"RECURRENCE_FREQUENCY_MONTHLY":     2,
+	}
+)
+
+func (x RecurrenceFrequency) Enum() *RecurrenceFrequency {
+	p := new(RecurrenceFrequency)
+	*p = x
+	return p
+}
+
+func (x RecurrenceFrequency) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RecurrenceFrequency) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_agenda_event_event_proto_enumTypes[3].Descriptor()
+}
+
+func (RecurrenceFrequency) Type() protoreflect.EnumType {
+	return &file_apps_agenda_event_event_proto_enumTypes[3]
+}
+
+func (x RecurrenceFrequency) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RecurrenceFrequency.Descriptor instead.
+func (RecurrenceFrequency) EnumDescriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{3}
+}
+
+// Retrato do documento de venda ligado ao atendimento.
+type EventSale struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	DocumentId     string                 `protobuf:"bytes,1,opt,name=document_id,json=documentId,proto3" json:"document_id,omitempty"`
+	DocumentNumber int64                  `protobuf:"varint,2,opt,name=document_number,json=documentNumber,proto3" json:"document_number,omitempty"`
+	Total          float64                `protobuf:"fixed64,3,opt,name=total,proto3" json:"total,omitempty"`
+	Paid           float64                `protobuf:"fixed64,4,opt,name=paid,proto3" json:"paid,omitempty"`
+	// Formas de pagamento lançadas no documento, em texto.
+	PaymentMethod string          `protobuf:"bytes,5,opt,name=payment_method,json=paymentMethod,proto3" json:"payment_method,omitempty"`
+	Status        EventSaleStatus `protobuf:"varint,6,opt,name=status,proto3,enum=agenda.event.EventSaleStatus" json:"status,omitempty"`
+	// Até quando o horário fica reservado aguardando o pagamento. Vazio: não há prazo.
+	PaymentDeadline *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=payment_deadline,json=paymentDeadline,proto3" json:"payment_deadline,omitempty"`
+	// Tipo do documento de venda, como o cadastro de vendas o identifica.
+	DocumentType string `protobuf:"bytes,8,opt,name=document_type,json=documentType,proto3" json:"document_type,omitempty"`
+	// Endereço em que o cliente paga o documento.
+	CheckoutUrl   string `protobuf:"bytes,9,opt,name=checkout_url,json=checkoutUrl,proto3" json:"checkout_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *EventSale) Reset() {
+	*x = EventSale{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *EventSale) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*EventSale) ProtoMessage() {}
+
+func (x *EventSale) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use EventSale.ProtoReflect.Descriptor instead.
+func (*EventSale) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *EventSale) GetDocumentId() string {
+	if x != nil {
+		return x.DocumentId
+	}
+	return ""
+}
+
+func (x *EventSale) GetDocumentNumber() int64 {
+	if x != nil {
+		return x.DocumentNumber
+	}
+	return 0
+}
+
+func (x *EventSale) GetTotal() float64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *EventSale) GetPaid() float64 {
+	if x != nil {
+		return x.Paid
+	}
+	return 0
+}
+
+func (x *EventSale) GetPaymentMethod() string {
+	if x != nil {
+		return x.PaymentMethod
+	}
+	return ""
+}
+
+func (x *EventSale) GetStatus() EventSaleStatus {
+	if x != nil {
+		return x.Status
+	}
+	return EventSaleStatus_EVENT_SALE_STATUS_UNSPECIFIED
+}
+
+func (x *EventSale) GetPaymentDeadline() *timestamppb.Timestamp {
+	if x != nil {
+		return x.PaymentDeadline
+	}
+	return nil
+}
+
+func (x *EventSale) GetDocumentType() string {
+	if x != nil {
+		return x.DocumentType
+	}
+	return ""
+}
+
+func (x *EventSale) GetCheckoutUrl() string {
+	if x != nil {
+		return x.CheckoutUrl
+	}
+	return ""
+}
+
+type Recurrence struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Frequency RecurrenceFrequency    `protobuf:"varint,1,opt,name=frequency,proto3,enum=agenda.event.RecurrenceFrequency" json:"frequency,omitempty"`
+	// A cada quantas semanas ou meses: 1 é toda semana (ou todo mês), 2 é a cada duas.
+	Interval int32 `protobuf:"varint,2,opt,name=interval,proto3" json:"interval,omitempty"`
+	// Último dia da repetição (AAAA-MM-DD). Vazio: sem prazo, e as datas seguem sendo marcadas
+	// enquanto a série não for cancelada.
+	Until         string `protobuf:"bytes,3,opt,name=until,proto3" json:"until,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Recurrence) Reset() {
+	*x = Recurrence{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Recurrence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Recurrence) ProtoMessage() {}
+
+func (x *Recurrence) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Recurrence.ProtoReflect.Descriptor instead.
+func (*Recurrence) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *Recurrence) GetFrequency() RecurrenceFrequency {
+	if x != nil {
+		return x.Frequency
+	}
+	return RecurrenceFrequency_RECURRENCE_FREQUENCY_UNSPECIFIED
+}
+
+func (x *Recurrence) GetInterval() int32 {
+	if x != nil {
+		return x.Interval
+	}
+	return 0
+}
+
+func (x *Recurrence) GetUntil() string {
+	if x != nil {
+		return x.Until
+	}
+	return ""
+}
+
 type Event struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Id              string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -114,17 +447,25 @@ type Event struct {
 	ServiceId       string                 `protobuf:"bytes,25,opt,name=serviceId,proto3" json:"serviceId,omitempty"`
 	ServiceName     string                 `protobuf:"bytes,26,opt,name=serviceName,proto3" json:"serviceName,omitempty"`
 	ServiceDuration int32                  `protobuf:"varint,27,opt,name=serviceDuration,proto3" json:"serviceDuration,omitempty"` // Duration in minutes from service catalog
+	// Valor do serviço no cadastro quando o atendimento foi marcado.
+	ServicePrice    float64                `protobuf:"fixed64,28,opt,name=service_price,json=servicePrice,proto3" json:"service_price,omitempty"`
 	GoogleEventId   string                 `protobuf:"bytes,30,opt,name=googleEventId,proto3" json:"googleEventId,omitempty"`
 	LastSyncAt      *timestamppb.Timestamp `protobuf:"bytes,31,opt,name=lastSyncAt,proto3" json:"lastSyncAt,omitempty"`
 	Reminders       []*Reminder            `protobuf:"bytes,32,rep,name=reminders,proto3" json:"reminders,omitempty"`
 	GoogleEventLink string                 `protobuf:"bytes,33,opt,name=googleEventLink,proto3" json:"googleEventLink,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	Origin          EventOrigin            `protobuf:"varint,34,opt,name=origin,proto3,enum=agenda.event.EventOrigin" json:"origin,omitempty"`
+	// Série de repetição a que o evento pertence. Vazio: evento avulso.
+	SeriesId string     `protobuf:"bytes,35,opt,name=series_id,json=seriesId,proto3" json:"series_id,omitempty"`
+	Sale     *EventSale `protobuf:"bytes,36,opt,name=sale,proto3" json:"sale,omitempty"`
+	// Atendimento em que o evento foi marcado, quando a origem é o atendimento.
+	OriginId      string `protobuf:"bytes,37,opt,name=origin_id,json=originId,proto3" json:"origin_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Event) Reset() {
 	*x = Event{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[0]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -136,7 +477,7 @@ func (x *Event) String() string {
 func (*Event) ProtoMessage() {}
 
 func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[0]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -149,7 +490,7 @@ func (x *Event) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Event.ProtoReflect.Descriptor instead.
 func (*Event) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{0}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *Event) GetId() string {
@@ -334,6 +675,13 @@ func (x *Event) GetServiceDuration() int32 {
 	return 0
 }
 
+func (x *Event) GetServicePrice() float64 {
+	if x != nil {
+		return x.ServicePrice
+	}
+	return 0
+}
+
 func (x *Event) GetGoogleEventId() string {
 	if x != nil {
 		return x.GoogleEventId
@@ -362,18 +710,48 @@ func (x *Event) GetGoogleEventLink() string {
 	return ""
 }
 
+func (x *Event) GetOrigin() EventOrigin {
+	if x != nil {
+		return x.Origin
+	}
+	return EventOrigin_EVENT_ORIGIN_UNSPECIFIED
+}
+
+func (x *Event) GetSeriesId() string {
+	if x != nil {
+		return x.SeriesId
+	}
+	return ""
+}
+
+func (x *Event) GetSale() *EventSale {
+	if x != nil {
+		return x.Sale
+	}
+	return nil
+}
+
+func (x *Event) GetOriginId() string {
+	if x != nil {
+		return x.OriginId
+	}
+	return ""
+}
+
 type AllocatedResource struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ResourceId    string                 `protobuf:"bytes,1,opt,name=resourceId,proto3" json:"resourceId,omitempty"`
-	ResourceName  string                 `protobuf:"bytes,2,opt,name=resourceName,proto3" json:"resourceName,omitempty"`
-	ResourceType  common.ResourceType    `protobuf:"varint,3,opt,name=resourceType,proto3,enum=agenda.common.ResourceType" json:"resourceType,omitempty"`
+	state        protoimpl.MessageState `protogen:"open.v1"`
+	ResourceId   string                 `protobuf:"bytes,1,opt,name=resourceId,proto3" json:"resourceId,omitempty"`
+	ResourceName string                 `protobuf:"bytes,2,opt,name=resourceName,proto3" json:"resourceName,omitempty"`
+	ResourceType common.ResourceType    `protobuf:"varint,3,opt,name=resourceType,proto3,enum=agenda.common.ResourceType" json:"resourceType,omitempty"`
+	// Cadastro de Pessoas de quem atende, quando o recurso é um profissional ligado a uma pessoa.
+	PersonId      string `protobuf:"bytes,4,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AllocatedResource) Reset() {
 	*x = AllocatedResource{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[1]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -385,7 +763,7 @@ func (x *AllocatedResource) String() string {
 func (*AllocatedResource) ProtoMessage() {}
 
 func (x *AllocatedResource) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[1]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -398,7 +776,7 @@ func (x *AllocatedResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AllocatedResource.ProtoReflect.Descriptor instead.
 func (*AllocatedResource) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{1}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *AllocatedResource) GetResourceId() string {
@@ -422,6 +800,13 @@ func (x *AllocatedResource) GetResourceType() common.ResourceType {
 	return common.ResourceType(0)
 }
 
+func (x *AllocatedResource) GetPersonId() string {
+	if x != nil {
+		return x.PersonId
+	}
+	return ""
+}
+
 type Reminder struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	MinutesBefore int32                  `protobuf:"varint,1,opt,name=minutesBefore,proto3" json:"minutesBefore,omitempty"`
@@ -432,7 +817,7 @@ type Reminder struct {
 
 func (x *Reminder) Reset() {
 	*x = Reminder{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[2]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -444,7 +829,7 @@ func (x *Reminder) String() string {
 func (*Reminder) ProtoMessage() {}
 
 func (x *Reminder) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[2]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -457,7 +842,7 @@ func (x *Reminder) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Reminder.ProtoReflect.Descriptor instead.
 func (*Reminder) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{2}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *Reminder) GetMinutesBefore() int32 {
@@ -484,7 +869,7 @@ type AvailableSlot struct {
 
 func (x *AvailableSlot) Reset() {
 	*x = AvailableSlot{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[3]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -496,7 +881,7 @@ func (x *AvailableSlot) String() string {
 func (*AvailableSlot) ProtoMessage() {}
 
 func (x *AvailableSlot) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[3]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -509,7 +894,7 @@ func (x *AvailableSlot) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AvailableSlot.ProtoReflect.Descriptor instead.
 func (*AvailableSlot) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{3}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *AvailableSlot) GetStartTime() *timestamppb.Timestamp {
@@ -538,7 +923,7 @@ type ConflictPeriod struct {
 
 func (x *ConflictPeriod) Reset() {
 	*x = ConflictPeriod{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[4]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -550,7 +935,7 @@ func (x *ConflictPeriod) String() string {
 func (*ConflictPeriod) ProtoMessage() {}
 
 func (x *ConflictPeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[4]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -563,7 +948,7 @@ func (x *ConflictPeriod) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConflictPeriod.ProtoReflect.Descriptor instead.
 func (*ConflictPeriod) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{4}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ConflictPeriod) GetEventId() string {
@@ -604,7 +989,7 @@ type CreateEventRequest struct {
 
 func (x *CreateEventRequest) Reset() {
 	*x = CreateEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[5]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -616,7 +1001,7 @@ func (x *CreateEventRequest) String() string {
 func (*CreateEventRequest) ProtoMessage() {}
 
 func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[5]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -629,7 +1014,7 @@ func (x *CreateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEventRequest.ProtoReflect.Descriptor instead.
 func (*CreateEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{5}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *CreateEventRequest) GetEvent() *Event {
@@ -656,7 +1041,7 @@ type CreateEventResponse struct {
 
 func (x *CreateEventResponse) Reset() {
 	*x = CreateEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[6]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -668,7 +1053,7 @@ func (x *CreateEventResponse) String() string {
 func (*CreateEventResponse) ProtoMessage() {}
 
 func (x *CreateEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[6]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -681,7 +1066,7 @@ func (x *CreateEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateEventResponse.ProtoReflect.Descriptor instead.
 func (*CreateEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{6}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CreateEventResponse) GetEvent() *Event {
@@ -710,7 +1095,7 @@ type UpdateEventRequest struct {
 
 func (x *UpdateEventRequest) Reset() {
 	*x = UpdateEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[7]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -722,7 +1107,7 @@ func (x *UpdateEventRequest) String() string {
 func (*UpdateEventRequest) ProtoMessage() {}
 
 func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[7]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -735,7 +1120,7 @@ func (x *UpdateEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventRequest.ProtoReflect.Descriptor instead.
 func (*UpdateEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{7}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *UpdateEventRequest) GetId() string {
@@ -776,7 +1161,7 @@ type UpdateEventResponse struct {
 
 func (x *UpdateEventResponse) Reset() {
 	*x = UpdateEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[8]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -788,7 +1173,7 @@ func (x *UpdateEventResponse) String() string {
 func (*UpdateEventResponse) ProtoMessage() {}
 
 func (x *UpdateEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[8]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -801,7 +1186,7 @@ func (x *UpdateEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateEventResponse.ProtoReflect.Descriptor instead.
 func (*UpdateEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{8}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UpdateEventResponse) GetEvent() *Event {
@@ -828,7 +1213,7 @@ type DeleteEventRequest struct {
 
 func (x *DeleteEventRequest) Reset() {
 	*x = DeleteEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[9]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -840,7 +1225,7 @@ func (x *DeleteEventRequest) String() string {
 func (*DeleteEventRequest) ProtoMessage() {}
 
 func (x *DeleteEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[9]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -853,7 +1238,7 @@ func (x *DeleteEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{9}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *DeleteEventRequest) GetId() string {
@@ -878,7 +1263,7 @@ type DeleteEventResponse struct {
 
 func (x *DeleteEventResponse) Reset() {
 	*x = DeleteEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[10]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -890,7 +1275,7 @@ func (x *DeleteEventResponse) String() string {
 func (*DeleteEventResponse) ProtoMessage() {}
 
 func (x *DeleteEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[10]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -903,7 +1288,7 @@ func (x *DeleteEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteEventResponse.ProtoReflect.Descriptor instead.
 func (*DeleteEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{10}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{12}
 }
 
 type GetEventRequest struct {
@@ -915,7 +1300,7 @@ type GetEventRequest struct {
 
 func (x *GetEventRequest) Reset() {
 	*x = GetEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[11]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -927,7 +1312,7 @@ func (x *GetEventRequest) String() string {
 func (*GetEventRequest) ProtoMessage() {}
 
 func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[11]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -940,7 +1325,7 @@ func (x *GetEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventRequest.ProtoReflect.Descriptor instead.
 func (*GetEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{11}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetEventRequest) GetId() string {
@@ -959,7 +1344,7 @@ type GetEventResponse struct {
 
 func (x *GetEventResponse) Reset() {
 	*x = GetEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[12]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -971,7 +1356,7 @@ func (x *GetEventResponse) String() string {
 func (*GetEventResponse) ProtoMessage() {}
 
 func (x *GetEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[12]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -984,7 +1369,7 @@ func (x *GetEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEventResponse.ProtoReflect.Descriptor instead.
 func (*GetEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{12}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetEventResponse) GetEvent() *Event {
@@ -1008,13 +1393,14 @@ type ListEventRequest struct {
 	Title         string                 `protobuf:"bytes,10,opt,name=title,proto3" json:"title,omitempty"`
 	ResourceId    string                 `protobuf:"bytes,11,opt,name=resourceId,proto3" json:"resourceId,omitempty"`
 	Filter        *filter.Filter         `protobuf:"bytes,12,opt,name=filter,proto3" json:"filter,omitempty"`
+	SeriesId      string                 `protobuf:"bytes,13,opt,name=series_id,json=seriesId,proto3" json:"series_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListEventRequest) Reset() {
 	*x = ListEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[13]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1026,7 +1412,7 @@ func (x *ListEventRequest) String() string {
 func (*ListEventRequest) ProtoMessage() {}
 
 func (x *ListEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[13]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1039,7 +1425,7 @@ func (x *ListEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventRequest.ProtoReflect.Descriptor instead.
 func (*ListEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{13}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListEventRequest) GetIds() []string {
@@ -1126,6 +1512,13 @@ func (x *ListEventRequest) GetFilter() *filter.Filter {
 	return nil
 }
 
+func (x *ListEventRequest) GetSeriesId() string {
+	if x != nil {
+		return x.SeriesId
+	}
+	return ""
+}
+
 type ListEventResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	EventList     []*Event               `protobuf:"bytes,1,rep,name=eventList,proto3" json:"eventList,omitempty"`
@@ -1135,7 +1528,7 @@ type ListEventResponse struct {
 
 func (x *ListEventResponse) Reset() {
 	*x = ListEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[14]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1147,7 +1540,7 @@ func (x *ListEventResponse) String() string {
 func (*ListEventResponse) ProtoMessage() {}
 
 func (x *ListEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[14]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1160,7 +1553,7 @@ func (x *ListEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListEventResponse.ProtoReflect.Descriptor instead.
 func (*ListEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{14}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListEventResponse) GetEventList() []*Event {
@@ -1182,7 +1575,7 @@ type MoveEventRequest struct {
 
 func (x *MoveEventRequest) Reset() {
 	*x = MoveEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[15]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1194,7 +1587,7 @@ func (x *MoveEventRequest) String() string {
 func (*MoveEventRequest) ProtoMessage() {}
 
 func (x *MoveEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[15]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1207,7 +1600,7 @@ func (x *MoveEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveEventRequest.ProtoReflect.Descriptor instead.
 func (*MoveEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{15}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MoveEventRequest) GetId() string {
@@ -1248,7 +1641,7 @@ type MoveEventResponse struct {
 
 func (x *MoveEventResponse) Reset() {
 	*x = MoveEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[16]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1260,7 +1653,7 @@ func (x *MoveEventResponse) String() string {
 func (*MoveEventResponse) ProtoMessage() {}
 
 func (x *MoveEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[16]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1273,7 +1666,7 @@ func (x *MoveEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoveEventResponse.ProtoReflect.Descriptor instead.
 func (*MoveEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{16}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MoveEventResponse) GetEvent() *Event {
@@ -1300,7 +1693,7 @@ type CancelEventRequest struct {
 
 func (x *CancelEventRequest) Reset() {
 	*x = CancelEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[17]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1312,7 +1705,7 @@ func (x *CancelEventRequest) String() string {
 func (*CancelEventRequest) ProtoMessage() {}
 
 func (x *CancelEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[17]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1325,7 +1718,7 @@ func (x *CancelEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelEventRequest.ProtoReflect.Descriptor instead.
 func (*CancelEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{17}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CancelEventRequest) GetId() string {
@@ -1351,7 +1744,7 @@ type CancelEventResponse struct {
 
 func (x *CancelEventResponse) Reset() {
 	*x = CancelEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[18]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1363,7 +1756,7 @@ func (x *CancelEventResponse) String() string {
 func (*CancelEventResponse) ProtoMessage() {}
 
 func (x *CancelEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[18]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1376,7 +1769,7 @@ func (x *CancelEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelEventResponse.ProtoReflect.Descriptor instead.
 func (*CancelEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{18}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CancelEventResponse) GetEvent() *Event {
@@ -1395,7 +1788,7 @@ type ConfirmEventRequest struct {
 
 func (x *ConfirmEventRequest) Reset() {
 	*x = ConfirmEventRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[19]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1407,7 +1800,7 @@ func (x *ConfirmEventRequest) String() string {
 func (*ConfirmEventRequest) ProtoMessage() {}
 
 func (x *ConfirmEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[19]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1420,7 +1813,7 @@ func (x *ConfirmEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmEventRequest.ProtoReflect.Descriptor instead.
 func (*ConfirmEventRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{19}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ConfirmEventRequest) GetId() string {
@@ -1439,7 +1832,7 @@ type ConfirmEventResponse struct {
 
 func (x *ConfirmEventResponse) Reset() {
 	*x = ConfirmEventResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[20]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1451,7 +1844,7 @@ func (x *ConfirmEventResponse) String() string {
 func (*ConfirmEventResponse) ProtoMessage() {}
 
 func (x *ConfirmEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[20]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1464,7 +1857,7 @@ func (x *ConfirmEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConfirmEventResponse.ProtoReflect.Descriptor instead.
 func (*ConfirmEventResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{20}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ConfirmEventResponse) GetEvent() *Event {
@@ -1487,7 +1880,7 @@ type CheckAvailabilityRequest struct {
 
 func (x *CheckAvailabilityRequest) Reset() {
 	*x = CheckAvailabilityRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[21]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1499,7 +1892,7 @@ func (x *CheckAvailabilityRequest) String() string {
 func (*CheckAvailabilityRequest) ProtoMessage() {}
 
 func (x *CheckAvailabilityRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[21]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1512,7 +1905,7 @@ func (x *CheckAvailabilityRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckAvailabilityRequest.ProtoReflect.Descriptor instead.
 func (*CheckAvailabilityRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{21}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *CheckAvailabilityRequest) GetScheduleId() string {
@@ -1561,7 +1954,7 @@ type CheckAvailabilityResponse struct {
 
 func (x *CheckAvailabilityResponse) Reset() {
 	*x = CheckAvailabilityResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[22]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1573,7 +1966,7 @@ func (x *CheckAvailabilityResponse) String() string {
 func (*CheckAvailabilityResponse) ProtoMessage() {}
 
 func (x *CheckAvailabilityResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[22]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1586,7 +1979,7 @@ func (x *CheckAvailabilityResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CheckAvailabilityResponse.ProtoReflect.Descriptor instead.
 func (*CheckAvailabilityResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{22}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *CheckAvailabilityResponse) GetAvailable() bool {
@@ -1624,7 +2017,7 @@ type GetAvailableSlotsRequest struct {
 
 func (x *GetAvailableSlotsRequest) Reset() {
 	*x = GetAvailableSlotsRequest{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[23]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1636,7 +2029,7 @@ func (x *GetAvailableSlotsRequest) String() string {
 func (*GetAvailableSlotsRequest) ProtoMessage() {}
 
 func (x *GetAvailableSlotsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[23]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1649,7 +2042,7 @@ func (x *GetAvailableSlotsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAvailableSlotsRequest.ProtoReflect.Descriptor instead.
 func (*GetAvailableSlotsRequest) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{23}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *GetAvailableSlotsRequest) GetScheduleId() string {
@@ -1699,7 +2092,7 @@ type GetAvailableSlotsResponse struct {
 
 func (x *GetAvailableSlotsResponse) Reset() {
 	*x = GetAvailableSlotsResponse{}
-	mi := &file_apps_agenda_event_event_proto_msgTypes[24]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1711,7 +2104,7 @@ func (x *GetAvailableSlotsResponse) String() string {
 func (*GetAvailableSlotsResponse) ProtoMessage() {}
 
 func (x *GetAvailableSlotsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_agenda_event_event_proto_msgTypes[24]
+	mi := &file_apps_agenda_event_event_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1724,7 +2117,7 @@ func (x *GetAvailableSlotsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAvailableSlotsResponse.ProtoReflect.Descriptor instead.
 func (*GetAvailableSlotsResponse) Descriptor() ([]byte, []int) {
-	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{24}
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *GetAvailableSlotsResponse) GetSlots() []*AvailableSlot {
@@ -1741,11 +2134,1013 @@ func (x *GetAvailableSlotsResponse) GetClosedReason() string {
 	return ""
 }
 
+type StartEventRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartEventRequest) Reset() {
+	*x = StartEventRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[27]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartEventRequest) ProtoMessage() {}
+
+func (x *StartEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[27]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartEventRequest.ProtoReflect.Descriptor instead.
+func (*StartEventRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{27}
+}
+
+func (x *StartEventRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type StartEventResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Event         *Event                 `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *StartEventResponse) Reset() {
+	*x = StartEventResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[28]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *StartEventResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*StartEventResponse) ProtoMessage() {}
+
+func (x *StartEventResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[28]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use StartEventResponse.ProtoReflect.Descriptor instead.
+func (*StartEventResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{28}
+}
+
+func (x *StartEventResponse) GetEvent() *Event {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+type CompleteEventRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteEventRequest) Reset() {
+	*x = CompleteEventRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteEventRequest) ProtoMessage() {}
+
+func (x *CompleteEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteEventRequest.ProtoReflect.Descriptor instead.
+func (*CompleteEventRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *CompleteEventRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type CompleteEventResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Event         *Event                 `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CompleteEventResponse) Reset() {
+	*x = CompleteEventResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CompleteEventResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CompleteEventResponse) ProtoMessage() {}
+
+func (x *CompleteEventResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CompleteEventResponse.ProtoReflect.Descriptor instead.
+func (*CompleteEventResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *CompleteEventResponse) GetEvent() *Event {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+type NoShowEventRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoShowEventRequest) Reset() {
+	*x = NoShowEventRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoShowEventRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoShowEventRequest) ProtoMessage() {}
+
+func (x *NoShowEventRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoShowEventRequest.ProtoReflect.Descriptor instead.
+func (*NoShowEventRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *NoShowEventRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type NoShowEventResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Event         *Event                 `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NoShowEventResponse) Reset() {
+	*x = NoShowEventResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NoShowEventResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NoShowEventResponse) ProtoMessage() {}
+
+func (x *NoShowEventResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NoShowEventResponse.ProtoReflect.Descriptor instead.
+func (*NoShowEventResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *NoShowEventResponse) GetEvent() *Event {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+type CreateSeriesRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Primeiro atendimento da série: as demais datas repetem o horário, o cliente, o serviço e os
+	// recursos dele.
+	Event         *Event      `protobuf:"bytes,1,opt,name=event,proto3" json:"event,omitempty"`
+	Recurrence    *Recurrence `protobuf:"bytes,2,opt,name=recurrence,proto3" json:"recurrence,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSeriesRequest) Reset() {
+	*x = CreateSeriesRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[33]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSeriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSeriesRequest) ProtoMessage() {}
+
+func (x *CreateSeriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[33]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSeriesRequest.ProtoReflect.Descriptor instead.
+func (*CreateSeriesRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{33}
+}
+
+func (x *CreateSeriesRequest) GetEvent() *Event {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+func (x *CreateSeriesRequest) GetRecurrence() *Recurrence {
+	if x != nil {
+		return x.Recurrence
+	}
+	return nil
+}
+
+// Data da série que não pôde ser marcada.
+type SkippedOccurrence struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	StartTime     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=start_time,json=startTime,proto3" json:"start_time,omitempty"`
+	Reason        string                 `protobuf:"bytes,2,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SkippedOccurrence) Reset() {
+	*x = SkippedOccurrence{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[34]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SkippedOccurrence) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SkippedOccurrence) ProtoMessage() {}
+
+func (x *SkippedOccurrence) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[34]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SkippedOccurrence.ProtoReflect.Descriptor instead.
+func (*SkippedOccurrence) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{34}
+}
+
+func (x *SkippedOccurrence) GetStartTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.StartTime
+	}
+	return nil
+}
+
+func (x *SkippedOccurrence) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type CreateSeriesResponse struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SeriesId string                 `protobuf:"bytes,1,opt,name=series_id,json=seriesId,proto3" json:"series_id,omitempty"`
+	Events   []*Event               `protobuf:"bytes,2,rep,name=events,proto3" json:"events,omitempty"`
+	Skipped  []*SkippedOccurrence   `protobuf:"bytes,3,rep,name=skipped,proto3" json:"skipped,omitempty"`
+	// Conflitos do primeiro atendimento. Com eles, nada foi marcado.
+	Conflicts     []*ConflictPeriod `protobuf:"bytes,4,rep,name=conflicts,proto3" json:"conflicts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateSeriesResponse) Reset() {
+	*x = CreateSeriesResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[35]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateSeriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateSeriesResponse) ProtoMessage() {}
+
+func (x *CreateSeriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[35]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateSeriesResponse.ProtoReflect.Descriptor instead.
+func (*CreateSeriesResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{35}
+}
+
+func (x *CreateSeriesResponse) GetSeriesId() string {
+	if x != nil {
+		return x.SeriesId
+	}
+	return ""
+}
+
+func (x *CreateSeriesResponse) GetEvents() []*Event {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+func (x *CreateSeriesResponse) GetSkipped() []*SkippedOccurrence {
+	if x != nil {
+		return x.Skipped
+	}
+	return nil
+}
+
+func (x *CreateSeriesResponse) GetConflicts() []*ConflictPeriod {
+	if x != nil {
+		return x.Conflicts
+	}
+	return nil
+}
+
+type CancelSeriesRequest struct {
+	state    protoimpl.MessageState `protogen:"open.v1"`
+	SeriesId string                 `protobuf:"bytes,1,opt,name=series_id,json=seriesId,proto3" json:"series_id,omitempty"`
+	// Cancela os eventos que começam a partir deste momento. Vazio: a partir de agora.
+	From          *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	Reason        string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelSeriesRequest) Reset() {
+	*x = CancelSeriesRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[36]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelSeriesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelSeriesRequest) ProtoMessage() {}
+
+func (x *CancelSeriesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[36]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelSeriesRequest.ProtoReflect.Descriptor instead.
+func (*CancelSeriesRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{36}
+}
+
+func (x *CancelSeriesRequest) GetSeriesId() string {
+	if x != nil {
+		return x.SeriesId
+	}
+	return ""
+}
+
+func (x *CancelSeriesRequest) GetFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.From
+	}
+	return nil
+}
+
+func (x *CancelSeriesRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type CancelSeriesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Cancelled     int32                  `protobuf:"varint,1,opt,name=cancelled,proto3" json:"cancelled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CancelSeriesResponse) Reset() {
+	*x = CancelSeriesResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[37]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelSeriesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelSeriesResponse) ProtoMessage() {}
+
+func (x *CancelSeriesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[37]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelSeriesResponse.ProtoReflect.Descriptor instead.
+func (*CancelSeriesResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{37}
+}
+
+func (x *CancelSeriesResponse) GetCancelled() int32 {
+	if x != nil {
+		return x.Cancelled
+	}
+	return 0
+}
+
+type DashboardRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Período, pelas datas dos atendimentos (AAAA-MM-DD), no fuso da agenda.
+	From          string   `protobuf:"bytes,1,opt,name=from,proto3" json:"from,omitempty"`
+	To            string   `protobuf:"bytes,2,opt,name=to,proto3" json:"to,omitempty"`
+	ScheduleIds   []string `protobuf:"bytes,3,rep,name=schedule_ids,json=scheduleIds,proto3" json:"schedule_ids,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DashboardRequest) Reset() {
+	*x = DashboardRequest{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[38]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DashboardRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DashboardRequest) ProtoMessage() {}
+
+func (x *DashboardRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[38]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DashboardRequest.ProtoReflect.Descriptor instead.
+func (*DashboardRequest) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{38}
+}
+
+func (x *DashboardRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *DashboardRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *DashboardRequest) GetScheduleIds() []string {
+	if x != nil {
+		return x.ScheduleIds
+	}
+	return nil
+}
+
+type DashboardTotals struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Appointments     int32                  `protobuf:"varint,1,opt,name=appointments,proto3" json:"appointments,omitempty"` // marcados no período, sem os cancelados
+	Pending          int32                  `protobuf:"varint,2,opt,name=pending,proto3" json:"pending,omitempty"`
+	Confirmed        int32                  `protobuf:"varint,3,opt,name=confirmed,proto3" json:"confirmed,omitempty"`
+	InProgress       int32                  `protobuf:"varint,4,opt,name=in_progress,json=inProgress,proto3" json:"in_progress,omitempty"`
+	Completed        int32                  `protobuf:"varint,5,opt,name=completed,proto3" json:"completed,omitempty"`
+	Cancelled        int32                  `protobuf:"varint,6,opt,name=cancelled,proto3" json:"cancelled,omitempty"`
+	NoShow           int32                  `protobuf:"varint,7,opt,name=no_show,json=noShow,proto3" json:"no_show,omitempty"`
+	BookedMinutes    int32                  `protobuf:"varint,8,opt,name=booked_minutes,json=bookedMinutes,proto3" json:"booked_minutes,omitempty"`          // tempo ocupado por atendimentos
+	AvailableMinutes int32                  `protobuf:"varint,9,opt,name=available_minutes,json=availableMinutes,proto3" json:"available_minutes,omitempty"` // tempo de expediente dos profissionais
+	IdleMinutes      int32                  `protobuf:"varint,10,opt,name=idle_minutes,json=idleMinutes,proto3" json:"idle_minutes,omitempty"`               // expediente sem atendimento
+	OccupancyRate    float64                `protobuf:"fixed64,11,opt,name=occupancy_rate,json=occupancyRate,proto3" json:"occupancy_rate,omitempty"`        // percentual do expediente ocupado
+	ExpectedAmount   float64                `protobuf:"fixed64,12,opt,name=expected_amount,json=expectedAmount,proto3" json:"expected_amount,omitempty"`     // valor dos atendimentos marcados
+	SoldAmount       float64                `protobuf:"fixed64,13,opt,name=sold_amount,json=soldAmount,proto3" json:"sold_amount,omitempty"`                 // valor dos atendimentos com documento de venda
+	ReceivedAmount   float64                `protobuf:"fixed64,14,opt,name=received_amount,json=receivedAmount,proto3" json:"received_amount,omitempty"`     // valor já recebido
+	OpenAmount       float64                `protobuf:"fixed64,15,opt,name=open_amount,json=openAmount,proto3" json:"open_amount,omitempty"`                 // valor a receber dos documentos de venda
+	Sales            int32                  `protobuf:"varint,16,opt,name=sales,proto3" json:"sales,omitempty"`                                              // atendimentos com documento de venda
+	SalesPaid        int32                  `protobuf:"varint,17,opt,name=sales_paid,json=salesPaid,proto3" json:"sales_paid,omitempty"`                     // documentos de venda fechados
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DashboardTotals) Reset() {
+	*x = DashboardTotals{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[39]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DashboardTotals) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DashboardTotals) ProtoMessage() {}
+
+func (x *DashboardTotals) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[39]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DashboardTotals.ProtoReflect.Descriptor instead.
+func (*DashboardTotals) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{39}
+}
+
+func (x *DashboardTotals) GetAppointments() int32 {
+	if x != nil {
+		return x.Appointments
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetPending() int32 {
+	if x != nil {
+		return x.Pending
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetConfirmed() int32 {
+	if x != nil {
+		return x.Confirmed
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetInProgress() int32 {
+	if x != nil {
+		return x.InProgress
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetCompleted() int32 {
+	if x != nil {
+		return x.Completed
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetCancelled() int32 {
+	if x != nil {
+		return x.Cancelled
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetNoShow() int32 {
+	if x != nil {
+		return x.NoShow
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetBookedMinutes() int32 {
+	if x != nil {
+		return x.BookedMinutes
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetAvailableMinutes() int32 {
+	if x != nil {
+		return x.AvailableMinutes
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetIdleMinutes() int32 {
+	if x != nil {
+		return x.IdleMinutes
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetOccupancyRate() float64 {
+	if x != nil {
+		return x.OccupancyRate
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetExpectedAmount() float64 {
+	if x != nil {
+		return x.ExpectedAmount
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetSoldAmount() float64 {
+	if x != nil {
+		return x.SoldAmount
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetReceivedAmount() float64 {
+	if x != nil {
+		return x.ReceivedAmount
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetOpenAmount() float64 {
+	if x != nil {
+		return x.OpenAmount
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetSales() int32 {
+	if x != nil {
+		return x.Sales
+	}
+	return 0
+}
+
+func (x *DashboardTotals) GetSalesPaid() int32 {
+	if x != nil {
+		return x.SalesPaid
+	}
+	return 0
+}
+
+type DashboardGroup struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Key              string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Label            string                 `protobuf:"bytes,2,opt,name=label,proto3" json:"label,omitempty"`
+	Appointments     int32                  `protobuf:"varint,3,opt,name=appointments,proto3" json:"appointments,omitempty"`
+	Completed        int32                  `protobuf:"varint,4,opt,name=completed,proto3" json:"completed,omitempty"`
+	BookedMinutes    int32                  `protobuf:"varint,5,opt,name=booked_minutes,json=bookedMinutes,proto3" json:"booked_minutes,omitempty"`
+	AvailableMinutes int32                  `protobuf:"varint,6,opt,name=available_minutes,json=availableMinutes,proto3" json:"available_minutes,omitempty"`
+	IdleMinutes      int32                  `protobuf:"varint,7,opt,name=idle_minutes,json=idleMinutes,proto3" json:"idle_minutes,omitempty"`
+	OccupancyRate    float64                `protobuf:"fixed64,8,opt,name=occupancy_rate,json=occupancyRate,proto3" json:"occupancy_rate,omitempty"`
+	ExpectedAmount   float64                `protobuf:"fixed64,9,opt,name=expected_amount,json=expectedAmount,proto3" json:"expected_amount,omitempty"`
+	ReceivedAmount   float64                `protobuf:"fixed64,10,opt,name=received_amount,json=receivedAmount,proto3" json:"received_amount,omitempty"`
+	Color            string                 `protobuf:"bytes,11,opt,name=color,proto3" json:"color,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *DashboardGroup) Reset() {
+	*x = DashboardGroup{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[40]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DashboardGroup) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DashboardGroup) ProtoMessage() {}
+
+func (x *DashboardGroup) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[40]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DashboardGroup.ProtoReflect.Descriptor instead.
+func (*DashboardGroup) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{40}
+}
+
+func (x *DashboardGroup) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *DashboardGroup) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *DashboardGroup) GetAppointments() int32 {
+	if x != nil {
+		return x.Appointments
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetCompleted() int32 {
+	if x != nil {
+		return x.Completed
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetBookedMinutes() int32 {
+	if x != nil {
+		return x.BookedMinutes
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetAvailableMinutes() int32 {
+	if x != nil {
+		return x.AvailableMinutes
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetIdleMinutes() int32 {
+	if x != nil {
+		return x.IdleMinutes
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetOccupancyRate() float64 {
+	if x != nil {
+		return x.OccupancyRate
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetExpectedAmount() float64 {
+	if x != nil {
+		return x.ExpectedAmount
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetReceivedAmount() float64 {
+	if x != nil {
+		return x.ReceivedAmount
+	}
+	return 0
+}
+
+func (x *DashboardGroup) GetColor() string {
+	if x != nil {
+		return x.Color
+	}
+	return ""
+}
+
+type DashboardResponse struct {
+	state           protoimpl.MessageState `protogen:"open.v1"`
+	Totals          *DashboardTotals       `protobuf:"bytes,1,opt,name=totals,proto3" json:"totals,omitempty"`
+	ByResource      []*DashboardGroup      `protobuf:"bytes,2,rep,name=by_resource,json=byResource,proto3" json:"by_resource,omitempty"`
+	ByDay           []*DashboardGroup      `protobuf:"bytes,3,rep,name=by_day,json=byDay,proto3" json:"by_day,omitempty"`
+	ByOrigin        []*DashboardGroup      `protobuf:"bytes,4,rep,name=by_origin,json=byOrigin,proto3" json:"by_origin,omitempty"`
+	ByPaymentMethod []*DashboardGroup      `protobuf:"bytes,5,rep,name=by_payment_method,json=byPaymentMethod,proto3" json:"by_payment_method,omitempty"`
+	ByService       []*DashboardGroup      `protobuf:"bytes,6,rep,name=by_service,json=byService,proto3" json:"by_service,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *DashboardResponse) Reset() {
+	*x = DashboardResponse{}
+	mi := &file_apps_agenda_event_event_proto_msgTypes[41]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DashboardResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DashboardResponse) ProtoMessage() {}
+
+func (x *DashboardResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_agenda_event_event_proto_msgTypes[41]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DashboardResponse.ProtoReflect.Descriptor instead.
+func (*DashboardResponse) Descriptor() ([]byte, []int) {
+	return file_apps_agenda_event_event_proto_rawDescGZIP(), []int{41}
+}
+
+func (x *DashboardResponse) GetTotals() *DashboardTotals {
+	if x != nil {
+		return x.Totals
+	}
+	return nil
+}
+
+func (x *DashboardResponse) GetByResource() []*DashboardGroup {
+	if x != nil {
+		return x.ByResource
+	}
+	return nil
+}
+
+func (x *DashboardResponse) GetByDay() []*DashboardGroup {
+	if x != nil {
+		return x.ByDay
+	}
+	return nil
+}
+
+func (x *DashboardResponse) GetByOrigin() []*DashboardGroup {
+	if x != nil {
+		return x.ByOrigin
+	}
+	return nil
+}
+
+func (x *DashboardResponse) GetByPaymentMethod() []*DashboardGroup {
+	if x != nil {
+		return x.ByPaymentMethod
+	}
+	return nil
+}
+
+func (x *DashboardResponse) GetByService() []*DashboardGroup {
+	if x != nil {
+		return x.ByService
+	}
+	return nil
+}
+
 var File_apps_agenda_event_event_proto protoreflect.FileDescriptor
 
 const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\n" +
-	"\x1dapps/agenda/event/event.proto\x12\fagenda.event\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fapps/agenda/common/common.proto\"\xc6\t\n" +
+	"\x1dapps/agenda/event/event.proto\x12\fagenda.event\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fapps/agenda/common/common.proto\"\xec\x02\n" +
+	"\tEventSale\x12\x1f\n" +
+	"\vdocument_id\x18\x01 \x01(\tR\n" +
+	"documentId\x12'\n" +
+	"\x0fdocument_number\x18\x02 \x01(\x03R\x0edocumentNumber\x12\x14\n" +
+	"\x05total\x18\x03 \x01(\x01R\x05total\x12\x12\n" +
+	"\x04paid\x18\x04 \x01(\x01R\x04paid\x12%\n" +
+	"\x0epayment_method\x18\x05 \x01(\tR\rpaymentMethod\x125\n" +
+	"\x06status\x18\x06 \x01(\x0e2\x1d.agenda.event.EventSaleStatusR\x06status\x12E\n" +
+	"\x10payment_deadline\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\x0fpaymentDeadline\x12#\n" +
+	"\rdocument_type\x18\b \x01(\tR\fdocumentType\x12!\n" +
+	"\fcheckout_url\x18\t \x01(\tR\vcheckoutUrl\"\x7f\n" +
+	"\n" +
+	"Recurrence\x12?\n" +
+	"\tfrequency\x18\x01 \x01(\x0e2!.agenda.event.RecurrenceFrequencyR\tfrequency\x12\x1a\n" +
+	"\binterval\x18\x02 \x01(\x05R\binterval\x12\x14\n" +
+	"\x05until\x18\x03 \x01(\tR\x05until\"\xa3\v\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x128\n" +
 	"\tcreatedAt\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x128\n" +
@@ -1778,19 +3173,25 @@ const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\x0erecurrenceRule\x18\x17 \x01(\tR\x0erecurrenceRule\x12\x1c\n" +
 	"\tserviceId\x18\x19 \x01(\tR\tserviceId\x12 \n" +
 	"\vserviceName\x18\x1a \x01(\tR\vserviceName\x12(\n" +
-	"\x0fserviceDuration\x18\x1b \x01(\x05R\x0fserviceDuration\x12$\n" +
+	"\x0fserviceDuration\x18\x1b \x01(\x05R\x0fserviceDuration\x12)\n" +
+	"\rservice_price\x18\x1c \x01(\x01B\x04\xe2A\x01\x03R\fservicePrice\x12$\n" +
 	"\rgoogleEventId\x18\x1e \x01(\tR\rgoogleEventId\x12:\n" +
 	"\n" +
 	"lastSyncAt\x18\x1f \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"lastSyncAt\x124\n" +
 	"\treminders\x18  \x03(\v2\x16.agenda.event.ReminderR\treminders\x12(\n" +
-	"\x0fgoogleEventLink\x18! \x01(\tR\x0fgoogleEventLink:\x15\xc0>\x01\xeaA\x0f\x12\revent/{event}\"\x98\x01\n" +
+	"\x0fgoogleEventLink\x18! \x01(\tR\x0fgoogleEventLink\x127\n" +
+	"\x06origin\x18\" \x01(\x0e2\x19.agenda.event.EventOriginB\x04\xe2A\x01\x03R\x06origin\x12!\n" +
+	"\tseries_id\x18# \x01(\tB\x04\xe2A\x01\x03R\bseriesId\x121\n" +
+	"\x04sale\x18$ \x01(\v2\x17.agenda.event.EventSaleB\x04\xe2A\x01\x03R\x04sale\x12!\n" +
+	"\torigin_id\x18% \x01(\tB\x04\xe2A\x01\x03R\boriginId:\x15\xc0>\x01\xeaA\x0f\x12\revent/{event}\"\xbb\x01\n" +
 	"\x11AllocatedResource\x12\x1e\n" +
 	"\n" +
 	"resourceId\x18\x01 \x01(\tR\n" +
 	"resourceId\x12\"\n" +
 	"\fresourceName\x18\x02 \x01(\tR\fresourceName\x12?\n" +
-	"\fresourceType\x18\x03 \x01(\x0e2\x1b.agenda.common.ResourceTypeR\fresourceType\"D\n" +
+	"\fresourceType\x18\x03 \x01(\x0e2\x1b.agenda.common.ResourceTypeR\fresourceType\x12!\n" +
+	"\tperson_id\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\bpersonId\"D\n" +
 	"\bReminder\x12$\n" +
 	"\rminutesBefore\x18\x01 \x01(\x05R\rminutesBefore\x12\x12\n" +
 	"\x04sent\x18\x02 \x01(\bR\x04sent\"\x7f\n" +
@@ -1827,7 +3228,7 @@ const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\x0fGetEventRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"=\n" +
 	"\x10GetEventResponse\x12)\n" +
-	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\"\x88\x04\n" +
+	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\"\xa5\x04\n" +
 	"\x10ListEventRequest\x12\x10\n" +
 	"\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1e\n" +
 	"\n" +
@@ -1851,7 +3252,8 @@ const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\n" +
 	"resourceId\x18\v \x01(\tR\n" +
 	"resourceId\x12\x1f\n" +
-	"\x06filter\x18\f \x01(\v2\a.FilterR\x06filter\"F\n" +
+	"\x06filter\x18\f \x01(\v2\a.FilterR\x06filter\x12\x1b\n" +
+	"\tseries_id\x18\r \x01(\tR\bseriesId\"F\n" +
 	"\x11ListEventResponse\x121\n" +
 	"\teventList\x18\x01 \x03(\v2\x13.agenda.event.EventR\teventList\"\xc8\x01\n" +
 	"\x10MoveEventRequest\x12\x0e\n" +
@@ -1895,14 +3297,110 @@ const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\bby_shift\x18\x05 \x01(\bR\abyShift\"s\n" +
 	"\x19GetAvailableSlotsResponse\x121\n" +
 	"\x05slots\x18\x01 \x03(\v2\x1b.agenda.event.AvailableSlotR\x05slots\x12#\n" +
-	"\rclosed_reason\x18\x02 \x01(\tR\fclosedReason*\xb7\x01\n" +
+	"\rclosed_reason\x18\x02 \x01(\tR\fclosedReason\"#\n" +
+	"\x11StartEventRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"?\n" +
+	"\x12StartEventResponse\x12)\n" +
+	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\"&\n" +
+	"\x14CompleteEventRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"B\n" +
+	"\x15CompleteEventResponse\x12)\n" +
+	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\"$\n" +
+	"\x12NoShowEventRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"@\n" +
+	"\x13NoShowEventResponse\x12)\n" +
+	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\"z\n" +
+	"\x13CreateSeriesRequest\x12)\n" +
+	"\x05event\x18\x01 \x01(\v2\x13.agenda.event.EventR\x05event\x128\n" +
+	"\n" +
+	"recurrence\x18\x02 \x01(\v2\x18.agenda.event.RecurrenceR\n" +
+	"recurrence\"f\n" +
+	"\x11SkippedOccurrence\x129\n" +
+	"\n" +
+	"start_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tstartTime\x12\x16\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xd7\x01\n" +
+	"\x14CreateSeriesResponse\x12\x1b\n" +
+	"\tseries_id\x18\x01 \x01(\tR\bseriesId\x12+\n" +
+	"\x06events\x18\x02 \x03(\v2\x13.agenda.event.EventR\x06events\x129\n" +
+	"\askipped\x18\x03 \x03(\v2\x1f.agenda.event.SkippedOccurrenceR\askipped\x12:\n" +
+	"\tconflicts\x18\x04 \x03(\v2\x1c.agenda.event.ConflictPeriodR\tconflicts\"z\n" +
+	"\x13CancelSeriesRequest\x12\x1b\n" +
+	"\tseries_id\x18\x01 \x01(\tR\bseriesId\x12.\n" +
+	"\x04from\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x04from\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"4\n" +
+	"\x14CancelSeriesResponse\x12\x1c\n" +
+	"\tcancelled\x18\x01 \x01(\x05R\tcancelled\"Y\n" +
+	"\x10DashboardRequest\x12\x12\n" +
+	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x02 \x01(\tR\x02to\x12!\n" +
+	"\fschedule_ids\x18\x03 \x03(\tR\vscheduleIds\"\xca\x04\n" +
+	"\x0fDashboardTotals\x12\"\n" +
+	"\fappointments\x18\x01 \x01(\x05R\fappointments\x12\x18\n" +
+	"\apending\x18\x02 \x01(\x05R\apending\x12\x1c\n" +
+	"\tconfirmed\x18\x03 \x01(\x05R\tconfirmed\x12\x1f\n" +
+	"\vin_progress\x18\x04 \x01(\x05R\n" +
+	"inProgress\x12\x1c\n" +
+	"\tcompleted\x18\x05 \x01(\x05R\tcompleted\x12\x1c\n" +
+	"\tcancelled\x18\x06 \x01(\x05R\tcancelled\x12\x17\n" +
+	"\ano_show\x18\a \x01(\x05R\x06noShow\x12%\n" +
+	"\x0ebooked_minutes\x18\b \x01(\x05R\rbookedMinutes\x12+\n" +
+	"\x11available_minutes\x18\t \x01(\x05R\x10availableMinutes\x12!\n" +
+	"\fidle_minutes\x18\n" +
+	" \x01(\x05R\vidleMinutes\x12%\n" +
+	"\x0eoccupancy_rate\x18\v \x01(\x01R\roccupancyRate\x12'\n" +
+	"\x0fexpected_amount\x18\f \x01(\x01R\x0eexpectedAmount\x12\x1f\n" +
+	"\vsold_amount\x18\r \x01(\x01R\n" +
+	"soldAmount\x12'\n" +
+	"\x0freceived_amount\x18\x0e \x01(\x01R\x0ereceivedAmount\x12\x1f\n" +
+	"\vopen_amount\x18\x0f \x01(\x01R\n" +
+	"openAmount\x12\x14\n" +
+	"\x05sales\x18\x10 \x01(\x05R\x05sales\x12\x1d\n" +
+	"\n" +
+	"sales_paid\x18\x11 \x01(\x05R\tsalesPaid\"\x80\x03\n" +
+	"\x0eDashboardGroup\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\x12\"\n" +
+	"\fappointments\x18\x03 \x01(\x05R\fappointments\x12\x1c\n" +
+	"\tcompleted\x18\x04 \x01(\x05R\tcompleted\x12%\n" +
+	"\x0ebooked_minutes\x18\x05 \x01(\x05R\rbookedMinutes\x12+\n" +
+	"\x11available_minutes\x18\x06 \x01(\x05R\x10availableMinutes\x12!\n" +
+	"\fidle_minutes\x18\a \x01(\x05R\vidleMinutes\x12%\n" +
+	"\x0eoccupancy_rate\x18\b \x01(\x01R\roccupancyRate\x12'\n" +
+	"\x0fexpected_amount\x18\t \x01(\x01R\x0eexpectedAmount\x12'\n" +
+	"\x0freceived_amount\x18\n" +
+	" \x01(\x01R\x0ereceivedAmount\x12\x14\n" +
+	"\x05color\x18\v \x01(\tR\x05color\"\x80\x03\n" +
+	"\x11DashboardResponse\x125\n" +
+	"\x06totals\x18\x01 \x01(\v2\x1d.agenda.event.DashboardTotalsR\x06totals\x12=\n" +
+	"\vby_resource\x18\x02 \x03(\v2\x1c.agenda.event.DashboardGroupR\n" +
+	"byResource\x123\n" +
+	"\x06by_day\x18\x03 \x03(\v2\x1c.agenda.event.DashboardGroupR\x05byDay\x129\n" +
+	"\tby_origin\x18\x04 \x03(\v2\x1c.agenda.event.DashboardGroupR\bbyOrigin\x12H\n" +
+	"\x11by_payment_method\x18\x05 \x03(\v2\x1c.agenda.event.DashboardGroupR\x0fbyPaymentMethod\x12;\n" +
+	"\n" +
+	"by_service\x18\x06 \x03(\v2\x1c.agenda.event.DashboardGroupR\tbyService*\xd1\x01\n" +
 	"\vEventStatus\x12\x1c\n" +
 	"\x18EVENT_STATUS_UNSPECIFIED\x10\x00\x12\x18\n" +
 	"\x14EVENT_STATUS_PENDING\x10\x01\x12\x1a\n" +
 	"\x16EVENT_STATUS_CONFIRMED\x10\x02\x12\x1c\n" +
 	"\x18EVENT_STATUS_IN_PROGRESS\x10\x03\x12\x1a\n" +
 	"\x16EVENT_STATUS_COMPLETED\x10\x04\x12\x1a\n" +
-	"\x16EVENT_STATUS_CANCELLED\x10\x052\x89\t\n" +
+	"\x16EVENT_STATUS_CANCELLED\x10\x05\x12\x18\n" +
+	"\x14EVENT_STATUS_NO_SHOW\x10\x06*|\n" +
+	"\vEventOrigin\x12\x1c\n" +
+	"\x18EVENT_ORIGIN_UNSPECIFIED\x10\x00\x12\x17\n" +
+	"\x13EVENT_ORIGIN_PORTAL\x10\x01\x12\x1c\n" +
+	"\x18EVENT_ORIGIN_PUBLIC_PAGE\x10\x02\x12\x18\n" +
+	"\x14EVENT_ORIGIN_SUPPORT\x10\x03*\x90\x01\n" +
+	"\x0fEventSaleStatus\x12!\n" +
+	"\x1dEVENT_SALE_STATUS_UNSPECIFIED\x10\x00\x12\x1d\n" +
+	"\x19EVENT_SALE_STATUS_PENDING\x10\x01\x12\x1a\n" +
+	"\x16EVENT_SALE_STATUS_PAID\x10\x02\x12\x1f\n" +
+	"\x1bEVENT_SALE_STATUS_CANCELLED\x10\x03*~\n" +
+	"\x13RecurrenceFrequency\x12$\n" +
+	" RECURRENCE_FREQUENCY_UNSPECIFIED\x10\x00\x12\x1f\n" +
+	"\x1bRECURRENCE_FREQUENCY_WEEKLY\x10\x01\x12 \n" +
+	"\x1cRECURRENCE_FREQUENCY_MONTHLY\x10\x022\xd7\x0e\n" +
 	"\fEventService\x12e\n" +
 	"\x06Create\x12 .agenda.event.CreateEventRequest\x1a!.agenda.event.CreateEventResponse\"\x16\x82\xd3\xe4\x93\x02\x10:\x01*\"\v/api/events\x12j\n" +
 	"\x06Update\x12 .agenda.event.UpdateEventRequest\x1a!.agenda.event.UpdateEventResponse\"\x1b\x82\xd3\xe4\x93\x02\x15:\x01*\x1a\x10/api/events/{id}\x12g\n" +
@@ -1913,7 +3411,13 @@ const file_apps_agenda_event_event_proto_rawDesc = "" +
 	"\x06Cancel\x12 .agenda.event.CancelEventRequest\x1a!.agenda.event.CancelEventResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x01*\"\x17/api/events/{id}/cancel\x12u\n" +
 	"\aConfirm\x12!.agenda.event.ConfirmEventRequest\x1a\".agenda.event.ConfirmEventResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/events/{id}/confirm\x12\x8f\x01\n" +
 	"\x11CheckAvailability\x12&.agenda.event.CheckAvailabilityRequest\x1a'.agenda.event.CheckAvailabilityResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/events/availability/check\x12\x8f\x01\n" +
-	"\x11GetAvailableSlots\x12&.agenda.event.GetAvailableSlotsRequest\x1a'.agenda.event.GetAvailableSlotsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/events/availability/slotsB\xa5\x01\n" +
+	"\x11GetAvailableSlots\x12&.agenda.event.GetAvailableSlotsRequest\x1a'.agenda.event.GetAvailableSlotsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/events/availability/slots\x12m\n" +
+	"\x05Start\x12\x1f.agenda.event.StartEventRequest\x1a .agenda.event.StartEventResponse\"!\x82\xd3\xe4\x93\x02\x1b:\x01*\"\x16/api/events/{id}/start\x12y\n" +
+	"\bComplete\x12\".agenda.event.CompleteEventRequest\x1a#.agenda.event.CompleteEventResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/events/{id}/complete\x12r\n" +
+	"\x06NoShow\x12 .agenda.event.NoShowEventRequest\x1a!.agenda.event.NoShowEventResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/events/{id}/no-show\x12t\n" +
+	"\fCreateSeries\x12!.agenda.event.CreateSeriesRequest\x1a\".agenda.event.CreateSeriesResponse\"\x1d\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/api/events/series\x12\x87\x01\n" +
+	"\fCancelSeries\x12!.agenda.event.CancelSeriesRequest\x1a\".agenda.event.CancelSeriesResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/events/series/{series_id}/cancel\x12n\n" +
+	"\tDashboard\x12\x1e.agenda.event.DashboardRequest\x1a\x1f.agenda.event.DashboardResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*\"\x15/api/events/dashboardB\xa5\x01\n" +
 	"\x10com.agenda.eventB\n" +
 	"EventProtoP\x01Z4github.com/linksoft-dev/sdks/go/pb/apps/agenda/event\xa2\x02\x03AEX\xaa\x02\fAgenda.Event\xca\x02\fAgenda\\Event\xe2\x02\x18Agenda\\Event\\GPBMetadata\xea\x02\rAgenda::Eventb\x06proto3"
 
@@ -1929,107 +3433,160 @@ func file_apps_agenda_event_event_proto_rawDescGZIP() []byte {
 	return file_apps_agenda_event_event_proto_rawDescData
 }
 
-var file_apps_agenda_event_event_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_apps_agenda_event_event_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
+var file_apps_agenda_event_event_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_apps_agenda_event_event_proto_msgTypes = make([]protoimpl.MessageInfo, 42)
 var file_apps_agenda_event_event_proto_goTypes = []any{
 	(EventStatus)(0),                  // 0: agenda.event.EventStatus
-	(*Event)(nil),                     // 1: agenda.event.Event
-	(*AllocatedResource)(nil),         // 2: agenda.event.AllocatedResource
-	(*Reminder)(nil),                  // 3: agenda.event.Reminder
-	(*AvailableSlot)(nil),             // 4: agenda.event.AvailableSlot
-	(*ConflictPeriod)(nil),            // 5: agenda.event.ConflictPeriod
-	(*CreateEventRequest)(nil),        // 6: agenda.event.CreateEventRequest
-	(*CreateEventResponse)(nil),       // 7: agenda.event.CreateEventResponse
-	(*UpdateEventRequest)(nil),        // 8: agenda.event.UpdateEventRequest
-	(*UpdateEventResponse)(nil),       // 9: agenda.event.UpdateEventResponse
-	(*DeleteEventRequest)(nil),        // 10: agenda.event.DeleteEventRequest
-	(*DeleteEventResponse)(nil),       // 11: agenda.event.DeleteEventResponse
-	(*GetEventRequest)(nil),           // 12: agenda.event.GetEventRequest
-	(*GetEventResponse)(nil),          // 13: agenda.event.GetEventResponse
-	(*ListEventRequest)(nil),          // 14: agenda.event.ListEventRequest
-	(*ListEventResponse)(nil),         // 15: agenda.event.ListEventResponse
-	(*MoveEventRequest)(nil),          // 16: agenda.event.MoveEventRequest
-	(*MoveEventResponse)(nil),         // 17: agenda.event.MoveEventResponse
-	(*CancelEventRequest)(nil),        // 18: agenda.event.CancelEventRequest
-	(*CancelEventResponse)(nil),       // 19: agenda.event.CancelEventResponse
-	(*ConfirmEventRequest)(nil),       // 20: agenda.event.ConfirmEventRequest
-	(*ConfirmEventResponse)(nil),      // 21: agenda.event.ConfirmEventResponse
-	(*CheckAvailabilityRequest)(nil),  // 22: agenda.event.CheckAvailabilityRequest
-	(*CheckAvailabilityResponse)(nil), // 23: agenda.event.CheckAvailabilityResponse
-	(*GetAvailableSlotsRequest)(nil),  // 24: agenda.event.GetAvailableSlotsRequest
-	(*GetAvailableSlotsResponse)(nil), // 25: agenda.event.GetAvailableSlotsResponse
-	(*timestamppb.Timestamp)(nil),     // 26: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),      // 27: metadata.BasicFields
-	(common.ResourceType)(0),          // 28: agenda.common.ResourceType
-	(*metadata.FieldMask)(nil),        // 29: metadata.FieldMask
-	(*filter.Filter)(nil),             // 30: Filter
+	(EventOrigin)(0),                  // 1: agenda.event.EventOrigin
+	(EventSaleStatus)(0),              // 2: agenda.event.EventSaleStatus
+	(RecurrenceFrequency)(0),          // 3: agenda.event.RecurrenceFrequency
+	(*EventSale)(nil),                 // 4: agenda.event.EventSale
+	(*Recurrence)(nil),                // 5: agenda.event.Recurrence
+	(*Event)(nil),                     // 6: agenda.event.Event
+	(*AllocatedResource)(nil),         // 7: agenda.event.AllocatedResource
+	(*Reminder)(nil),                  // 8: agenda.event.Reminder
+	(*AvailableSlot)(nil),             // 9: agenda.event.AvailableSlot
+	(*ConflictPeriod)(nil),            // 10: agenda.event.ConflictPeriod
+	(*CreateEventRequest)(nil),        // 11: agenda.event.CreateEventRequest
+	(*CreateEventResponse)(nil),       // 12: agenda.event.CreateEventResponse
+	(*UpdateEventRequest)(nil),        // 13: agenda.event.UpdateEventRequest
+	(*UpdateEventResponse)(nil),       // 14: agenda.event.UpdateEventResponse
+	(*DeleteEventRequest)(nil),        // 15: agenda.event.DeleteEventRequest
+	(*DeleteEventResponse)(nil),       // 16: agenda.event.DeleteEventResponse
+	(*GetEventRequest)(nil),           // 17: agenda.event.GetEventRequest
+	(*GetEventResponse)(nil),          // 18: agenda.event.GetEventResponse
+	(*ListEventRequest)(nil),          // 19: agenda.event.ListEventRequest
+	(*ListEventResponse)(nil),         // 20: agenda.event.ListEventResponse
+	(*MoveEventRequest)(nil),          // 21: agenda.event.MoveEventRequest
+	(*MoveEventResponse)(nil),         // 22: agenda.event.MoveEventResponse
+	(*CancelEventRequest)(nil),        // 23: agenda.event.CancelEventRequest
+	(*CancelEventResponse)(nil),       // 24: agenda.event.CancelEventResponse
+	(*ConfirmEventRequest)(nil),       // 25: agenda.event.ConfirmEventRequest
+	(*ConfirmEventResponse)(nil),      // 26: agenda.event.ConfirmEventResponse
+	(*CheckAvailabilityRequest)(nil),  // 27: agenda.event.CheckAvailabilityRequest
+	(*CheckAvailabilityResponse)(nil), // 28: agenda.event.CheckAvailabilityResponse
+	(*GetAvailableSlotsRequest)(nil),  // 29: agenda.event.GetAvailableSlotsRequest
+	(*GetAvailableSlotsResponse)(nil), // 30: agenda.event.GetAvailableSlotsResponse
+	(*StartEventRequest)(nil),         // 31: agenda.event.StartEventRequest
+	(*StartEventResponse)(nil),        // 32: agenda.event.StartEventResponse
+	(*CompleteEventRequest)(nil),      // 33: agenda.event.CompleteEventRequest
+	(*CompleteEventResponse)(nil),     // 34: agenda.event.CompleteEventResponse
+	(*NoShowEventRequest)(nil),        // 35: agenda.event.NoShowEventRequest
+	(*NoShowEventResponse)(nil),       // 36: agenda.event.NoShowEventResponse
+	(*CreateSeriesRequest)(nil),       // 37: agenda.event.CreateSeriesRequest
+	(*SkippedOccurrence)(nil),         // 38: agenda.event.SkippedOccurrence
+	(*CreateSeriesResponse)(nil),      // 39: agenda.event.CreateSeriesResponse
+	(*CancelSeriesRequest)(nil),       // 40: agenda.event.CancelSeriesRequest
+	(*CancelSeriesResponse)(nil),      // 41: agenda.event.CancelSeriesResponse
+	(*DashboardRequest)(nil),          // 42: agenda.event.DashboardRequest
+	(*DashboardTotals)(nil),           // 43: agenda.event.DashboardTotals
+	(*DashboardGroup)(nil),            // 44: agenda.event.DashboardGroup
+	(*DashboardResponse)(nil),         // 45: agenda.event.DashboardResponse
+	(*timestamppb.Timestamp)(nil),     // 46: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),      // 47: metadata.BasicFields
+	(common.ResourceType)(0),          // 48: agenda.common.ResourceType
+	(*metadata.FieldMask)(nil),        // 49: metadata.FieldMask
+	(*filter.Filter)(nil),             // 50: Filter
 }
 var file_apps_agenda_event_event_proto_depIdxs = []int32{
-	26, // 0: agenda.event.Event.createdAt:type_name -> google.protobuf.Timestamp
-	26, // 1: agenda.event.Event.updatedAt:type_name -> google.protobuf.Timestamp
-	27, // 2: agenda.event.Event.fields:type_name -> metadata.BasicFields
-	26, // 3: agenda.event.Event.startTime:type_name -> google.protobuf.Timestamp
-	26, // 4: agenda.event.Event.endTime:type_name -> google.protobuf.Timestamp
-	0,  // 5: agenda.event.Event.status:type_name -> agenda.event.EventStatus
-	2,  // 6: agenda.event.Event.resources:type_name -> agenda.event.AllocatedResource
-	26, // 7: agenda.event.Event.lastSyncAt:type_name -> google.protobuf.Timestamp
-	3,  // 8: agenda.event.Event.reminders:type_name -> agenda.event.Reminder
-	28, // 9: agenda.event.AllocatedResource.resourceType:type_name -> agenda.common.ResourceType
-	26, // 10: agenda.event.AvailableSlot.startTime:type_name -> google.protobuf.Timestamp
-	26, // 11: agenda.event.AvailableSlot.endTime:type_name -> google.protobuf.Timestamp
-	26, // 12: agenda.event.ConflictPeriod.startTime:type_name -> google.protobuf.Timestamp
-	26, // 13: agenda.event.ConflictPeriod.endTime:type_name -> google.protobuf.Timestamp
-	1,  // 14: agenda.event.CreateEventRequest.event:type_name -> agenda.event.Event
-	1,  // 15: agenda.event.CreateEventResponse.event:type_name -> agenda.event.Event
-	5,  // 16: agenda.event.CreateEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
-	1,  // 17: agenda.event.UpdateEventRequest.event:type_name -> agenda.event.Event
-	29, // 18: agenda.event.UpdateEventRequest.updateMask:type_name -> metadata.FieldMask
-	1,  // 19: agenda.event.UpdateEventResponse.event:type_name -> agenda.event.Event
-	5,  // 20: agenda.event.UpdateEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
-	1,  // 21: agenda.event.GetEventResponse.event:type_name -> agenda.event.Event
-	26, // 22: agenda.event.ListEventRequest.startTimeMin:type_name -> google.protobuf.Timestamp
-	26, // 23: agenda.event.ListEventRequest.startTimeMax:type_name -> google.protobuf.Timestamp
-	26, // 24: agenda.event.ListEventRequest.endTimeMin:type_name -> google.protobuf.Timestamp
-	26, // 25: agenda.event.ListEventRequest.endTimeMax:type_name -> google.protobuf.Timestamp
-	0,  // 26: agenda.event.ListEventRequest.status:type_name -> agenda.event.EventStatus
-	30, // 27: agenda.event.ListEventRequest.filter:type_name -> Filter
-	1,  // 28: agenda.event.ListEventResponse.eventList:type_name -> agenda.event.Event
-	26, // 29: agenda.event.MoveEventRequest.newStartTime:type_name -> google.protobuf.Timestamp
-	26, // 30: agenda.event.MoveEventRequest.newEndTime:type_name -> google.protobuf.Timestamp
-	1,  // 31: agenda.event.MoveEventResponse.event:type_name -> agenda.event.Event
-	5,  // 32: agenda.event.MoveEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
-	1,  // 33: agenda.event.CancelEventResponse.event:type_name -> agenda.event.Event
-	1,  // 34: agenda.event.ConfirmEventResponse.event:type_name -> agenda.event.Event
-	26, // 35: agenda.event.CheckAvailabilityRequest.startTime:type_name -> google.protobuf.Timestamp
-	26, // 36: agenda.event.CheckAvailabilityRequest.endTime:type_name -> google.protobuf.Timestamp
-	5,  // 37: agenda.event.CheckAvailabilityResponse.conflicts:type_name -> agenda.event.ConflictPeriod
-	26, // 38: agenda.event.GetAvailableSlotsRequest.date:type_name -> google.protobuf.Timestamp
-	4,  // 39: agenda.event.GetAvailableSlotsResponse.slots:type_name -> agenda.event.AvailableSlot
-	6,  // 40: agenda.event.EventService.Create:input_type -> agenda.event.CreateEventRequest
-	8,  // 41: agenda.event.EventService.Update:input_type -> agenda.event.UpdateEventRequest
-	10, // 42: agenda.event.EventService.Delete:input_type -> agenda.event.DeleteEventRequest
-	12, // 43: agenda.event.EventService.Get:input_type -> agenda.event.GetEventRequest
-	14, // 44: agenda.event.EventService.List:input_type -> agenda.event.ListEventRequest
-	16, // 45: agenda.event.EventService.Move:input_type -> agenda.event.MoveEventRequest
-	18, // 46: agenda.event.EventService.Cancel:input_type -> agenda.event.CancelEventRequest
-	20, // 47: agenda.event.EventService.Confirm:input_type -> agenda.event.ConfirmEventRequest
-	22, // 48: agenda.event.EventService.CheckAvailability:input_type -> agenda.event.CheckAvailabilityRequest
-	24, // 49: agenda.event.EventService.GetAvailableSlots:input_type -> agenda.event.GetAvailableSlotsRequest
-	7,  // 50: agenda.event.EventService.Create:output_type -> agenda.event.CreateEventResponse
-	9,  // 51: agenda.event.EventService.Update:output_type -> agenda.event.UpdateEventResponse
-	11, // 52: agenda.event.EventService.Delete:output_type -> agenda.event.DeleteEventResponse
-	13, // 53: agenda.event.EventService.Get:output_type -> agenda.event.GetEventResponse
-	15, // 54: agenda.event.EventService.List:output_type -> agenda.event.ListEventResponse
-	17, // 55: agenda.event.EventService.Move:output_type -> agenda.event.MoveEventResponse
-	19, // 56: agenda.event.EventService.Cancel:output_type -> agenda.event.CancelEventResponse
-	21, // 57: agenda.event.EventService.Confirm:output_type -> agenda.event.ConfirmEventResponse
-	23, // 58: agenda.event.EventService.CheckAvailability:output_type -> agenda.event.CheckAvailabilityResponse
-	25, // 59: agenda.event.EventService.GetAvailableSlots:output_type -> agenda.event.GetAvailableSlotsResponse
-	50, // [50:60] is the sub-list for method output_type
-	40, // [40:50] is the sub-list for method input_type
-	40, // [40:40] is the sub-list for extension type_name
-	40, // [40:40] is the sub-list for extension extendee
-	0,  // [0:40] is the sub-list for field type_name
+	2,  // 0: agenda.event.EventSale.status:type_name -> agenda.event.EventSaleStatus
+	46, // 1: agenda.event.EventSale.payment_deadline:type_name -> google.protobuf.Timestamp
+	3,  // 2: agenda.event.Recurrence.frequency:type_name -> agenda.event.RecurrenceFrequency
+	46, // 3: agenda.event.Event.createdAt:type_name -> google.protobuf.Timestamp
+	46, // 4: agenda.event.Event.updatedAt:type_name -> google.protobuf.Timestamp
+	47, // 5: agenda.event.Event.fields:type_name -> metadata.BasicFields
+	46, // 6: agenda.event.Event.startTime:type_name -> google.protobuf.Timestamp
+	46, // 7: agenda.event.Event.endTime:type_name -> google.protobuf.Timestamp
+	0,  // 8: agenda.event.Event.status:type_name -> agenda.event.EventStatus
+	7,  // 9: agenda.event.Event.resources:type_name -> agenda.event.AllocatedResource
+	46, // 10: agenda.event.Event.lastSyncAt:type_name -> google.protobuf.Timestamp
+	8,  // 11: agenda.event.Event.reminders:type_name -> agenda.event.Reminder
+	1,  // 12: agenda.event.Event.origin:type_name -> agenda.event.EventOrigin
+	4,  // 13: agenda.event.Event.sale:type_name -> agenda.event.EventSale
+	48, // 14: agenda.event.AllocatedResource.resourceType:type_name -> agenda.common.ResourceType
+	46, // 15: agenda.event.AvailableSlot.startTime:type_name -> google.protobuf.Timestamp
+	46, // 16: agenda.event.AvailableSlot.endTime:type_name -> google.protobuf.Timestamp
+	46, // 17: agenda.event.ConflictPeriod.startTime:type_name -> google.protobuf.Timestamp
+	46, // 18: agenda.event.ConflictPeriod.endTime:type_name -> google.protobuf.Timestamp
+	6,  // 19: agenda.event.CreateEventRequest.event:type_name -> agenda.event.Event
+	6,  // 20: agenda.event.CreateEventResponse.event:type_name -> agenda.event.Event
+	10, // 21: agenda.event.CreateEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
+	6,  // 22: agenda.event.UpdateEventRequest.event:type_name -> agenda.event.Event
+	49, // 23: agenda.event.UpdateEventRequest.updateMask:type_name -> metadata.FieldMask
+	6,  // 24: agenda.event.UpdateEventResponse.event:type_name -> agenda.event.Event
+	10, // 25: agenda.event.UpdateEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
+	6,  // 26: agenda.event.GetEventResponse.event:type_name -> agenda.event.Event
+	46, // 27: agenda.event.ListEventRequest.startTimeMin:type_name -> google.protobuf.Timestamp
+	46, // 28: agenda.event.ListEventRequest.startTimeMax:type_name -> google.protobuf.Timestamp
+	46, // 29: agenda.event.ListEventRequest.endTimeMin:type_name -> google.protobuf.Timestamp
+	46, // 30: agenda.event.ListEventRequest.endTimeMax:type_name -> google.protobuf.Timestamp
+	0,  // 31: agenda.event.ListEventRequest.status:type_name -> agenda.event.EventStatus
+	50, // 32: agenda.event.ListEventRequest.filter:type_name -> Filter
+	6,  // 33: agenda.event.ListEventResponse.eventList:type_name -> agenda.event.Event
+	46, // 34: agenda.event.MoveEventRequest.newStartTime:type_name -> google.protobuf.Timestamp
+	46, // 35: agenda.event.MoveEventRequest.newEndTime:type_name -> google.protobuf.Timestamp
+	6,  // 36: agenda.event.MoveEventResponse.event:type_name -> agenda.event.Event
+	10, // 37: agenda.event.MoveEventResponse.conflicts:type_name -> agenda.event.ConflictPeriod
+	6,  // 38: agenda.event.CancelEventResponse.event:type_name -> agenda.event.Event
+	6,  // 39: agenda.event.ConfirmEventResponse.event:type_name -> agenda.event.Event
+	46, // 40: agenda.event.CheckAvailabilityRequest.startTime:type_name -> google.protobuf.Timestamp
+	46, // 41: agenda.event.CheckAvailabilityRequest.endTime:type_name -> google.protobuf.Timestamp
+	10, // 42: agenda.event.CheckAvailabilityResponse.conflicts:type_name -> agenda.event.ConflictPeriod
+	46, // 43: agenda.event.GetAvailableSlotsRequest.date:type_name -> google.protobuf.Timestamp
+	9,  // 44: agenda.event.GetAvailableSlotsResponse.slots:type_name -> agenda.event.AvailableSlot
+	6,  // 45: agenda.event.StartEventResponse.event:type_name -> agenda.event.Event
+	6,  // 46: agenda.event.CompleteEventResponse.event:type_name -> agenda.event.Event
+	6,  // 47: agenda.event.NoShowEventResponse.event:type_name -> agenda.event.Event
+	6,  // 48: agenda.event.CreateSeriesRequest.event:type_name -> agenda.event.Event
+	5,  // 49: agenda.event.CreateSeriesRequest.recurrence:type_name -> agenda.event.Recurrence
+	46, // 50: agenda.event.SkippedOccurrence.start_time:type_name -> google.protobuf.Timestamp
+	6,  // 51: agenda.event.CreateSeriesResponse.events:type_name -> agenda.event.Event
+	38, // 52: agenda.event.CreateSeriesResponse.skipped:type_name -> agenda.event.SkippedOccurrence
+	10, // 53: agenda.event.CreateSeriesResponse.conflicts:type_name -> agenda.event.ConflictPeriod
+	46, // 54: agenda.event.CancelSeriesRequest.from:type_name -> google.protobuf.Timestamp
+	43, // 55: agenda.event.DashboardResponse.totals:type_name -> agenda.event.DashboardTotals
+	44, // 56: agenda.event.DashboardResponse.by_resource:type_name -> agenda.event.DashboardGroup
+	44, // 57: agenda.event.DashboardResponse.by_day:type_name -> agenda.event.DashboardGroup
+	44, // 58: agenda.event.DashboardResponse.by_origin:type_name -> agenda.event.DashboardGroup
+	44, // 59: agenda.event.DashboardResponse.by_payment_method:type_name -> agenda.event.DashboardGroup
+	44, // 60: agenda.event.DashboardResponse.by_service:type_name -> agenda.event.DashboardGroup
+	11, // 61: agenda.event.EventService.Create:input_type -> agenda.event.CreateEventRequest
+	13, // 62: agenda.event.EventService.Update:input_type -> agenda.event.UpdateEventRequest
+	15, // 63: agenda.event.EventService.Delete:input_type -> agenda.event.DeleteEventRequest
+	17, // 64: agenda.event.EventService.Get:input_type -> agenda.event.GetEventRequest
+	19, // 65: agenda.event.EventService.List:input_type -> agenda.event.ListEventRequest
+	21, // 66: agenda.event.EventService.Move:input_type -> agenda.event.MoveEventRequest
+	23, // 67: agenda.event.EventService.Cancel:input_type -> agenda.event.CancelEventRequest
+	25, // 68: agenda.event.EventService.Confirm:input_type -> agenda.event.ConfirmEventRequest
+	27, // 69: agenda.event.EventService.CheckAvailability:input_type -> agenda.event.CheckAvailabilityRequest
+	29, // 70: agenda.event.EventService.GetAvailableSlots:input_type -> agenda.event.GetAvailableSlotsRequest
+	31, // 71: agenda.event.EventService.Start:input_type -> agenda.event.StartEventRequest
+	33, // 72: agenda.event.EventService.Complete:input_type -> agenda.event.CompleteEventRequest
+	35, // 73: agenda.event.EventService.NoShow:input_type -> agenda.event.NoShowEventRequest
+	37, // 74: agenda.event.EventService.CreateSeries:input_type -> agenda.event.CreateSeriesRequest
+	40, // 75: agenda.event.EventService.CancelSeries:input_type -> agenda.event.CancelSeriesRequest
+	42, // 76: agenda.event.EventService.Dashboard:input_type -> agenda.event.DashboardRequest
+	12, // 77: agenda.event.EventService.Create:output_type -> agenda.event.CreateEventResponse
+	14, // 78: agenda.event.EventService.Update:output_type -> agenda.event.UpdateEventResponse
+	16, // 79: agenda.event.EventService.Delete:output_type -> agenda.event.DeleteEventResponse
+	18, // 80: agenda.event.EventService.Get:output_type -> agenda.event.GetEventResponse
+	20, // 81: agenda.event.EventService.List:output_type -> agenda.event.ListEventResponse
+	22, // 82: agenda.event.EventService.Move:output_type -> agenda.event.MoveEventResponse
+	24, // 83: agenda.event.EventService.Cancel:output_type -> agenda.event.CancelEventResponse
+	26, // 84: agenda.event.EventService.Confirm:output_type -> agenda.event.ConfirmEventResponse
+	28, // 85: agenda.event.EventService.CheckAvailability:output_type -> agenda.event.CheckAvailabilityResponse
+	30, // 86: agenda.event.EventService.GetAvailableSlots:output_type -> agenda.event.GetAvailableSlotsResponse
+	32, // 87: agenda.event.EventService.Start:output_type -> agenda.event.StartEventResponse
+	34, // 88: agenda.event.EventService.Complete:output_type -> agenda.event.CompleteEventResponse
+	36, // 89: agenda.event.EventService.NoShow:output_type -> agenda.event.NoShowEventResponse
+	39, // 90: agenda.event.EventService.CreateSeries:output_type -> agenda.event.CreateSeriesResponse
+	41, // 91: agenda.event.EventService.CancelSeries:output_type -> agenda.event.CancelSeriesResponse
+	45, // 92: agenda.event.EventService.Dashboard:output_type -> agenda.event.DashboardResponse
+	77, // [77:93] is the sub-list for method output_type
+	61, // [61:77] is the sub-list for method input_type
+	61, // [61:61] is the sub-list for extension type_name
+	61, // [61:61] is the sub-list for extension extendee
+	0,  // [0:61] is the sub-list for field type_name
 }
 
 func init() { file_apps_agenda_event_event_proto_init() }
@@ -2042,8 +3599,8 @@ func file_apps_agenda_event_event_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_agenda_event_event_proto_rawDesc), len(file_apps_agenda_event_event_proto_rawDesc)),
-			NumEnums:      1,
-			NumMessages:   25,
+			NumEnums:      4,
+			NumMessages:   42,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

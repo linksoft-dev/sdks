@@ -32,7 +32,7 @@ from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__
 from linksoft_sdk.pb.apps.agenda.common import common_pb2 as apps_dot_agenda_dot_common_dot_common__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#apps/agenda/schedule/schedule.proto\x12\x0f\x61genda.schedule\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1f\x61pps/agenda/common/common.proto\"\xa4\x05\n\x08Schedule\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x38\n\tcreatedAt\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x38\n\tupdatedAt\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x16\n\x06userId\x18\x04 \x01(\tR\x06userId\x12\x1a\n\x08userName\x18\x05 \x01(\tR\x08userName\x12-\n\x06\x66ields\x18\x06 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\"\n\x04name\x18\x07 \x01(\tB\x0e\xca>\x02\x08\x01\xfa\x42\x06r\x04\x10\x03\x18\x64R\x04name\x12*\n\x0b\x64\x65scription\x18\x08 \x01(\tB\x08\xfa\x42\x05r\x03\x18\xf4\x03R\x0b\x64\x65scription\x12\x14\n\x05\x63olor\x18\t \x01(\tR\x05\x63olor\x12\x16\n\x06\x61\x63tive\x18\n \x01(\x08R\x06\x61\x63tive\x12\x43\n\x0c\x61vailability\x18\x0b \x03(\x0b\x32\x1f.agenda.common.AvailabilityRuleR\x0c\x61vailability\x12\x37\n\x06\x63onfig\x18\x0c \x01(\x0b\x32\x1f.agenda.schedule.ScheduleConfigR\x06\x63onfig\x12\x44\n\nexceptions\x18\r \x03(\x0b\x32$.agenda.common.AvailabilityExceptionR\nexceptions\x12R\n\x0egoogleCalendar\x18\x14 \x01(\x0b\x32*.agenda.schedule.GoogleCalendarIntegrationR\x0egoogleCalendar:\x1b\xc0>\x01\xea\x41\x15\x12\x13schedule/{schedule}\"\x95\x02\n\x0eScheduleConfig\x12\x32\n\x14\x64\x65\x66\x61ultEventDuration\x18\x01 \x01(\x05R\x14\x64\x65\x66\x61ultEventDuration\x12\"\n\x0cslotInterval\x18\x02 \x01(\x05R\x0cslotInterval\x12\"\n\x0c\x61llowOverlap\x18\x03 \x01(\x08R\x0c\x61llowOverlap\x12,\n\x11\x62lockPastBookings\x18\x04 \x01(\x08R\x11\x62lockPastBookings\x12\x1a\n\x08timezone\x18\x05 \x01(\tR\x08timezone\x12=\n\x1b\x63losed_on_national_holidays\x18\x06 \x01(\x08R\x18\x63losedOnNationalHolidays\"\xb3\x01\n\x19GoogleCalendarIntegration\x12\x18\n\x07\x65nabled\x18\x01 \x01(\x08R\x07\x65nabled\x12$\n\rintegrationId\x18\x02 \x01(\tR\rintegrationId\x12\x1e\n\ncalendarId\x18\x03 \x01(\tR\ncalendarId\x12\x36\n\x08lastSync\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08lastSync\"N\n\x15\x43reateScheduleRequest\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"O\n\x16\x43reateScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"\x93\x01\n\x15UpdateScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x35\n\x08schedule\x18\x02 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\x12\x33\n\nupdateMask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"O\n\x16UpdateScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\";\n\x15\x44\x65leteScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\"\x18\n\x16\x44\x65leteScheduleResponse\"$\n\x12GetScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"L\n\x13GetScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"|\n\x13ListScheduleRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x1e\n\nonlyActive\x18\x03 \x01(\x08R\nonlyActive\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"U\n\x14ListScheduleResponse\x12=\n\x0cscheduleList\x18\x01 \x03(\x0b\x32\x19.agenda.schedule.ScheduleR\x0cscheduleList2\xde\x04\n\x0fScheduleService\x12t\n\x06\x43reate\x12&.agenda.schedule.CreateScheduleRequest\x1a\'.agenda.schedule.CreateScheduleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/api/schedules\x12y\n\x06Update\x12&.agenda.schedule.UpdateScheduleRequest\x1a\'.agenda.schedule.UpdateScheduleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\x1a\x13/api/schedules/{id}\x12v\n\x06\x44\x65lete\x12&.agenda.schedule.DeleteScheduleRequest\x1a\'.agenda.schedule.DeleteScheduleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15*\x13/api/schedules/{id}\x12m\n\x03Get\x12#.agenda.schedule.GetScheduleRequest\x1a$.agenda.schedule.GetScheduleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/schedules/{id}\x12s\n\x04List\x12$.agenda.schedule.ListScheduleRequest\x1a%.agenda.schedule.ListScheduleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/schedules/listB\x1fZ\x1d\x63omps/pb/apps/agenda/scheduleb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n#apps/agenda/schedule/schedule.proto\x12\x0f\x61genda.schedule\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1f\x61pps/agenda/common/common.proto\"\xa4\x05\n\x08Schedule\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x38\n\tcreatedAt\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x38\n\tupdatedAt\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x16\n\x06userId\x18\x04 \x01(\tR\x06userId\x12\x1a\n\x08userName\x18\x05 \x01(\tR\x08userName\x12-\n\x06\x66ields\x18\x06 \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\"\n\x04name\x18\x07 \x01(\tB\x0e\xca>\x02\x08\x01\xfa\x42\x06r\x04\x10\x03\x18\x64R\x04name\x12*\n\x0b\x64\x65scription\x18\x08 \x01(\tB\x08\xfa\x42\x05r\x03\x18\xf4\x03R\x0b\x64\x65scription\x12\x14\n\x05\x63olor\x18\t \x01(\tR\x05\x63olor\x12\x16\n\x06\x61\x63tive\x18\n \x01(\x08R\x06\x61\x63tive\x12\x43\n\x0c\x61vailability\x18\x0b \x03(\x0b\x32\x1f.agenda.common.AvailabilityRuleR\x0c\x61vailability\x12\x37\n\x06\x63onfig\x18\x0c \x01(\x0b\x32\x1f.agenda.schedule.ScheduleConfigR\x06\x63onfig\x12\x44\n\nexceptions\x18\r \x03(\x0b\x32$.agenda.common.AvailabilityExceptionR\nexceptions\x12R\n\x0egoogleCalendar\x18\x14 \x01(\x0b\x32*.agenda.schedule.GoogleCalendarIntegrationR\x0egoogleCalendar:\x1b\xc0>\x01\xea\x41\x15\x12\x13schedule/{schedule}\"\x9d\x04\n\x0eScheduleConfig\x12\x32\n\x14\x64\x65\x66\x61ultEventDuration\x18\x01 \x01(\x05R\x14\x64\x65\x66\x61ultEventDuration\x12\"\n\x0cslotInterval\x18\x02 \x01(\x05R\x0cslotInterval\x12\"\n\x0c\x61llowOverlap\x18\x03 \x01(\x08R\x0c\x61llowOverlap\x12,\n\x11\x62lockPastBookings\x18\x04 \x01(\x08R\x11\x62lockPastBookings\x12\x1a\n\x08timezone\x18\x05 \x01(\tR\x08timezone\x12=\n\x1b\x63losed_on_national_holidays\x18\x06 \x01(\x08R\x18\x63losedOnNationalHolidays\x12\'\n\x0fnotify_customer\x18\x07 \x01(\x08R\x0enotifyCustomer\x12\x32\n\x15reminder_hours_before\x18\x08 \x01(\x05R\x13reminderHoursBefore\x12\x45\n\x0e\x62ooking_charge\x18\t \x01(\x0e\x32\x1e.agenda.schedule.BookingChargeR\rbookingCharge\x12\x30\n\x14payment_hold_minutes\x18\n \x01(\x05R\x12paymentHoldMinutes\x12\x30\n\x14\x61uto_confirm_booking\x18\x0b \x01(\x08R\x12\x61utoConfirmBooking\"\xb3\x01\n\x19GoogleCalendarIntegration\x12\x18\n\x07\x65nabled\x18\x01 \x01(\x08R\x07\x65nabled\x12$\n\rintegrationId\x18\x02 \x01(\tR\rintegrationId\x12\x1e\n\ncalendarId\x18\x03 \x01(\tR\ncalendarId\x12\x36\n\x08lastSync\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08lastSync\"N\n\x15\x43reateScheduleRequest\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"O\n\x16\x43reateScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"\x93\x01\n\x15UpdateScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x35\n\x08schedule\x18\x02 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\x12\x33\n\nupdateMask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"O\n\x16UpdateScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\";\n\x15\x44\x65leteScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\"\x18\n\x16\x44\x65leteScheduleResponse\"$\n\x12GetScheduleRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"L\n\x13GetScheduleResponse\x12\x35\n\x08schedule\x18\x01 \x01(\x0b\x32\x19.agenda.schedule.ScheduleR\x08schedule\"|\n\x13ListScheduleRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x12\n\x04name\x18\x02 \x01(\tR\x04name\x12\x1e\n\nonlyActive\x18\x03 \x01(\x08R\nonlyActive\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"U\n\x14ListScheduleResponse\x12=\n\x0cscheduleList\x18\x01 \x03(\x0b\x32\x19.agenda.schedule.ScheduleR\x0cscheduleList*^\n\rBookingCharge\x12\x17\n\x13\x42OOKING_CHARGE_NONE\x10\x00\x12\x18\n\x14\x42OOKING_CHARGE_ORDER\x10\x01\x12\x1a\n\x16\x42OOKING_CHARGE_PREPAID\x10\x02\x32\xde\x04\n\x0fScheduleService\x12t\n\x06\x43reate\x12&.agenda.schedule.CreateScheduleRequest\x1a\'.agenda.schedule.CreateScheduleResponse\"\x19\x82\xd3\xe4\x93\x02\x13:\x01*\"\x0e/api/schedules\x12y\n\x06Update\x12&.agenda.schedule.UpdateScheduleRequest\x1a\'.agenda.schedule.UpdateScheduleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\x1a\x13/api/schedules/{id}\x12v\n\x06\x44\x65lete\x12&.agenda.schedule.DeleteScheduleRequest\x1a\'.agenda.schedule.DeleteScheduleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15*\x13/api/schedules/{id}\x12m\n\x03Get\x12#.agenda.schedule.GetScheduleRequest\x1a$.agenda.schedule.GetScheduleResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/schedules/{id}\x12s\n\x04List\x12$.agenda.schedule.ListScheduleRequest\x1a%.agenda.schedule.ListScheduleResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/schedules/listB\x1fZ\x1d\x63omps/pb/apps/agenda/scheduleb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -56,32 +56,34 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_SCHEDULESERVICE'].methods_by_name['Get']._serialized_options = b'\202\323\344\223\002\025\022\023/api/schedules/{id}'
   _globals['_SCHEDULESERVICE'].methods_by_name['List']._loaded_options = None
   _globals['_SCHEDULESERVICE'].methods_by_name['List']._serialized_options = b'\202\323\344\223\002\030:\001*\"\023/api/schedules/list'
+  _globals['_BOOKINGCHARGE']._serialized_start=2509
+  _globals['_BOOKINGCHARGE']._serialized_end=2603
   _globals['_SCHEDULE']._serialized_start=297
   _globals['_SCHEDULE']._serialized_end=973
   _globals['_SCHEDULECONFIG']._serialized_start=976
-  _globals['_SCHEDULECONFIG']._serialized_end=1253
-  _globals['_GOOGLECALENDARINTEGRATION']._serialized_start=1256
-  _globals['_GOOGLECALENDARINTEGRATION']._serialized_end=1435
-  _globals['_CREATESCHEDULEREQUEST']._serialized_start=1437
-  _globals['_CREATESCHEDULEREQUEST']._serialized_end=1515
-  _globals['_CREATESCHEDULERESPONSE']._serialized_start=1517
-  _globals['_CREATESCHEDULERESPONSE']._serialized_end=1596
-  _globals['_UPDATESCHEDULEREQUEST']._serialized_start=1599
-  _globals['_UPDATESCHEDULEREQUEST']._serialized_end=1746
-  _globals['_UPDATESCHEDULERESPONSE']._serialized_start=1748
-  _globals['_UPDATESCHEDULERESPONSE']._serialized_end=1827
-  _globals['_DELETESCHEDULEREQUEST']._serialized_start=1829
-  _globals['_DELETESCHEDULEREQUEST']._serialized_end=1888
-  _globals['_DELETESCHEDULERESPONSE']._serialized_start=1890
-  _globals['_DELETESCHEDULERESPONSE']._serialized_end=1914
-  _globals['_GETSCHEDULEREQUEST']._serialized_start=1916
-  _globals['_GETSCHEDULEREQUEST']._serialized_end=1952
-  _globals['_GETSCHEDULERESPONSE']._serialized_start=1954
-  _globals['_GETSCHEDULERESPONSE']._serialized_end=2030
-  _globals['_LISTSCHEDULEREQUEST']._serialized_start=2032
-  _globals['_LISTSCHEDULEREQUEST']._serialized_end=2156
-  _globals['_LISTSCHEDULERESPONSE']._serialized_start=2158
-  _globals['_LISTSCHEDULERESPONSE']._serialized_end=2243
-  _globals['_SCHEDULESERVICE']._serialized_start=2246
-  _globals['_SCHEDULESERVICE']._serialized_end=2852
+  _globals['_SCHEDULECONFIG']._serialized_end=1517
+  _globals['_GOOGLECALENDARINTEGRATION']._serialized_start=1520
+  _globals['_GOOGLECALENDARINTEGRATION']._serialized_end=1699
+  _globals['_CREATESCHEDULEREQUEST']._serialized_start=1701
+  _globals['_CREATESCHEDULEREQUEST']._serialized_end=1779
+  _globals['_CREATESCHEDULERESPONSE']._serialized_start=1781
+  _globals['_CREATESCHEDULERESPONSE']._serialized_end=1860
+  _globals['_UPDATESCHEDULEREQUEST']._serialized_start=1863
+  _globals['_UPDATESCHEDULEREQUEST']._serialized_end=2010
+  _globals['_UPDATESCHEDULERESPONSE']._serialized_start=2012
+  _globals['_UPDATESCHEDULERESPONSE']._serialized_end=2091
+  _globals['_DELETESCHEDULEREQUEST']._serialized_start=2093
+  _globals['_DELETESCHEDULEREQUEST']._serialized_end=2152
+  _globals['_DELETESCHEDULERESPONSE']._serialized_start=2154
+  _globals['_DELETESCHEDULERESPONSE']._serialized_end=2178
+  _globals['_GETSCHEDULEREQUEST']._serialized_start=2180
+  _globals['_GETSCHEDULEREQUEST']._serialized_end=2216
+  _globals['_GETSCHEDULERESPONSE']._serialized_start=2218
+  _globals['_GETSCHEDULERESPONSE']._serialized_end=2294
+  _globals['_LISTSCHEDULEREQUEST']._serialized_start=2296
+  _globals['_LISTSCHEDULEREQUEST']._serialized_end=2420
+  _globals['_LISTSCHEDULERESPONSE']._serialized_start=2422
+  _globals['_LISTSCHEDULERESPONSE']._serialized_end=2507
+  _globals['_SCHEDULESERVICE']._serialized_start=2606
+  _globals['_SCHEDULESERVICE']._serialized_end=3212
 # @@protoc_insertion_point(module_scope)
