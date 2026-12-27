@@ -651,6 +651,7 @@ type ContratoRef struct {
 	PersonId      string                 `protobuf:"bytes,1,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
 	Number        string                 `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"`
 	PersonName    string                 `protobuf:"bytes,3,opt,name=person_name,json=personName,proto3" json:"person_name,omitempty"`
+	Value         float64                `protobuf:"fixed64,4,opt,name=value,proto3" json:"value,omitempty"` // na abrangência manual: percentual ou valor em R$ só deste contrato, conforme o tipo do plano; zero segue o valor do plano
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -704,6 +705,13 @@ func (x *ContratoRef) GetPersonName() string {
 		return x.PersonName
 	}
 	return ""
+}
+
+func (x *ContratoRef) GetValue() float64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
 }
 
 type PercentualItem struct {
@@ -1680,12 +1688,13 @@ const file_apps_vendas_readjustmentplan_readjustmentplan_proto_rawDesc = "" +
 	"3apps/vendas/readjustmentplan/readjustmentplan.proto\x12\x10readjustmentplan\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\")\n" +
 	"\x03Ref\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\"c\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\"y\n" +
 	"\vContratoRef\x12\x1b\n" +
 	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x16\n" +
 	"\x06number\x18\x02 \x01(\tR\x06number\x12\x1f\n" +
 	"\vperson_name\x18\x03 \x01(\tR\n" +
-	"personName\"]\n" +
+	"personName\x12\x14\n" +
+	"\x05value\x18\x04 \x01(\x01R\x05value\"]\n" +
 	"\x0ePercentualItem\x12\x17\n" +
 	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1e\n" +

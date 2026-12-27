@@ -140,14 +140,16 @@ class Ref(_message.Message):
     def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ...) -> None: ...
 
 class ContratoRef(_message.Message):
-    __slots__ = ("person_id", "number", "person_name")
+    __slots__ = ("person_id", "number", "person_name", "value")
     PERSON_ID_FIELD_NUMBER: _ClassVar[int]
     NUMBER_FIELD_NUMBER: _ClassVar[int]
     PERSON_NAME_FIELD_NUMBER: _ClassVar[int]
+    VALUE_FIELD_NUMBER: _ClassVar[int]
     person_id: str
     number: str
     person_name: str
-    def __init__(self, person_id: _Optional[str] = ..., number: _Optional[str] = ..., person_name: _Optional[str] = ...) -> None: ...
+    value: float
+    def __init__(self, person_id: _Optional[str] = ..., number: _Optional[str] = ..., person_name: _Optional[str] = ..., value: _Optional[float] = ...) -> None: ...
 
 class PercentualItem(_message.Message):
     __slots__ = ("item_id", "name", "percentual")
