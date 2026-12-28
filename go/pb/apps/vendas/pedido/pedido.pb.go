@@ -11092,7 +11092,8 @@ type Contract struct {
 	ReadjustmentApplied     *ContractReadjustmentApplied `protobuf:"bytes,25,opt,name=readjustment_applied,json=readjustmentApplied,proto3" json:"readjustment_applied,omitempty"`               // Reajuste aplicado nesta parcela, quando ela é a primeira com o valor novo
 	DueDate                 *timestamppb.Timestamp       `protobuf:"bytes,26,opt,name=due_date,json=dueDate,proto3" json:"due_date,omitempty"`                                                   // Vencimento da parcela: até quando ela deve ser paga. Vazio na criação, vale o que o tipo do contrato põe na cobertura
 	// Encargos da parcela paga depois do vencimento: juros ao mês e multa, em percentual sobre o
-	// valor em aberto. Zerado vale o padrão da configuração de contratos; herdados pelas renovações
+	// valor em aberto. O contrato novo sem juros ou sem multa recebe o padrão da configuração de
+	// contratos; depois, zerado não cobra. Herdados pelas renovações
 	JurosMesPercentual       float64                 `protobuf:"fixed64,27,opt,name=juros_mes_percentual,json=jurosMesPercentual,proto3" json:"juros_mes_percentual,omitempty"`
 	MultaPercentual          float64                 `protobuf:"fixed64,28,opt,name=multa_percentual,json=multaPercentual,proto3" json:"multa_percentual,omitempty"`
 	ServicesChange           *ContractServicesChange `protobuf:"bytes,29,opt,name=services_change,json=servicesChange,proto3" json:"services_change,omitempty"`                                    // Alteração de serviços ou de periodicidade feita com esta parcela já paga: os itens dela não mudam, e o que mudou vale a partir de effective_at e na parcela seguinte
