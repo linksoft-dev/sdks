@@ -15,14 +15,16 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class AutomationTrigger(_message.Message):
-    __slots__ = ("type", "days", "send_at_time")
+    __slots__ = ("type", "days", "send_at_time", "reply_text")
     TYPE_FIELD_NUMBER: _ClassVar[int]
     DAYS_FIELD_NUMBER: _ClassVar[int]
     SEND_AT_TIME_FIELD_NUMBER: _ClassVar[int]
+    REPLY_TEXT_FIELD_NUMBER: _ClassVar[int]
     type: str
     days: int
     send_at_time: str
-    def __init__(self, type: _Optional[str] = ..., days: _Optional[int] = ..., send_at_time: _Optional[str] = ...) -> None: ...
+    reply_text: str
+    def __init__(self, type: _Optional[str] = ..., days: _Optional[int] = ..., send_at_time: _Optional[str] = ..., reply_text: _Optional[str] = ...) -> None: ...
 
 class AutomationAction(_message.Message):
     __slots__ = ("type", "configuration")

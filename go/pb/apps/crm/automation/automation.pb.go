@@ -31,6 +31,7 @@ const (
 // Tipos suportados:
 //   - "entered_stage": disparado por evento quando a oportunidade entra na etapa configurada
 //   - "stuck_in_stage_days": disparado por job periódico quando o deal está parado há N dias
+//   - "whatsapp_reply": disparado quando a pessoa da oportunidade responde no WhatsApp
 type AutomationTrigger struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Type  string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -38,7 +39,11 @@ type AutomationTrigger struct {
 	// Horário ("HH:MM", horário de Brasília) a partir do qual o disparo pode
 	// acontecer, aplicado só a "stuck_in_stage_days". Vazio dispara assim que o
 	// prazo completa, na hora em que a oportunidade entrou na etapa.
-	SendAtTime    string `protobuf:"bytes,3,opt,name=send_at_time,json=sendAtTime,proto3" json:"send_at_time,omitempty"`
+	SendAtTime string `protobuf:"bytes,3,opt,name=send_at_time,json=sendAtTime,proto3" json:"send_at_time,omitempty"`
+	// Só para "whatsapp_reply": a regra dispara só quando a resposta contém este texto
+	// (ex.: o texto de um botão do modelo), sem diferenciar maiúsculas e acentos. Vazio
+	// dispara com qualquer resposta.
+	ReplyText     string `protobuf:"bytes,4,opt,name=reply_text,json=replyText,proto3" json:"reply_text,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -94,6 +99,13 @@ func (x *AutomationTrigger) GetSendAtTime() string {
 	return ""
 }
 
+func (x *AutomationTrigger) GetReplyText() string {
+	if x != nil {
+		return x.ReplyText
+	}
+	return ""
+}
+
 // AutomationAction descreve uma ação a executar quando o trigger dispara.
 // O campo configuration é JSON serializado, parseado pelo executor da ação.
 // Tipos suportados:
@@ -101,6 +113,9 @@ func (x *AutomationTrigger) GetSendAtTime() string {
 //   - "send_email": envia email via MessageService
 //   - "move_stage": move o deal para outra etapa
 //   - "mark_outcome": marca o deal como ganho ou perdido
+//   - "notify": avisa a equipe
+//   - "send_whatsapp": envia WhatsApp à pessoa (modelo aprovado na conta oficial, texto nas demais)
+//   - "ai_next_step": a IA sugere o próximo passo, que vira atividade do responsável
 type AutomationAction struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Type          string                 `protobuf:"bytes,1,opt,name=type,proto3" json:"type,omitempty"`
@@ -1484,12 +1499,14 @@ var File_apps_crm_automation_automation_proto protoreflect.FileDescriptor
 
 const file_apps_crm_automation_automation_proto_rawDesc = "" +
 	"\n" +
-	"$apps/crm/automation/automation.proto\x12\x0ecrm_automation\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"f\n" +
+	"$apps/crm/automation/automation.proto\x12\x0ecrm_automation\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x85\x01\n" +
 	"\x11AutomationTrigger\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x04type\x12\x12\n" +
 	"\x04days\x18\x02 \x01(\x05R\x04days\x12 \n" +
 	"\fsend_at_time\x18\x03 \x01(\tR\n" +
-	"sendAtTime\"_\n" +
+	"sendAtTime\x12\x1d\n" +
+	"\n" +
+	"reply_text\x18\x04 \x01(\tR\treplyText\"_\n" +
 	"\x10AutomationAction\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x04type\x12.\n" +
 	"\rconfiguration\x18\x02 \x01(\tB\b\xfaB\x05r\x03\x18\x88'R\rconfiguration\"\xfb\x01\n" +
