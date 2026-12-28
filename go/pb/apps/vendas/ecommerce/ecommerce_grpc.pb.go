@@ -46,12 +46,9 @@ const (
 	EcommerceService_PrepareCheckout_FullMethodName         = "/ecommerce.EcommerceService/PrepareCheckout"
 	EcommerceService_AddToCart_FullMethodName               = "/ecommerce.EcommerceService/AddToCart"
 	EcommerceService_RemoveFromCart_FullMethodName          = "/ecommerce.EcommerceService/RemoveFromCart"
-	EcommerceService_GetWishlist_FullMethodName             = "/ecommerce.EcommerceService/GetWishlist"
-	EcommerceService_RemoveFromWishlist_FullMethodName      = "/ecommerce.EcommerceService/RemoveFromWishlist"
 	EcommerceService_ListProductReviews_FullMethodName      = "/ecommerce.EcommerceService/ListProductReviews"
 	EcommerceService_CreateProductReview_FullMethodName     = "/ecommerce.EcommerceService/CreateProductReview"
 	EcommerceService_GetProductReviewSummary_FullMethodName = "/ecommerce.EcommerceService/GetProductReviewSummary"
-	EcommerceService_CreateStockNotification_FullMethodName = "/ecommerce.EcommerceService/CreateStockNotification"
 )
 
 // EcommerceServiceClient is the client API for EcommerceService service.
@@ -110,15 +107,10 @@ type EcommerceServiceClient interface {
 	PrepareCheckout(ctx context.Context, in *PrepareCheckoutRequest, opts ...grpc.CallOption) (*PrepareCheckoutResponse, error)
 	AddToCart(ctx context.Context, in *AddToCartRequest, opts ...grpc.CallOption) (*AddToCartResponse, error)
 	RemoveFromCart(ctx context.Context, in *RemoveFromCartRequest, opts ...grpc.CallOption) (*RemoveFromCartResponse, error)
-	// ===== LISTA DE DESEJOS =====
-	GetWishlist(ctx context.Context, in *GetWishlistRequest, opts ...grpc.CallOption) (*GetWishlistResponse, error)
-	RemoveFromWishlist(ctx context.Context, in *RemoveFromWishlistRequest, opts ...grpc.CallOption) (*RemoveFromWishlistResponse, error)
 	// ===== AVALIACOES =====
 	ListProductReviews(ctx context.Context, in *ListProductReviewsRequest, opts ...grpc.CallOption) (*ListProductReviewsResponse, error)
 	CreateProductReview(ctx context.Context, in *CreateProductReviewRequest, opts ...grpc.CallOption) (*CreateProductReviewResponse, error)
 	GetProductReviewSummary(ctx context.Context, in *GetProductReviewSummaryRequest, opts ...grpc.CallOption) (*GetProductReviewSummaryResponse, error)
-	// ===== NOTIFICACAO DE ESTOQUE =====
-	CreateStockNotification(ctx context.Context, in *CreateStockNotificationRequest, opts ...grpc.CallOption) (*CreateStockNotificationResponse, error)
 }
 
 type ecommerceServiceClient struct {
@@ -389,26 +381,6 @@ func (c *ecommerceServiceClient) RemoveFromCart(ctx context.Context, in *RemoveF
 	return out, nil
 }
 
-func (c *ecommerceServiceClient) GetWishlist(ctx context.Context, in *GetWishlistRequest, opts ...grpc.CallOption) (*GetWishlistResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetWishlistResponse)
-	err := c.cc.Invoke(ctx, EcommerceService_GetWishlist_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ecommerceServiceClient) RemoveFromWishlist(ctx context.Context, in *RemoveFromWishlistRequest, opts ...grpc.CallOption) (*RemoveFromWishlistResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(RemoveFromWishlistResponse)
-	err := c.cc.Invoke(ctx, EcommerceService_RemoveFromWishlist_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *ecommerceServiceClient) ListProductReviews(ctx context.Context, in *ListProductReviewsRequest, opts ...grpc.CallOption) (*ListProductReviewsResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ListProductReviewsResponse)
@@ -433,16 +405,6 @@ func (c *ecommerceServiceClient) GetProductReviewSummary(ctx context.Context, in
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(GetProductReviewSummaryResponse)
 	err := c.cc.Invoke(ctx, EcommerceService_GetProductReviewSummary_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *ecommerceServiceClient) CreateStockNotification(ctx context.Context, in *CreateStockNotificationRequest, opts ...grpc.CallOption) (*CreateStockNotificationResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateStockNotificationResponse)
-	err := c.cc.Invoke(ctx, EcommerceService_CreateStockNotification_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -505,15 +467,10 @@ type EcommerceServiceServer interface {
 	PrepareCheckout(context.Context, *PrepareCheckoutRequest) (*PrepareCheckoutResponse, error)
 	AddToCart(context.Context, *AddToCartRequest) (*AddToCartResponse, error)
 	RemoveFromCart(context.Context, *RemoveFromCartRequest) (*RemoveFromCartResponse, error)
-	// ===== LISTA DE DESEJOS =====
-	GetWishlist(context.Context, *GetWishlistRequest) (*GetWishlistResponse, error)
-	RemoveFromWishlist(context.Context, *RemoveFromWishlistRequest) (*RemoveFromWishlistResponse, error)
 	// ===== AVALIACOES =====
 	ListProductReviews(context.Context, *ListProductReviewsRequest) (*ListProductReviewsResponse, error)
 	CreateProductReview(context.Context, *CreateProductReviewRequest) (*CreateProductReviewResponse, error)
 	GetProductReviewSummary(context.Context, *GetProductReviewSummaryRequest) (*GetProductReviewSummaryResponse, error)
-	// ===== NOTIFICACAO DE ESTOQUE =====
-	CreateStockNotification(context.Context, *CreateStockNotificationRequest) (*CreateStockNotificationResponse, error)
 	mustEmbedUnimplementedEcommerceServiceServer()
 }
 
@@ -602,12 +559,6 @@ func (UnimplementedEcommerceServiceServer) AddToCart(context.Context, *AddToCart
 func (UnimplementedEcommerceServiceServer) RemoveFromCart(context.Context, *RemoveFromCartRequest) (*RemoveFromCartResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method RemoveFromCart not implemented")
 }
-func (UnimplementedEcommerceServiceServer) GetWishlist(context.Context, *GetWishlistRequest) (*GetWishlistResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetWishlist not implemented")
-}
-func (UnimplementedEcommerceServiceServer) RemoveFromWishlist(context.Context, *RemoveFromWishlistRequest) (*RemoveFromWishlistResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method RemoveFromWishlist not implemented")
-}
 func (UnimplementedEcommerceServiceServer) ListProductReviews(context.Context, *ListProductReviewsRequest) (*ListProductReviewsResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ListProductReviews not implemented")
 }
@@ -616,9 +567,6 @@ func (UnimplementedEcommerceServiceServer) CreateProductReview(context.Context, 
 }
 func (UnimplementedEcommerceServiceServer) GetProductReviewSummary(context.Context, *GetProductReviewSummaryRequest) (*GetProductReviewSummaryResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetProductReviewSummary not implemented")
-}
-func (UnimplementedEcommerceServiceServer) CreateStockNotification(context.Context, *CreateStockNotificationRequest) (*CreateStockNotificationResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateStockNotification not implemented")
 }
 func (UnimplementedEcommerceServiceServer) mustEmbedUnimplementedEcommerceServiceServer() {}
 func (UnimplementedEcommerceServiceServer) testEmbeddedByValue()                          {}
@@ -1109,42 +1057,6 @@ func _EcommerceService_RemoveFromCart_Handler(srv interface{}, ctx context.Conte
 	return interceptor(ctx, in, info, handler)
 }
 
-func _EcommerceService_GetWishlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetWishlistRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(EcommerceServiceServer).GetWishlist(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: EcommerceService_GetWishlist_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(EcommerceServiceServer).GetWishlist(ctx, req.(*GetWishlistRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _EcommerceService_RemoveFromWishlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(RemoveFromWishlistRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(EcommerceServiceServer).RemoveFromWishlist(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: EcommerceService_RemoveFromWishlist_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(EcommerceServiceServer).RemoveFromWishlist(ctx, req.(*RemoveFromWishlistRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _EcommerceService_ListProductReviews_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ListProductReviewsRequest)
 	if err := dec(in); err != nil {
@@ -1195,24 +1107,6 @@ func _EcommerceService_GetProductReviewSummary_Handler(srv interface{}, ctx cont
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(EcommerceServiceServer).GetProductReviewSummary(ctx, req.(*GetProductReviewSummaryRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _EcommerceService_CreateStockNotification_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateStockNotificationRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(EcommerceServiceServer).CreateStockNotification(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: EcommerceService_CreateStockNotification_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(EcommerceServiceServer).CreateStockNotification(ctx, req.(*CreateStockNotificationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -1329,14 +1223,6 @@ var EcommerceService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _EcommerceService_RemoveFromCart_Handler,
 		},
 		{
-			MethodName: "GetWishlist",
-			Handler:    _EcommerceService_GetWishlist_Handler,
-		},
-		{
-			MethodName: "RemoveFromWishlist",
-			Handler:    _EcommerceService_RemoveFromWishlist_Handler,
-		},
-		{
 			MethodName: "ListProductReviews",
 			Handler:    _EcommerceService_ListProductReviews_Handler,
 		},
@@ -1347,10 +1233,6 @@ var EcommerceService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetProductReviewSummary",
 			Handler:    _EcommerceService_GetProductReviewSummary_Handler,
-		},
-		{
-			MethodName: "CreateStockNotification",
-			Handler:    _EcommerceService_CreateStockNotification_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

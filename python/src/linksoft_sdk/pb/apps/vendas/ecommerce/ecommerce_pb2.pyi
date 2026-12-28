@@ -354,7 +354,7 @@ class StoreSection(_message.Message):
     def __init__(self, id: _Optional[str] = ..., type: _Optional[_Union[SectionType, str]] = ..., title: _Optional[str] = ..., order: _Optional[int] = ..., is_active: _Optional[bool] = ..., template: _Optional[_Union[SectionTemplate, str]] = ..., config: _Optional[_Union[StoreSectionConfig, _Mapping]] = ...) -> None: ...
 
 class StoreCatalogFilter(_message.Message):
-    __slots__ = ("mode", "item_types", "category_ids", "brand_ids", "product_ids", "service_ids", "search_query", "only_featured", "only_promotion", "only_in_stock", "price_min", "price_max")
+    __slots__ = ("mode", "item_types", "category_ids", "brand_ids", "product_ids", "service_ids", "search_query", "only_featured", "only_promotion", "only_in_stock", "price_min", "price_max", "all_products")
     MODE_FIELD_NUMBER: _ClassVar[int]
     ITEM_TYPES_FIELD_NUMBER: _ClassVar[int]
     CATEGORY_IDS_FIELD_NUMBER: _ClassVar[int]
@@ -367,6 +367,7 @@ class StoreCatalogFilter(_message.Message):
     ONLY_IN_STOCK_FIELD_NUMBER: _ClassVar[int]
     PRICE_MIN_FIELD_NUMBER: _ClassVar[int]
     PRICE_MAX_FIELD_NUMBER: _ClassVar[int]
+    ALL_PRODUCTS_FIELD_NUMBER: _ClassVar[int]
     mode: CatalogFilterMode
     item_types: CatalogItemTypes
     category_ids: _containers.RepeatedScalarFieldContainer[str]
@@ -379,7 +380,8 @@ class StoreCatalogFilter(_message.Message):
     only_in_stock: bool
     price_min: float
     price_max: float
-    def __init__(self, mode: _Optional[_Union[CatalogFilterMode, str]] = ..., item_types: _Optional[_Union[CatalogItemTypes, str]] = ..., category_ids: _Optional[_Iterable[str]] = ..., brand_ids: _Optional[_Iterable[str]] = ..., product_ids: _Optional[_Iterable[str]] = ..., service_ids: _Optional[_Iterable[str]] = ..., search_query: _Optional[str] = ..., only_featured: _Optional[bool] = ..., only_promotion: _Optional[bool] = ..., only_in_stock: _Optional[bool] = ..., price_min: _Optional[float] = ..., price_max: _Optional[float] = ...) -> None: ...
+    all_products: bool
+    def __init__(self, mode: _Optional[_Union[CatalogFilterMode, str]] = ..., item_types: _Optional[_Union[CatalogItemTypes, str]] = ..., category_ids: _Optional[_Iterable[str]] = ..., brand_ids: _Optional[_Iterable[str]] = ..., product_ids: _Optional[_Iterable[str]] = ..., service_ids: _Optional[_Iterable[str]] = ..., search_query: _Optional[str] = ..., only_featured: _Optional[bool] = ..., only_promotion: _Optional[bool] = ..., only_in_stock: _Optional[bool] = ..., price_min: _Optional[float] = ..., price_max: _Optional[float] = ..., all_products: _Optional[bool] = ...) -> None: ...
 
 class CatalogDisplayConfig(_message.Message):
     __slots__ = ("layout_mode", "show_filters", "search_position", "load_mode", "category_sort_mode", "no_photo_product_icon", "no_photo_service_icon")
@@ -864,42 +866,6 @@ class CustomLayout(_message.Message):
     productList: str
     def __init__(self, index: _Optional[str] = ..., cart: _Optional[str] = ..., productDetail: _Optional[str] = ..., productList: _Optional[str] = ...) -> None: ...
 
-class Wishlist(_message.Message):
-    __slots__ = ("id", "customer_id", "customer_email", "items", "created_at", "updated_at")
-    ID_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_ID_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_EMAIL_FIELD_NUMBER: _ClassVar[int]
-    ITEMS_FIELD_NUMBER: _ClassVar[int]
-    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
-    UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
-    id: str
-    customer_id: str
-    customer_email: str
-    items: _containers.RepeatedCompositeFieldContainer[WishlistItem]
-    created_at: _timestamp_pb2.Timestamp
-    updated_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., customer_id: _Optional[str] = ..., customer_email: _Optional[str] = ..., items: _Optional[_Iterable[_Union[WishlistItem, _Mapping]]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
-
-class WishlistItem(_message.Message):
-    __slots__ = ("product_id", "product_name", "product_slug", "product_image", "price_when_added", "current_price", "in_stock", "added_at")
-    PRODUCT_ID_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_NAME_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_SLUG_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_IMAGE_FIELD_NUMBER: _ClassVar[int]
-    PRICE_WHEN_ADDED_FIELD_NUMBER: _ClassVar[int]
-    CURRENT_PRICE_FIELD_NUMBER: _ClassVar[int]
-    IN_STOCK_FIELD_NUMBER: _ClassVar[int]
-    ADDED_AT_FIELD_NUMBER: _ClassVar[int]
-    product_id: str
-    product_name: str
-    product_slug: str
-    product_image: str
-    price_when_added: float
-    current_price: float
-    in_stock: bool
-    added_at: _timestamp_pb2.Timestamp
-    def __init__(self, product_id: _Optional[str] = ..., product_name: _Optional[str] = ..., product_slug: _Optional[str] = ..., product_image: _Optional[str] = ..., price_when_added: _Optional[float] = ..., current_price: _Optional[float] = ..., in_stock: _Optional[bool] = ..., added_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
-
 class ProductReview(_message.Message):
     __slots__ = ("id", "product_id", "customer_id", "customer_name", "customer_email", "rating", "title", "comment", "verified_purchase", "approved", "created_at", "images", "reply")
     ID_FIELD_NUMBER: _ClassVar[int]
@@ -961,26 +927,6 @@ class ProductReviewSummary(_message.Message):
     rating_2_count: int
     rating_1_count: int
     def __init__(self, product_id: _Optional[str] = ..., average_rating: _Optional[float] = ..., total_reviews: _Optional[int] = ..., rating_5_count: _Optional[int] = ..., rating_4_count: _Optional[int] = ..., rating_3_count: _Optional[int] = ..., rating_2_count: _Optional[int] = ..., rating_1_count: _Optional[int] = ...) -> None: ...
-
-class StockNotification(_message.Message):
-    __slots__ = ("id", "product_id", "product_name", "customer_email", "customer_phone", "notified", "created_at", "notified_at")
-    ID_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_ID_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_NAME_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_EMAIL_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_PHONE_FIELD_NUMBER: _ClassVar[int]
-    NOTIFIED_FIELD_NUMBER: _ClassVar[int]
-    CREATED_AT_FIELD_NUMBER: _ClassVar[int]
-    NOTIFIED_AT_FIELD_NUMBER: _ClassVar[int]
-    id: str
-    product_id: str
-    product_name: str
-    customer_email: str
-    customer_phone: str
-    notified: bool
-    created_at: _timestamp_pb2.Timestamp
-    notified_at: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., product_id: _Optional[str] = ..., product_name: _Optional[str] = ..., customer_email: _Optional[str] = ..., customer_phone: _Optional[str] = ..., notified: _Optional[bool] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., notified_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class StoreProduct(_message.Message):
     __slots__ = ("id", "name", "slug", "short_description", "description", "price", "original_price", "discount_percent", "category_id", "category_name", "brand_id", "brand_name", "images", "in_stock", "stock_quantity", "is_featured", "promotion_label", "unit", "variants", "highlights", "review_summary")
@@ -1475,7 +1421,7 @@ class GetCartRequest(_message.Message):
     def __init__(self, org_id: _Optional[str] = ..., cart_id: _Optional[str] = ...) -> None: ...
 
 class PrepareCheckoutRequest(_message.Message):
-    __slots__ = ("org_id", "items", "cpf_cnpj", "callback_url", "external_reference", "callback_secret", "metadata")
+    __slots__ = ("org_id", "items", "cpf_cnpj", "callback_url", "external_reference", "callback_secret", "metadata", "pedido_id")
     class MetadataEntry(_message.Message):
         __slots__ = ("key", "value")
         KEY_FIELD_NUMBER: _ClassVar[int]
@@ -1490,6 +1436,7 @@ class PrepareCheckoutRequest(_message.Message):
     EXTERNAL_REFERENCE_FIELD_NUMBER: _ClassVar[int]
     CALLBACK_SECRET_FIELD_NUMBER: _ClassVar[int]
     METADATA_FIELD_NUMBER: _ClassVar[int]
+    PEDIDO_ID_FIELD_NUMBER: _ClassVar[int]
     org_id: str
     items: _containers.RepeatedCompositeFieldContainer[PrepareCheckoutItem]
     cpf_cnpj: str
@@ -1497,7 +1444,8 @@ class PrepareCheckoutRequest(_message.Message):
     external_reference: str
     callback_secret: str
     metadata: _containers.ScalarMap[str, str]
-    def __init__(self, org_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[PrepareCheckoutItem, _Mapping]]] = ..., cpf_cnpj: _Optional[str] = ..., callback_url: _Optional[str] = ..., external_reference: _Optional[str] = ..., callback_secret: _Optional[str] = ..., metadata: _Optional[_Mapping[str, str]] = ...) -> None: ...
+    pedido_id: str
+    def __init__(self, org_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[PrepareCheckoutItem, _Mapping]]] = ..., cpf_cnpj: _Optional[str] = ..., callback_url: _Optional[str] = ..., external_reference: _Optional[str] = ..., callback_secret: _Optional[str] = ..., metadata: _Optional[_Mapping[str, str]] = ..., pedido_id: _Optional[str] = ...) -> None: ...
 
 class PrepareCheckoutItem(_message.Message):
     __slots__ = ("product_code", "product_id", "quantity", "service_code", "service_id")
@@ -1615,40 +1563,6 @@ class RemoveFromCartResponse(_message.Message):
     total: float
     def __init__(self, cart_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[CartItem, _Mapping]]] = ..., subtotal: _Optional[float] = ..., total: _Optional[float] = ...) -> None: ...
 
-class GetWishlistRequest(_message.Message):
-    __slots__ = ("org_id", "customer_email", "wishlist_id")
-    ORG_ID_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_EMAIL_FIELD_NUMBER: _ClassVar[int]
-    WISHLIST_ID_FIELD_NUMBER: _ClassVar[int]
-    org_id: str
-    customer_email: str
-    wishlist_id: str
-    def __init__(self, org_id: _Optional[str] = ..., customer_email: _Optional[str] = ..., wishlist_id: _Optional[str] = ...) -> None: ...
-
-class GetWishlistResponse(_message.Message):
-    __slots__ = ("wishlist",)
-    WISHLIST_FIELD_NUMBER: _ClassVar[int]
-    wishlist: Wishlist
-    def __init__(self, wishlist: _Optional[_Union[Wishlist, _Mapping]] = ...) -> None: ...
-
-class RemoveFromWishlistRequest(_message.Message):
-    __slots__ = ("org_id", "product_id", "customer_email", "wishlist_id")
-    ORG_ID_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_ID_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_EMAIL_FIELD_NUMBER: _ClassVar[int]
-    WISHLIST_ID_FIELD_NUMBER: _ClassVar[int]
-    org_id: str
-    product_id: str
-    customer_email: str
-    wishlist_id: str
-    def __init__(self, org_id: _Optional[str] = ..., product_id: _Optional[str] = ..., customer_email: _Optional[str] = ..., wishlist_id: _Optional[str] = ...) -> None: ...
-
-class RemoveFromWishlistResponse(_message.Message):
-    __slots__ = ("wishlist",)
-    WISHLIST_FIELD_NUMBER: _ClassVar[int]
-    wishlist: Wishlist
-    def __init__(self, wishlist: _Optional[_Union[Wishlist, _Mapping]] = ...) -> None: ...
-
 class ListProductReviewsRequest(_message.Message):
     __slots__ = ("org_id", "product_id", "page", "page_size", "sort_by")
     ORG_ID_FIELD_NUMBER: _ClassVar[int]
@@ -1718,23 +1632,3 @@ class GetProductReviewSummaryResponse(_message.Message):
     SUMMARY_FIELD_NUMBER: _ClassVar[int]
     summary: ProductReviewSummary
     def __init__(self, summary: _Optional[_Union[ProductReviewSummary, _Mapping]] = ...) -> None: ...
-
-class CreateStockNotificationRequest(_message.Message):
-    __slots__ = ("org_id", "product_id", "customer_email", "customer_phone")
-    ORG_ID_FIELD_NUMBER: _ClassVar[int]
-    PRODUCT_ID_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_EMAIL_FIELD_NUMBER: _ClassVar[int]
-    CUSTOMER_PHONE_FIELD_NUMBER: _ClassVar[int]
-    org_id: str
-    product_id: str
-    customer_email: str
-    customer_phone: str
-    def __init__(self, org_id: _Optional[str] = ..., product_id: _Optional[str] = ..., customer_email: _Optional[str] = ..., customer_phone: _Optional[str] = ...) -> None: ...
-
-class CreateStockNotificationResponse(_message.Message):
-    __slots__ = ("notification", "message")
-    NOTIFICATION_FIELD_NUMBER: _ClassVar[int]
-    MESSAGE_FIELD_NUMBER: _ClassVar[int]
-    notification: StockNotification
-    message: str
-    def __init__(self, notification: _Optional[_Union[StockNotification, _Mapping]] = ..., message: _Optional[str] = ...) -> None: ...

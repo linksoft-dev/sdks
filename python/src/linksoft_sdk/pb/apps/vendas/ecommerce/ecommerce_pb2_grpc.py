@@ -146,16 +146,6 @@ class EcommerceServiceStub:
                 request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromCartRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromCartResponse.FromString,
                 _registered_method=True)
-        self.GetWishlist = channel.unary_unary(
-                '/ecommerce.EcommerceService/GetWishlist',
-                request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistRequest.SerializeToString,
-                response_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistResponse.FromString,
-                _registered_method=True)
-        self.RemoveFromWishlist = channel.unary_unary(
-                '/ecommerce.EcommerceService/RemoveFromWishlist',
-                request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistRequest.SerializeToString,
-                response_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistResponse.FromString,
-                _registered_method=True)
         self.ListProductReviews = channel.unary_unary(
                 '/ecommerce.EcommerceService/ListProductReviews',
                 request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.ListProductReviewsRequest.SerializeToString,
@@ -170,11 +160,6 @@ class EcommerceServiceStub:
                 '/ecommerce.EcommerceService/GetProductReviewSummary',
                 request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryRequest.SerializeToString,
                 response_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryResponse.FromString,
-                _registered_method=True)
-        self.CreateStockNotification = channel.unary_unary(
-                '/ecommerce.EcommerceService/CreateStockNotification',
-                request_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationRequest.SerializeToString,
-                response_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationResponse.FromString,
                 _registered_method=True)
 
 
@@ -368,19 +353,6 @@ class EcommerceServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
-    def GetWishlist(self, request, context):
-        """===== LISTA DE DESEJOS =====
-        """
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
-    def RemoveFromWishlist(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
     def ListProductReviews(self, request, context):
         """===== AVALIACOES =====
         """
@@ -396,13 +368,6 @@ class EcommerceServiceServicer:
 
     def GetProductReviewSummary(self, request, context):
         """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
-    def CreateStockNotification(self, request, context):
-        """===== NOTIFICACAO DE ESTOQUE =====
-        """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -540,16 +505,6 @@ def add_EcommerceServiceServicer_to_server(servicer, server):
                     request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromCartRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromCartResponse.SerializeToString,
             ),
-            'GetWishlist': grpc.unary_unary_rpc_method_handler(
-                    servicer.GetWishlist,
-                    request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistRequest.FromString,
-                    response_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistResponse.SerializeToString,
-            ),
-            'RemoveFromWishlist': grpc.unary_unary_rpc_method_handler(
-                    servicer.RemoveFromWishlist,
-                    request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistRequest.FromString,
-                    response_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistResponse.SerializeToString,
-            ),
             'ListProductReviews': grpc.unary_unary_rpc_method_handler(
                     servicer.ListProductReviews,
                     request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.ListProductReviewsRequest.FromString,
@@ -564,11 +519,6 @@ def add_EcommerceServiceServicer_to_server(servicer, server):
                     servicer.GetProductReviewSummary,
                     request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryRequest.FromString,
                     response_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryResponse.SerializeToString,
-            ),
-            'CreateStockNotification': grpc.unary_unary_rpc_method_handler(
-                    servicer.CreateStockNotification,
-                    request_deserializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationRequest.FromString,
-                    response_serializer=apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -1285,60 +1235,6 @@ class EcommerceService:
             _registered_method=True)
 
     @staticmethod
-    def GetWishlist(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/ecommerce.EcommerceService/GetWishlist',
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistRequest.SerializeToString,
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetWishlistResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
-    def RemoveFromWishlist(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/ecommerce.EcommerceService/RemoveFromWishlist',
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistRequest.SerializeToString,
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.RemoveFromWishlistResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
     def ListProductReviews(request,
             target,
             options=(),
@@ -1409,33 +1305,6 @@ class EcommerceService:
             '/ecommerce.EcommerceService/GetProductReviewSummary',
             apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryRequest.SerializeToString,
             apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.GetProductReviewSummaryResponse.FromString,
-            options,
-            channel_credentials,
-            insecure,
-            call_credentials,
-            compression,
-            wait_for_ready,
-            timeout,
-            metadata,
-            _registered_method=True)
-
-    @staticmethod
-    def CreateStockNotification(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(
-            request,
-            target,
-            '/ecommerce.EcommerceService/CreateStockNotification',
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationRequest.SerializeToString,
-            apps_dot_vendas_dot_ecommerce_dot_ecommerce__pb2.CreateStockNotificationResponse.FromString,
             options,
             channel_credentials,
             insecure,
