@@ -471,7 +471,7 @@ class DispatchResponse(_message.Message):
     def __init__(self, campaign: _Optional[_Union[Campaign, _Mapping]] = ..., message: _Optional[str] = ...) -> None: ...
 
 class PreviewRequest(_message.Message):
-    __slots__ = ("id", "contact_id", "filter", "creative_id", "segment_id", "html_content", "text_content")
+    __slots__ = ("id", "contact_id", "filter", "creative_id", "segment_id", "html_content", "text_content", "image_url")
     ID_FIELD_NUMBER: _ClassVar[int]
     CONTACT_ID_FIELD_NUMBER: _ClassVar[int]
     FILTER_FIELD_NUMBER: _ClassVar[int]
@@ -479,6 +479,7 @@ class PreviewRequest(_message.Message):
     SEGMENT_ID_FIELD_NUMBER: _ClassVar[int]
     HTML_CONTENT_FIELD_NUMBER: _ClassVar[int]
     TEXT_CONTENT_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
     id: str
     contact_id: str
     filter: _filter_pb2.Filter
@@ -486,7 +487,8 @@ class PreviewRequest(_message.Message):
     segment_id: str
     html_content: str
     text_content: str
-    def __init__(self, id: _Optional[str] = ..., contact_id: _Optional[str] = ..., filter: _Optional[_Union[_filter_pb2.Filter, _Mapping]] = ..., creative_id: _Optional[str] = ..., segment_id: _Optional[str] = ..., html_content: _Optional[str] = ..., text_content: _Optional[str] = ...) -> None: ...
+    image_url: str
+    def __init__(self, id: _Optional[str] = ..., contact_id: _Optional[str] = ..., filter: _Optional[_Union[_filter_pb2.Filter, _Mapping]] = ..., creative_id: _Optional[str] = ..., segment_id: _Optional[str] = ..., html_content: _Optional[str] = ..., text_content: _Optional[str] = ..., image_url: _Optional[str] = ...) -> None: ...
 
 class PreviewContact(_message.Message):
     __slots__ = ("id", "name", "email", "phone", "recipient_value")
@@ -503,7 +505,7 @@ class PreviewContact(_message.Message):
     def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., email: _Optional[str] = ..., phone: _Optional[str] = ..., recipient_value: _Optional[str] = ...) -> None: ...
 
 class PreviewResponse(_message.Message):
-    __slots__ = ("selected_contact", "contacts", "rendered_subject", "rendered_html", "rendered_text", "recipient_value", "missing_variables", "channel")
+    __slots__ = ("selected_contact", "contacts", "rendered_subject", "rendered_html", "rendered_text", "recipient_value", "missing_variables", "channel", "image_url")
     SELECTED_CONTACT_FIELD_NUMBER: _ClassVar[int]
     CONTACTS_FIELD_NUMBER: _ClassVar[int]
     RENDERED_SUBJECT_FIELD_NUMBER: _ClassVar[int]
@@ -512,6 +514,7 @@ class PreviewResponse(_message.Message):
     RECIPIENT_VALUE_FIELD_NUMBER: _ClassVar[int]
     MISSING_VARIABLES_FIELD_NUMBER: _ClassVar[int]
     CHANNEL_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
     selected_contact: PreviewContact
     contacts: _containers.RepeatedCompositeFieldContainer[PreviewContact]
     rendered_subject: str
@@ -520,10 +523,11 @@ class PreviewResponse(_message.Message):
     recipient_value: str
     missing_variables: _containers.RepeatedScalarFieldContainer[str]
     channel: str
-    def __init__(self, selected_contact: _Optional[_Union[PreviewContact, _Mapping]] = ..., contacts: _Optional[_Iterable[_Union[PreviewContact, _Mapping]]] = ..., rendered_subject: _Optional[str] = ..., rendered_html: _Optional[str] = ..., rendered_text: _Optional[str] = ..., recipient_value: _Optional[str] = ..., missing_variables: _Optional[_Iterable[str]] = ..., channel: _Optional[str] = ...) -> None: ...
+    image_url: str
+    def __init__(self, selected_contact: _Optional[_Union[PreviewContact, _Mapping]] = ..., contacts: _Optional[_Iterable[_Union[PreviewContact, _Mapping]]] = ..., rendered_subject: _Optional[str] = ..., rendered_html: _Optional[str] = ..., rendered_text: _Optional[str] = ..., recipient_value: _Optional[str] = ..., missing_variables: _Optional[_Iterable[str]] = ..., channel: _Optional[str] = ..., image_url: _Optional[str] = ...) -> None: ...
 
 class SimulateSendRequest(_message.Message):
-    __slots__ = ("id", "contact_id", "destination", "creative_id", "segment_id", "html_content", "text_content")
+    __slots__ = ("id", "contact_id", "destination", "creative_id", "segment_id", "html_content", "text_content", "image_url")
     ID_FIELD_NUMBER: _ClassVar[int]
     CONTACT_ID_FIELD_NUMBER: _ClassVar[int]
     DESTINATION_FIELD_NUMBER: _ClassVar[int]
@@ -531,6 +535,7 @@ class SimulateSendRequest(_message.Message):
     SEGMENT_ID_FIELD_NUMBER: _ClassVar[int]
     HTML_CONTENT_FIELD_NUMBER: _ClassVar[int]
     TEXT_CONTENT_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
     id: str
     contact_id: str
     destination: str
@@ -538,7 +543,8 @@ class SimulateSendRequest(_message.Message):
     segment_id: str
     html_content: str
     text_content: str
-    def __init__(self, id: _Optional[str] = ..., contact_id: _Optional[str] = ..., destination: _Optional[str] = ..., creative_id: _Optional[str] = ..., segment_id: _Optional[str] = ..., html_content: _Optional[str] = ..., text_content: _Optional[str] = ...) -> None: ...
+    image_url: str
+    def __init__(self, id: _Optional[str] = ..., contact_id: _Optional[str] = ..., destination: _Optional[str] = ..., creative_id: _Optional[str] = ..., segment_id: _Optional[str] = ..., html_content: _Optional[str] = ..., text_content: _Optional[str] = ..., image_url: _Optional[str] = ...) -> None: ...
 
 class SimulateSendResponse(_message.Message):
     __slots__ = ("destination", "rendered_subject", "rendered_html", "rendered_text", "message")

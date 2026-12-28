@@ -51,7 +51,7 @@ class MessageTemplate(_message.Message):
     def __init__(self, id: _Optional[str] = ..., basic_fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., event_type: _Optional[str] = ..., channel: _Optional[_Union[_message_pb2.Channel, str]] = ..., name: _Optional[str] = ..., description: _Optional[str] = ..., subject: _Optional[str] = ..., content: _Optional[str] = ..., system_default: _Optional[bool] = ..., is_default: _Optional[bool] = ..., event_type_name: _Optional[str] = ..., category: _Optional[str] = ..., category_priority: _Optional[int] = ..., integration_id: _Optional[str] = ..., whatsapp_official: _Optional[_Union[WhatsAppOfficial, _Mapping]] = ...) -> None: ...
 
 class WhatsAppOfficial(_message.Message):
-    __slots__ = ("integration_id", "name", "language", "category", "header", "footer", "buttons", "status", "rejected_reason", "meta_id", "synced_at", "body_params", "approved")
+    __slots__ = ("integration_id", "name", "language", "category", "header", "footer", "buttons", "status", "rejected_reason", "meta_id", "synced_at", "body_params", "approved", "header_image_url")
     INTEGRATION_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     LANGUAGE_FIELD_NUMBER: _ClassVar[int]
@@ -65,6 +65,7 @@ class WhatsAppOfficial(_message.Message):
     SYNCED_AT_FIELD_NUMBER: _ClassVar[int]
     BODY_PARAMS_FIELD_NUMBER: _ClassVar[int]
     APPROVED_FIELD_NUMBER: _ClassVar[int]
+    HEADER_IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
     integration_id: str
     name: str
     language: str
@@ -78,7 +79,8 @@ class WhatsAppOfficial(_message.Message):
     synced_at: _timestamp_pb2.Timestamp
     body_params: _containers.RepeatedScalarFieldContainer[str]
     approved: WhatsAppOfficial
-    def __init__(self, integration_id: _Optional[str] = ..., name: _Optional[str] = ..., language: _Optional[str] = ..., category: _Optional[str] = ..., header: _Optional[str] = ..., footer: _Optional[str] = ..., buttons: _Optional[_Iterable[_Union[WhatsAppOfficialButton, _Mapping]]] = ..., status: _Optional[str] = ..., rejected_reason: _Optional[str] = ..., meta_id: _Optional[str] = ..., synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., body_params: _Optional[_Iterable[str]] = ..., approved: _Optional[_Union[WhatsAppOfficial, _Mapping]] = ...) -> None: ...
+    header_image_url: str
+    def __init__(self, integration_id: _Optional[str] = ..., name: _Optional[str] = ..., language: _Optional[str] = ..., category: _Optional[str] = ..., header: _Optional[str] = ..., footer: _Optional[str] = ..., buttons: _Optional[_Iterable[_Union[WhatsAppOfficialButton, _Mapping]]] = ..., status: _Optional[str] = ..., rejected_reason: _Optional[str] = ..., meta_id: _Optional[str] = ..., synced_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., body_params: _Optional[_Iterable[str]] = ..., approved: _Optional[_Union[WhatsAppOfficial, _Mapping]] = ..., header_image_url: _Optional[str] = ...) -> None: ...
 
 class WhatsAppOfficialButton(_message.Message):
     __slots__ = ("type", "text", "url", "url_base")

@@ -219,9 +219,11 @@ type WhatsAppOfficial struct {
 	// Variaveis do corpo na ordem dos parametros {{1}}, {{2}}... enviados a Meta.
 	BodyParams []string `protobuf:"bytes,12,rep,name=body_params,json=bodyParams,proto3" json:"body_params,omitempty"`
 	// Versao aprovada pela Meta, usada nos envios enquanto a versao atual nao e aprovada.
-	Approved      *WhatsAppOfficial `protobuf:"bytes,13,opt,name=approved,proto3" json:"approved,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Approved *WhatsAppOfficial `protobuf:"bytes,13,opt,name=approved,proto3" json:"approved,omitempty"`
+	// Imagem do cabecalho (JPG ou PNG, link publico), no lugar do cabecalho de texto.
+	HeaderImageUrl string `protobuf:"bytes,14,opt,name=header_image_url,json=headerImageUrl,proto3" json:"header_image_url,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *WhatsAppOfficial) Reset() {
@@ -343,6 +345,13 @@ func (x *WhatsAppOfficial) GetApproved() *WhatsAppOfficial {
 		return x.Approved
 	}
 	return nil
+}
+
+func (x *WhatsAppOfficial) GetHeaderImageUrl() string {
+	if x != nil {
+		return x.HeaderImageUrl
+	}
+	return ""
 }
 
 type WhatsAppOfficialButton struct {
@@ -1912,7 +1921,7 @@ const file_apps_message_template_message_template_proto_rawDesc = "" +
 	"\bcategory\x18\f \x01(\tR\bcategory\x12+\n" +
 	"\x11category_priority\x18\r \x01(\x05R\x10categoryPriority\x12%\n" +
 	"\x0eintegration_id\x18\x0e \x01(\tR\rintegrationId\x12T\n" +
-	"\x11whatsapp_official\x18\x0f \x01(\v2'.apps.message.template.WhatsAppOfficialR\x10whatsappOfficial:\x17\xc0>\x01\xca>\x11message_templates\"\x9b\x04\n" +
+	"\x11whatsapp_official\x18\x0f \x01(\v2'.apps.message.template.WhatsAppOfficialR\x10whatsappOfficial:\x17\xc0>\x01\xca>\x11message_templates\"\xc5\x04\n" +
 	"\x10WhatsAppOfficial\x12%\n" +
 	"\x0eintegration_id\x18\x01 \x01(\tR\rintegrationId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1a\n" +
@@ -1928,7 +1937,8 @@ const file_apps_message_template_message_template_proto_rawDesc = "" +
 	"\tsynced_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\bsyncedAt\x12%\n" +
 	"\vbody_params\x18\f \x03(\tB\x04\xe2A\x01\x03R\n" +
 	"bodyParams\x12I\n" +
-	"\bapproved\x18\r \x01(\v2'.apps.message.template.WhatsAppOfficialB\x04\xe2A\x01\x03R\bapproved\"s\n" +
+	"\bapproved\x18\r \x01(\v2'.apps.message.template.WhatsAppOfficialB\x04\xe2A\x01\x03R\bapproved\x12(\n" +
+	"\x10header_image_url\x18\x0e \x01(\tR\x0eheaderImageUrl\"s\n" +
 	"\x16WhatsAppOfficialButton\x12\x12\n" +
 	"\x04type\x18\x01 \x01(\tR\x04type\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\x12\x10\n" +

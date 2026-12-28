@@ -30,7 +30,7 @@ from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n&apps/marketing/creative/creative.proto\x12\x12marketing_creative\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xce\x04\n\x08\x43reative\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n\x04name\x18\x02 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x04name\x12\x16\n\x06source\x18\x03 \x01(\tR\x06source\x12\x1a\n\x08\x63hannels\x18\x04 \x03(\tR\x08\x63hannels\x12\x39\n\ncreated_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12!\n\x0chtml_content\x18\x07 \x01(\tR\x0bhtmlContent\x12!\n\x0cjson_content\x18\x08 \x01(\tR\x0bjsonContent\x12!\n\x0ctext_content\x18\t \x01(\tR\x0btextContent\x12#\n\rtemplate_type\x18\n \x01(\tR\x0ctemplateType\x12#\n\rthumbnail_url\x18\x0b \x01(\tR\x0cthumbnailUrl\x12\x1c\n\tvariables\x18\x0c \x03(\tR\tvariables\x12\x12\n\x04tags\x18\r \x03(\tR\x04tags\x12*\n\x0b\x64\x65scription\x18\x0e \x01(\tB\x08\xfa\x42\x05r\x03\x18\xf4\x03R\x0b\x64\x65scription\x12\x1d\n\ncreated_by\x18\x0f \x01(\tR\tcreatedBy\x12\x1d\n\nupdated_by\x18\x10 \x01(\tR\tupdatedBy:\x19\xc0>\x01\xca>\x13marketing_creatives\"I\n\rCreateRequest\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"J\n\x0e\x43reateResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"\x8f\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x38\n\x08\x63reative\x18\x02 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"J\n\x0eUpdateResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"G\n\x0bGetResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"\xab\x01\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x16\n\x06source\x18\x02 \x01(\tR\x06source\x12\x18\n\x07\x63hannel\x18\x03 \x01(\tR\x07\x63hannel\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12#\n\rtemplate_type\x18\x05 \x01(\tR\x0ctemplateType\x12\x12\n\x04tags\x18\x06 \x03(\tR\x04tags\"Q\n\x0cListResponse\x12\x41\n\rcreative_list\x18\x01 \x03(\x0b\x32\x1c.marketing_creative.CreativeR\x0c\x63reativeList\"@\n\x18ImportCanvaDesignRequest\x12$\n\tdesign_id\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x08\x64\x65signId\"\\\n\x19ImportCanvaDesignResponse\x12\x10\n\x03url\x18\x01 \x01(\tR\x03url\x12\x17\n\x07\x66ile_id\x18\x02 \x01(\tR\x06\x66ileId\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title2\x83\x06\n\x0f\x43reativeService\x12t\n\x06\x43reate\x12!.marketing_creative.CreateRequest\x1a\".marketing_creative.CreateResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/marketing/creatives\x12y\n\x06Update\x12!.marketing_creative.UpdateRequest\x1a\".marketing_creative.UpdateResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\x1a\x1d/api/marketing/creatives/{id}\x12v\n\x06\x44\x65lete\x12!.marketing_creative.DeleteRequest\x1a\".marketing_creative.DeleteResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/api/marketing/creatives/{id}\x12m\n\x03Get\x12\x1e.marketing_creative.GetRequest\x1a\x1f.marketing_creative.GetResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/marketing/creatives/{id}\x12s\n\x04List\x12\x1f.marketing_creative.ListRequest\x1a .marketing_creative.ListResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/marketing/creatives/list\x12\xa2\x01\n\x11ImportCanvaDesign\x12,.marketing_creative.ImportCanvaDesignRequest\x1a-.marketing_creative.ImportCanvaDesignResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/marketing/creatives/canva/importB\"Z comps/pb/apps/marketing/creativeb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n&apps/marketing/creative/creative.proto\x12\x12marketing_creative\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xeb\x04\n\x08\x43reative\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n\x04name\x18\x02 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x04name\x12\x16\n\x06source\x18\x03 \x01(\tR\x06source\x12\x1a\n\x08\x63hannels\x18\x04 \x03(\tR\x08\x63hannels\x12\x39\n\ncreated_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12!\n\x0chtml_content\x18\x07 \x01(\tR\x0bhtmlContent\x12!\n\x0cjson_content\x18\x08 \x01(\tR\x0bjsonContent\x12!\n\x0ctext_content\x18\t \x01(\tR\x0btextContent\x12#\n\rtemplate_type\x18\n \x01(\tR\x0ctemplateType\x12#\n\rthumbnail_url\x18\x0b \x01(\tR\x0cthumbnailUrl\x12\x1c\n\tvariables\x18\x0c \x03(\tR\tvariables\x12\x12\n\x04tags\x18\r \x03(\tR\x04tags\x12*\n\x0b\x64\x65scription\x18\x0e \x01(\tB\x08\xfa\x42\x05r\x03\x18\xf4\x03R\x0b\x64\x65scription\x12\x1d\n\ncreated_by\x18\x0f \x01(\tR\tcreatedBy\x12\x1d\n\nupdated_by\x18\x10 \x01(\tR\tupdatedBy\x12\x1b\n\timage_url\x18\x11 \x01(\tR\x08imageUrl:\x19\xc0>\x01\xca>\x13marketing_creatives\"I\n\rCreateRequest\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"J\n\x0e\x43reateResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"\x8f\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x38\n\x08\x63reative\x18\x02 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"J\n\x0eUpdateResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"G\n\x0bGetResponse\x12\x38\n\x08\x63reative\x18\x01 \x01(\x0b\x32\x1c.marketing_creative.CreativeR\x08\x63reative\"\xab\x01\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x16\n\x06source\x18\x02 \x01(\tR\x06source\x12\x18\n\x07\x63hannel\x18\x03 \x01(\tR\x07\x63hannel\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12#\n\rtemplate_type\x18\x05 \x01(\tR\x0ctemplateType\x12\x12\n\x04tags\x18\x06 \x03(\tR\x04tags\"Q\n\x0cListResponse\x12\x41\n\rcreative_list\x18\x01 \x03(\x0b\x32\x1c.marketing_creative.CreativeR\x0c\x63reativeList\"@\n\x18ImportCanvaDesignRequest\x12$\n\tdesign_id\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x08\x64\x65signId\"\\\n\x19ImportCanvaDesignResponse\x12\x10\n\x03url\x18\x01 \x01(\tR\x03url\x12\x17\n\x07\x66ile_id\x18\x02 \x01(\tR\x06\x66ileId\x12\x14\n\x05title\x18\x03 \x01(\tR\x05title2\x83\x06\n\x0f\x43reativeService\x12t\n\x06\x43reate\x12!.marketing_creative.CreateRequest\x1a\".marketing_creative.CreateResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/marketing/creatives\x12y\n\x06Update\x12!.marketing_creative.UpdateRequest\x1a\".marketing_creative.UpdateResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\x1a\x1d/api/marketing/creatives/{id}\x12v\n\x06\x44\x65lete\x12!.marketing_creative.DeleteRequest\x1a\".marketing_creative.DeleteResponse\"%\x82\xd3\xe4\x93\x02\x1f*\x1d/api/marketing/creatives/{id}\x12m\n\x03Get\x12\x1e.marketing_creative.GetRequest\x1a\x1f.marketing_creative.GetResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/marketing/creatives/{id}\x12s\n\x04List\x12\x1f.marketing_creative.ListRequest\x1a .marketing_creative.ListResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/marketing/creatives/list\x12\xa2\x01\n\x11ImportCanvaDesign\x12,.marketing_creative.ImportCanvaDesignRequest\x1a-.marketing_creative.ImportCanvaDesignResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/marketing/creatives/canva/importB\"Z comps/pb/apps/marketing/creativeb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -59,31 +59,31 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_CREATIVESERVICE'].methods_by_name['ImportCanvaDesign']._loaded_options = None
   _globals['_CREATIVESERVICE'].methods_by_name['ImportCanvaDesign']._serialized_options = b'\202\323\344\223\002*:\001*\"%/api/marketing/creatives/canva/import'
   _globals['_CREATIVE']._serialized_start=243
-  _globals['_CREATIVE']._serialized_end=833
-  _globals['_CREATEREQUEST']._serialized_start=835
-  _globals['_CREATEREQUEST']._serialized_end=908
-  _globals['_CREATERESPONSE']._serialized_start=910
-  _globals['_CREATERESPONSE']._serialized_end=984
-  _globals['_UPDATEREQUEST']._serialized_start=987
-  _globals['_UPDATEREQUEST']._serialized_end=1130
-  _globals['_UPDATERESPONSE']._serialized_start=1132
-  _globals['_UPDATERESPONSE']._serialized_end=1206
-  _globals['_DELETEREQUEST']._serialized_start=1208
-  _globals['_DELETEREQUEST']._serialized_end=1259
-  _globals['_DELETERESPONSE']._serialized_start=1261
-  _globals['_DELETERESPONSE']._serialized_end=1293
-  _globals['_GETREQUEST']._serialized_start=1295
-  _globals['_GETREQUEST']._serialized_end=1323
-  _globals['_GETRESPONSE']._serialized_start=1325
-  _globals['_GETRESPONSE']._serialized_end=1396
-  _globals['_LISTREQUEST']._serialized_start=1399
-  _globals['_LISTREQUEST']._serialized_end=1570
-  _globals['_LISTRESPONSE']._serialized_start=1572
-  _globals['_LISTRESPONSE']._serialized_end=1653
-  _globals['_IMPORTCANVADESIGNREQUEST']._serialized_start=1655
-  _globals['_IMPORTCANVADESIGNREQUEST']._serialized_end=1719
-  _globals['_IMPORTCANVADESIGNRESPONSE']._serialized_start=1721
-  _globals['_IMPORTCANVADESIGNRESPONSE']._serialized_end=1813
-  _globals['_CREATIVESERVICE']._serialized_start=1816
-  _globals['_CREATIVESERVICE']._serialized_end=2587
+  _globals['_CREATIVE']._serialized_end=862
+  _globals['_CREATEREQUEST']._serialized_start=864
+  _globals['_CREATEREQUEST']._serialized_end=937
+  _globals['_CREATERESPONSE']._serialized_start=939
+  _globals['_CREATERESPONSE']._serialized_end=1013
+  _globals['_UPDATEREQUEST']._serialized_start=1016
+  _globals['_UPDATEREQUEST']._serialized_end=1159
+  _globals['_UPDATERESPONSE']._serialized_start=1161
+  _globals['_UPDATERESPONSE']._serialized_end=1235
+  _globals['_DELETEREQUEST']._serialized_start=1237
+  _globals['_DELETEREQUEST']._serialized_end=1288
+  _globals['_DELETERESPONSE']._serialized_start=1290
+  _globals['_DELETERESPONSE']._serialized_end=1322
+  _globals['_GETREQUEST']._serialized_start=1324
+  _globals['_GETREQUEST']._serialized_end=1352
+  _globals['_GETRESPONSE']._serialized_start=1354
+  _globals['_GETRESPONSE']._serialized_end=1425
+  _globals['_LISTREQUEST']._serialized_start=1428
+  _globals['_LISTREQUEST']._serialized_end=1599
+  _globals['_LISTRESPONSE']._serialized_start=1601
+  _globals['_LISTRESPONSE']._serialized_end=1682
+  _globals['_IMPORTCANVADESIGNREQUEST']._serialized_start=1684
+  _globals['_IMPORTCANVADESIGNREQUEST']._serialized_end=1748
+  _globals['_IMPORTCANVADESIGNRESPONSE']._serialized_start=1750
+  _globals['_IMPORTCANVADESIGNRESPONSE']._serialized_end=1842
+  _globals['_CREATIVESERVICE']._serialized_start=1845
+  _globals['_CREATIVESERVICE']._serialized_end=2616
 # @@protoc_insertion_point(module_scope)

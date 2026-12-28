@@ -46,6 +46,7 @@ type Creative struct {
 	Description   string   `protobuf:"bytes,14,opt,name=description,proto3" json:"description,omitempty"`                       // Para que serve o criativo: objetivo, publico, quando usar
 	CreatedBy     string   `protobuf:"bytes,15,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`          // Nome de quem criou o criativo
 	UpdatedBy     string   `protobuf:"bytes,16,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`          // Nome de quem fez a ultima alteracao
+	ImageUrl      string   `protobuf:"bytes,17,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`             // Imagem enviada junto do texto no WhatsApp (JPG ou PNG, link publico)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -188,6 +189,13 @@ func (x *Creative) GetCreatedBy() string {
 func (x *Creative) GetUpdatedBy() string {
 	if x != nil {
 		return x.UpdatedBy
+	}
+	return ""
+}
+
+func (x *Creative) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
 	}
 	return ""
 }
@@ -804,7 +812,7 @@ var File_apps_marketing_creative_creative_proto protoreflect.FileDescriptor
 
 const file_apps_marketing_creative_creative_proto_rawDesc = "" +
 	"\n" +
-	"&apps/marketing/creative/creative.proto\x12\x12marketing_creative\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xce\x04\n" +
+	"&apps/marketing/creative/creative.proto\x12\x12marketing_creative\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xeb\x04\n" +
 	"\bCreative\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +
@@ -827,7 +835,8 @@ const file_apps_marketing_creative_creative_proto_rawDesc = "" +
 	"\n" +
 	"created_by\x18\x0f \x01(\tR\tcreatedBy\x12\x1d\n" +
 	"\n" +
-	"updated_by\x18\x10 \x01(\tR\tupdatedBy:\x19\xc0>\x01\xca>\x13marketing_creatives\"I\n" +
+	"updated_by\x18\x10 \x01(\tR\tupdatedBy\x12\x1b\n" +
+	"\timage_url\x18\x11 \x01(\tR\bimageUrl:\x19\xc0>\x01\xca>\x13marketing_creatives\"I\n" +
 	"\rCreateRequest\x128\n" +
 	"\bcreative\x18\x01 \x01(\v2\x1c.marketing_creative.CreativeR\bcreative\"J\n" +
 	"\x0eCreateResponse\x128\n" +

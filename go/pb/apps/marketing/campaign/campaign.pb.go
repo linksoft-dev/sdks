@@ -2297,6 +2297,7 @@ type PreviewRequest struct {
 	// pre-visualizar alteracoes ainda nao salvas.
 	HtmlContent   string `protobuf:"bytes,6,opt,name=html_content,json=htmlContent,proto3" json:"html_content,omitempty"`
 	TextContent   string `protobuf:"bytes,7,opt,name=text_content,json=textContent,proto3" json:"text_content,omitempty"`
+	ImageUrl      string `protobuf:"bytes,8,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2376,6 +2377,13 @@ func (x *PreviewRequest) GetHtmlContent() string {
 func (x *PreviewRequest) GetTextContent() string {
 	if x != nil {
 		return x.TextContent
+	}
+	return ""
+}
+
+func (x *PreviewRequest) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
 	}
 	return ""
 }
@@ -2466,8 +2474,10 @@ type PreviewResponse struct {
 	RecipientValue   string                 `protobuf:"bytes,6,opt,name=recipient_value,json=recipientValue,proto3" json:"recipient_value,omitempty"`
 	MissingVariables []string               `protobuf:"bytes,7,rep,name=missing_variables,json=missingVariables,proto3" json:"missing_variables,omitempty"`
 	Channel          string                 `protobuf:"bytes,8,opt,name=channel,proto3" json:"channel,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Imagem enviada junto do texto no WhatsApp.
+	ImageUrl      string `protobuf:"bytes,9,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PreviewResponse) Reset() {
@@ -2556,6 +2566,13 @@ func (x *PreviewResponse) GetChannel() string {
 	return ""
 }
 
+func (x *PreviewResponse) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
+	}
+	return ""
+}
+
 type SimulateSendRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Id da campanha. Quando vazio, creative_id e segment_id sao obrigatorios e o
@@ -2570,6 +2587,7 @@ type SimulateSendRequest struct {
 	// alteracoes ainda nao salvas.
 	HtmlContent   string `protobuf:"bytes,6,opt,name=html_content,json=htmlContent,proto3" json:"html_content,omitempty"`
 	TextContent   string `protobuf:"bytes,7,opt,name=text_content,json=textContent,proto3" json:"text_content,omitempty"`
+	ImageUrl      string `protobuf:"bytes,8,opt,name=image_url,json=imageUrl,proto3" json:"image_url,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2649,6 +2667,13 @@ func (x *SimulateSendRequest) GetHtmlContent() string {
 func (x *SimulateSendRequest) GetTextContent() string {
 	if x != nil {
 		return x.TextContent
+	}
+	return ""
+}
+
+func (x *SimulateSendRequest) GetImageUrl() string {
+	if x != nil {
+		return x.ImageUrl
 	}
 	return ""
 }
@@ -3495,7 +3520,7 @@ const file_apps_marketing_campaign_campaign_proto_rawDesc = "" +
 	"\tautomatic\x18\x03 \x01(\bR\tautomatic\"f\n" +
 	"\x10DispatchResponse\x128\n" +
 	"\bcampaign\x18\x01 \x01(\v2\x1c.marketing_campaign.CampaignR\bcampaign\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xe6\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\x83\x02\n" +
 	"\x0ePreviewRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -3506,13 +3531,14 @@ const file_apps_marketing_campaign_campaign_proto_rawDesc = "" +
 	"\n" +
 	"segment_id\x18\x05 \x01(\tR\tsegmentId\x12!\n" +
 	"\fhtml_content\x18\x06 \x01(\tR\vhtmlContent\x12!\n" +
-	"\ftext_content\x18\a \x01(\tR\vtextContent\"\x89\x01\n" +
+	"\ftext_content\x18\a \x01(\tR\vtextContent\x12\x1b\n" +
+	"\timage_url\x18\b \x01(\tR\bimageUrl\"\x89\x01\n" +
 	"\x0ePreviewContact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x14\n" +
 	"\x05phone\x18\x04 \x01(\tR\x05phone\x12'\n" +
-	"\x0frecipient_value\x18\x05 \x01(\tR\x0erecipientValue\"\x85\x03\n" +
+	"\x0frecipient_value\x18\x05 \x01(\tR\x0erecipientValue\"\xa2\x03\n" +
 	"\x0fPreviewResponse\x12M\n" +
 	"\x10selected_contact\x18\x01 \x01(\v2\".marketing_campaign.PreviewContactR\x0fselectedContact\x12>\n" +
 	"\bcontacts\x18\x02 \x03(\v2\".marketing_campaign.PreviewContactR\bcontacts\x12)\n" +
@@ -3521,7 +3547,8 @@ const file_apps_marketing_campaign_campaign_proto_rawDesc = "" +
 	"\rrendered_text\x18\x05 \x01(\tR\frenderedText\x12'\n" +
 	"\x0frecipient_value\x18\x06 \x01(\tR\x0erecipientValue\x12+\n" +
 	"\x11missing_variables\x18\a \x03(\tR\x10missingVariables\x12\x18\n" +
-	"\achannel\x18\b \x01(\tR\achannel\"\xec\x01\n" +
+	"\achannel\x18\b \x01(\tR\achannel\x12\x1b\n" +
+	"\timage_url\x18\t \x01(\tR\bimageUrl\"\x89\x02\n" +
 	"\x13SimulateSendRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1d\n" +
 	"\n" +
@@ -3532,7 +3559,8 @@ const file_apps_marketing_campaign_campaign_proto_rawDesc = "" +
 	"\n" +
 	"segment_id\x18\x05 \x01(\tR\tsegmentId\x12!\n" +
 	"\fhtml_content\x18\x06 \x01(\tR\vhtmlContent\x12!\n" +
-	"\ftext_content\x18\a \x01(\tR\vtextContent\"\xc7\x01\n" +
+	"\ftext_content\x18\a \x01(\tR\vtextContent\x12\x1b\n" +
+	"\timage_url\x18\b \x01(\tR\bimageUrl\"\xc7\x01\n" +
 	"\x14SimulateSendResponse\x12 \n" +
 	"\vdestination\x18\x01 \x01(\tR\vdestination\x12)\n" +
 	"\x10rendered_subject\x18\x02 \x01(\tR\x0frenderedSubject\x12#\n" +

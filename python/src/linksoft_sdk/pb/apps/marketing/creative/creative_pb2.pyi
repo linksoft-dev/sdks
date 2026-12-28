@@ -15,7 +15,7 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class Creative(_message.Message):
-    __slots__ = ("id", "name", "source", "channels", "created_at", "updated_at", "html_content", "json_content", "text_content", "template_type", "thumbnail_url", "variables", "tags", "description", "created_by", "updated_by")
+    __slots__ = ("id", "name", "source", "channels", "created_at", "updated_at", "html_content", "json_content", "text_content", "template_type", "thumbnail_url", "variables", "tags", "description", "created_by", "updated_by", "image_url")
     ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     SOURCE_FIELD_NUMBER: _ClassVar[int]
@@ -32,6 +32,7 @@ class Creative(_message.Message):
     DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
     CREATED_BY_FIELD_NUMBER: _ClassVar[int]
     UPDATED_BY_FIELD_NUMBER: _ClassVar[int]
+    IMAGE_URL_FIELD_NUMBER: _ClassVar[int]
     id: str
     name: str
     source: str
@@ -48,7 +49,8 @@ class Creative(_message.Message):
     description: str
     created_by: str
     updated_by: str
-    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., source: _Optional[str] = ..., channels: _Optional[_Iterable[str]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., html_content: _Optional[str] = ..., json_content: _Optional[str] = ..., text_content: _Optional[str] = ..., template_type: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., variables: _Optional[_Iterable[str]] = ..., tags: _Optional[_Iterable[str]] = ..., description: _Optional[str] = ..., created_by: _Optional[str] = ..., updated_by: _Optional[str] = ...) -> None: ...
+    image_url: str
+    def __init__(self, id: _Optional[str] = ..., name: _Optional[str] = ..., source: _Optional[str] = ..., channels: _Optional[_Iterable[str]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., html_content: _Optional[str] = ..., json_content: _Optional[str] = ..., text_content: _Optional[str] = ..., template_type: _Optional[str] = ..., thumbnail_url: _Optional[str] = ..., variables: _Optional[_Iterable[str]] = ..., tags: _Optional[_Iterable[str]] = ..., description: _Optional[str] = ..., created_by: _Optional[str] = ..., updated_by: _Optional[str] = ..., image_url: _Optional[str] = ...) -> None: ...
 
 class CreateRequest(_message.Message):
     __slots__ = ("creative",)
