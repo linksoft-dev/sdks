@@ -129,6 +129,7 @@ class Provider(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     PROVIDER_MCP_SERVER: _ClassVar[Provider]
     PROVIDER_HTTP_API: _ClassVar[Provider]
     PROVIDER_GOOGLE_PLACES: _ClassVar[Provider]
+    PROVIDER_RECEITA_CBS: _ClassVar[Provider]
 CHANNEL_UNSPECIFIED: Channel
 CHANNEL_WHATSAPP: Channel
 CHANNEL_TELEGRAM: Channel
@@ -249,3 +250,4 @@ PROVIDER_SIP: Provider
 PROVIDER_MCP_SERVER: Provider
 PROVIDER_HTTP_API: Provider
 PROVIDER_GOOGLE_PLACES: Provider
+PROVIDER_RECEITA_CBS: Provider

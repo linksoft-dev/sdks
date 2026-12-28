@@ -7816,8 +7816,10 @@ type PrepareCheckoutRequest struct {
 	// pedido já criado em vez de criar outro.
 	ExternalReference string `protobuf:"bytes,5,opt,name=external_reference,json=externalReference,proto3" json:"external_reference,omitempty"`
 	CallbackSecret    string `protobuf:"bytes,6,opt,name=callback_secret,json=callbackSecret,proto3" json:"callback_secret,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	// Dados livres de quem gerou o link (nome → valor), gravados no pedido.
+	Metadata      map[string]string `protobuf:"bytes,7,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PrepareCheckoutRequest) Reset() {
@@ -7890,6 +7892,13 @@ func (x *PrepareCheckoutRequest) GetCallbackSecret() string {
 		return x.CallbackSecret
 	}
 	return ""
+}
+
+func (x *PrepareCheckoutRequest) GetMetadata() map[string]string {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
 }
 
 // PrepareCheckoutItem identifica o que comprar. O item pode ser um produto ou um
@@ -9879,14 +9888,18 @@ const file_apps_vendas_ecommerce_ecommerce_proto_rawDesc = "" +
 	"couponName\"@\n" +
 	"\x0eGetCartRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x12\x17\n" +
-	"\acart_id\x18\x02 \x01(\tR\x06cartId\"\xfb\x01\n" +
+	"\acart_id\x18\x02 \x01(\tR\x06cartId\"\x85\x03\n" +
 	"\x16PrepareCheckoutRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\x124\n" +
 	"\x05items\x18\x02 \x03(\v2\x1e.ecommerce.PrepareCheckoutItemR\x05items\x12\x19\n" +
 	"\bcpf_cnpj\x18\x03 \x01(\tR\acpfCnpj\x12!\n" +
 	"\fcallback_url\x18\x04 \x01(\tR\vcallbackUrl\x12-\n" +
 	"\x12external_reference\x18\x05 \x01(\tR\x11externalReference\x12'\n" +
-	"\x0fcallback_secret\x18\x06 \x01(\tR\x0ecallbackSecret\"\xb5\x01\n" +
+	"\x0fcallback_secret\x18\x06 \x01(\tR\x0ecallbackSecret\x12K\n" +
+	"\bmetadata\x18\a \x03(\v2/.ecommerce.PrepareCheckoutRequest.MetadataEntryR\bmetadata\x1a;\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb5\x01\n" +
 	"\x13PrepareCheckoutItem\x12!\n" +
 	"\fproduct_code\x18\x01 \x01(\tR\vproductCode\x12\x1d\n" +
 	"\n" +
@@ -10161,7 +10174,7 @@ func file_apps_vendas_ecommerce_ecommerce_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_vendas_ecommerce_ecommerce_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
-var file_apps_vendas_ecommerce_ecommerce_proto_msgTypes = make([]protoimpl.MessageInfo, 105)
+var file_apps_vendas_ecommerce_ecommerce_proto_msgTypes = make([]protoimpl.MessageInfo, 106)
 var file_apps_vendas_ecommerce_ecommerce_proto_goTypes = []any{
 	(HeroTemplate)(0),                       // 0: ecommerce.HeroTemplate
 	(FooterTemplate)(0),                     // 1: ecommerce.FooterTemplate
@@ -10288,11 +10301,12 @@ var file_apps_vendas_ecommerce_ecommerce_proto_goTypes = []any{
 	(*CreateStockNotificationRequest)(nil),  // 122: ecommerce.CreateStockNotificationRequest
 	(*CreateStockNotificationResponse)(nil), // 123: ecommerce.CreateStockNotificationResponse
 	nil,                                     // 124: ecommerce.FeaturedSection.ConfigEntry
-	(*timestamppb.Timestamp)(nil),           // 125: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),            // 126: metadata.BasicFields
-	(*metadata.FieldMask)(nil),              // 127: metadata.FieldMask
-	(*filter.Filter)(nil),                   // 128: Filter
-	(*structpb.Struct)(nil),                 // 129: google.protobuf.Struct
+	nil,                                     // 125: ecommerce.PrepareCheckoutRequest.MetadataEntry
+	(*timestamppb.Timestamp)(nil),           // 126: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),            // 127: metadata.BasicFields
+	(*metadata.FieldMask)(nil),              // 128: metadata.FieldMask
+	(*filter.Filter)(nil),                   // 129: Filter
+	(*structpb.Struct)(nil),                 // 130: google.protobuf.Struct
 }
 var file_apps_vendas_ecommerce_ecommerce_proto_depIdxs = []int32{
 	0,   // 0: ecommerce.HeroConfig.template:type_name -> ecommerce.HeroTemplate
@@ -10311,12 +10325,12 @@ var file_apps_vendas_ecommerce_ecommerce_proto_depIdxs = []int32{
 	16,  // 13: ecommerce.LocalizationConfig.default_locale:type_name -> ecommerce.LocaleCode
 	16,  // 14: ecommerce.LocalizationConfig.supported_locales:type_name -> ecommerce.LocaleCode
 	17,  // 15: ecommerce.CurrencyRate.currency:type_name -> ecommerce.CurrencyCode
-	125, // 16: ecommerce.CurrencyRate.updated_at:type_name -> google.protobuf.Timestamp
+	126, // 16: ecommerce.CurrencyRate.updated_at:type_name -> google.protobuf.Timestamp
 	17,  // 17: ecommerce.CurrencyConfig.base_currency:type_name -> ecommerce.CurrencyCode
 	31,  // 18: ecommerce.CurrencyConfig.rates:type_name -> ecommerce.CurrencyRate
 	16,  // 19: ecommerce.CurrencyLocaleMapping.locale:type_name -> ecommerce.LocaleCode
 	17,  // 20: ecommerce.CurrencyLocaleMapping.default_currency:type_name -> ecommerce.CurrencyCode
-	126, // 21: ecommerce.Ecommerce.fields:type_name -> metadata.BasicFields
+	127, // 21: ecommerce.Ecommerce.fields:type_name -> metadata.BasicFields
 	10,  // 22: ecommerce.Ecommerce.layout:type_name -> ecommerce.Layout
 	11,  // 23: ecommerce.Ecommerce.item_display_mode:type_name -> ecommerce.ItemDisplayMode
 	36,  // 24: ecommerce.Ecommerce.store_info:type_name -> ecommerce.StoreInfo
@@ -10351,18 +10365,18 @@ var file_apps_vendas_ecommerce_ecommerce_proto_depIdxs = []int32{
 	14,  // 53: ecommerce.DeliveryConfig.calculation_type:type_name -> ecommerce.ShippingCalculationType
 	46,  // 54: ecommerce.DeliveryConfig.zones:type_name -> ecommerce.DeliveryZone
 	47,  // 55: ecommerce.DeliveryConfig.correios:type_name -> ecommerce.CorreiosConfig
-	125, // 56: ecommerce.Banner.start_date:type_name -> google.protobuf.Timestamp
-	125, // 57: ecommerce.Banner.end_date:type_name -> google.protobuf.Timestamp
+	126, // 56: ecommerce.Banner.start_date:type_name -> google.protobuf.Timestamp
+	126, // 57: ecommerce.Banner.end_date:type_name -> google.protobuf.Timestamp
 	124, // 58: ecommerce.FeaturedSection.config:type_name -> ecommerce.FeaturedSection.ConfigEntry
 	54,  // 59: ecommerce.Wishlist.items:type_name -> ecommerce.WishlistItem
-	125, // 60: ecommerce.Wishlist.created_at:type_name -> google.protobuf.Timestamp
-	125, // 61: ecommerce.Wishlist.updated_at:type_name -> google.protobuf.Timestamp
-	125, // 62: ecommerce.WishlistItem.added_at:type_name -> google.protobuf.Timestamp
-	125, // 63: ecommerce.ProductReview.created_at:type_name -> google.protobuf.Timestamp
+	126, // 60: ecommerce.Wishlist.created_at:type_name -> google.protobuf.Timestamp
+	126, // 61: ecommerce.Wishlist.updated_at:type_name -> google.protobuf.Timestamp
+	126, // 62: ecommerce.WishlistItem.added_at:type_name -> google.protobuf.Timestamp
+	126, // 63: ecommerce.ProductReview.created_at:type_name -> google.protobuf.Timestamp
 	56,  // 64: ecommerce.ProductReview.reply:type_name -> ecommerce.ReviewReply
-	125, // 65: ecommerce.ReviewReply.replied_at:type_name -> google.protobuf.Timestamp
-	125, // 66: ecommerce.StockNotification.created_at:type_name -> google.protobuf.Timestamp
-	125, // 67: ecommerce.StockNotification.notified_at:type_name -> google.protobuf.Timestamp
+	126, // 65: ecommerce.ReviewReply.replied_at:type_name -> google.protobuf.Timestamp
+	126, // 66: ecommerce.StockNotification.created_at:type_name -> google.protobuf.Timestamp
+	126, // 67: ecommerce.StockNotification.notified_at:type_name -> google.protobuf.Timestamp
 	60,  // 68: ecommerce.StoreProduct.images:type_name -> ecommerce.ProductImage
 	61,  // 69: ecommerce.StoreProduct.variants:type_name -> ecommerce.ProductVariant
 	62,  // 70: ecommerce.StoreProduct.highlights:type_name -> ecommerce.ProductHighlight
@@ -10370,10 +10384,10 @@ var file_apps_vendas_ecommerce_ecommerce_proto_depIdxs = []int32{
 	34,  // 72: ecommerce.CreateEcommerceRequest.ecommerce:type_name -> ecommerce.Ecommerce
 	34,  // 73: ecommerce.CreateEcommerceResponse.ecommerce:type_name -> ecommerce.Ecommerce
 	34,  // 74: ecommerce.UpdateEcommerceRequest.ecommerce:type_name -> ecommerce.Ecommerce
-	127, // 75: ecommerce.UpdateEcommerceRequest.update_mask:type_name -> metadata.FieldMask
+	128, // 75: ecommerce.UpdateEcommerceRequest.update_mask:type_name -> metadata.FieldMask
 	34,  // 76: ecommerce.UpdateEcommerceResponse.ecommerce:type_name -> ecommerce.Ecommerce
 	34,  // 77: ecommerce.GetEcommerceResponse.ecommerce:type_name -> ecommerce.Ecommerce
-	128, // 78: ecommerce.ListEcommerceRequest.filter:type_name -> Filter
+	129, // 78: ecommerce.ListEcommerceRequest.filter:type_name -> Filter
 	34,  // 79: ecommerce.ListEcommerceResponse.ecommerceList:type_name -> ecommerce.Ecommerce
 	34,  // 80: ecommerce.CloneEcommerceResponse.ecommerce:type_name -> ecommerce.Ecommerce
 	34,  // 81: ecommerce.ExportEcommerceResponse.ecommerce:type_name -> ecommerce.Ecommerce
@@ -10391,84 +10405,85 @@ var file_apps_vendas_ecommerce_ecommerce_proto_depIdxs = []int32{
 	98,  // 93: ecommerce.CalculateShippingRequest.items:type_name -> ecommerce.ShippingItem
 	66,  // 94: ecommerce.CalculateShippingResponse.options:type_name -> ecommerce.ShippingOption
 	104, // 95: ecommerce.PrepareCheckoutRequest.items:type_name -> ecommerce.PrepareCheckoutItem
-	107, // 96: ecommerce.GetCartResponse.items:type_name -> ecommerce.CartItem
-	107, // 97: ecommerce.AddToCartResponse.items:type_name -> ecommerce.CartItem
-	107, // 98: ecommerce.RemoveFromCartResponse.items:type_name -> ecommerce.CartItem
-	53,  // 99: ecommerce.GetWishlistResponse.wishlist:type_name -> ecommerce.Wishlist
-	53,  // 100: ecommerce.RemoveFromWishlistResponse.wishlist:type_name -> ecommerce.Wishlist
-	55,  // 101: ecommerce.ListProductReviewsResponse.reviews:type_name -> ecommerce.ProductReview
-	55,  // 102: ecommerce.CreateProductReviewResponse.review:type_name -> ecommerce.ProductReview
-	57,  // 103: ecommerce.GetProductReviewSummaryResponse.summary:type_name -> ecommerce.ProductReviewSummary
-	58,  // 104: ecommerce.CreateStockNotificationResponse.notification:type_name -> ecommerce.StockNotification
-	67,  // 105: ecommerce.EcommerceService.Create:input_type -> ecommerce.CreateEcommerceRequest
-	69,  // 106: ecommerce.EcommerceService.Update:input_type -> ecommerce.UpdateEcommerceRequest
-	71,  // 107: ecommerce.EcommerceService.Delete:input_type -> ecommerce.DeleteEcommerceRequest
-	73,  // 108: ecommerce.EcommerceService.Get:input_type -> ecommerce.GetEcommerceRequest
-	75,  // 109: ecommerce.EcommerceService.List:input_type -> ecommerce.ListEcommerceRequest
-	77,  // 110: ecommerce.EcommerceService.Clone:input_type -> ecommerce.CloneEcommerceRequest
-	79,  // 111: ecommerce.EcommerceService.Export:input_type -> ecommerce.ExportEcommerceRequest
-	81,  // 112: ecommerce.EcommerceService.Import:input_type -> ecommerce.ImportEcommerceRequest
-	20,  // 113: ecommerce.EcommerceService.GetDashboardSummary:input_type -> ecommerce.EcommerceDashboardRequest
-	21,  // 114: ecommerce.EcommerceService.ListAbandonedCarts:input_type -> ecommerce.EcommerceAbandonedCartsRequest
-	20,  // 115: ecommerce.EcommerceService.GetCustomerInsights:input_type -> ecommerce.EcommerceDashboardRequest
-	20,  // 116: ecommerce.EcommerceService.GetMarketingInsights:input_type -> ecommerce.EcommerceDashboardRequest
-	20,  // 117: ecommerce.EcommerceService.GetCatalogInsights:input_type -> ecommerce.EcommerceDashboardRequest
-	83,  // 118: ecommerce.EcommerceService.GetStoreConfig:input_type -> ecommerce.GetStoreConfigRequest
-	85,  // 119: ecommerce.EcommerceService.ListStoreProducts:input_type -> ecommerce.ListStoreProductsRequest
-	87,  // 120: ecommerce.EcommerceService.GetStoreProduct:input_type -> ecommerce.GetStoreProductRequest
-	89,  // 121: ecommerce.EcommerceService.ListStoreServices:input_type -> ecommerce.ListStoreServicesRequest
-	91,  // 122: ecommerce.EcommerceService.GetStoreService:input_type -> ecommerce.GetStoreServiceRequest
-	93,  // 123: ecommerce.EcommerceService.ListStoreCategories:input_type -> ecommerce.ListStoreCategoriesRequest
-	95,  // 124: ecommerce.EcommerceService.ListStoreBrands:input_type -> ecommerce.ListStoreBrandsRequest
-	97,  // 125: ecommerce.EcommerceService.CalculateShipping:input_type -> ecommerce.CalculateShippingRequest
-	100, // 126: ecommerce.EcommerceService.ValidateCoupon:input_type -> ecommerce.ValidateCouponRequest
-	102, // 127: ecommerce.EcommerceService.GetCart:input_type -> ecommerce.GetCartRequest
-	103, // 128: ecommerce.EcommerceService.PrepareCheckout:input_type -> ecommerce.PrepareCheckoutRequest
-	108, // 129: ecommerce.EcommerceService.AddToCart:input_type -> ecommerce.AddToCartRequest
-	110, // 130: ecommerce.EcommerceService.RemoveFromCart:input_type -> ecommerce.RemoveFromCartRequest
-	112, // 131: ecommerce.EcommerceService.GetWishlist:input_type -> ecommerce.GetWishlistRequest
-	114, // 132: ecommerce.EcommerceService.RemoveFromWishlist:input_type -> ecommerce.RemoveFromWishlistRequest
-	116, // 133: ecommerce.EcommerceService.ListProductReviews:input_type -> ecommerce.ListProductReviewsRequest
-	118, // 134: ecommerce.EcommerceService.CreateProductReview:input_type -> ecommerce.CreateProductReviewRequest
-	120, // 135: ecommerce.EcommerceService.GetProductReviewSummary:input_type -> ecommerce.GetProductReviewSummaryRequest
-	122, // 136: ecommerce.EcommerceService.CreateStockNotification:input_type -> ecommerce.CreateStockNotificationRequest
-	68,  // 137: ecommerce.EcommerceService.Create:output_type -> ecommerce.CreateEcommerceResponse
-	70,  // 138: ecommerce.EcommerceService.Update:output_type -> ecommerce.UpdateEcommerceResponse
-	72,  // 139: ecommerce.EcommerceService.Delete:output_type -> ecommerce.DeleteEcommerceResponse
-	74,  // 140: ecommerce.EcommerceService.Get:output_type -> ecommerce.GetEcommerceResponse
-	76,  // 141: ecommerce.EcommerceService.List:output_type -> ecommerce.ListEcommerceResponse
-	78,  // 142: ecommerce.EcommerceService.Clone:output_type -> ecommerce.CloneEcommerceResponse
-	80,  // 143: ecommerce.EcommerceService.Export:output_type -> ecommerce.ExportEcommerceResponse
-	82,  // 144: ecommerce.EcommerceService.Import:output_type -> ecommerce.ImportEcommerceResponse
-	129, // 145: ecommerce.EcommerceService.GetDashboardSummary:output_type -> google.protobuf.Struct
-	129, // 146: ecommerce.EcommerceService.ListAbandonedCarts:output_type -> google.protobuf.Struct
-	129, // 147: ecommerce.EcommerceService.GetCustomerInsights:output_type -> google.protobuf.Struct
-	129, // 148: ecommerce.EcommerceService.GetMarketingInsights:output_type -> google.protobuf.Struct
-	129, // 149: ecommerce.EcommerceService.GetCatalogInsights:output_type -> google.protobuf.Struct
-	84,  // 150: ecommerce.EcommerceService.GetStoreConfig:output_type -> ecommerce.GetStoreConfigResponse
-	86,  // 151: ecommerce.EcommerceService.ListStoreProducts:output_type -> ecommerce.ListStoreProductsResponse
-	88,  // 152: ecommerce.EcommerceService.GetStoreProduct:output_type -> ecommerce.GetStoreProductResponse
-	90,  // 153: ecommerce.EcommerceService.ListStoreServices:output_type -> ecommerce.ListStoreServicesResponse
-	92,  // 154: ecommerce.EcommerceService.GetStoreService:output_type -> ecommerce.GetStoreServiceResponse
-	94,  // 155: ecommerce.EcommerceService.ListStoreCategories:output_type -> ecommerce.ListStoreCategoriesResponse
-	96,  // 156: ecommerce.EcommerceService.ListStoreBrands:output_type -> ecommerce.ListStoreBrandsResponse
-	99,  // 157: ecommerce.EcommerceService.CalculateShipping:output_type -> ecommerce.CalculateShippingResponse
-	101, // 158: ecommerce.EcommerceService.ValidateCoupon:output_type -> ecommerce.ValidateCouponResponse
-	106, // 159: ecommerce.EcommerceService.GetCart:output_type -> ecommerce.GetCartResponse
-	105, // 160: ecommerce.EcommerceService.PrepareCheckout:output_type -> ecommerce.PrepareCheckoutResponse
-	109, // 161: ecommerce.EcommerceService.AddToCart:output_type -> ecommerce.AddToCartResponse
-	111, // 162: ecommerce.EcommerceService.RemoveFromCart:output_type -> ecommerce.RemoveFromCartResponse
-	113, // 163: ecommerce.EcommerceService.GetWishlist:output_type -> ecommerce.GetWishlistResponse
-	115, // 164: ecommerce.EcommerceService.RemoveFromWishlist:output_type -> ecommerce.RemoveFromWishlistResponse
-	117, // 165: ecommerce.EcommerceService.ListProductReviews:output_type -> ecommerce.ListProductReviewsResponse
-	119, // 166: ecommerce.EcommerceService.CreateProductReview:output_type -> ecommerce.CreateProductReviewResponse
-	121, // 167: ecommerce.EcommerceService.GetProductReviewSummary:output_type -> ecommerce.GetProductReviewSummaryResponse
-	123, // 168: ecommerce.EcommerceService.CreateStockNotification:output_type -> ecommerce.CreateStockNotificationResponse
-	137, // [137:169] is the sub-list for method output_type
-	105, // [105:137] is the sub-list for method input_type
-	105, // [105:105] is the sub-list for extension type_name
-	105, // [105:105] is the sub-list for extension extendee
-	0,   // [0:105] is the sub-list for field type_name
+	125, // 96: ecommerce.PrepareCheckoutRequest.metadata:type_name -> ecommerce.PrepareCheckoutRequest.MetadataEntry
+	107, // 97: ecommerce.GetCartResponse.items:type_name -> ecommerce.CartItem
+	107, // 98: ecommerce.AddToCartResponse.items:type_name -> ecommerce.CartItem
+	107, // 99: ecommerce.RemoveFromCartResponse.items:type_name -> ecommerce.CartItem
+	53,  // 100: ecommerce.GetWishlistResponse.wishlist:type_name -> ecommerce.Wishlist
+	53,  // 101: ecommerce.RemoveFromWishlistResponse.wishlist:type_name -> ecommerce.Wishlist
+	55,  // 102: ecommerce.ListProductReviewsResponse.reviews:type_name -> ecommerce.ProductReview
+	55,  // 103: ecommerce.CreateProductReviewResponse.review:type_name -> ecommerce.ProductReview
+	57,  // 104: ecommerce.GetProductReviewSummaryResponse.summary:type_name -> ecommerce.ProductReviewSummary
+	58,  // 105: ecommerce.CreateStockNotificationResponse.notification:type_name -> ecommerce.StockNotification
+	67,  // 106: ecommerce.EcommerceService.Create:input_type -> ecommerce.CreateEcommerceRequest
+	69,  // 107: ecommerce.EcommerceService.Update:input_type -> ecommerce.UpdateEcommerceRequest
+	71,  // 108: ecommerce.EcommerceService.Delete:input_type -> ecommerce.DeleteEcommerceRequest
+	73,  // 109: ecommerce.EcommerceService.Get:input_type -> ecommerce.GetEcommerceRequest
+	75,  // 110: ecommerce.EcommerceService.List:input_type -> ecommerce.ListEcommerceRequest
+	77,  // 111: ecommerce.EcommerceService.Clone:input_type -> ecommerce.CloneEcommerceRequest
+	79,  // 112: ecommerce.EcommerceService.Export:input_type -> ecommerce.ExportEcommerceRequest
+	81,  // 113: ecommerce.EcommerceService.Import:input_type -> ecommerce.ImportEcommerceRequest
+	20,  // 114: ecommerce.EcommerceService.GetDashboardSummary:input_type -> ecommerce.EcommerceDashboardRequest
+	21,  // 115: ecommerce.EcommerceService.ListAbandonedCarts:input_type -> ecommerce.EcommerceAbandonedCartsRequest
+	20,  // 116: ecommerce.EcommerceService.GetCustomerInsights:input_type -> ecommerce.EcommerceDashboardRequest
+	20,  // 117: ecommerce.EcommerceService.GetMarketingInsights:input_type -> ecommerce.EcommerceDashboardRequest
+	20,  // 118: ecommerce.EcommerceService.GetCatalogInsights:input_type -> ecommerce.EcommerceDashboardRequest
+	83,  // 119: ecommerce.EcommerceService.GetStoreConfig:input_type -> ecommerce.GetStoreConfigRequest
+	85,  // 120: ecommerce.EcommerceService.ListStoreProducts:input_type -> ecommerce.ListStoreProductsRequest
+	87,  // 121: ecommerce.EcommerceService.GetStoreProduct:input_type -> ecommerce.GetStoreProductRequest
+	89,  // 122: ecommerce.EcommerceService.ListStoreServices:input_type -> ecommerce.ListStoreServicesRequest
+	91,  // 123: ecommerce.EcommerceService.GetStoreService:input_type -> ecommerce.GetStoreServiceRequest
+	93,  // 124: ecommerce.EcommerceService.ListStoreCategories:input_type -> ecommerce.ListStoreCategoriesRequest
+	95,  // 125: ecommerce.EcommerceService.ListStoreBrands:input_type -> ecommerce.ListStoreBrandsRequest
+	97,  // 126: ecommerce.EcommerceService.CalculateShipping:input_type -> ecommerce.CalculateShippingRequest
+	100, // 127: ecommerce.EcommerceService.ValidateCoupon:input_type -> ecommerce.ValidateCouponRequest
+	102, // 128: ecommerce.EcommerceService.GetCart:input_type -> ecommerce.GetCartRequest
+	103, // 129: ecommerce.EcommerceService.PrepareCheckout:input_type -> ecommerce.PrepareCheckoutRequest
+	108, // 130: ecommerce.EcommerceService.AddToCart:input_type -> ecommerce.AddToCartRequest
+	110, // 131: ecommerce.EcommerceService.RemoveFromCart:input_type -> ecommerce.RemoveFromCartRequest
+	112, // 132: ecommerce.EcommerceService.GetWishlist:input_type -> ecommerce.GetWishlistRequest
+	114, // 133: ecommerce.EcommerceService.RemoveFromWishlist:input_type -> ecommerce.RemoveFromWishlistRequest
+	116, // 134: ecommerce.EcommerceService.ListProductReviews:input_type -> ecommerce.ListProductReviewsRequest
+	118, // 135: ecommerce.EcommerceService.CreateProductReview:input_type -> ecommerce.CreateProductReviewRequest
+	120, // 136: ecommerce.EcommerceService.GetProductReviewSummary:input_type -> ecommerce.GetProductReviewSummaryRequest
+	122, // 137: ecommerce.EcommerceService.CreateStockNotification:input_type -> ecommerce.CreateStockNotificationRequest
+	68,  // 138: ecommerce.EcommerceService.Create:output_type -> ecommerce.CreateEcommerceResponse
+	70,  // 139: ecommerce.EcommerceService.Update:output_type -> ecommerce.UpdateEcommerceResponse
+	72,  // 140: ecommerce.EcommerceService.Delete:output_type -> ecommerce.DeleteEcommerceResponse
+	74,  // 141: ecommerce.EcommerceService.Get:output_type -> ecommerce.GetEcommerceResponse
+	76,  // 142: ecommerce.EcommerceService.List:output_type -> ecommerce.ListEcommerceResponse
+	78,  // 143: ecommerce.EcommerceService.Clone:output_type -> ecommerce.CloneEcommerceResponse
+	80,  // 144: ecommerce.EcommerceService.Export:output_type -> ecommerce.ExportEcommerceResponse
+	82,  // 145: ecommerce.EcommerceService.Import:output_type -> ecommerce.ImportEcommerceResponse
+	130, // 146: ecommerce.EcommerceService.GetDashboardSummary:output_type -> google.protobuf.Struct
+	130, // 147: ecommerce.EcommerceService.ListAbandonedCarts:output_type -> google.protobuf.Struct
+	130, // 148: ecommerce.EcommerceService.GetCustomerInsights:output_type -> google.protobuf.Struct
+	130, // 149: ecommerce.EcommerceService.GetMarketingInsights:output_type -> google.protobuf.Struct
+	130, // 150: ecommerce.EcommerceService.GetCatalogInsights:output_type -> google.protobuf.Struct
+	84,  // 151: ecommerce.EcommerceService.GetStoreConfig:output_type -> ecommerce.GetStoreConfigResponse
+	86,  // 152: ecommerce.EcommerceService.ListStoreProducts:output_type -> ecommerce.ListStoreProductsResponse
+	88,  // 153: ecommerce.EcommerceService.GetStoreProduct:output_type -> ecommerce.GetStoreProductResponse
+	90,  // 154: ecommerce.EcommerceService.ListStoreServices:output_type -> ecommerce.ListStoreServicesResponse
+	92,  // 155: ecommerce.EcommerceService.GetStoreService:output_type -> ecommerce.GetStoreServiceResponse
+	94,  // 156: ecommerce.EcommerceService.ListStoreCategories:output_type -> ecommerce.ListStoreCategoriesResponse
+	96,  // 157: ecommerce.EcommerceService.ListStoreBrands:output_type -> ecommerce.ListStoreBrandsResponse
+	99,  // 158: ecommerce.EcommerceService.CalculateShipping:output_type -> ecommerce.CalculateShippingResponse
+	101, // 159: ecommerce.EcommerceService.ValidateCoupon:output_type -> ecommerce.ValidateCouponResponse
+	106, // 160: ecommerce.EcommerceService.GetCart:output_type -> ecommerce.GetCartResponse
+	105, // 161: ecommerce.EcommerceService.PrepareCheckout:output_type -> ecommerce.PrepareCheckoutResponse
+	109, // 162: ecommerce.EcommerceService.AddToCart:output_type -> ecommerce.AddToCartResponse
+	111, // 163: ecommerce.EcommerceService.RemoveFromCart:output_type -> ecommerce.RemoveFromCartResponse
+	113, // 164: ecommerce.EcommerceService.GetWishlist:output_type -> ecommerce.GetWishlistResponse
+	115, // 165: ecommerce.EcommerceService.RemoveFromWishlist:output_type -> ecommerce.RemoveFromWishlistResponse
+	117, // 166: ecommerce.EcommerceService.ListProductReviews:output_type -> ecommerce.ListProductReviewsResponse
+	119, // 167: ecommerce.EcommerceService.CreateProductReview:output_type -> ecommerce.CreateProductReviewResponse
+	121, // 168: ecommerce.EcommerceService.GetProductReviewSummary:output_type -> ecommerce.GetProductReviewSummaryResponse
+	123, // 169: ecommerce.EcommerceService.CreateStockNotification:output_type -> ecommerce.CreateStockNotificationResponse
+	138, // [138:170] is the sub-list for method output_type
+	106, // [106:138] is the sub-list for method input_type
+	106, // [106:106] is the sub-list for extension type_name
+	106, // [106:106] is the sub-list for extension extendee
+	0,   // [0:106] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_ecommerce_ecommerce_proto_init() }
@@ -10482,7 +10497,7 @@ func file_apps_vendas_ecommerce_ecommerce_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_ecommerce_ecommerce_proto_rawDesc), len(file_apps_vendas_ecommerce_ecommerce_proto_rawDesc)),
 			NumEnums:      20,
-			NumMessages:   105,
+			NumMessages:   106,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

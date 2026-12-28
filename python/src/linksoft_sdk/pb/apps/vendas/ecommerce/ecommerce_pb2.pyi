@@ -1475,20 +1475,29 @@ class GetCartRequest(_message.Message):
     def __init__(self, org_id: _Optional[str] = ..., cart_id: _Optional[str] = ...) -> None: ...
 
 class PrepareCheckoutRequest(_message.Message):
-    __slots__ = ("org_id", "items", "cpf_cnpj", "callback_url", "external_reference", "callback_secret")
+    __slots__ = ("org_id", "items", "cpf_cnpj", "callback_url", "external_reference", "callback_secret", "metadata")
+    class MetadataEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
     ORG_ID_FIELD_NUMBER: _ClassVar[int]
     ITEMS_FIELD_NUMBER: _ClassVar[int]
     CPF_CNPJ_FIELD_NUMBER: _ClassVar[int]
     CALLBACK_URL_FIELD_NUMBER: _ClassVar[int]
     EXTERNAL_REFERENCE_FIELD_NUMBER: _ClassVar[int]
     CALLBACK_SECRET_FIELD_NUMBER: _ClassVar[int]
+    METADATA_FIELD_NUMBER: _ClassVar[int]
     org_id: str
     items: _containers.RepeatedCompositeFieldContainer[PrepareCheckoutItem]
     cpf_cnpj: str
     callback_url: str
     external_reference: str
     callback_secret: str
-    def __init__(self, org_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[PrepareCheckoutItem, _Mapping]]] = ..., cpf_cnpj: _Optional[str] = ..., callback_url: _Optional[str] = ..., external_reference: _Optional[str] = ..., callback_secret: _Optional[str] = ...) -> None: ...
+    metadata: _containers.ScalarMap[str, str]
+    def __init__(self, org_id: _Optional[str] = ..., items: _Optional[_Iterable[_Union[PrepareCheckoutItem, _Mapping]]] = ..., cpf_cnpj: _Optional[str] = ..., callback_url: _Optional[str] = ..., external_reference: _Optional[str] = ..., callback_secret: _Optional[str] = ..., metadata: _Optional[_Mapping[str, str]] = ...) -> None: ...
 
 class PrepareCheckoutItem(_message.Message):
     __slots__ = ("product_code", "product_id", "quantity", "service_code", "service_id")

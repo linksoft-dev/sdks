@@ -220,6 +220,7 @@ const (
 	Provider_PROVIDER_MCP_SERVER         Provider = 99  // Servidor MCP externo: ferramentas para a IA
 	Provider_PROVIDER_HTTP_API           Provider = 100 // API HTTP descrita por OpenAPI: operações viram ferramentas da IA
 	Provider_PROVIDER_GOOGLE_PLACES      Provider = 101 // Google Places - Busca de estabelecimentos com telefone, site e avaliação
+	Provider_PROVIDER_RECEITA_CBS        Provider = 111 // Receita Federal - Apuração da CBS (créditos e débitos calculados pelo fisco)
 )
 
 // Enum value maps for Provider.
@@ -335,6 +336,7 @@ var (
 		99:  "PROVIDER_MCP_SERVER",
 		100: "PROVIDER_HTTP_API",
 		101: "PROVIDER_GOOGLE_PLACES",
+		111: "PROVIDER_RECEITA_CBS",
 	}
 	Provider_value = map[string]int32{
 		"PROVIDER_UNSPECIFIED":        0,
@@ -447,6 +449,7 @@ var (
 		"PROVIDER_MCP_SERVER":         99,
 		"PROVIDER_HTTP_API":           100,
 		"PROVIDER_GOOGLE_PLACES":      101,
+		"PROVIDER_RECEITA_CBS":        111,
 	}
 )
 
@@ -492,7 +495,7 @@ const file_apps_integrations_integrations_proto_rawDesc = "" +
 	"\vCHANNEL_SMS\x10\x06\x12\x14\n" +
 	"\x10CHANNEL_FACEBOOK\x10\a\x12\x15\n" +
 	"\x11CHANNEL_INSTAGRAM\x10\b\x12\r\n" +
-	"\tCHANNEL_X\x10\t*\xe2\x13\n" +
+	"\tCHANNEL_X\x10\t*\xfc\x13\n" +
 	"\bProvider\x12\x18\n" +
 	"\x14PROVIDER_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10PROVIDER_PAGARME\x10\x01\x12\x15\n" +
@@ -605,7 +608,8 @@ const file_apps_integrations_integrations_proto_rawDesc = "" +
 	"\fPROVIDER_SIP\x10b\x12\x17\n" +
 	"\x13PROVIDER_MCP_SERVER\x10c\x12\x15\n" +
 	"\x11PROVIDER_HTTP_API\x10d\x12\x1a\n" +
-	"\x16PROVIDER_GOOGLE_PLACES\x10eB\xab\x01\n" +
+	"\x16PROVIDER_GOOGLE_PLACES\x10e\x12\x18\n" +
+	"\x14PROVIDER_RECEITA_CBS\x10oB\xab\x01\n" +
 	"\x10com.integrationsB\x11IntegrationsProtoP\x01Z4github.com/linksoft-dev/sdks/go/pb/apps/integrations\xa2\x02\x03IXX\xaa\x02\fIntegrations\xca\x02\fIntegrations\xe2\x02\x18Integrations\\GPBMetadata\xea\x02\fIntegrationsb\x06proto3"
 
 var (

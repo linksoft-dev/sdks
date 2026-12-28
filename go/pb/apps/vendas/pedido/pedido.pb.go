@@ -8705,6 +8705,8 @@ type Pedido struct {
 	NetReceivedAmount float64 `protobuf:"fixed64,147,opt,name=net_received_amount,json=netReceivedAmount,proto3" json:"net_received_amount,omitempty"`
 	// Parcela de contrato em atraso: juros e multa até hoje, cobrados junto no próximo pagamento.
 	LateChargesDue float64 `protobuf:"fixed64,148,opt,name=late_charges_due,json=lateChargesDue,proto3" json:"late_charges_due,omitempty"`
+	// Dados livres de quem gerou o documento (nome → valor), guardados como vieram.
+	Metadata map[string]string `protobuf:"bytes,149,rep,name=metadata,proto3" json:"metadata,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	// Prazo até quando a proposta vale. Depois dele o documento continua pendente, mas
 	// os preços e condições deixam de estar garantidos.
 	Validade *timestamppb.Timestamp `protobuf:"bytes,115,opt,name=validade,proto3" json:"validade,omitempty"`
@@ -9567,6 +9569,13 @@ func (x *Pedido) GetLateChargesDue() float64 {
 		return x.LateChargesDue
 	}
 	return 0
+}
+
+func (x *Pedido) GetMetadata() map[string]string {
+	if x != nil {
+		return x.Metadata
+	}
+	return nil
 }
 
 func (x *Pedido) GetValidade() *timestamppb.Timestamp {
@@ -19719,7 +19728,7 @@ type Contract_LastAccess struct {
 
 func (x *Contract_LastAccess) Reset() {
 	*x = Contract_LastAccess{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[225]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19731,7 +19740,7 @@ func (x *Contract_LastAccess) String() string {
 func (*Contract_LastAccess) ProtoMessage() {}
 
 func (x *Contract_LastAccess) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[225]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -19771,7 +19780,7 @@ type LicenciamentoModel_UltimoAcesso struct {
 
 func (x *LicenciamentoModel_UltimoAcesso) Reset() {
 	*x = LicenciamentoModel_UltimoAcesso{}
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[227]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -19783,7 +19792,7 @@ func (x *LicenciamentoModel_UltimoAcesso) String() string {
 func (*LicenciamentoModel_UltimoAcesso) ProtoMessage() {}
 
 func (x *LicenciamentoModel_UltimoAcesso) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[226]
+	mi := &file_apps_vendas_pedido_pedido_proto_msgTypes[227]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -20384,7 +20393,7 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\x19SetAcompanhamentoResponse\x12C\n" +
 	"\x0eacompanhamento\x18\x01 \x01(\v2\x1b.pedido.OrderAcompanhamentoR\x0eacompanhamento\x12F\n" +
 	"\x11data_hora_entrega\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\x0fdataHoraEntrega\x12\x1a\n" +
-	"\bsituacao\x18\x03 \x01(\tR\bsituacao\"\xed5\n" +
+	"\bsituacao\x18\x03 \x01(\tR\bsituacao\"\xe56\n" +
 	"\x06Pedido\x12>\n" +
 	"\tcreatedAt\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12>\n" +
 	"\tupdatedAt\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tupdatedAt\x12\x1c\n" +
@@ -20510,7 +20519,8 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\vfees_amount\x18\x92\x01 \x01(\x01B\x04\xe2A\x01\x03R\n" +
 	"feesAmount\x125\n" +
 	"\x13net_received_amount\x18\x93\x01 \x01(\x01B\x04\xe2A\x01\x03R\x11netReceivedAmount\x12/\n" +
-	"\x10late_charges_due\x18\x94\x01 \x01(\x01B\x04\xe2A\x01\x03R\x0elateChargesDue\x126\n" +
+	"\x10late_charges_due\x18\x94\x01 \x01(\x01B\x04\xe2A\x01\x03R\x0elateChargesDue\x129\n" +
+	"\bmetadata\x18\x95\x01 \x03(\v2\x1c.pedido.Pedido.MetadataEntryR\bmetadata\x126\n" +
 	"\bvalidade\x18s \x01(\v2\x1a.google.protobuf.TimestampR\bvalidade\x12,\n" +
 	"\x11validadeDescricao\x18t \x01(\tR\x11validadeDescricao\x12C\n" +
 	"\x11qr_code_documento\x18u \x01(\v2\x17.pedido.QrCodeDocumentoR\x0fqrCodeDocumento\x12&\n" +
@@ -20538,7 +20548,10 @@ const file_apps_vendas_pedido_pedido_proto_rawDesc = "" +
 	"\fpartial_nfes\x18\x8c\x01 \x03(\v2\x12.pedido.PartialNfeB\x04\xe2A\x01\x03R\vpartialNfes\x12>\n" +
 	"\rpartial_nfces\x18\x8e\x01 \x03(\v2\x12.pedido.PartialNfeB\x04\xe2A\x01\x03R\fpartialNfces\x127\n" +
 	"\rnfe_devolucao\x18\x8f\x01 \x01(\v2\v.pedido.NfeB\x04\xe2A\x01\x03R\fnfeDevolucao\x129\n" +
-	"\x0enfce_devolucao\x18\x90\x01 \x01(\v2\v.pedido.NfeB\x04\xe2A\x01\x03R\rnfceDevolucao\x1a?\n" +
+	"\x0enfce_devolucao\x18\x90\x01 \x01(\v2\v.pedido.NfeB\x04\xe2A\x01\x03R\rnfceDevolucao\x1a;\n" +
+	"\rMetadataEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1a?\n" +
 	"\x11CustomFieldsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01:\x03\xc0>\x01J\x04\bi\x10jJ\x04\bj\x10kJ\x04\bk\x10lJ\x04\bv\x10w\"\x9e\x01\n" +
@@ -21759,7 +21772,7 @@ func file_apps_vendas_pedido_pedido_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_vendas_pedido_pedido_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
-var file_apps_vendas_pedido_pedido_proto_msgTypes = make([]protoimpl.MessageInfo, 227)
+var file_apps_vendas_pedido_pedido_proto_msgTypes = make([]protoimpl.MessageInfo, 228)
 var file_apps_vendas_pedido_pedido_proto_goTypes = []any{
 	(RepurchaseStatus)(0),                        // 0: pedido.RepurchaseStatus
 	(RespostaCliente)(0),                         // 1: pedido.RespostaCliente
@@ -22004,29 +22017,30 @@ var file_apps_vendas_pedido_pedido_proto_goTypes = []any{
 	(*ResumoVendasPorVendedorRequest)(nil),       // 240: pedido.ResumoVendasPorVendedorRequest
 	(*TotalVendasVendedor)(nil),                  // 241: pedido.TotalVendasVendedor
 	(*ResumoVendasPorVendedorResponse)(nil),      // 242: pedido.ResumoVendasPorVendedorResponse
-	nil,                                          // 243: pedido.Pedido.CustomFieldsEntry
-	(*Contract_LastAccess)(nil),                  // 244: pedido.Contract.LastAccess
-	(*LicenciamentoModel_UltimoAcesso)(nil),      // 245: pedido.LicenciamentoModel.UltimoAcesso
-	(*metadata.FieldMask)(nil),                   // 246: metadata.FieldMask
-	(metadata.Boolean)(0),                        // 247: metadata.Boolean
-	(*timestamppb.Timestamp)(nil),                // 248: google.protobuf.Timestamp
-	(*filter.Filter)(nil),                        // 249: Filter
-	(*filemanager.File)(nil),                     // 250: filemanager.File
-	(filemanager.FileApprovalStatus)(0),          // 251: filemanager.FileApprovalStatus
-	(exports.ExportFormat)(0),                    // 252: exports.ExportFormat
-	(*exports.ExportResponse)(nil),               // 253: exports.ExportResponse
-	(*PedidoEvent)(nil),                          // 254: pedido.PedidoEvent
-	(*report.Response)(nil),                      // 255: report.Response
-	(*metadata.BasicFields)(nil),                 // 256: metadata.BasicFields
-	(*Otica)(nil),                                // 257: pedido.Otica
-	(*Farmacia)(nil),                             // 258: pedido.Farmacia
-	(*model.Reservation)(nil),                    // 259: rentcarmodel.Reservation
-	(*ConsumptionControl)(nil),                   // 260: pedido.ConsumptionControl
-	(readjustmentplan.TipoReajuste)(0),           // 261: readjustmentplan.TipoReajuste
-	(*imports.ImportResponse)(nil),               // 262: imports.ImportResponse
-	(*inactivityrule.InactivityRule)(nil),        // 263: inactivityrule.InactivityRule
-	(*billingplan.BillingPlan)(nil),              // 264: billingplan.BillingPlan
-	(*structpb.Struct)(nil),                      // 265: google.protobuf.Struct
+	nil,                                          // 243: pedido.Pedido.MetadataEntry
+	nil,                                          // 244: pedido.Pedido.CustomFieldsEntry
+	(*Contract_LastAccess)(nil),                  // 245: pedido.Contract.LastAccess
+	(*LicenciamentoModel_UltimoAcesso)(nil),      // 246: pedido.LicenciamentoModel.UltimoAcesso
+	(*metadata.FieldMask)(nil),                   // 247: metadata.FieldMask
+	(metadata.Boolean)(0),                        // 248: metadata.Boolean
+	(*timestamppb.Timestamp)(nil),                // 249: google.protobuf.Timestamp
+	(*filter.Filter)(nil),                        // 250: Filter
+	(*filemanager.File)(nil),                     // 251: filemanager.File
+	(filemanager.FileApprovalStatus)(0),          // 252: filemanager.FileApprovalStatus
+	(exports.ExportFormat)(0),                    // 253: exports.ExportFormat
+	(*exports.ExportResponse)(nil),               // 254: exports.ExportResponse
+	(*PedidoEvent)(nil),                          // 255: pedido.PedidoEvent
+	(*report.Response)(nil),                      // 256: report.Response
+	(*metadata.BasicFields)(nil),                 // 257: metadata.BasicFields
+	(*Otica)(nil),                                // 258: pedido.Otica
+	(*Farmacia)(nil),                             // 259: pedido.Farmacia
+	(*model.Reservation)(nil),                    // 260: rentcarmodel.Reservation
+	(*ConsumptionControl)(nil),                   // 261: pedido.ConsumptionControl
+	(readjustmentplan.TipoReajuste)(0),           // 262: readjustmentplan.TipoReajuste
+	(*imports.ImportResponse)(nil),               // 263: imports.ImportResponse
+	(*inactivityrule.InactivityRule)(nil),        // 264: inactivityrule.InactivityRule
+	(*billingplan.BillingPlan)(nil),              // 265: billingplan.BillingPlan
+	(*structpb.Struct)(nil),                      // 266: google.protobuf.Struct
 }
 var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	21,  // 0: pedido.GetQuickProdutosResponse.maisVendidos:type_name -> pedido.QuickProduto
@@ -22039,52 +22053,52 @@ var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	135, // 7: pedido.CreatePedidoRequest.pedido:type_name -> pedido.Pedido
 	135, // 8: pedido.CreatePedidoResponse.pedido:type_name -> pedido.Pedido
 	135, // 9: pedido.UpdatePedidoRequest.pedido:type_name -> pedido.Pedido
-	246, // 10: pedido.UpdatePedidoRequest.update_mask:type_name -> metadata.FieldMask
+	247, // 10: pedido.UpdatePedidoRequest.update_mask:type_name -> metadata.FieldMask
 	135, // 11: pedido.UpdatePedidoResponse.pedido:type_name -> pedido.Pedido
 	135, // 12: pedido.ListPedidoRequest.pedido:type_name -> pedido.Pedido
-	247, // 13: pedido.ListPedidoRequest.merged:type_name -> metadata.Boolean
-	247, // 14: pedido.ListPedidoRequest.seller_only:type_name -> metadata.Boolean
-	247, // 15: pedido.ListPedidoRequest.generated_nfe:type_name -> metadata.Boolean
-	247, // 16: pedido.ListPedidoRequest.generated_nfce:type_name -> metadata.Boolean
-	248, // 17: pedido.ListPedidoRequest.due_date_gte:type_name -> google.protobuf.Timestamp
-	248, // 18: pedido.ListPedidoRequest.due_date_lte:type_name -> google.protobuf.Timestamp
-	248, // 19: pedido.ListPedidoRequest.created_at_gte:type_name -> google.protobuf.Timestamp
-	248, // 20: pedido.ListPedidoRequest.created_at_lte:type_name -> google.protobuf.Timestamp
-	248, // 21: pedido.ListPedidoRequest.closeDateGte:type_name -> google.protobuf.Timestamp
-	248, // 22: pedido.ListPedidoRequest.closeDateLte:type_name -> google.protobuf.Timestamp
-	248, // 23: pedido.ListPedidoRequest.deliveryDateGte:type_name -> google.protobuf.Timestamp
-	248, // 24: pedido.ListPedidoRequest.deliveryDateLte:type_name -> google.protobuf.Timestamp
-	248, // 25: pedido.ListPedidoRequest.recurrenceDateGte:type_name -> google.protobuf.Timestamp
-	248, // 26: pedido.ListPedidoRequest.recurrenceDateLte:type_name -> google.protobuf.Timestamp
-	248, // 27: pedido.ListPedidoRequest.dataHoraRegistroGte:type_name -> google.protobuf.Timestamp
-	248, // 28: pedido.ListPedidoRequest.dataHoraRegistroLte:type_name -> google.protobuf.Timestamp
-	249, // 29: pedido.ListPedidoRequest.filter:type_name -> Filter
-	248, // 30: pedido.CreateFromAgendaEventRequest.payment_deadline:type_name -> google.protobuf.Timestamp
+	248, // 13: pedido.ListPedidoRequest.merged:type_name -> metadata.Boolean
+	248, // 14: pedido.ListPedidoRequest.seller_only:type_name -> metadata.Boolean
+	248, // 15: pedido.ListPedidoRequest.generated_nfe:type_name -> metadata.Boolean
+	248, // 16: pedido.ListPedidoRequest.generated_nfce:type_name -> metadata.Boolean
+	249, // 17: pedido.ListPedidoRequest.due_date_gte:type_name -> google.protobuf.Timestamp
+	249, // 18: pedido.ListPedidoRequest.due_date_lte:type_name -> google.protobuf.Timestamp
+	249, // 19: pedido.ListPedidoRequest.created_at_gte:type_name -> google.protobuf.Timestamp
+	249, // 20: pedido.ListPedidoRequest.created_at_lte:type_name -> google.protobuf.Timestamp
+	249, // 21: pedido.ListPedidoRequest.closeDateGte:type_name -> google.protobuf.Timestamp
+	249, // 22: pedido.ListPedidoRequest.closeDateLte:type_name -> google.protobuf.Timestamp
+	249, // 23: pedido.ListPedidoRequest.deliveryDateGte:type_name -> google.protobuf.Timestamp
+	249, // 24: pedido.ListPedidoRequest.deliveryDateLte:type_name -> google.protobuf.Timestamp
+	249, // 25: pedido.ListPedidoRequest.recurrenceDateGte:type_name -> google.protobuf.Timestamp
+	249, // 26: pedido.ListPedidoRequest.recurrenceDateLte:type_name -> google.protobuf.Timestamp
+	249, // 27: pedido.ListPedidoRequest.dataHoraRegistroGte:type_name -> google.protobuf.Timestamp
+	249, // 28: pedido.ListPedidoRequest.dataHoraRegistroLte:type_name -> google.protobuf.Timestamp
+	250, // 29: pedido.ListPedidoRequest.filter:type_name -> Filter
+	249, // 30: pedido.CreateFromAgendaEventRequest.payment_deadline:type_name -> google.protobuf.Timestamp
 	130, // 31: pedido.CreateFromAgendaEventRequest.origin:type_name -> pedido.OriginInfo
 	135, // 32: pedido.CreateFromAgendaEventResponse.pedido:type_name -> pedido.Pedido
 	135, // 33: pedido.CancelPedidoResponse.pedido:type_name -> pedido.Pedido
 	135, // 34: pedido.ClonePedidoResponse.pedido:type_name -> pedido.Pedido
-	248, // 35: pedido.ListRepurchasesRequest.from:type_name -> google.protobuf.Timestamp
-	248, // 36: pedido.ListRepurchasesRequest.to:type_name -> google.protobuf.Timestamp
+	249, // 35: pedido.ListRepurchasesRequest.from:type_name -> google.protobuf.Timestamp
+	249, // 36: pedido.ListRepurchasesRequest.to:type_name -> google.protobuf.Timestamp
 	0,   // 37: pedido.ListRepurchasesRequest.statuses:type_name -> pedido.RepurchaseStatus
 	51,  // 38: pedido.ListRepurchasesResponse.repurchases:type_name -> pedido.Repurchase
-	248, // 39: pedido.Repurchase.purchased_at:type_name -> google.protobuf.Timestamp
-	248, // 40: pedido.Repurchase.remind_at:type_name -> google.protobuf.Timestamp
+	249, // 39: pedido.Repurchase.purchased_at:type_name -> google.protobuf.Timestamp
+	249, // 40: pedido.Repurchase.remind_at:type_name -> google.protobuf.Timestamp
 	0,   // 41: pedido.Repurchase.status:type_name -> pedido.RepurchaseStatus
-	248, // 42: pedido.Repurchase.handled_at:type_name -> google.protobuf.Timestamp
+	249, // 42: pedido.Repurchase.handled_at:type_name -> google.protobuf.Timestamp
 	52,  // 43: pedido.Repurchase.history:type_name -> pedido.RepurchaseEvent
-	248, // 44: pedido.RepurchaseEvent.at:type_name -> google.protobuf.Timestamp
+	249, // 44: pedido.RepurchaseEvent.at:type_name -> google.protobuf.Timestamp
 	51,  // 45: pedido.PostponeRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
 	51,  // 46: pedido.ReactivateRepurchaseReminderResponse.repurchases:type_name -> pedido.Repurchase
 	135, // 47: pedido.ConfirmOrderReceiptResponse.pedido:type_name -> pedido.Pedido
-	250, // 48: pedido.AddFilesRequest.files:type_name -> filemanager.File
+	251, // 48: pedido.AddFilesRequest.files:type_name -> filemanager.File
 	135, // 49: pedido.AddFilesResponse.pedido:type_name -> pedido.Pedido
 	135, // 50: pedido.RemoveFilesResponse.pedido:type_name -> pedido.Pedido
-	251, // 51: pedido.SetFileApprovalRequest.status:type_name -> filemanager.FileApprovalStatus
+	252, // 51: pedido.SetFileApprovalRequest.status:type_name -> filemanager.FileApprovalStatus
 	135, // 52: pedido.SetFileApprovalResponse.pedido:type_name -> pedido.Pedido
-	252, // 53: pedido.ExportOrdersRequest.format:type_name -> exports.ExportFormat
-	249, // 54: pedido.ExportOrdersRequest.filter:type_name -> Filter
-	253, // 55: pedido.ExportOrdersResponse.export:type_name -> exports.ExportResponse
+	253, // 53: pedido.ExportOrdersRequest.format:type_name -> exports.ExportFormat
+	250, // 54: pedido.ExportOrdersRequest.filter:type_name -> Filter
+	254, // 55: pedido.ExportOrdersResponse.export:type_name -> exports.ExportResponse
 	135, // 56: pedido.GetPedidoResponse.pedido:type_name -> pedido.Pedido
 	3,   // 57: pedido.GenerateFromOrcamentoRequest.type:type_name -> pedido.TipoMovimentacao
 	80,  // 58: pedido.GenerateFromOrcamentoRequest.itens_serial:type_name -> pedido.OrcamentoItemSerial
@@ -22114,46 +22128,46 @@ var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	135, // 82: pedido.DeletePaymentResponse.pedido:type_name -> pedido.Pedido
 	135, // 83: pedido.CancelPaymentResponse.pedido:type_name -> pedido.Pedido
 	135, // 84: pedido.ChangePaymentMethodResponse.pedido:type_name -> pedido.Pedido
-	248, // 85: pedido.ChangePaymentDateRequest.paid_at:type_name -> google.protobuf.Timestamp
+	249, // 85: pedido.ChangePaymentDateRequest.paid_at:type_name -> google.protobuf.Timestamp
 	135, // 86: pedido.ChangePaymentDateResponse.pedido:type_name -> pedido.Pedido
-	248, // 87: pedido.SuggestPaymentCorrectionRequest.start:type_name -> google.protobuf.Timestamp
-	248, // 88: pedido.SuggestPaymentCorrectionRequest.end:type_name -> google.protobuf.Timestamp
+	249, // 87: pedido.SuggestPaymentCorrectionRequest.start:type_name -> google.protobuf.Timestamp
+	249, // 88: pedido.SuggestPaymentCorrectionRequest.end:type_name -> google.protobuf.Timestamp
 	106, // 89: pedido.SuggestPaymentCorrectionRequest.targets:type_name -> pedido.PaymentCorrectionTarget
 	108, // 90: pedido.SuggestPaymentCorrectionResponse.summaries:type_name -> pedido.PaymentCorrectionSummary
 	109, // 91: pedido.SuggestPaymentCorrectionResponse.items:type_name -> pedido.PaymentCorrectionItem
-	248, // 92: pedido.PaymentCorrectionItem.paid_at:type_name -> google.protobuf.Timestamp
+	249, // 92: pedido.PaymentCorrectionItem.paid_at:type_name -> google.protobuf.Timestamp
 	135, // 93: pedido.EffectuatePaymentsResponse.pedido:type_name -> pedido.Pedido
-	254, // 94: pedido.SendReminderResponse.event:type_name -> pedido.PedidoEvent
+	255, // 94: pedido.SendReminderResponse.event:type_name -> pedido.PedidoEvent
 	135, // 95: pedido.AplicaTabelaPrecoResponse.pedido:type_name -> pedido.Pedido
 	135, // 96: pedido.RecalcularComissaoResponse.pedidos:type_name -> pedido.Pedido
 	120, // 97: pedido.RecalcularComissaoResponse.notices:type_name -> pedido.CommissionRecalculationNotice
-	248, // 98: pedido.Billing.next_billing_date:type_name -> google.protobuf.Timestamp
-	248, // 99: pedido.Billing.last_billing_date:type_name -> google.protobuf.Timestamp
+	249, // 98: pedido.Billing.next_billing_date:type_name -> google.protobuf.Timestamp
+	249, // 99: pedido.Billing.last_billing_date:type_name -> google.protobuf.Timestamp
 	126, // 100: pedido.Billing.auto_charge:type_name -> pedido.BillingAutoCharge
-	248, // 101: pedido.BillingAutoCharge.last_attempt_at:type_name -> google.protobuf.Timestamp
+	249, // 101: pedido.BillingAutoCharge.last_attempt_at:type_name -> google.protobuf.Timestamp
 	42,  // 102: pedido.ReportRequest.list_request:type_name -> pedido.ListPedidoRequest
 	2,   // 103: pedido.ReportRequest.reportType:type_name -> pedido.ReportType
-	255, // 104: pedido.ReportResponse.response:type_name -> report.Response
+	256, // 104: pedido.ReportResponse.response:type_name -> report.Response
 	6,   // 105: pedido.DeviceInfo.app_type:type_name -> pedido.AppType
 	5,   // 106: pedido.OriginInfo.origin_type:type_name -> pedido.Origin
-	248, // 107: pedido.OrderAcompanhamento.entered_at:type_name -> google.protobuf.Timestamp
+	249, // 107: pedido.OrderAcompanhamento.entered_at:type_name -> google.protobuf.Timestamp
 	132, // 108: pedido.SetAcompanhamentoResponse.acompanhamento:type_name -> pedido.OrderAcompanhamento
-	248, // 109: pedido.SetAcompanhamentoResponse.data_hora_entrega:type_name -> google.protobuf.Timestamp
-	248, // 110: pedido.Pedido.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 111: pedido.Pedido.updatedAt:type_name -> google.protobuf.Timestamp
-	256, // 112: pedido.Pedido.fields:type_name -> metadata.BasicFields
+	249, // 109: pedido.SetAcompanhamentoResponse.data_hora_entrega:type_name -> google.protobuf.Timestamp
+	249, // 110: pedido.Pedido.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 111: pedido.Pedido.updatedAt:type_name -> google.protobuf.Timestamp
+	257, // 112: pedido.Pedido.fields:type_name -> metadata.BasicFields
 	131, // 113: pedido.Pedido.tags:type_name -> pedido.OrderTag
-	248, // 114: pedido.Pedido.importadoEm:type_name -> google.protobuf.Timestamp
+	249, // 114: pedido.Pedido.importadoEm:type_name -> google.protobuf.Timestamp
 	174, // 115: pedido.Pedido.pessoa:type_name -> pedido.Pessoa
 	174, // 116: pedido.Pedido.vendedor:type_name -> pedido.Pessoa
-	248, // 117: pedido.Pedido.dataHoraRegistro:type_name -> google.protobuf.Timestamp
-	248, // 118: pedido.Pedido.dataHoraFechamento:type_name -> google.protobuf.Timestamp
-	248, // 119: pedido.Pedido.previsaoEntrega:type_name -> google.protobuf.Timestamp
-	248, // 120: pedido.Pedido.dataHoraInicio:type_name -> google.protobuf.Timestamp
-	248, // 121: pedido.Pedido.dataHoraEntrega:type_name -> google.protobuf.Timestamp
-	248, // 122: pedido.Pedido.nfeDataHoraEmissao:type_name -> google.protobuf.Timestamp
-	248, // 123: pedido.Pedido.nfceDataHoraEmissao:type_name -> google.protobuf.Timestamp
-	248, // 124: pedido.Pedido.cancelamentoDataHora:type_name -> google.protobuf.Timestamp
+	249, // 117: pedido.Pedido.dataHoraRegistro:type_name -> google.protobuf.Timestamp
+	249, // 118: pedido.Pedido.dataHoraFechamento:type_name -> google.protobuf.Timestamp
+	249, // 119: pedido.Pedido.previsaoEntrega:type_name -> google.protobuf.Timestamp
+	249, // 120: pedido.Pedido.dataHoraInicio:type_name -> google.protobuf.Timestamp
+	249, // 121: pedido.Pedido.dataHoraEntrega:type_name -> google.protobuf.Timestamp
+	249, // 122: pedido.Pedido.nfeDataHoraEmissao:type_name -> google.protobuf.Timestamp
+	249, // 123: pedido.Pedido.nfceDataHoraEmissao:type_name -> google.protobuf.Timestamp
+	249, // 124: pedido.Pedido.cancelamentoDataHora:type_name -> google.protobuf.Timestamp
 	167, // 125: pedido.Pedido.produtos:type_name -> pedido.Produto
 	169, // 126: pedido.Pedido.servicos:type_name -> pedido.Servico
 	172, // 127: pedido.Pedido.pagamentos:type_name -> pedido.Pagamento
@@ -22163,339 +22177,340 @@ var file_apps_vendas_pedido_pedido_proto_depIdxs = []int32{
 	185, // 131: pedido.Pedido.cashbackAplicado:type_name -> pedido.CashbackAplicadosModel
 	180, // 132: pedido.Pedido.licenciamento:type_name -> pedido.LicenciamentoModel
 	150, // 133: pedido.Pedido.os:type_name -> pedido.OrdemServico
-	257, // 134: pedido.Pedido.otica:type_name -> pedido.Otica
-	258, // 135: pedido.Pedido.farmacia:type_name -> pedido.Farmacia
+	258, // 134: pedido.Pedido.otica:type_name -> pedido.Otica
+	259, // 135: pedido.Pedido.farmacia:type_name -> pedido.Farmacia
 	186, // 136: pedido.Pedido.partnership:type_name -> pedido.Partnership
 	188, // 137: pedido.Pedido.cuponsSorteios:type_name -> pedido.CuponsSorteio
-	259, // 138: pedido.Pedido.rentCar:type_name -> rentcarmodel.Reservation
+	260, // 138: pedido.Pedido.rentCar:type_name -> rentcarmodel.Reservation
 	151, // 139: pedido.Pedido.contract:type_name -> pedido.Contract
-	250, // 140: pedido.Pedido.files:type_name -> filemanager.File
+	251, // 140: pedido.Pedido.files:type_name -> filemanager.File
 	187, // 141: pedido.Pedido.confirmation_receipt:type_name -> pedido.ConfirmationOrderReceipt
 	130, // 142: pedido.Pedido.origin:type_name -> pedido.OriginInfo
 	125, // 143: pedido.Pedido.billing:type_name -> pedido.Billing
 	226, // 144: pedido.Pedido.delivery:type_name -> pedido.DeliveryInfo
 	149, // 145: pedido.Pedido.checkout_payment_selection:type_name -> pedido.CheckoutPaymentSelection
 	175, // 146: pedido.Pedido.dfe:type_name -> pedido.Dfe
-	260, // 147: pedido.Pedido.consumption_control:type_name -> pedido.ConsumptionControl
-	254, // 148: pedido.Pedido.events:type_name -> pedido.PedidoEvent
-	248, // 149: pedido.Pedido.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	261, // 147: pedido.Pedido.consumption_control:type_name -> pedido.ConsumptionControl
+	255, // 148: pedido.Pedido.events:type_name -> pedido.PedidoEvent
+	249, // 149: pedido.Pedido.dataFimGarantia:type_name -> google.protobuf.Timestamp
 	145, // 150: pedido.Pedido.warranty:type_name -> pedido.Warranty
-	248, // 151: pedido.Pedido.recompra_em:type_name -> google.protobuf.Timestamp
-	248, // 152: pedido.Pedido.recompra_ate:type_name -> google.protobuf.Timestamp
+	249, // 151: pedido.Pedido.recompra_em:type_name -> google.protobuf.Timestamp
+	249, // 152: pedido.Pedido.recompra_ate:type_name -> google.protobuf.Timestamp
 	135, // 153: pedido.Pedido.recorrencias:type_name -> pedido.Pedido
 	144, // 154: pedido.Pedido.webhooks:type_name -> pedido.PedidoWebhook
 	132, // 155: pedido.Pedido.acompanhamento:type_name -> pedido.OrderAcompanhamento
 	183, // 156: pedido.Pedido.cupomAplicado:type_name -> pedido.CupomAplicadoModel
-	248, // 157: pedido.Pedido.validade:type_name -> google.protobuf.Timestamp
-	143, // 158: pedido.Pedido.qr_code_documento:type_name -> pedido.QrCodeDocumento
-	1,   // 159: pedido.Pedido.resposta_cliente:type_name -> pedido.RespostaCliente
-	243, // 160: pedido.Pedido.custom_fields:type_name -> pedido.Pedido.CustomFieldsEntry
-	129, // 161: pedido.Pedido.device_info:type_name -> pedido.DeviceInfo
-	7,   // 162: pedido.Pedido.sync_status:type_name -> pedido.SyncStatus
-	248, // 163: pedido.Pedido.last_synced_at:type_name -> google.protobuf.Timestamp
-	142, // 164: pedido.Pedido.customer_purchase:type_name -> pedido.CustomerPurchase
-	136, // 165: pedido.Pedido.delivery_schedule:type_name -> pedido.ScheduledDelivery
-	138, // 166: pedido.Pedido.partial_nfes:type_name -> pedido.PartialNfe
-	138, // 167: pedido.Pedido.partial_nfces:type_name -> pedido.PartialNfe
-	177, // 168: pedido.Pedido.nfe_devolucao:type_name -> pedido.Nfe
-	177, // 169: pedido.Pedido.nfce_devolucao:type_name -> pedido.Nfe
-	248, // 170: pedido.ScheduledDelivery.date:type_name -> google.protobuf.Timestamp
-	137, // 171: pedido.ScheduledDelivery.items:type_name -> pedido.ScheduledDeliveryItem
-	248, // 172: pedido.PartialNfe.issued_at:type_name -> google.protobuf.Timestamp
-	139, // 173: pedido.PartialNfe.items:type_name -> pedido.PartialNfeItem
-	136, // 174: pedido.SetDeliveryScheduleRequest.deliveries:type_name -> pedido.ScheduledDelivery
-	136, // 175: pedido.SetDeliveryScheduleResponse.deliveries:type_name -> pedido.ScheduledDelivery
-	248, // 176: pedido.PedidoWebhook.last_attempt_at:type_name -> google.protobuf.Timestamp
-	248, // 177: pedido.Warranty.active_until:type_name -> google.protobuf.Timestamp
-	148, // 178: pedido.OnlineTransactionLink.payment_methods:type_name -> pedido.PaymentMethod
-	248, // 179: pedido.OnlineTransactionLink.preferred_due_date:type_name -> google.protobuf.Timestamp
-	248, // 180: pedido.OnlineTransactionLink.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
-	248, // 181: pedido.TransactionsOnline.preferred_due_date:type_name -> google.protobuf.Timestamp
-	248, // 182: pedido.TransactionsOnline.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
-	148, // 183: pedido.TransactionsOnline.payment_methods:type_name -> pedido.PaymentMethod
-	146, // 184: pedido.TransactionsOnline.links:type_name -> pedido.OnlineTransactionLink
-	9,   // 185: pedido.CheckoutPaymentSelection.charge_mode:type_name -> pedido.CheckoutPaymentChargeMode
-	10,  // 186: pedido.CheckoutPaymentSelection.context:type_name -> pedido.CheckoutPaymentContext
-	248, // 187: pedido.CheckoutPaymentSelection.selected_at:type_name -> google.protobuf.Timestamp
-	248, // 188: pedido.OrdemServico.data_compra:type_name -> google.protobuf.Timestamp
-	11,  // 189: pedido.Contract.type:type_name -> pedido.ContractType
-	4,   // 190: pedido.Contract.recurrence_type:type_name -> pedido.RecurrenceType
-	248, // 191: pedido.Contract.recurrence_due_date:type_name -> google.protobuf.Timestamp
-	12,  // 192: pedido.Contract.status:type_name -> pedido.ContractStatus
-	244, // 193: pedido.Contract.last_access:type_name -> pedido.Contract.LastAccess
-	248, // 194: pedido.Contract.start_date:type_name -> google.protobuf.Timestamp
-	248, // 195: pedido.Contract.released_at:type_name -> google.protobuf.Timestamp
-	248, // 196: pedido.Contract.previous_due_date:type_name -> google.protobuf.Timestamp
-	248, // 197: pedido.Contract.released_until:type_name -> google.protobuf.Timestamp
-	248, // 198: pedido.Contract.trial_ends_at:type_name -> google.protobuf.Timestamp
-	152, // 199: pedido.Contract.readjustment:type_name -> pedido.ContractReadjustment
-	156, // 200: pedido.Contract.readjustment_applied:type_name -> pedido.ContractReadjustmentApplied
-	248, // 201: pedido.Contract.due_date:type_name -> google.protobuf.Timestamp
-	153, // 202: pedido.Contract.services_change:type_name -> pedido.ContractServicesChange
-	248, // 203: pedido.Contract.canceled_at:type_name -> google.protobuf.Timestamp
-	261, // 204: pedido.ContractReadjustment.type:type_name -> readjustmentplan.TipoReajuste
-	248, // 205: pedido.ContractReadjustment.next_date:type_name -> google.protobuf.Timestamp
-	248, // 206: pedido.ContractReadjustment.notice_sent_for:type_name -> google.protobuf.Timestamp
-	248, // 207: pedido.ContractReadjustment.reminder_sent_for:type_name -> google.protobuf.Timestamp
-	248, // 208: pedido.ContractReadjustment.last_date:type_name -> google.protobuf.Timestamp
-	169, // 209: pedido.ContractServicesChange.servicos:type_name -> pedido.Servico
-	248, // 210: pedido.ContractServicesChange.effective_at:type_name -> google.protobuf.Timestamp
-	248, // 211: pedido.ContractServicesChange.changed_at:type_name -> google.protobuf.Timestamp
-	4,   // 212: pedido.ContractServicesChange.recurrence_type:type_name -> pedido.RecurrenceType
-	169, // 213: pedido.ChangeContractServicesRequest.servicos:type_name -> pedido.Servico
-	4,   // 214: pedido.ChangeContractServicesRequest.recurrence_type:type_name -> pedido.RecurrenceType
-	153, // 215: pedido.ChangeContractServicesResponse.change:type_name -> pedido.ContractServicesChange
-	248, // 216: pedido.ContractReadjustmentApplied.date:type_name -> google.protobuf.Timestamp
-	12,  // 217: pedido.ChangeContractStatusRequest.status:type_name -> pedido.ContractStatus
-	135, // 218: pedido.ChangeContractStatusResponse.pedido:type_name -> pedido.Pedido
-	248, // 219: pedido.ReleaseCycleRequest.released_until:type_name -> google.protobuf.Timestamp
-	135, // 220: pedido.ReleaseCycleResponse.pedido:type_name -> pedido.Pedido
-	135, // 221: pedido.ExtendTrialResponse.pedido:type_name -> pedido.Pedido
-	248, // 222: pedido.AdjustDueDateRequest.due_date:type_name -> google.protobuf.Timestamp
-	135, // 223: pedido.AdjustDueDateResponse.pedido:type_name -> pedido.Pedido
-	248, // 224: pedido.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
-	248, // 225: pedido.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
-	248, // 226: pedido.Produto.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 227: pedido.Produto.updatedAt:type_name -> google.protobuf.Timestamp
-	182, // 228: pedido.Produto.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
-	167, // 229: pedido.Produto.composicao:type_name -> pedido.Produto
-	165, // 230: pedido.Produto.batch:type_name -> pedido.BatchInfo
-	248, // 231: pedido.Produto.review_date:type_name -> google.protobuf.Timestamp
-	166, // 232: pedido.Produto.serial:type_name -> pedido.SerialInfo
-	248, // 233: pedido.Produto.dataFimGarantia:type_name -> google.protobuf.Timestamp
-	248, // 234: pedido.Produto.recompra_em:type_name -> google.protobuf.Timestamp
-	170, // 235: pedido.Produto.servico_nfse:type_name -> pedido.ProdutoServicoNfse
-	8,   // 236: pedido.Produto.tipoGarantia:type_name -> pedido.TipoGarantia
-	168, // 237: pedido.Produto.producao:type_name -> pedido.ItemProducao
-	248, // 238: pedido.ItemProducao.dataHoraEnvio:type_name -> google.protobuf.Timestamp
-	248, // 239: pedido.ItemProducao.dataHoraImpressao:type_name -> google.protobuf.Timestamp
-	248, // 240: pedido.ItemProducao.dataHoraEntrega:type_name -> google.protobuf.Timestamp
-	248, // 241: pedido.Servico.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 242: pedido.Servico.updatedAt:type_name -> google.protobuf.Timestamp
-	182, // 243: pedido.Servico.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
-	171, // 244: pedido.Servico.composicao:type_name -> pedido.ComposicaoServico
-	248, // 245: pedido.Servico.dataFimGarantia:type_name -> google.protobuf.Timestamp
-	13,  // 246: pedido.Servico.categoria:type_name -> pedido.ServicoCategoria
-	248, // 247: pedido.Servico.hora_inicio:type_name -> google.protobuf.Timestamp
-	248, // 248: pedido.Servico.hora_fim:type_name -> google.protobuf.Timestamp
-	248, // 249: pedido.Servico.recompra_em:type_name -> google.protobuf.Timestamp
-	248, // 250: pedido.Servico.discount_until:type_name -> google.protobuf.Timestamp
-	248, // 251: pedido.Pagamento.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 252: pedido.Pagamento.updatedAt:type_name -> google.protobuf.Timestamp
-	173, // 253: pedido.Pagamento.parcelas:type_name -> pedido.Parcelas
-	248, // 254: pedido.Pagamento.dataHoraCancelamento:type_name -> google.protobuf.Timestamp
-	18,  // 255: pedido.Pagamento.origin:type_name -> pedido.Pagamento.paymentOrigin
-	248, // 256: pedido.Parcelas.vencimento:type_name -> google.protobuf.Timestamp
-	172, // 257: pedido.Parcelas.pedidoPagamento:type_name -> pedido.Pagamento
-	177, // 258: pedido.Dfe.nfe:type_name -> pedido.Nfe
-	178, // 259: pedido.Dfe.nfce:type_name -> pedido.Nfce
-	179, // 260: pedido.Dfe.nfse:type_name -> pedido.Nfse
-	176, // 261: pedido.Dfe.emissao_automatica:type_name -> pedido.EmissaoAutomatica
-	14,  // 262: pedido.EmissaoAutomatica.momento:type_name -> pedido.MomentoEmissao
-	248, // 263: pedido.Nfe.dataHoraEmissao:type_name -> google.protobuf.Timestamp
-	245, // 264: pedido.LicenciamentoModel.ultimoAcesso:type_name -> pedido.LicenciamentoModel.UltimoAcesso
-	248, // 265: pedido.PedidoVinculado.data:type_name -> google.protobuf.Timestamp
-	248, // 266: pedido.DescontoAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 267: pedido.DescontoAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
-	184, // 268: pedido.DescontoAplicadosModel.itens:type_name -> pedido.DescontoItemAplicado
-	248, // 269: pedido.CupomAplicadoModel.aplicadoEm:type_name -> google.protobuf.Timestamp
-	184, // 270: pedido.CupomAplicadoModel.itens:type_name -> pedido.DescontoItemAplicado
-	248, // 271: pedido.CashbackAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
-	248, // 272: pedido.CashbackAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
-	248, // 273: pedido.ConfirmationOrderReceipt.date_time:type_name -> google.protobuf.Timestamp
-	15,  // 274: pedido.DfeDanfeRequest.format:type_name -> pedido.DanfeFormat
-	255, // 275: pedido.DfeDanfeResponse.response:type_name -> report.Response
-	135, // 276: pedido.LeDocumentoIaResponse.pedido:type_name -> pedido.Pedido
-	135, // 277: pedido.ImportRequest.orders:type_name -> pedido.Pedido
-	262, // 278: pedido.ImportResponse.report:type_name -> imports.ImportResponse
-	135, // 279: pedido.SendPaymentLinkRequest.pedidos:type_name -> pedido.Pedido
-	263, // 280: pedido.SimulaClienteSemComprarRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
-	198, // 281: pedido.SimulaClienteSemComprarResponse.clientes:type_name -> pedido.SimulaClienteSemComprarItem
-	248, // 282: pedido.SimulaClienteSemComprarItem.ultima_venda:type_name -> google.protobuf.Timestamp
-	264, // 283: pedido.SimulaCobrancaRequest.billing_plan:type_name -> billingplan.BillingPlan
-	248, // 284: pedido.SimulaCobrancaRequest.data:type_name -> google.protobuf.Timestamp
-	201, // 285: pedido.SimulaCobrancaResponse.itens:type_name -> pedido.SimulaCobrancaItem
-	248, // 286: pedido.SimulaCobrancaResponse.data:type_name -> google.protobuf.Timestamp
-	248, // 287: pedido.SimulaCobrancaItem.referencia:type_name -> google.protobuf.Timestamp
-	135, // 288: pedido.SendPaymentLinkResponse.pedidos:type_name -> pedido.Pedido
-	206, // 289: pedido.SendPaymentLinkResponse.whatsapp_web:type_name -> pedido.WhatsappWebEnvio
-	205, // 290: pedido.GenerateBoletosResponse.boletos:type_name -> pedido.GeneratedBoleto
-	135, // 291: pedido.MesclaPedidosResponse.pedido:type_name -> pedido.Pedido
-	181, // 292: pedido.AddPedidoVinculadoRequest.pedido_vinculado:type_name -> pedido.PedidoVinculado
-	135, // 293: pedido.AddPedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
-	135, // 294: pedido.DeletePedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
-	214, // 295: pedido.EnviaNFeRequest.items:type_name -> pedido.EnviaNFeItem
-	135, // 296: pedido.EnviaNFeResponse.pedido:type_name -> pedido.Pedido
-	135, // 297: pedido.SincronizaNFeResponse.pedido:type_name -> pedido.Pedido
-	135, // 298: pedido.SincronizaPessoaResponse.pedido:type_name -> pedido.Pedido
-	135, // 299: pedido.VinculoNfManualResponse.pedido:type_name -> pedido.Pedido
-	255, // 300: pedido.PrintPedidoResponse.response:type_name -> report.Response
-	16,  // 301: pedido.DeliveryInfo.delivery_method:type_name -> pedido.DeliveryMethod
-	248, // 302: pedido.DeliveryInfo.estimated_delivery_date:type_name -> google.protobuf.Timestamp
-	227, // 303: pedido.DeliveryInfo.status_history:type_name -> pedido.DeliveryStatusHistory
-	228, // 304: pedido.DeliveryInfo.address:type_name -> pedido.DeliveryAddress
-	248, // 305: pedido.DeliveryInfo.pickup_scheduled_date:type_name -> google.protobuf.Timestamp
-	248, // 306: pedido.DeliveryStatusHistory.timestamp:type_name -> google.protobuf.Timestamp
-	135, // 307: pedido.ReorderItemsResponse.pedido:type_name -> pedido.Pedido
-	232, // 308: pedido.DashboardGrupoResponse.empresas:type_name -> pedido.ResumoVendasEmpresa
-	232, // 309: pedido.DashboardGrupoResponse.total:type_name -> pedido.ResumoVendasEmpresa
-	248, // 310: pedido.DashboardOrcamentosRequest.from:type_name -> google.protobuf.Timestamp
-	248, // 311: pedido.DashboardOrcamentosRequest.to:type_name -> google.protobuf.Timestamp
-	235, // 312: pedido.DashboardOrcamentosResponse.totais:type_name -> pedido.DashboardOrcamentosTotais
-	236, // 313: pedido.DashboardOrcamentosResponse.vendedores:type_name -> pedido.DashboardOrcamentosGrupo
-	236, // 314: pedido.DashboardOrcamentosResponse.motivos_perda:type_name -> pedido.DashboardOrcamentosGrupo
-	236, // 315: pedido.DashboardOrcamentosResponse.respostas:type_name -> pedido.DashboardOrcamentosGrupo
-	236, // 316: pedido.DashboardOrcamentosResponse.idades:type_name -> pedido.DashboardOrcamentosGrupo
-	236, // 317: pedido.DashboardOrcamentosResponse.clientes:type_name -> pedido.DashboardOrcamentosGrupo
-	237, // 318: pedido.DashboardOrcamentosResponse.periodos:type_name -> pedido.DashboardOrcamentosPeriodo
-	248, // 319: pedido.FaixaResumoVendas.inicio:type_name -> google.protobuf.Timestamp
-	248, // 320: pedido.FaixaResumoVendas.fim:type_name -> google.protobuf.Timestamp
-	239, // 321: pedido.ResumoVendasPorVendedorRequest.faixas:type_name -> pedido.FaixaResumoVendas
-	17,  // 322: pedido.ResumoVendasPorVendedorRequest.base:type_name -> pedido.BaseApuracao
-	241, // 323: pedido.ResumoVendasPorVendedorResponse.totais:type_name -> pedido.TotalVendasVendedor
-	248, // 324: pedido.Contract.LastAccess.last_date:type_name -> google.protobuf.Timestamp
-	248, // 325: pedido.LicenciamentoModel.UltimoAcesso.lastDate:type_name -> google.protobuf.Timestamp
-	36,  // 326: pedido.PedidoService.Create:input_type -> pedido.CreatePedidoRequest
-	36,  // 327: pedido.PedidoService.CreateValidated:input_type -> pedido.CreatePedidoRequest
-	191, // 328: pedido.PedidoService.LeDocumentoIa:input_type -> pedido.LeDocumentoIaRequest
-	38,  // 329: pedido.PedidoService.Update:input_type -> pedido.UpdatePedidoRequest
-	133, // 330: pedido.PedidoService.SetAcompanhamento:input_type -> pedido.SetAcompanhamentoRequest
-	229, // 331: pedido.PedidoService.ReorderItems:input_type -> pedido.ReorderItemsRequest
-	40,  // 332: pedido.PedidoService.Delete:input_type -> pedido.DeletePedidoRequest
-	77,  // 333: pedido.PedidoService.Get:input_type -> pedido.GetPedidoRequest
-	42,  // 334: pedido.PedidoService.List:input_type -> pedido.ListPedidoRequest
-	127, // 335: pedido.PedidoService.Report:input_type -> pedido.ReportRequest
-	222, // 336: pedido.PedidoService.Print:input_type -> pedido.PrintPedidoRequest
-	79,  // 337: pedido.PedidoService.GenerateFromOrcamento:input_type -> pedido.GenerateFromOrcamentoRequest
-	43,  // 338: pedido.PedidoService.Cancel:input_type -> pedido.CancelPedidoRequest
-	47,  // 339: pedido.PedidoService.Clone:input_type -> pedido.ClonePedidoRequest
-	49,  // 340: pedido.PedidoService.ListRepurchases:input_type -> pedido.ListRepurchasesRequest
-	53,  // 341: pedido.PedidoService.SendRepurchaseReminder:input_type -> pedido.SendRepurchaseReminderRequest
-	55,  // 342: pedido.PedidoService.DismissRepurchaseReminder:input_type -> pedido.DismissRepurchaseReminderRequest
-	57,  // 343: pedido.PedidoService.PostponeRepurchaseReminder:input_type -> pedido.PostponeRepurchaseReminderRequest
-	59,  // 344: pedido.PedidoService.ReactivateRepurchaseReminder:input_type -> pedido.ReactivateRepurchaseReminderRequest
-	63,  // 345: pedido.PedidoService.PreviewRepurchaseReminder:input_type -> pedido.PreviewRepurchaseReminderRequest
-	61,  // 346: pedido.PedidoService.SuggestRepurchaseDays:input_type -> pedido.SuggestRepurchaseDaysRequest
-	83,  // 347: pedido.PedidoService.AddProduct:input_type -> pedido.AddProductRequest
-	85,  // 348: pedido.PedidoService.UpdateProduct:input_type -> pedido.UpdateProductRequest
-	87,  // 349: pedido.PedidoService.DeleteProduct:input_type -> pedido.DeleteProductRequest
-	89,  // 350: pedido.PedidoService.AddService:input_type -> pedido.AddServiceRequest
-	91,  // 351: pedido.PedidoService.UpdateService:input_type -> pedido.UpdateServiceRequest
-	93,  // 352: pedido.PedidoService.DeleteService:input_type -> pedido.DeleteServiceRequest
-	95,  // 353: pedido.PedidoService.AddPayment:input_type -> pedido.AddPaymentRequest
-	97,  // 354: pedido.PedidoService.DeletePayment:input_type -> pedido.DeletePaymentRequest
-	99,  // 355: pedido.PedidoService.CancelPayment:input_type -> pedido.CancelPaymentRequest
-	101, // 356: pedido.PedidoService.ChangePaymentMethod:input_type -> pedido.ChangePaymentMethodRequest
-	103, // 357: pedido.PedidoService.ChangePaymentDate:input_type -> pedido.ChangePaymentDateRequest
-	105, // 358: pedido.PedidoService.SuggestPaymentCorrection:input_type -> pedido.SuggestPaymentCorrectionRequest
-	110, // 359: pedido.PedidoService.EffectuatePayments:input_type -> pedido.EffectuatePaymentsRequest
-	112, // 360: pedido.PedidoService.SendByEmail:input_type -> pedido.SendByEmailRequest
-	116, // 361: pedido.PedidoService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
-	189, // 362: pedido.PedidoService.DfeDanfe:input_type -> pedido.DfeDanfeRequest
-	193, // 363: pedido.PedidoService.Import:input_type -> pedido.ImportRequest
-	207, // 364: pedido.PedidoService.MesclaPedidos:input_type -> pedido.MesclaPedidosRequest
-	209, // 365: pedido.PedidoService.AddPedidoVinculado:input_type -> pedido.AddPedidoVinculadoRequest
-	211, // 366: pedido.PedidoService.DeletePedidoVinculado:input_type -> pedido.DeletePedidoVinculadoRequest
-	213, // 367: pedido.PedidoService.EnviaNFe:input_type -> pedido.EnviaNFeRequest
-	140, // 368: pedido.PedidoService.SetDeliverySchedule:input_type -> pedido.SetDeliveryScheduleRequest
-	216, // 369: pedido.PedidoService.SincronizaNFe:input_type -> pedido.SincronizaNFeRequest
-	218, // 370: pedido.PedidoService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
-	220, // 371: pedido.PedidoService.VinculaNFManual:input_type -> pedido.VinculoNfManualRequest
-	44,  // 372: pedido.PedidoService.CreateFromAgendaEvent:input_type -> pedido.CreateFromAgendaEventRequest
-	195, // 373: pedido.PedidoService.SendPaymentLink:input_type -> pedido.SendPaymentLinkRequest
-	199, // 374: pedido.PedidoService.SimulaCobranca:input_type -> pedido.SimulaCobrancaRequest
-	196, // 375: pedido.PedidoService.SimulaClienteSemComprar:input_type -> pedido.SimulaClienteSemComprarRequest
-	224, // 376: pedido.PedidoService.CorrecaoMovimentacao:input_type -> pedido.CorrecaoMovimentacaoRequest
-	65,  // 377: pedido.PedidoService.ConfirmOrderReceipt:input_type -> pedido.ConfirmOrderReceiptRequest
-	67,  // 378: pedido.PedidoService.AddFiles:input_type -> pedido.AddFilesRequest
-	69,  // 379: pedido.PedidoService.RemoveFiles:input_type -> pedido.RemoveFilesRequest
-	71,  // 380: pedido.PedidoService.SetFileApproval:input_type -> pedido.SetFileApprovalRequest
-	73,  // 381: pedido.PedidoService.Export:input_type -> pedido.ExportOrdersRequest
-	75,  // 382: pedido.PedidoService.SendReviewEmail:input_type -> pedido.SendReviewEmailRequest
-	33,  // 383: pedido.PedidoService.WarrantyDashboard:input_type -> pedido.WarrantyDashboardRequest
-	118, // 384: pedido.PedidoService.RecalcularComissao:input_type -> pedido.RecalcularComissaoRequest
-	121, // 385: pedido.PedidoService.Renumber:input_type -> pedido.RenumberRequest
-	123, // 386: pedido.PedidoService.RecalculateItemCost:input_type -> pedido.RecalculateItemCostRequest
-	23,  // 387: pedido.PedidoService.EnviarProducao:input_type -> pedido.EnviarProducaoRequest
-	29,  // 388: pedido.PedidoService.ConfirmarImpressaoProducao:input_type -> pedido.ConfirmarImpressaoProducaoRequest
-	31,  // 389: pedido.PedidoService.MarcarItemEntregue:input_type -> pedido.MarcarItemEntregueRequest
-	20,  // 390: pedido.PedidoService.GetQuickProdutos:input_type -> pedido.GetQuickProdutosRequest
-	231, // 391: pedido.PedidoService.DashboardGrupo:input_type -> pedido.DashboardGrupoRequest
-	19,  // 392: pedido.PedidoService.Dashboard:input_type -> pedido.DashboardVendasRequest
-	240, // 393: pedido.PedidoService.ResumoVendasPorVendedor:input_type -> pedido.ResumoVendasPorVendedorRequest
-	37,  // 394: pedido.PedidoService.Create:output_type -> pedido.CreatePedidoResponse
-	37,  // 395: pedido.PedidoService.CreateValidated:output_type -> pedido.CreatePedidoResponse
-	192, // 396: pedido.PedidoService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
-	39,  // 397: pedido.PedidoService.Update:output_type -> pedido.UpdatePedidoResponse
-	134, // 398: pedido.PedidoService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
-	230, // 399: pedido.PedidoService.ReorderItems:output_type -> pedido.ReorderItemsResponse
-	41,  // 400: pedido.PedidoService.Delete:output_type -> pedido.DeletePedidoResponse
-	78,  // 401: pedido.PedidoService.Get:output_type -> pedido.GetPedidoResponse
-	82,  // 402: pedido.PedidoService.List:output_type -> pedido.ListPedidoResponse
-	128, // 403: pedido.PedidoService.Report:output_type -> pedido.ReportResponse
-	223, // 404: pedido.PedidoService.Print:output_type -> pedido.PrintPedidoResponse
-	81,  // 405: pedido.PedidoService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
-	46,  // 406: pedido.PedidoService.Cancel:output_type -> pedido.CancelPedidoResponse
-	48,  // 407: pedido.PedidoService.Clone:output_type -> pedido.ClonePedidoResponse
-	50,  // 408: pedido.PedidoService.ListRepurchases:output_type -> pedido.ListRepurchasesResponse
-	54,  // 409: pedido.PedidoService.SendRepurchaseReminder:output_type -> pedido.SendRepurchaseReminderResponse
-	56,  // 410: pedido.PedidoService.DismissRepurchaseReminder:output_type -> pedido.DismissRepurchaseReminderResponse
-	58,  // 411: pedido.PedidoService.PostponeRepurchaseReminder:output_type -> pedido.PostponeRepurchaseReminderResponse
-	60,  // 412: pedido.PedidoService.ReactivateRepurchaseReminder:output_type -> pedido.ReactivateRepurchaseReminderResponse
-	64,  // 413: pedido.PedidoService.PreviewRepurchaseReminder:output_type -> pedido.PreviewRepurchaseReminderResponse
-	62,  // 414: pedido.PedidoService.SuggestRepurchaseDays:output_type -> pedido.SuggestRepurchaseDaysResponse
-	84,  // 415: pedido.PedidoService.AddProduct:output_type -> pedido.AddProductResponse
-	86,  // 416: pedido.PedidoService.UpdateProduct:output_type -> pedido.UpdateProductResponse
-	88,  // 417: pedido.PedidoService.DeleteProduct:output_type -> pedido.DeleteProductResponse
-	90,  // 418: pedido.PedidoService.AddService:output_type -> pedido.AddServiceResponse
-	92,  // 419: pedido.PedidoService.UpdateService:output_type -> pedido.UpdateServiceResponse
-	94,  // 420: pedido.PedidoService.DeleteService:output_type -> pedido.DeleteServiceResponse
-	96,  // 421: pedido.PedidoService.AddPayment:output_type -> pedido.AddPaymentResponse
-	98,  // 422: pedido.PedidoService.DeletePayment:output_type -> pedido.DeletePaymentResponse
-	100, // 423: pedido.PedidoService.CancelPayment:output_type -> pedido.CancelPaymentResponse
-	102, // 424: pedido.PedidoService.ChangePaymentMethod:output_type -> pedido.ChangePaymentMethodResponse
-	104, // 425: pedido.PedidoService.ChangePaymentDate:output_type -> pedido.ChangePaymentDateResponse
-	107, // 426: pedido.PedidoService.SuggestPaymentCorrection:output_type -> pedido.SuggestPaymentCorrectionResponse
-	111, // 427: pedido.PedidoService.EffectuatePayments:output_type -> pedido.EffectuatePaymentsResponse
-	113, // 428: pedido.PedidoService.SendByEmail:output_type -> pedido.SendByEmailResponse
-	117, // 429: pedido.PedidoService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
-	190, // 430: pedido.PedidoService.DfeDanfe:output_type -> pedido.DfeDanfeResponse
-	194, // 431: pedido.PedidoService.Import:output_type -> pedido.ImportResponse
-	208, // 432: pedido.PedidoService.MesclaPedidos:output_type -> pedido.MesclaPedidosResponse
-	210, // 433: pedido.PedidoService.AddPedidoVinculado:output_type -> pedido.AddPedidoVinculadoResponse
-	212, // 434: pedido.PedidoService.DeletePedidoVinculado:output_type -> pedido.DeletePedidoVinculadoResponse
-	215, // 435: pedido.PedidoService.EnviaNFe:output_type -> pedido.EnviaNFeResponse
-	141, // 436: pedido.PedidoService.SetDeliverySchedule:output_type -> pedido.SetDeliveryScheduleResponse
-	217, // 437: pedido.PedidoService.SincronizaNFe:output_type -> pedido.SincronizaNFeResponse
-	219, // 438: pedido.PedidoService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
-	221, // 439: pedido.PedidoService.VinculaNFManual:output_type -> pedido.VinculoNfManualResponse
-	45,  // 440: pedido.PedidoService.CreateFromAgendaEvent:output_type -> pedido.CreateFromAgendaEventResponse
-	202, // 441: pedido.PedidoService.SendPaymentLink:output_type -> pedido.SendPaymentLinkResponse
-	200, // 442: pedido.PedidoService.SimulaCobranca:output_type -> pedido.SimulaCobrancaResponse
-	197, // 443: pedido.PedidoService.SimulaClienteSemComprar:output_type -> pedido.SimulaClienteSemComprarResponse
-	225, // 444: pedido.PedidoService.CorrecaoMovimentacao:output_type -> pedido.CorrecaoMovimentacaoResponse
-	66,  // 445: pedido.PedidoService.ConfirmOrderReceipt:output_type -> pedido.ConfirmOrderReceiptResponse
-	68,  // 446: pedido.PedidoService.AddFiles:output_type -> pedido.AddFilesResponse
-	70,  // 447: pedido.PedidoService.RemoveFiles:output_type -> pedido.RemoveFilesResponse
-	72,  // 448: pedido.PedidoService.SetFileApproval:output_type -> pedido.SetFileApprovalResponse
-	74,  // 449: pedido.PedidoService.Export:output_type -> pedido.ExportOrdersResponse
-	76,  // 450: pedido.PedidoService.SendReviewEmail:output_type -> pedido.SendReviewEmailResponse
-	35,  // 451: pedido.PedidoService.WarrantyDashboard:output_type -> pedido.WarrantyDashboardResponse
-	119, // 452: pedido.PedidoService.RecalcularComissao:output_type -> pedido.RecalcularComissaoResponse
-	122, // 453: pedido.PedidoService.Renumber:output_type -> pedido.RenumberResponse
-	124, // 454: pedido.PedidoService.RecalculateItemCost:output_type -> pedido.RecalculateItemCostResponse
-	27,  // 455: pedido.PedidoService.EnviarProducao:output_type -> pedido.EnviarProducaoResponse
-	30,  // 456: pedido.PedidoService.ConfirmarImpressaoProducao:output_type -> pedido.ConfirmarImpressaoProducaoResponse
-	32,  // 457: pedido.PedidoService.MarcarItemEntregue:output_type -> pedido.MarcarItemEntregueResponse
-	22,  // 458: pedido.PedidoService.GetQuickProdutos:output_type -> pedido.GetQuickProdutosResponse
-	233, // 459: pedido.PedidoService.DashboardGrupo:output_type -> pedido.DashboardGrupoResponse
-	265, // 460: pedido.PedidoService.Dashboard:output_type -> google.protobuf.Struct
-	242, // 461: pedido.PedidoService.ResumoVendasPorVendedor:output_type -> pedido.ResumoVendasPorVendedorResponse
-	394, // [394:462] is the sub-list for method output_type
-	326, // [326:394] is the sub-list for method input_type
-	326, // [326:326] is the sub-list for extension type_name
-	326, // [326:326] is the sub-list for extension extendee
-	0,   // [0:326] is the sub-list for field type_name
+	243, // 157: pedido.Pedido.metadata:type_name -> pedido.Pedido.MetadataEntry
+	249, // 158: pedido.Pedido.validade:type_name -> google.protobuf.Timestamp
+	143, // 159: pedido.Pedido.qr_code_documento:type_name -> pedido.QrCodeDocumento
+	1,   // 160: pedido.Pedido.resposta_cliente:type_name -> pedido.RespostaCliente
+	244, // 161: pedido.Pedido.custom_fields:type_name -> pedido.Pedido.CustomFieldsEntry
+	129, // 162: pedido.Pedido.device_info:type_name -> pedido.DeviceInfo
+	7,   // 163: pedido.Pedido.sync_status:type_name -> pedido.SyncStatus
+	249, // 164: pedido.Pedido.last_synced_at:type_name -> google.protobuf.Timestamp
+	142, // 165: pedido.Pedido.customer_purchase:type_name -> pedido.CustomerPurchase
+	136, // 166: pedido.Pedido.delivery_schedule:type_name -> pedido.ScheduledDelivery
+	138, // 167: pedido.Pedido.partial_nfes:type_name -> pedido.PartialNfe
+	138, // 168: pedido.Pedido.partial_nfces:type_name -> pedido.PartialNfe
+	177, // 169: pedido.Pedido.nfe_devolucao:type_name -> pedido.Nfe
+	177, // 170: pedido.Pedido.nfce_devolucao:type_name -> pedido.Nfe
+	249, // 171: pedido.ScheduledDelivery.date:type_name -> google.protobuf.Timestamp
+	137, // 172: pedido.ScheduledDelivery.items:type_name -> pedido.ScheduledDeliveryItem
+	249, // 173: pedido.PartialNfe.issued_at:type_name -> google.protobuf.Timestamp
+	139, // 174: pedido.PartialNfe.items:type_name -> pedido.PartialNfeItem
+	136, // 175: pedido.SetDeliveryScheduleRequest.deliveries:type_name -> pedido.ScheduledDelivery
+	136, // 176: pedido.SetDeliveryScheduleResponse.deliveries:type_name -> pedido.ScheduledDelivery
+	249, // 177: pedido.PedidoWebhook.last_attempt_at:type_name -> google.protobuf.Timestamp
+	249, // 178: pedido.Warranty.active_until:type_name -> google.protobuf.Timestamp
+	148, // 179: pedido.OnlineTransactionLink.payment_methods:type_name -> pedido.PaymentMethod
+	249, // 180: pedido.OnlineTransactionLink.preferred_due_date:type_name -> google.protobuf.Timestamp
+	249, // 181: pedido.OnlineTransactionLink.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
+	249, // 182: pedido.TransactionsOnline.preferred_due_date:type_name -> google.protobuf.Timestamp
+	249, // 183: pedido.TransactionsOnline.payment_link_expiration_date:type_name -> google.protobuf.Timestamp
+	148, // 184: pedido.TransactionsOnline.payment_methods:type_name -> pedido.PaymentMethod
+	146, // 185: pedido.TransactionsOnline.links:type_name -> pedido.OnlineTransactionLink
+	9,   // 186: pedido.CheckoutPaymentSelection.charge_mode:type_name -> pedido.CheckoutPaymentChargeMode
+	10,  // 187: pedido.CheckoutPaymentSelection.context:type_name -> pedido.CheckoutPaymentContext
+	249, // 188: pedido.CheckoutPaymentSelection.selected_at:type_name -> google.protobuf.Timestamp
+	249, // 189: pedido.OrdemServico.data_compra:type_name -> google.protobuf.Timestamp
+	11,  // 190: pedido.Contract.type:type_name -> pedido.ContractType
+	4,   // 191: pedido.Contract.recurrence_type:type_name -> pedido.RecurrenceType
+	249, // 192: pedido.Contract.recurrence_due_date:type_name -> google.protobuf.Timestamp
+	12,  // 193: pedido.Contract.status:type_name -> pedido.ContractStatus
+	245, // 194: pedido.Contract.last_access:type_name -> pedido.Contract.LastAccess
+	249, // 195: pedido.Contract.start_date:type_name -> google.protobuf.Timestamp
+	249, // 196: pedido.Contract.released_at:type_name -> google.protobuf.Timestamp
+	249, // 197: pedido.Contract.previous_due_date:type_name -> google.protobuf.Timestamp
+	249, // 198: pedido.Contract.released_until:type_name -> google.protobuf.Timestamp
+	249, // 199: pedido.Contract.trial_ends_at:type_name -> google.protobuf.Timestamp
+	152, // 200: pedido.Contract.readjustment:type_name -> pedido.ContractReadjustment
+	156, // 201: pedido.Contract.readjustment_applied:type_name -> pedido.ContractReadjustmentApplied
+	249, // 202: pedido.Contract.due_date:type_name -> google.protobuf.Timestamp
+	153, // 203: pedido.Contract.services_change:type_name -> pedido.ContractServicesChange
+	249, // 204: pedido.Contract.canceled_at:type_name -> google.protobuf.Timestamp
+	262, // 205: pedido.ContractReadjustment.type:type_name -> readjustmentplan.TipoReajuste
+	249, // 206: pedido.ContractReadjustment.next_date:type_name -> google.protobuf.Timestamp
+	249, // 207: pedido.ContractReadjustment.notice_sent_for:type_name -> google.protobuf.Timestamp
+	249, // 208: pedido.ContractReadjustment.reminder_sent_for:type_name -> google.protobuf.Timestamp
+	249, // 209: pedido.ContractReadjustment.last_date:type_name -> google.protobuf.Timestamp
+	169, // 210: pedido.ContractServicesChange.servicos:type_name -> pedido.Servico
+	249, // 211: pedido.ContractServicesChange.effective_at:type_name -> google.protobuf.Timestamp
+	249, // 212: pedido.ContractServicesChange.changed_at:type_name -> google.protobuf.Timestamp
+	4,   // 213: pedido.ContractServicesChange.recurrence_type:type_name -> pedido.RecurrenceType
+	169, // 214: pedido.ChangeContractServicesRequest.servicos:type_name -> pedido.Servico
+	4,   // 215: pedido.ChangeContractServicesRequest.recurrence_type:type_name -> pedido.RecurrenceType
+	153, // 216: pedido.ChangeContractServicesResponse.change:type_name -> pedido.ContractServicesChange
+	249, // 217: pedido.ContractReadjustmentApplied.date:type_name -> google.protobuf.Timestamp
+	12,  // 218: pedido.ChangeContractStatusRequest.status:type_name -> pedido.ContractStatus
+	135, // 219: pedido.ChangeContractStatusResponse.pedido:type_name -> pedido.Pedido
+	249, // 220: pedido.ReleaseCycleRequest.released_until:type_name -> google.protobuf.Timestamp
+	135, // 221: pedido.ReleaseCycleResponse.pedido:type_name -> pedido.Pedido
+	135, // 222: pedido.ExtendTrialResponse.pedido:type_name -> pedido.Pedido
+	249, // 223: pedido.AdjustDueDateRequest.due_date:type_name -> google.protobuf.Timestamp
+	135, // 224: pedido.AdjustDueDateResponse.pedido:type_name -> pedido.Pedido
+	249, // 225: pedido.BatchInfo.expiration_date:type_name -> google.protobuf.Timestamp
+	249, // 226: pedido.BatchInfo.manufacturing_date:type_name -> google.protobuf.Timestamp
+	249, // 227: pedido.Produto.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 228: pedido.Produto.updatedAt:type_name -> google.protobuf.Timestamp
+	182, // 229: pedido.Produto.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
+	167, // 230: pedido.Produto.composicao:type_name -> pedido.Produto
+	165, // 231: pedido.Produto.batch:type_name -> pedido.BatchInfo
+	249, // 232: pedido.Produto.review_date:type_name -> google.protobuf.Timestamp
+	166, // 233: pedido.Produto.serial:type_name -> pedido.SerialInfo
+	249, // 234: pedido.Produto.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	249, // 235: pedido.Produto.recompra_em:type_name -> google.protobuf.Timestamp
+	170, // 236: pedido.Produto.servico_nfse:type_name -> pedido.ProdutoServicoNfse
+	8,   // 237: pedido.Produto.tipoGarantia:type_name -> pedido.TipoGarantia
+	168, // 238: pedido.Produto.producao:type_name -> pedido.ItemProducao
+	249, // 239: pedido.ItemProducao.dataHoraEnvio:type_name -> google.protobuf.Timestamp
+	249, // 240: pedido.ItemProducao.dataHoraImpressao:type_name -> google.protobuf.Timestamp
+	249, // 241: pedido.ItemProducao.dataHoraEntrega:type_name -> google.protobuf.Timestamp
+	249, // 242: pedido.Servico.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 243: pedido.Servico.updatedAt:type_name -> google.protobuf.Timestamp
+	182, // 244: pedido.Servico.descontoAplicado:type_name -> pedido.DescontoAplicadosModel
+	171, // 245: pedido.Servico.composicao:type_name -> pedido.ComposicaoServico
+	249, // 246: pedido.Servico.dataFimGarantia:type_name -> google.protobuf.Timestamp
+	13,  // 247: pedido.Servico.categoria:type_name -> pedido.ServicoCategoria
+	249, // 248: pedido.Servico.hora_inicio:type_name -> google.protobuf.Timestamp
+	249, // 249: pedido.Servico.hora_fim:type_name -> google.protobuf.Timestamp
+	249, // 250: pedido.Servico.recompra_em:type_name -> google.protobuf.Timestamp
+	249, // 251: pedido.Servico.discount_until:type_name -> google.protobuf.Timestamp
+	249, // 252: pedido.Pagamento.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 253: pedido.Pagamento.updatedAt:type_name -> google.protobuf.Timestamp
+	173, // 254: pedido.Pagamento.parcelas:type_name -> pedido.Parcelas
+	249, // 255: pedido.Pagamento.dataHoraCancelamento:type_name -> google.protobuf.Timestamp
+	18,  // 256: pedido.Pagamento.origin:type_name -> pedido.Pagamento.paymentOrigin
+	249, // 257: pedido.Parcelas.vencimento:type_name -> google.protobuf.Timestamp
+	172, // 258: pedido.Parcelas.pedidoPagamento:type_name -> pedido.Pagamento
+	177, // 259: pedido.Dfe.nfe:type_name -> pedido.Nfe
+	178, // 260: pedido.Dfe.nfce:type_name -> pedido.Nfce
+	179, // 261: pedido.Dfe.nfse:type_name -> pedido.Nfse
+	176, // 262: pedido.Dfe.emissao_automatica:type_name -> pedido.EmissaoAutomatica
+	14,  // 263: pedido.EmissaoAutomatica.momento:type_name -> pedido.MomentoEmissao
+	249, // 264: pedido.Nfe.dataHoraEmissao:type_name -> google.protobuf.Timestamp
+	246, // 265: pedido.LicenciamentoModel.ultimoAcesso:type_name -> pedido.LicenciamentoModel.UltimoAcesso
+	249, // 266: pedido.PedidoVinculado.data:type_name -> google.protobuf.Timestamp
+	249, // 267: pedido.DescontoAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 268: pedido.DescontoAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
+	184, // 269: pedido.DescontoAplicadosModel.itens:type_name -> pedido.DescontoItemAplicado
+	249, // 270: pedido.CupomAplicadoModel.aplicadoEm:type_name -> google.protobuf.Timestamp
+	184, // 271: pedido.CupomAplicadoModel.itens:type_name -> pedido.DescontoItemAplicado
+	249, // 272: pedido.CashbackAplicadosModel.createdAt:type_name -> google.protobuf.Timestamp
+	249, // 273: pedido.CashbackAplicadosModel.updatedAt:type_name -> google.protobuf.Timestamp
+	249, // 274: pedido.ConfirmationOrderReceipt.date_time:type_name -> google.protobuf.Timestamp
+	15,  // 275: pedido.DfeDanfeRequest.format:type_name -> pedido.DanfeFormat
+	256, // 276: pedido.DfeDanfeResponse.response:type_name -> report.Response
+	135, // 277: pedido.LeDocumentoIaResponse.pedido:type_name -> pedido.Pedido
+	135, // 278: pedido.ImportRequest.orders:type_name -> pedido.Pedido
+	263, // 279: pedido.ImportResponse.report:type_name -> imports.ImportResponse
+	135, // 280: pedido.SendPaymentLinkRequest.pedidos:type_name -> pedido.Pedido
+	264, // 281: pedido.SimulaClienteSemComprarRequest.inactivity_rule:type_name -> inactivityrule.InactivityRule
+	198, // 282: pedido.SimulaClienteSemComprarResponse.clientes:type_name -> pedido.SimulaClienteSemComprarItem
+	249, // 283: pedido.SimulaClienteSemComprarItem.ultima_venda:type_name -> google.protobuf.Timestamp
+	265, // 284: pedido.SimulaCobrancaRequest.billing_plan:type_name -> billingplan.BillingPlan
+	249, // 285: pedido.SimulaCobrancaRequest.data:type_name -> google.protobuf.Timestamp
+	201, // 286: pedido.SimulaCobrancaResponse.itens:type_name -> pedido.SimulaCobrancaItem
+	249, // 287: pedido.SimulaCobrancaResponse.data:type_name -> google.protobuf.Timestamp
+	249, // 288: pedido.SimulaCobrancaItem.referencia:type_name -> google.protobuf.Timestamp
+	135, // 289: pedido.SendPaymentLinkResponse.pedidos:type_name -> pedido.Pedido
+	206, // 290: pedido.SendPaymentLinkResponse.whatsapp_web:type_name -> pedido.WhatsappWebEnvio
+	205, // 291: pedido.GenerateBoletosResponse.boletos:type_name -> pedido.GeneratedBoleto
+	135, // 292: pedido.MesclaPedidosResponse.pedido:type_name -> pedido.Pedido
+	181, // 293: pedido.AddPedidoVinculadoRequest.pedido_vinculado:type_name -> pedido.PedidoVinculado
+	135, // 294: pedido.AddPedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
+	135, // 295: pedido.DeletePedidoVinculadoResponse.pedido:type_name -> pedido.Pedido
+	214, // 296: pedido.EnviaNFeRequest.items:type_name -> pedido.EnviaNFeItem
+	135, // 297: pedido.EnviaNFeResponse.pedido:type_name -> pedido.Pedido
+	135, // 298: pedido.SincronizaNFeResponse.pedido:type_name -> pedido.Pedido
+	135, // 299: pedido.SincronizaPessoaResponse.pedido:type_name -> pedido.Pedido
+	135, // 300: pedido.VinculoNfManualResponse.pedido:type_name -> pedido.Pedido
+	256, // 301: pedido.PrintPedidoResponse.response:type_name -> report.Response
+	16,  // 302: pedido.DeliveryInfo.delivery_method:type_name -> pedido.DeliveryMethod
+	249, // 303: pedido.DeliveryInfo.estimated_delivery_date:type_name -> google.protobuf.Timestamp
+	227, // 304: pedido.DeliveryInfo.status_history:type_name -> pedido.DeliveryStatusHistory
+	228, // 305: pedido.DeliveryInfo.address:type_name -> pedido.DeliveryAddress
+	249, // 306: pedido.DeliveryInfo.pickup_scheduled_date:type_name -> google.protobuf.Timestamp
+	249, // 307: pedido.DeliveryStatusHistory.timestamp:type_name -> google.protobuf.Timestamp
+	135, // 308: pedido.ReorderItemsResponse.pedido:type_name -> pedido.Pedido
+	232, // 309: pedido.DashboardGrupoResponse.empresas:type_name -> pedido.ResumoVendasEmpresa
+	232, // 310: pedido.DashboardGrupoResponse.total:type_name -> pedido.ResumoVendasEmpresa
+	249, // 311: pedido.DashboardOrcamentosRequest.from:type_name -> google.protobuf.Timestamp
+	249, // 312: pedido.DashboardOrcamentosRequest.to:type_name -> google.protobuf.Timestamp
+	235, // 313: pedido.DashboardOrcamentosResponse.totais:type_name -> pedido.DashboardOrcamentosTotais
+	236, // 314: pedido.DashboardOrcamentosResponse.vendedores:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 315: pedido.DashboardOrcamentosResponse.motivos_perda:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 316: pedido.DashboardOrcamentosResponse.respostas:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 317: pedido.DashboardOrcamentosResponse.idades:type_name -> pedido.DashboardOrcamentosGrupo
+	236, // 318: pedido.DashboardOrcamentosResponse.clientes:type_name -> pedido.DashboardOrcamentosGrupo
+	237, // 319: pedido.DashboardOrcamentosResponse.periodos:type_name -> pedido.DashboardOrcamentosPeriodo
+	249, // 320: pedido.FaixaResumoVendas.inicio:type_name -> google.protobuf.Timestamp
+	249, // 321: pedido.FaixaResumoVendas.fim:type_name -> google.protobuf.Timestamp
+	239, // 322: pedido.ResumoVendasPorVendedorRequest.faixas:type_name -> pedido.FaixaResumoVendas
+	17,  // 323: pedido.ResumoVendasPorVendedorRequest.base:type_name -> pedido.BaseApuracao
+	241, // 324: pedido.ResumoVendasPorVendedorResponse.totais:type_name -> pedido.TotalVendasVendedor
+	249, // 325: pedido.Contract.LastAccess.last_date:type_name -> google.protobuf.Timestamp
+	249, // 326: pedido.LicenciamentoModel.UltimoAcesso.lastDate:type_name -> google.protobuf.Timestamp
+	36,  // 327: pedido.PedidoService.Create:input_type -> pedido.CreatePedidoRequest
+	36,  // 328: pedido.PedidoService.CreateValidated:input_type -> pedido.CreatePedidoRequest
+	191, // 329: pedido.PedidoService.LeDocumentoIa:input_type -> pedido.LeDocumentoIaRequest
+	38,  // 330: pedido.PedidoService.Update:input_type -> pedido.UpdatePedidoRequest
+	133, // 331: pedido.PedidoService.SetAcompanhamento:input_type -> pedido.SetAcompanhamentoRequest
+	229, // 332: pedido.PedidoService.ReorderItems:input_type -> pedido.ReorderItemsRequest
+	40,  // 333: pedido.PedidoService.Delete:input_type -> pedido.DeletePedidoRequest
+	77,  // 334: pedido.PedidoService.Get:input_type -> pedido.GetPedidoRequest
+	42,  // 335: pedido.PedidoService.List:input_type -> pedido.ListPedidoRequest
+	127, // 336: pedido.PedidoService.Report:input_type -> pedido.ReportRequest
+	222, // 337: pedido.PedidoService.Print:input_type -> pedido.PrintPedidoRequest
+	79,  // 338: pedido.PedidoService.GenerateFromOrcamento:input_type -> pedido.GenerateFromOrcamentoRequest
+	43,  // 339: pedido.PedidoService.Cancel:input_type -> pedido.CancelPedidoRequest
+	47,  // 340: pedido.PedidoService.Clone:input_type -> pedido.ClonePedidoRequest
+	49,  // 341: pedido.PedidoService.ListRepurchases:input_type -> pedido.ListRepurchasesRequest
+	53,  // 342: pedido.PedidoService.SendRepurchaseReminder:input_type -> pedido.SendRepurchaseReminderRequest
+	55,  // 343: pedido.PedidoService.DismissRepurchaseReminder:input_type -> pedido.DismissRepurchaseReminderRequest
+	57,  // 344: pedido.PedidoService.PostponeRepurchaseReminder:input_type -> pedido.PostponeRepurchaseReminderRequest
+	59,  // 345: pedido.PedidoService.ReactivateRepurchaseReminder:input_type -> pedido.ReactivateRepurchaseReminderRequest
+	63,  // 346: pedido.PedidoService.PreviewRepurchaseReminder:input_type -> pedido.PreviewRepurchaseReminderRequest
+	61,  // 347: pedido.PedidoService.SuggestRepurchaseDays:input_type -> pedido.SuggestRepurchaseDaysRequest
+	83,  // 348: pedido.PedidoService.AddProduct:input_type -> pedido.AddProductRequest
+	85,  // 349: pedido.PedidoService.UpdateProduct:input_type -> pedido.UpdateProductRequest
+	87,  // 350: pedido.PedidoService.DeleteProduct:input_type -> pedido.DeleteProductRequest
+	89,  // 351: pedido.PedidoService.AddService:input_type -> pedido.AddServiceRequest
+	91,  // 352: pedido.PedidoService.UpdateService:input_type -> pedido.UpdateServiceRequest
+	93,  // 353: pedido.PedidoService.DeleteService:input_type -> pedido.DeleteServiceRequest
+	95,  // 354: pedido.PedidoService.AddPayment:input_type -> pedido.AddPaymentRequest
+	97,  // 355: pedido.PedidoService.DeletePayment:input_type -> pedido.DeletePaymentRequest
+	99,  // 356: pedido.PedidoService.CancelPayment:input_type -> pedido.CancelPaymentRequest
+	101, // 357: pedido.PedidoService.ChangePaymentMethod:input_type -> pedido.ChangePaymentMethodRequest
+	103, // 358: pedido.PedidoService.ChangePaymentDate:input_type -> pedido.ChangePaymentDateRequest
+	105, // 359: pedido.PedidoService.SuggestPaymentCorrection:input_type -> pedido.SuggestPaymentCorrectionRequest
+	110, // 360: pedido.PedidoService.EffectuatePayments:input_type -> pedido.EffectuatePaymentsRequest
+	112, // 361: pedido.PedidoService.SendByEmail:input_type -> pedido.SendByEmailRequest
+	116, // 362: pedido.PedidoService.AplicaTabelaPreco:input_type -> pedido.AplicaTabelaPrecoRequest
+	189, // 363: pedido.PedidoService.DfeDanfe:input_type -> pedido.DfeDanfeRequest
+	193, // 364: pedido.PedidoService.Import:input_type -> pedido.ImportRequest
+	207, // 365: pedido.PedidoService.MesclaPedidos:input_type -> pedido.MesclaPedidosRequest
+	209, // 366: pedido.PedidoService.AddPedidoVinculado:input_type -> pedido.AddPedidoVinculadoRequest
+	211, // 367: pedido.PedidoService.DeletePedidoVinculado:input_type -> pedido.DeletePedidoVinculadoRequest
+	213, // 368: pedido.PedidoService.EnviaNFe:input_type -> pedido.EnviaNFeRequest
+	140, // 369: pedido.PedidoService.SetDeliverySchedule:input_type -> pedido.SetDeliveryScheduleRequest
+	216, // 370: pedido.PedidoService.SincronizaNFe:input_type -> pedido.SincronizaNFeRequest
+	218, // 371: pedido.PedidoService.SincronizaPessoa:input_type -> pedido.SincronizaPessoaRequest
+	220, // 372: pedido.PedidoService.VinculaNFManual:input_type -> pedido.VinculoNfManualRequest
+	44,  // 373: pedido.PedidoService.CreateFromAgendaEvent:input_type -> pedido.CreateFromAgendaEventRequest
+	195, // 374: pedido.PedidoService.SendPaymentLink:input_type -> pedido.SendPaymentLinkRequest
+	199, // 375: pedido.PedidoService.SimulaCobranca:input_type -> pedido.SimulaCobrancaRequest
+	196, // 376: pedido.PedidoService.SimulaClienteSemComprar:input_type -> pedido.SimulaClienteSemComprarRequest
+	224, // 377: pedido.PedidoService.CorrecaoMovimentacao:input_type -> pedido.CorrecaoMovimentacaoRequest
+	65,  // 378: pedido.PedidoService.ConfirmOrderReceipt:input_type -> pedido.ConfirmOrderReceiptRequest
+	67,  // 379: pedido.PedidoService.AddFiles:input_type -> pedido.AddFilesRequest
+	69,  // 380: pedido.PedidoService.RemoveFiles:input_type -> pedido.RemoveFilesRequest
+	71,  // 381: pedido.PedidoService.SetFileApproval:input_type -> pedido.SetFileApprovalRequest
+	73,  // 382: pedido.PedidoService.Export:input_type -> pedido.ExportOrdersRequest
+	75,  // 383: pedido.PedidoService.SendReviewEmail:input_type -> pedido.SendReviewEmailRequest
+	33,  // 384: pedido.PedidoService.WarrantyDashboard:input_type -> pedido.WarrantyDashboardRequest
+	118, // 385: pedido.PedidoService.RecalcularComissao:input_type -> pedido.RecalcularComissaoRequest
+	121, // 386: pedido.PedidoService.Renumber:input_type -> pedido.RenumberRequest
+	123, // 387: pedido.PedidoService.RecalculateItemCost:input_type -> pedido.RecalculateItemCostRequest
+	23,  // 388: pedido.PedidoService.EnviarProducao:input_type -> pedido.EnviarProducaoRequest
+	29,  // 389: pedido.PedidoService.ConfirmarImpressaoProducao:input_type -> pedido.ConfirmarImpressaoProducaoRequest
+	31,  // 390: pedido.PedidoService.MarcarItemEntregue:input_type -> pedido.MarcarItemEntregueRequest
+	20,  // 391: pedido.PedidoService.GetQuickProdutos:input_type -> pedido.GetQuickProdutosRequest
+	231, // 392: pedido.PedidoService.DashboardGrupo:input_type -> pedido.DashboardGrupoRequest
+	19,  // 393: pedido.PedidoService.Dashboard:input_type -> pedido.DashboardVendasRequest
+	240, // 394: pedido.PedidoService.ResumoVendasPorVendedor:input_type -> pedido.ResumoVendasPorVendedorRequest
+	37,  // 395: pedido.PedidoService.Create:output_type -> pedido.CreatePedidoResponse
+	37,  // 396: pedido.PedidoService.CreateValidated:output_type -> pedido.CreatePedidoResponse
+	192, // 397: pedido.PedidoService.LeDocumentoIa:output_type -> pedido.LeDocumentoIaResponse
+	39,  // 398: pedido.PedidoService.Update:output_type -> pedido.UpdatePedidoResponse
+	134, // 399: pedido.PedidoService.SetAcompanhamento:output_type -> pedido.SetAcompanhamentoResponse
+	230, // 400: pedido.PedidoService.ReorderItems:output_type -> pedido.ReorderItemsResponse
+	41,  // 401: pedido.PedidoService.Delete:output_type -> pedido.DeletePedidoResponse
+	78,  // 402: pedido.PedidoService.Get:output_type -> pedido.GetPedidoResponse
+	82,  // 403: pedido.PedidoService.List:output_type -> pedido.ListPedidoResponse
+	128, // 404: pedido.PedidoService.Report:output_type -> pedido.ReportResponse
+	223, // 405: pedido.PedidoService.Print:output_type -> pedido.PrintPedidoResponse
+	81,  // 406: pedido.PedidoService.GenerateFromOrcamento:output_type -> pedido.GenerateFromOrcamentoResponse
+	46,  // 407: pedido.PedidoService.Cancel:output_type -> pedido.CancelPedidoResponse
+	48,  // 408: pedido.PedidoService.Clone:output_type -> pedido.ClonePedidoResponse
+	50,  // 409: pedido.PedidoService.ListRepurchases:output_type -> pedido.ListRepurchasesResponse
+	54,  // 410: pedido.PedidoService.SendRepurchaseReminder:output_type -> pedido.SendRepurchaseReminderResponse
+	56,  // 411: pedido.PedidoService.DismissRepurchaseReminder:output_type -> pedido.DismissRepurchaseReminderResponse
+	58,  // 412: pedido.PedidoService.PostponeRepurchaseReminder:output_type -> pedido.PostponeRepurchaseReminderResponse
+	60,  // 413: pedido.PedidoService.ReactivateRepurchaseReminder:output_type -> pedido.ReactivateRepurchaseReminderResponse
+	64,  // 414: pedido.PedidoService.PreviewRepurchaseReminder:output_type -> pedido.PreviewRepurchaseReminderResponse
+	62,  // 415: pedido.PedidoService.SuggestRepurchaseDays:output_type -> pedido.SuggestRepurchaseDaysResponse
+	84,  // 416: pedido.PedidoService.AddProduct:output_type -> pedido.AddProductResponse
+	86,  // 417: pedido.PedidoService.UpdateProduct:output_type -> pedido.UpdateProductResponse
+	88,  // 418: pedido.PedidoService.DeleteProduct:output_type -> pedido.DeleteProductResponse
+	90,  // 419: pedido.PedidoService.AddService:output_type -> pedido.AddServiceResponse
+	92,  // 420: pedido.PedidoService.UpdateService:output_type -> pedido.UpdateServiceResponse
+	94,  // 421: pedido.PedidoService.DeleteService:output_type -> pedido.DeleteServiceResponse
+	96,  // 422: pedido.PedidoService.AddPayment:output_type -> pedido.AddPaymentResponse
+	98,  // 423: pedido.PedidoService.DeletePayment:output_type -> pedido.DeletePaymentResponse
+	100, // 424: pedido.PedidoService.CancelPayment:output_type -> pedido.CancelPaymentResponse
+	102, // 425: pedido.PedidoService.ChangePaymentMethod:output_type -> pedido.ChangePaymentMethodResponse
+	104, // 426: pedido.PedidoService.ChangePaymentDate:output_type -> pedido.ChangePaymentDateResponse
+	107, // 427: pedido.PedidoService.SuggestPaymentCorrection:output_type -> pedido.SuggestPaymentCorrectionResponse
+	111, // 428: pedido.PedidoService.EffectuatePayments:output_type -> pedido.EffectuatePaymentsResponse
+	113, // 429: pedido.PedidoService.SendByEmail:output_type -> pedido.SendByEmailResponse
+	117, // 430: pedido.PedidoService.AplicaTabelaPreco:output_type -> pedido.AplicaTabelaPrecoResponse
+	190, // 431: pedido.PedidoService.DfeDanfe:output_type -> pedido.DfeDanfeResponse
+	194, // 432: pedido.PedidoService.Import:output_type -> pedido.ImportResponse
+	208, // 433: pedido.PedidoService.MesclaPedidos:output_type -> pedido.MesclaPedidosResponse
+	210, // 434: pedido.PedidoService.AddPedidoVinculado:output_type -> pedido.AddPedidoVinculadoResponse
+	212, // 435: pedido.PedidoService.DeletePedidoVinculado:output_type -> pedido.DeletePedidoVinculadoResponse
+	215, // 436: pedido.PedidoService.EnviaNFe:output_type -> pedido.EnviaNFeResponse
+	141, // 437: pedido.PedidoService.SetDeliverySchedule:output_type -> pedido.SetDeliveryScheduleResponse
+	217, // 438: pedido.PedidoService.SincronizaNFe:output_type -> pedido.SincronizaNFeResponse
+	219, // 439: pedido.PedidoService.SincronizaPessoa:output_type -> pedido.SincronizaPessoaResponse
+	221, // 440: pedido.PedidoService.VinculaNFManual:output_type -> pedido.VinculoNfManualResponse
+	45,  // 441: pedido.PedidoService.CreateFromAgendaEvent:output_type -> pedido.CreateFromAgendaEventResponse
+	202, // 442: pedido.PedidoService.SendPaymentLink:output_type -> pedido.SendPaymentLinkResponse
+	200, // 443: pedido.PedidoService.SimulaCobranca:output_type -> pedido.SimulaCobrancaResponse
+	197, // 444: pedido.PedidoService.SimulaClienteSemComprar:output_type -> pedido.SimulaClienteSemComprarResponse
+	225, // 445: pedido.PedidoService.CorrecaoMovimentacao:output_type -> pedido.CorrecaoMovimentacaoResponse
+	66,  // 446: pedido.PedidoService.ConfirmOrderReceipt:output_type -> pedido.ConfirmOrderReceiptResponse
+	68,  // 447: pedido.PedidoService.AddFiles:output_type -> pedido.AddFilesResponse
+	70,  // 448: pedido.PedidoService.RemoveFiles:output_type -> pedido.RemoveFilesResponse
+	72,  // 449: pedido.PedidoService.SetFileApproval:output_type -> pedido.SetFileApprovalResponse
+	74,  // 450: pedido.PedidoService.Export:output_type -> pedido.ExportOrdersResponse
+	76,  // 451: pedido.PedidoService.SendReviewEmail:output_type -> pedido.SendReviewEmailResponse
+	35,  // 452: pedido.PedidoService.WarrantyDashboard:output_type -> pedido.WarrantyDashboardResponse
+	119, // 453: pedido.PedidoService.RecalcularComissao:output_type -> pedido.RecalcularComissaoResponse
+	122, // 454: pedido.PedidoService.Renumber:output_type -> pedido.RenumberResponse
+	124, // 455: pedido.PedidoService.RecalculateItemCost:output_type -> pedido.RecalculateItemCostResponse
+	27,  // 456: pedido.PedidoService.EnviarProducao:output_type -> pedido.EnviarProducaoResponse
+	30,  // 457: pedido.PedidoService.ConfirmarImpressaoProducao:output_type -> pedido.ConfirmarImpressaoProducaoResponse
+	32,  // 458: pedido.PedidoService.MarcarItemEntregue:output_type -> pedido.MarcarItemEntregueResponse
+	22,  // 459: pedido.PedidoService.GetQuickProdutos:output_type -> pedido.GetQuickProdutosResponse
+	233, // 460: pedido.PedidoService.DashboardGrupo:output_type -> pedido.DashboardGrupoResponse
+	266, // 461: pedido.PedidoService.Dashboard:output_type -> google.protobuf.Struct
+	242, // 462: pedido.PedidoService.ResumoVendasPorVendedor:output_type -> pedido.ResumoVendasPorVendedorResponse
+	395, // [395:463] is the sub-list for method output_type
+	327, // [327:395] is the sub-list for method input_type
+	327, // [327:327] is the sub-list for extension type_name
+	327, // [327:327] is the sub-list for extension extendee
+	0,   // [0:327] is the sub-list for field type_name
 }
 
 func init() { file_apps_vendas_pedido_pedido_proto_init() }
@@ -22516,7 +22531,7 @@ func file_apps_vendas_pedido_pedido_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_vendas_pedido_pedido_proto_rawDesc), len(file_apps_vendas_pedido_pedido_proto_rawDesc)),
 			NumEnums:      19,
-			NumMessages:   227,
+			NumMessages:   228,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
