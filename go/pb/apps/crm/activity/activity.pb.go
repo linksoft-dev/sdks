@@ -85,17 +85,75 @@ func (ActivityType) EnumDescriptor() ([]byte, []int) {
 	return file_apps_crm_activity_activity_proto_rawDescGZIP(), []int{0}
 }
 
+// Resultado da ligação concluída
+type CallResult int32
+
+const (
+	CallResult_CALL_RESULT_UNSPECIFIED  CallResult = 0
+	CallResult_CALL_RESULT_ANSWERED     CallResult = 1
+	CallResult_CALL_RESULT_NO_ANSWER    CallResult = 2
+	CallResult_CALL_RESULT_VOICEMAIL    CallResult = 3
+	CallResult_CALL_RESULT_WRONG_NUMBER CallResult = 4
+)
+
+// Enum value maps for CallResult.
+var (
+	CallResult_name = map[int32]string{
+		0: "CALL_RESULT_UNSPECIFIED",
+		1: "CALL_RESULT_ANSWERED",
+		2: "CALL_RESULT_NO_ANSWER",
+		3: "CALL_RESULT_VOICEMAIL",
+		4: "CALL_RESULT_WRONG_NUMBER",
+	}
+	CallResult_value = map[string]int32{
+		"CALL_RESULT_UNSPECIFIED":  0,
+		"CALL_RESULT_ANSWERED":     1,
+		"CALL_RESULT_NO_ANSWER":    2,
+		"CALL_RESULT_VOICEMAIL":    3,
+		"CALL_RESULT_WRONG_NUMBER": 4,
+	}
+)
+
+func (x CallResult) Enum() *CallResult {
+	p := new(CallResult)
+	*p = x
+	return p
+}
+
+func (x CallResult) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (CallResult) Descriptor() protoreflect.EnumDescriptor {
+	return file_apps_crm_activity_activity_proto_enumTypes[1].Descriptor()
+}
+
+func (CallResult) Type() protoreflect.EnumType {
+	return &file_apps_crm_activity_activity_proto_enumTypes[1]
+}
+
+func (x CallResult) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use CallResult.Descriptor instead.
+func (CallResult) EnumDescriptor() ([]byte, []int) {
+	return file_apps_crm_activity_activity_proto_rawDescGZIP(), []int{1}
+}
+
 type Activity struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	DealId        string                 `protobuf:"bytes,2,opt,name=deal_id,json=dealId,proto3" json:"deal_id,omitempty"`
-	Type          ActivityType           `protobuf:"varint,3,opt,name=type,proto3,enum=crm_activity.ActivityType" json:"type,omitempty"`
-	Title         string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
-	DueAt         *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
-	CompletedAt   *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	PersonId      string                 `protobuf:"bytes,9,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Id          string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	DealId      string                 `protobuf:"bytes,2,opt,name=deal_id,json=dealId,proto3" json:"deal_id,omitempty"`
+	Type        ActivityType           `protobuf:"varint,3,opt,name=type,proto3,enum=crm_activity.ActivityType" json:"type,omitempty"`
+	Title       string                 `protobuf:"bytes,4,opt,name=title,proto3" json:"title,omitempty"`
+	DueAt       *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=due_at,json=dueAt,proto3" json:"due_at,omitempty"`
+	CompletedAt *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=completed_at,json=completedAt,proto3" json:"completed_at,omitempty"`
+	CreatedAt   *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt   *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	PersonId    string                 `protobuf:"bytes,9,opt,name=person_id,json=personId,proto3" json:"person_id,omitempty"`
+	// Só em ligação concluída
+	CallResult    CallResult `protobuf:"varint,10,opt,name=call_result,json=callResult,proto3,enum=crm_activity.CallResult" json:"call_result,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -191,6 +249,13 @@ func (x *Activity) GetPersonId() string {
 		return x.PersonId
 	}
 	return ""
+}
+
+func (x *Activity) GetCallResult() CallResult {
+	if x != nil {
+		return x.CallResult
+	}
+	return CallResult_CALL_RESULT_UNSPECIFIED
 }
 
 type CreateRequest struct {
@@ -709,7 +774,7 @@ var File_apps_crm_activity_activity_proto protoreflect.FileDescriptor
 
 const file_apps_crm_activity_activity_proto_rawDesc = "" +
 	"\n" +
-	" apps/crm/activity/activity.proto\x12\fcrm_activity\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa9\x03\n" +
+	" apps/crm/activity/activity.proto\x12\fcrm_activity\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe4\x03\n" +
 	"\bActivity\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12 \n" +
 	"\adeal_id\x18\x02 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x06dealId\x12.\n" +
@@ -722,7 +787,10 @@ const file_apps_crm_activity_activity_proto_rawDesc = "" +
 	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
-	"\tperson_id\x18\t \x01(\tR\bpersonId:\x14\xc0>\x01\xca>\x0ecrm_activities\"C\n" +
+	"\tperson_id\x18\t \x01(\tR\bpersonId\x129\n" +
+	"\vcall_result\x18\n" +
+	" \x01(\x0e2\x18.crm_activity.CallResultR\n" +
+	"callResult:\x14\xc0>\x01\xca>\x0ecrm_activities\"C\n" +
 	"\rCreateRequest\x122\n" +
 	"\bactivity\x18\x01 \x01(\v2\x16.crm_activity.ActivityR\bactivity\"D\n" +
 	"\x0eCreateResponse\x122\n" +
@@ -762,7 +830,14 @@ const file_apps_crm_activity_activity_proto_rawDesc = "" +
 	"\x12ACTIVITY_TYPE_CALL\x10\x02\x12\x17\n" +
 	"\x13ACTIVITY_TYPE_EMAIL\x10\x03\x12\x1a\n" +
 	"\x16ACTIVITY_TYPE_WHATSAPP\x10\x04\x12\x19\n" +
-	"\x15ACTIVITY_TYPE_MEETING\x10\x052\x89\x04\n" +
+	"\x15ACTIVITY_TYPE_MEETING\x10\x05*\x97\x01\n" +
+	"\n" +
+	"CallResult\x12\x1b\n" +
+	"\x17CALL_RESULT_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14CALL_RESULT_ANSWERED\x10\x01\x12\x19\n" +
+	"\x15CALL_RESULT_NO_ANSWER\x10\x02\x12\x19\n" +
+	"\x15CALL_RESULT_VOICEMAIL\x10\x03\x12\x1c\n" +
+	"\x18CALL_RESULT_WRONG_NUMBER\x10\x042\x89\x04\n" +
 	"\x0fActivityService\x12c\n" +
 	"\x06Create\x12\x1b.crm_activity.CreateRequest\x1a\x1c.crm_activity.CreateResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/crm/activities\x12h\n" +
 	"\x06Update\x12\x1b.crm_activity.UpdateRequest\x1a\x1c.crm_activity.UpdateResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\x1a\x18/api/crm/activities/{id}\x12e\n" +
@@ -783,57 +858,59 @@ func file_apps_crm_activity_activity_proto_rawDescGZIP() []byte {
 	return file_apps_crm_activity_activity_proto_rawDescData
 }
 
-var file_apps_crm_activity_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_apps_crm_activity_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_apps_crm_activity_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_apps_crm_activity_activity_proto_goTypes = []any{
 	(ActivityType)(0),             // 0: crm_activity.ActivityType
-	(*Activity)(nil),              // 1: crm_activity.Activity
-	(*CreateRequest)(nil),         // 2: crm_activity.CreateRequest
-	(*CreateResponse)(nil),        // 3: crm_activity.CreateResponse
-	(*UpdateRequest)(nil),         // 4: crm_activity.UpdateRequest
-	(*UpdateResponse)(nil),        // 5: crm_activity.UpdateResponse
-	(*DeleteRequest)(nil),         // 6: crm_activity.DeleteRequest
-	(*DeleteResponse)(nil),        // 7: crm_activity.DeleteResponse
-	(*GetRequest)(nil),            // 8: crm_activity.GetRequest
-	(*GetResponse)(nil),           // 9: crm_activity.GetResponse
-	(*ListRequest)(nil),           // 10: crm_activity.ListRequest
-	(*ListResponse)(nil),          // 11: crm_activity.ListResponse
-	(*timestamppb.Timestamp)(nil), // 12: google.protobuf.Timestamp
-	(*metadata.FieldMask)(nil),    // 13: metadata.FieldMask
-	(*filter.Filter)(nil),         // 14: Filter
+	(CallResult)(0),               // 1: crm_activity.CallResult
+	(*Activity)(nil),              // 2: crm_activity.Activity
+	(*CreateRequest)(nil),         // 3: crm_activity.CreateRequest
+	(*CreateResponse)(nil),        // 4: crm_activity.CreateResponse
+	(*UpdateRequest)(nil),         // 5: crm_activity.UpdateRequest
+	(*UpdateResponse)(nil),        // 6: crm_activity.UpdateResponse
+	(*DeleteRequest)(nil),         // 7: crm_activity.DeleteRequest
+	(*DeleteResponse)(nil),        // 8: crm_activity.DeleteResponse
+	(*GetRequest)(nil),            // 9: crm_activity.GetRequest
+	(*GetResponse)(nil),           // 10: crm_activity.GetResponse
+	(*ListRequest)(nil),           // 11: crm_activity.ListRequest
+	(*ListResponse)(nil),          // 12: crm_activity.ListResponse
+	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
+	(*metadata.FieldMask)(nil),    // 14: metadata.FieldMask
+	(*filter.Filter)(nil),         // 15: Filter
 }
 var file_apps_crm_activity_activity_proto_depIdxs = []int32{
 	0,  // 0: crm_activity.Activity.type:type_name -> crm_activity.ActivityType
-	12, // 1: crm_activity.Activity.due_at:type_name -> google.protobuf.Timestamp
-	12, // 2: crm_activity.Activity.completed_at:type_name -> google.protobuf.Timestamp
-	12, // 3: crm_activity.Activity.created_at:type_name -> google.protobuf.Timestamp
-	12, // 4: crm_activity.Activity.updated_at:type_name -> google.protobuf.Timestamp
-	1,  // 5: crm_activity.CreateRequest.activity:type_name -> crm_activity.Activity
-	1,  // 6: crm_activity.CreateResponse.activity:type_name -> crm_activity.Activity
-	1,  // 7: crm_activity.UpdateRequest.activity:type_name -> crm_activity.Activity
-	13, // 8: crm_activity.UpdateRequest.update_mask:type_name -> metadata.FieldMask
-	1,  // 9: crm_activity.UpdateResponse.activity:type_name -> crm_activity.Activity
-	1,  // 10: crm_activity.GetResponse.activity:type_name -> crm_activity.Activity
-	0,  // 11: crm_activity.ListRequest.type:type_name -> crm_activity.ActivityType
-	12, // 12: crm_activity.ListRequest.due_at_gte:type_name -> google.protobuf.Timestamp
-	12, // 13: crm_activity.ListRequest.due_at_lte:type_name -> google.protobuf.Timestamp
-	14, // 14: crm_activity.ListRequest.filter:type_name -> Filter
-	1,  // 15: crm_activity.ListResponse.activity_list:type_name -> crm_activity.Activity
-	2,  // 16: crm_activity.ActivityService.Create:input_type -> crm_activity.CreateRequest
-	4,  // 17: crm_activity.ActivityService.Update:input_type -> crm_activity.UpdateRequest
-	6,  // 18: crm_activity.ActivityService.Delete:input_type -> crm_activity.DeleteRequest
-	8,  // 19: crm_activity.ActivityService.Get:input_type -> crm_activity.GetRequest
-	10, // 20: crm_activity.ActivityService.List:input_type -> crm_activity.ListRequest
-	3,  // 21: crm_activity.ActivityService.Create:output_type -> crm_activity.CreateResponse
-	5,  // 22: crm_activity.ActivityService.Update:output_type -> crm_activity.UpdateResponse
-	7,  // 23: crm_activity.ActivityService.Delete:output_type -> crm_activity.DeleteResponse
-	9,  // 24: crm_activity.ActivityService.Get:output_type -> crm_activity.GetResponse
-	11, // 25: crm_activity.ActivityService.List:output_type -> crm_activity.ListResponse
-	21, // [21:26] is the sub-list for method output_type
-	16, // [16:21] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	13, // 1: crm_activity.Activity.due_at:type_name -> google.protobuf.Timestamp
+	13, // 2: crm_activity.Activity.completed_at:type_name -> google.protobuf.Timestamp
+	13, // 3: crm_activity.Activity.created_at:type_name -> google.protobuf.Timestamp
+	13, // 4: crm_activity.Activity.updated_at:type_name -> google.protobuf.Timestamp
+	1,  // 5: crm_activity.Activity.call_result:type_name -> crm_activity.CallResult
+	2,  // 6: crm_activity.CreateRequest.activity:type_name -> crm_activity.Activity
+	2,  // 7: crm_activity.CreateResponse.activity:type_name -> crm_activity.Activity
+	2,  // 8: crm_activity.UpdateRequest.activity:type_name -> crm_activity.Activity
+	14, // 9: crm_activity.UpdateRequest.update_mask:type_name -> metadata.FieldMask
+	2,  // 10: crm_activity.UpdateResponse.activity:type_name -> crm_activity.Activity
+	2,  // 11: crm_activity.GetResponse.activity:type_name -> crm_activity.Activity
+	0,  // 12: crm_activity.ListRequest.type:type_name -> crm_activity.ActivityType
+	13, // 13: crm_activity.ListRequest.due_at_gte:type_name -> google.protobuf.Timestamp
+	13, // 14: crm_activity.ListRequest.due_at_lte:type_name -> google.protobuf.Timestamp
+	15, // 15: crm_activity.ListRequest.filter:type_name -> Filter
+	2,  // 16: crm_activity.ListResponse.activity_list:type_name -> crm_activity.Activity
+	3,  // 17: crm_activity.ActivityService.Create:input_type -> crm_activity.CreateRequest
+	5,  // 18: crm_activity.ActivityService.Update:input_type -> crm_activity.UpdateRequest
+	7,  // 19: crm_activity.ActivityService.Delete:input_type -> crm_activity.DeleteRequest
+	9,  // 20: crm_activity.ActivityService.Get:input_type -> crm_activity.GetRequest
+	11, // 21: crm_activity.ActivityService.List:input_type -> crm_activity.ListRequest
+	4,  // 22: crm_activity.ActivityService.Create:output_type -> crm_activity.CreateResponse
+	6,  // 23: crm_activity.ActivityService.Update:output_type -> crm_activity.UpdateResponse
+	8,  // 24: crm_activity.ActivityService.Delete:output_type -> crm_activity.DeleteResponse
+	10, // 25: crm_activity.ActivityService.Get:output_type -> crm_activity.GetResponse
+	12, // 26: crm_activity.ActivityService.List:output_type -> crm_activity.ListResponse
+	22, // [22:27] is the sub-list for method output_type
+	17, // [17:22] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_apps_crm_activity_activity_proto_init() }
@@ -846,7 +923,7 @@ func file_apps_crm_activity_activity_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_crm_activity_activity_proto_rawDesc), len(file_apps_crm_activity_activity_proto_rawDesc)),
-			NumEnums:      1,
+			NumEnums:      2,
 			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,

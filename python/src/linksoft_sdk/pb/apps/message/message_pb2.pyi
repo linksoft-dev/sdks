@@ -2,6 +2,7 @@ import datetime
 
 from google.protobuf import timestamp_pb2 as _timestamp_pb2
 from google.api import annotations_pb2 as _annotations_pb2
+from google.api import field_behavior_pb2 as _field_behavior_pb2
 from linksoft_sdk.pb.plugins.validate import validate_pb2 as _validate_pb2
 from linksoft_sdk.pb.plugins.service import service_pb2 as _service_pb2
 from linksoft_sdk.pb.filter import filter_pb2 as _filter_pb2
@@ -394,7 +395,7 @@ class TicketData(_message.Message):
     def __init__(self, department: _Optional[str] = ..., category: _Optional[str] = ..., assigned_to: _Optional[str] = ..., cc: _Optional[_Iterable[str]] = ..., bcc: _Optional[_Iterable[str]] = ..., source: _Optional[str] = ...) -> None: ...
 
 class DealData(_message.Message):
-    __slots__ = ("person_id", "person_name", "pipeline_id", "pipeline_name", "stage_id", "stage_name", "amount", "close_forecast", "responsible_id", "responsible_name", "outcome", "loss_reason_id", "loss_reason_name", "currency", "campaign_id", "campaign_name", "probability", "stage_entered_at", "sequence")
+    __slots__ = ("person_id", "person_name", "pipeline_id", "pipeline_name", "stage_id", "stage_name", "amount", "close_forecast", "responsible_id", "responsible_name", "outcome", "loss_reason_id", "loss_reason_name", "currency", "campaign_id", "campaign_name", "probability", "stage_entered_at", "sequence", "last_whatsapp_reply_at")
     PERSON_ID_FIELD_NUMBER: _ClassVar[int]
     PERSON_NAME_FIELD_NUMBER: _ClassVar[int]
     PIPELINE_ID_FIELD_NUMBER: _ClassVar[int]
@@ -414,6 +415,7 @@ class DealData(_message.Message):
     PROBABILITY_FIELD_NUMBER: _ClassVar[int]
     STAGE_ENTERED_AT_FIELD_NUMBER: _ClassVar[int]
     SEQUENCE_FIELD_NUMBER: _ClassVar[int]
+    LAST_WHATSAPP_REPLY_AT_FIELD_NUMBER: _ClassVar[int]
     person_id: str
     person_name: str
     pipeline_id: str
@@ -433,7 +435,8 @@ class DealData(_message.Message):
     probability: float
     stage_entered_at: _timestamp_pb2.Timestamp
     sequence: int
-    def __init__(self, person_id: _Optional[str] = ..., person_name: _Optional[str] = ..., pipeline_id: _Optional[str] = ..., pipeline_name: _Optional[str] = ..., stage_id: _Optional[str] = ..., stage_name: _Optional[str] = ..., amount: _Optional[float] = ..., close_forecast: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., responsible_id: _Optional[str] = ..., responsible_name: _Optional[str] = ..., outcome: _Optional[_Union[DealOutcome, str]] = ..., loss_reason_id: _Optional[str] = ..., loss_reason_name: _Optional[str] = ..., currency: _Optional[str] = ..., campaign_id: _Optional[str] = ..., campaign_name: _Optional[str] = ..., probability: _Optional[float] = ..., stage_entered_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., sequence: _Optional[int] = ...) -> None: ...
+    last_whatsapp_reply_at: _timestamp_pb2.Timestamp
+    def __init__(self, person_id: _Optional[str] = ..., person_name: _Optional[str] = ..., pipeline_id: _Optional[str] = ..., pipeline_name: _Optional[str] = ..., stage_id: _Optional[str] = ..., stage_name: _Optional[str] = ..., amount: _Optional[float] = ..., close_forecast: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., responsible_id: _Optional[str] = ..., responsible_name: _Optional[str] = ..., outcome: _Optional[_Union[DealOutcome, str]] = ..., loss_reason_id: _Optional[str] = ..., loss_reason_name: _Optional[str] = ..., currency: _Optional[str] = ..., campaign_id: _Optional[str] = ..., campaign_name: _Optional[str] = ..., probability: _Optional[float] = ..., stage_entered_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., sequence: _Optional[int] = ..., last_whatsapp_reply_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
 
 class ChatData(_message.Message):
     __slots__ = ("is_group", "platform", "is_bot_enabled")

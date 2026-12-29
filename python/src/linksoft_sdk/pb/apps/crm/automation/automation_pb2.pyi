@@ -35,20 +35,22 @@ class AutomationAction(_message.Message):
     def __init__(self, type: _Optional[str] = ..., configuration: _Optional[str] = ...) -> None: ...
 
 class AutomationRule(_message.Message):
-    __slots__ = ("id", "stage_id", "trigger", "actions", "run_on_every_entry", "enabled")
+    __slots__ = ("id", "stage_id", "trigger", "actions", "run_on_every_entry", "enabled", "only_if_no_reply")
     ID_FIELD_NUMBER: _ClassVar[int]
     STAGE_ID_FIELD_NUMBER: _ClassVar[int]
     TRIGGER_FIELD_NUMBER: _ClassVar[int]
     ACTIONS_FIELD_NUMBER: _ClassVar[int]
     RUN_ON_EVERY_ENTRY_FIELD_NUMBER: _ClassVar[int]
     ENABLED_FIELD_NUMBER: _ClassVar[int]
+    ONLY_IF_NO_REPLY_FIELD_NUMBER: _ClassVar[int]
     id: str
     stage_id: str
     trigger: AutomationTrigger
     actions: _containers.RepeatedCompositeFieldContainer[AutomationAction]
     run_on_every_entry: bool
     enabled: bool
-    def __init__(self, id: _Optional[str] = ..., stage_id: _Optional[str] = ..., trigger: _Optional[_Union[AutomationTrigger, _Mapping]] = ..., actions: _Optional[_Iterable[_Union[AutomationAction, _Mapping]]] = ..., run_on_every_entry: _Optional[bool] = ..., enabled: _Optional[bool] = ...) -> None: ...
+    only_if_no_reply: bool
+    def __init__(self, id: _Optional[str] = ..., stage_id: _Optional[str] = ..., trigger: _Optional[_Union[AutomationTrigger, _Mapping]] = ..., actions: _Optional[_Iterable[_Union[AutomationAction, _Mapping]]] = ..., run_on_every_entry: _Optional[bool] = ..., enabled: _Optional[bool] = ..., only_if_no_reply: _Optional[bool] = ...) -> None: ...
 
 class PipelineAutomation(_message.Message):
     __slots__ = ("id", "name", "pipeline_id", "pipeline_name", "status", "rules", "created_at", "updated_at", "send_window")

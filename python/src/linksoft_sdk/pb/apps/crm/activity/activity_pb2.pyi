@@ -23,15 +23,28 @@ class ActivityType(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
     ACTIVITY_TYPE_EMAIL: _ClassVar[ActivityType]
     ACTIVITY_TYPE_WHATSAPP: _ClassVar[ActivityType]
     ACTIVITY_TYPE_MEETING: _ClassVar[ActivityType]
+
+class CallResult(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    CALL_RESULT_UNSPECIFIED: _ClassVar[CallResult]
+    CALL_RESULT_ANSWERED: _ClassVar[CallResult]
+    CALL_RESULT_NO_ANSWER: _ClassVar[CallResult]
+    CALL_RESULT_VOICEMAIL: _ClassVar[CallResult]
+    CALL_RESULT_WRONG_NUMBER: _ClassVar[CallResult]
 ACTIVITY_TYPE_UNSPECIFIED: ActivityType
 ACTIVITY_TYPE_TASK: ActivityType
 ACTIVITY_TYPE_CALL: ActivityType
 ACTIVITY_TYPE_EMAIL: ActivityType
 ACTIVITY_TYPE_WHATSAPP: ActivityType
 ACTIVITY_TYPE_MEETING: ActivityType
+CALL_RESULT_UNSPECIFIED: CallResult
+CALL_RESULT_ANSWERED: CallResult
+CALL_RESULT_NO_ANSWER: CallResult
+CALL_RESULT_VOICEMAIL: CallResult
+CALL_RESULT_WRONG_NUMBER: CallResult
 
 class Activity(_message.Message):
-    __slots__ = ("id", "deal_id", "type", "title", "due_at", "completed_at", "created_at", "updated_at", "person_id")
+    __slots__ = ("id", "deal_id", "type", "title", "due_at", "completed_at", "created_at", "updated_at", "person_id", "call_result")
     ID_FIELD_NUMBER: _ClassVar[int]
     DEAL_ID_FIELD_NUMBER: _ClassVar[int]
     TYPE_FIELD_NUMBER: _ClassVar[int]
@@ -41,6 +54,7 @@ class Activity(_message.Message):
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     PERSON_ID_FIELD_NUMBER: _ClassVar[int]
+    CALL_RESULT_FIELD_NUMBER: _ClassVar[int]
     id: str
     deal_id: str
     type: ActivityType
@@ -50,7 +64,8 @@ class Activity(_message.Message):
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     person_id: str
-    def __init__(self, id: _Optional[str] = ..., deal_id: _Optional[str] = ..., type: _Optional[_Union[ActivityType, str]] = ..., title: _Optional[str] = ..., due_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., person_id: _Optional[str] = ...) -> None: ...
+    call_result: CallResult
+    def __init__(self, id: _Optional[str] = ..., deal_id: _Optional[str] = ..., type: _Optional[_Union[ActivityType, str]] = ..., title: _Optional[str] = ..., due_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., completed_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., person_id: _Optional[str] = ..., call_result: _Optional[_Union[CallResult, str]] = ...) -> None: ...
 
 class CreateRequest(_message.Message):
     __slots__ = ("activity",)

@@ -176,8 +176,11 @@ type AutomationRule struct {
 	Actions         []*AutomationAction    `protobuf:"bytes,4,rep,name=actions,proto3" json:"actions,omitempty"`
 	RunOnEveryEntry bool                   `protobuf:"varint,5,opt,name=run_on_every_entry,json=runOnEveryEntry,proto3" json:"run_on_every_entry,omitempty"` // repete o disparo uma vez por dia enquanto o deal continuar na etapa; só vale para o gatilho "stuck_in_stage_days"
 	Enabled         bool                   `protobuf:"varint,6,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Só para "stuck_in_stage_days": a regra não dispara se o cliente respondeu desde que a
+	// oportunidade entrou na etapa, no WhatsApp ou atendendo uma ligação registrada como atendida.
+	OnlyIfNoReply bool `protobuf:"varint,7,opt,name=only_if_no_reply,json=onlyIfNoReply,proto3" json:"only_if_no_reply,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AutomationRule) Reset() {
@@ -248,6 +251,13 @@ func (x *AutomationRule) GetRunOnEveryEntry() bool {
 func (x *AutomationRule) GetEnabled() bool {
 	if x != nil {
 		return x.Enabled
+	}
+	return false
+}
+
+func (x *AutomationRule) GetOnlyIfNoReply() bool {
+	if x != nil {
+		return x.OnlyIfNoReply
 	}
 	return false
 }
@@ -1509,14 +1519,15 @@ const file_apps_crm_automation_automation_proto_rawDesc = "" +
 	"reply_text\x18\x04 \x01(\tR\treplyText\"_\n" +
 	"\x10AutomationAction\x12\x1b\n" +
 	"\x04type\x18\x01 \x01(\tB\a\xfaB\x04r\x02\x10\x01R\x04type\x12.\n" +
-	"\rconfiguration\x18\x02 \x01(\tB\b\xfaB\x05r\x03\x18\x88'R\rconfiguration\"\xfb\x01\n" +
+	"\rconfiguration\x18\x02 \x01(\tB\b\xfaB\x05r\x03\x18\x88'R\rconfiguration\"\xa4\x02\n" +
 	"\x0eAutomationRule\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\bstage_id\x18\x02 \x01(\tR\astageId\x12;\n" +
 	"\atrigger\x18\x03 \x01(\v2!.crm_automation.AutomationTriggerR\atrigger\x12:\n" +
 	"\aactions\x18\x04 \x03(\v2 .crm_automation.AutomationActionR\aactions\x12+\n" +
 	"\x12run_on_every_entry\x18\x05 \x01(\bR\x0frunOnEveryEntry\x12\x18\n" +
-	"\aenabled\x18\x06 \x01(\bR\aenabled\"\xbe\x03\n" +
+	"\aenabled\x18\x06 \x01(\bR\aenabled\x12'\n" +
+	"\x10only_if_no_reply\x18\a \x01(\bR\ronlyIfNoReply\"\xbe\x03\n" +
 	"\x12PipelineAutomation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n" +
 	"\x04name\x18\x02 \x01(\tB\n" +

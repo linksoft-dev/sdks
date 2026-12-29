@@ -1556,8 +1556,11 @@ type DealData struct {
 	Probability     float64                `protobuf:"fixed64,17,opt,name=probability,proto3" json:"probability,omitempty"`                             // Probabilidade da etapa atual (desnormalizada do pipeline)
 	StageEnteredAt  *timestamppb.Timestamp `protobuf:"bytes,18,opt,name=stage_entered_at,json=stageEnteredAt,proto3" json:"stage_entered_at,omitempty"` // Quando a oportunidade entrou na etapa atual
 	Sequence        int32                  `protobuf:"varint,19,opt,name=sequence,proto3" json:"sequence,omitempty"`                                    // Número sequencial da oportunidade dentro da organização (exibido como #1234)
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Última resposta do cliente no WhatsApp com a oportunidade aberta, registrada quando o funil
+	// tem automação que acompanha a resposta do cliente
+	LastWhatsappReplyAt *timestamppb.Timestamp `protobuf:"bytes,20,opt,name=last_whatsapp_reply_at,json=lastWhatsappReplyAt,proto3" json:"last_whatsapp_reply_at,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *DealData) Reset() {
@@ -1721,6 +1724,13 @@ func (x *DealData) GetSequence() int32 {
 		return x.Sequence
 	}
 	return 0
+}
+
+func (x *DealData) GetLastWhatsappReplyAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.LastWhatsappReplyAt
+	}
+	return nil
 }
 
 type ChatData struct {
@@ -3659,7 +3669,7 @@ var File_apps_message_message_proto protoreflect.FileDescriptor
 
 const file_apps_message_message_proto_rawDesc = "" +
 	"\n" +
-	"\x1aapps/message/message.proto\x12\fapps.message\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\"\x8d\x02\n" +
+	"\x1aapps/message/message.proto\x12\fapps.message\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\"\x8d\x02\n" +
 	"\rTrackingEvent\x123\n" +
 	"\x04type\x18\x01 \x01(\x0e2\x1f.apps.message.TrackingEventTypeR\x04type\x12;\n" +
 	"\voccurred_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
@@ -3787,7 +3797,7 @@ const file_apps_message_message_proto_rawDesc = "" +
 	"assignedTo\x12\x0e\n" +
 	"\x02cc\x18\x04 \x03(\tR\x02cc\x12\x10\n" +
 	"\x03bcc\x18\x05 \x03(\tR\x03bcc\x12\x16\n" +
-	"\x06source\x18\x06 \x01(\tR\x06source\"\xe0\x05\n" +
+	"\x06source\x18\x06 \x01(\tR\x06source\"\xb7\x06\n" +
 	"\bDealData\x12\x1b\n" +
 	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x1f\n" +
 	"\vperson_name\x18\x02 \x01(\tR\n" +
@@ -3812,7 +3822,8 @@ const file_apps_message_message_proto_rawDesc = "" +
 	"\rcampaign_name\x18\x10 \x01(\tR\fcampaignName\x12 \n" +
 	"\vprobability\x18\x11 \x01(\x01R\vprobability\x12D\n" +
 	"\x10stage_entered_at\x18\x12 \x01(\v2\x1a.google.protobuf.TimestampR\x0estageEnteredAt\x12\x1a\n" +
-	"\bsequence\x18\x13 \x01(\x05R\bsequence\"~\n" +
+	"\bsequence\x18\x13 \x01(\x05R\bsequence\x12U\n" +
+	"\x16last_whatsapp_reply_at\x18\x14 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x13lastWhatsappReplyAt\"~\n" +
 	"\bChatData\x12\x19\n" +
 	"\bis_group\x18\x01 \x01(\bR\aisGroup\x121\n" +
 	"\bplatform\x18\x02 \x01(\x0e2\x15.apps.message.ChannelR\bplatform\x12$\n" +
@@ -4177,78 +4188,79 @@ var file_apps_message_message_proto_depIdxs = []int32{
 	52, // 30: apps.message.DealData.close_forecast:type_name -> google.protobuf.Timestamp
 	5,  // 31: apps.message.DealData.outcome:type_name -> apps.message.DealOutcome
 	52, // 32: apps.message.DealData.stage_entered_at:type_name -> google.protobuf.Timestamp
-	7,  // 33: apps.message.ChatData.platform:type_name -> apps.message.Channel
-	52, // 34: apps.message.ArticleData.published_at:type_name -> google.protobuf.Timestamp
-	11, // 35: apps.message.CreateRequest.message:type_name -> apps.message.Message
-	11, // 36: apps.message.CreateResponse.message:type_name -> apps.message.Message
-	11, // 37: apps.message.GetResponse.message:type_name -> apps.message.Message
-	53, // 38: apps.message.ListRequest.filter:type_name -> Filter
-	0,  // 39: apps.message.ListRequest.type:type_name -> apps.message.MessageType
-	1,  // 40: apps.message.ListRequest.status:type_name -> apps.message.Status
-	11, // 41: apps.message.ListResponse.message_list:type_name -> apps.message.Message
-	11, // 42: apps.message.UpdateRequest.message:type_name -> apps.message.Message
-	54, // 43: apps.message.UpdateRequest.update_mask:type_name -> metadata.FieldMask
-	11, // 44: apps.message.UpdateResponse.message:type_name -> apps.message.Message
-	14, // 45: apps.message.AddInteractionRequest.attachments:type_name -> apps.message.Attachment
-	7,  // 46: apps.message.AddInteractionRequest.channel:type_name -> apps.message.Channel
-	50, // 47: apps.message.AddInteractionRequest.channel_metadata:type_name -> apps.message.AddInteractionRequest.ChannelMetadataEntry
-	12, // 48: apps.message.AddInteractionResponse.interaction:type_name -> apps.message.Interaction
-	12, // 49: apps.message.DeleteInteractionResponse.interaction:type_name -> apps.message.Interaction
-	12, // 50: apps.message.ListInteractionsResponse.interactions:type_name -> apps.message.Interaction
-	11, // 51: apps.message.SendRequest.messages:type_name -> apps.message.Message
-	11, // 52: apps.message.SendResponse.messages:type_name -> apps.message.Message
-	52, // 53: apps.message.SendResponse.sent_at:type_name -> google.protobuf.Timestamp
-	1,  // 54: apps.message.SendResponse.status:type_name -> apps.message.Status
-	14, // 55: apps.message.SendMailRequest.attachments:type_name -> apps.message.Attachment
-	0,  // 56: apps.message.SendMailRequest.type:type_name -> apps.message.MessageType
-	51, // 57: apps.message.SendMailRequest.headers:type_name -> apps.message.SendMailRequest.HeadersEntry
-	0,  // 58: apps.message.SendSmsRequest.type:type_name -> apps.message.MessageType
-	14, // 59: apps.message.SendWhatsAppRequest.attachments:type_name -> apps.message.Attachment
-	0,  // 60: apps.message.SendWhatsAppRequest.type:type_name -> apps.message.MessageType
-	41, // 61: apps.message.SendWhatsAppRequest.quote:type_name -> apps.message.WhatsAppQuote
-	14, // 62: apps.message.SendTelegramRequest.attachments:type_name -> apps.message.Attachment
-	14, // 63: apps.message.SendInstagramRequest.attachments:type_name -> apps.message.Attachment
-	14, // 64: apps.message.SendFacebookRequest.attachments:type_name -> apps.message.Attachment
-	14, // 65: apps.message.SendXRequest.attachments:type_name -> apps.message.Attachment
-	4,  // 66: apps.message.Message.RoleAccessEntry.value:type_name -> apps.message.AccessLevel
-	4,  // 67: apps.message.Interaction.RoleAccessEntry.value:type_name -> apps.message.AccessLevel
-	20, // 68: apps.message.MessageService.Create:input_type -> apps.message.CreateRequest
-	22, // 69: apps.message.MessageService.Get:input_type -> apps.message.GetRequest
-	24, // 70: apps.message.MessageService.List:input_type -> apps.message.ListRequest
-	26, // 71: apps.message.MessageService.Update:input_type -> apps.message.UpdateRequest
-	28, // 72: apps.message.MessageService.Delete:input_type -> apps.message.DeleteRequest
-	30, // 73: apps.message.MessageService.AddInteraction:input_type -> apps.message.AddInteractionRequest
-	34, // 74: apps.message.MessageService.ListInteractions:input_type -> apps.message.ListInteractionsRequest
-	32, // 75: apps.message.MessageService.DeleteInteraction:input_type -> apps.message.DeleteInteractionRequest
-	36, // 76: apps.message.MessageService.Send:input_type -> apps.message.SendRequest
-	38, // 77: apps.message.MessageService.SendMail:input_type -> apps.message.SendMailRequest
-	39, // 78: apps.message.MessageService.SendSms:input_type -> apps.message.SendSmsRequest
-	40, // 79: apps.message.MessageService.SendWhatsApp:input_type -> apps.message.SendWhatsAppRequest
-	42, // 80: apps.message.MessageService.SendTelegram:input_type -> apps.message.SendTelegramRequest
-	43, // 81: apps.message.MessageService.SendInstagram:input_type -> apps.message.SendInstagramRequest
-	44, // 82: apps.message.MessageService.SendFacebook:input_type -> apps.message.SendFacebookRequest
-	45, // 83: apps.message.MessageService.SendX:input_type -> apps.message.SendXRequest
-	21, // 84: apps.message.MessageService.Create:output_type -> apps.message.CreateResponse
-	23, // 85: apps.message.MessageService.Get:output_type -> apps.message.GetResponse
-	25, // 86: apps.message.MessageService.List:output_type -> apps.message.ListResponse
-	27, // 87: apps.message.MessageService.Update:output_type -> apps.message.UpdateResponse
-	29, // 88: apps.message.MessageService.Delete:output_type -> apps.message.DeleteResponse
-	31, // 89: apps.message.MessageService.AddInteraction:output_type -> apps.message.AddInteractionResponse
-	35, // 90: apps.message.MessageService.ListInteractions:output_type -> apps.message.ListInteractionsResponse
-	33, // 91: apps.message.MessageService.DeleteInteraction:output_type -> apps.message.DeleteInteractionResponse
-	37, // 92: apps.message.MessageService.Send:output_type -> apps.message.SendResponse
-	37, // 93: apps.message.MessageService.SendMail:output_type -> apps.message.SendResponse
-	37, // 94: apps.message.MessageService.SendSms:output_type -> apps.message.SendResponse
-	37, // 95: apps.message.MessageService.SendWhatsApp:output_type -> apps.message.SendResponse
-	37, // 96: apps.message.MessageService.SendTelegram:output_type -> apps.message.SendResponse
-	37, // 97: apps.message.MessageService.SendInstagram:output_type -> apps.message.SendResponse
-	37, // 98: apps.message.MessageService.SendFacebook:output_type -> apps.message.SendResponse
-	37, // 99: apps.message.MessageService.SendX:output_type -> apps.message.SendResponse
-	84, // [84:100] is the sub-list for method output_type
-	68, // [68:84] is the sub-list for method input_type
-	68, // [68:68] is the sub-list for extension type_name
-	68, // [68:68] is the sub-list for extension extendee
-	0,  // [0:68] is the sub-list for field type_name
+	52, // 33: apps.message.DealData.last_whatsapp_reply_at:type_name -> google.protobuf.Timestamp
+	7,  // 34: apps.message.ChatData.platform:type_name -> apps.message.Channel
+	52, // 35: apps.message.ArticleData.published_at:type_name -> google.protobuf.Timestamp
+	11, // 36: apps.message.CreateRequest.message:type_name -> apps.message.Message
+	11, // 37: apps.message.CreateResponse.message:type_name -> apps.message.Message
+	11, // 38: apps.message.GetResponse.message:type_name -> apps.message.Message
+	53, // 39: apps.message.ListRequest.filter:type_name -> Filter
+	0,  // 40: apps.message.ListRequest.type:type_name -> apps.message.MessageType
+	1,  // 41: apps.message.ListRequest.status:type_name -> apps.message.Status
+	11, // 42: apps.message.ListResponse.message_list:type_name -> apps.message.Message
+	11, // 43: apps.message.UpdateRequest.message:type_name -> apps.message.Message
+	54, // 44: apps.message.UpdateRequest.update_mask:type_name -> metadata.FieldMask
+	11, // 45: apps.message.UpdateResponse.message:type_name -> apps.message.Message
+	14, // 46: apps.message.AddInteractionRequest.attachments:type_name -> apps.message.Attachment
+	7,  // 47: apps.message.AddInteractionRequest.channel:type_name -> apps.message.Channel
+	50, // 48: apps.message.AddInteractionRequest.channel_metadata:type_name -> apps.message.AddInteractionRequest.ChannelMetadataEntry
+	12, // 49: apps.message.AddInteractionResponse.interaction:type_name -> apps.message.Interaction
+	12, // 50: apps.message.DeleteInteractionResponse.interaction:type_name -> apps.message.Interaction
+	12, // 51: apps.message.ListInteractionsResponse.interactions:type_name -> apps.message.Interaction
+	11, // 52: apps.message.SendRequest.messages:type_name -> apps.message.Message
+	11, // 53: apps.message.SendResponse.messages:type_name -> apps.message.Message
+	52, // 54: apps.message.SendResponse.sent_at:type_name -> google.protobuf.Timestamp
+	1,  // 55: apps.message.SendResponse.status:type_name -> apps.message.Status
+	14, // 56: apps.message.SendMailRequest.attachments:type_name -> apps.message.Attachment
+	0,  // 57: apps.message.SendMailRequest.type:type_name -> apps.message.MessageType
+	51, // 58: apps.message.SendMailRequest.headers:type_name -> apps.message.SendMailRequest.HeadersEntry
+	0,  // 59: apps.message.SendSmsRequest.type:type_name -> apps.message.MessageType
+	14, // 60: apps.message.SendWhatsAppRequest.attachments:type_name -> apps.message.Attachment
+	0,  // 61: apps.message.SendWhatsAppRequest.type:type_name -> apps.message.MessageType
+	41, // 62: apps.message.SendWhatsAppRequest.quote:type_name -> apps.message.WhatsAppQuote
+	14, // 63: apps.message.SendTelegramRequest.attachments:type_name -> apps.message.Attachment
+	14, // 64: apps.message.SendInstagramRequest.attachments:type_name -> apps.message.Attachment
+	14, // 65: apps.message.SendFacebookRequest.attachments:type_name -> apps.message.Attachment
+	14, // 66: apps.message.SendXRequest.attachments:type_name -> apps.message.Attachment
+	4,  // 67: apps.message.Message.RoleAccessEntry.value:type_name -> apps.message.AccessLevel
+	4,  // 68: apps.message.Interaction.RoleAccessEntry.value:type_name -> apps.message.AccessLevel
+	20, // 69: apps.message.MessageService.Create:input_type -> apps.message.CreateRequest
+	22, // 70: apps.message.MessageService.Get:input_type -> apps.message.GetRequest
+	24, // 71: apps.message.MessageService.List:input_type -> apps.message.ListRequest
+	26, // 72: apps.message.MessageService.Update:input_type -> apps.message.UpdateRequest
+	28, // 73: apps.message.MessageService.Delete:input_type -> apps.message.DeleteRequest
+	30, // 74: apps.message.MessageService.AddInteraction:input_type -> apps.message.AddInteractionRequest
+	34, // 75: apps.message.MessageService.ListInteractions:input_type -> apps.message.ListInteractionsRequest
+	32, // 76: apps.message.MessageService.DeleteInteraction:input_type -> apps.message.DeleteInteractionRequest
+	36, // 77: apps.message.MessageService.Send:input_type -> apps.message.SendRequest
+	38, // 78: apps.message.MessageService.SendMail:input_type -> apps.message.SendMailRequest
+	39, // 79: apps.message.MessageService.SendSms:input_type -> apps.message.SendSmsRequest
+	40, // 80: apps.message.MessageService.SendWhatsApp:input_type -> apps.message.SendWhatsAppRequest
+	42, // 81: apps.message.MessageService.SendTelegram:input_type -> apps.message.SendTelegramRequest
+	43, // 82: apps.message.MessageService.SendInstagram:input_type -> apps.message.SendInstagramRequest
+	44, // 83: apps.message.MessageService.SendFacebook:input_type -> apps.message.SendFacebookRequest
+	45, // 84: apps.message.MessageService.SendX:input_type -> apps.message.SendXRequest
+	21, // 85: apps.message.MessageService.Create:output_type -> apps.message.CreateResponse
+	23, // 86: apps.message.MessageService.Get:output_type -> apps.message.GetResponse
+	25, // 87: apps.message.MessageService.List:output_type -> apps.message.ListResponse
+	27, // 88: apps.message.MessageService.Update:output_type -> apps.message.UpdateResponse
+	29, // 89: apps.message.MessageService.Delete:output_type -> apps.message.DeleteResponse
+	31, // 90: apps.message.MessageService.AddInteraction:output_type -> apps.message.AddInteractionResponse
+	35, // 91: apps.message.MessageService.ListInteractions:output_type -> apps.message.ListInteractionsResponse
+	33, // 92: apps.message.MessageService.DeleteInteraction:output_type -> apps.message.DeleteInteractionResponse
+	37, // 93: apps.message.MessageService.Send:output_type -> apps.message.SendResponse
+	37, // 94: apps.message.MessageService.SendMail:output_type -> apps.message.SendResponse
+	37, // 95: apps.message.MessageService.SendSms:output_type -> apps.message.SendResponse
+	37, // 96: apps.message.MessageService.SendWhatsApp:output_type -> apps.message.SendResponse
+	37, // 97: apps.message.MessageService.SendTelegram:output_type -> apps.message.SendResponse
+	37, // 98: apps.message.MessageService.SendInstagram:output_type -> apps.message.SendResponse
+	37, // 99: apps.message.MessageService.SendFacebook:output_type -> apps.message.SendResponse
+	37, // 100: apps.message.MessageService.SendX:output_type -> apps.message.SendResponse
+	85, // [85:101] is the sub-list for method output_type
+	69, // [69:85] is the sub-list for method input_type
+	69, // [69:69] is the sub-list for extension type_name
+	69, // [69:69] is the sub-list for extension extendee
+	0,  // [0:69] is the sub-list for field type_name
 }
 
 func init() { file_apps_message_message_proto_init() }

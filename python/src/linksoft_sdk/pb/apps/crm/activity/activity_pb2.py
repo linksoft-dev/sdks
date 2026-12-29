@@ -30,7 +30,7 @@ from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n apps/crm/activity/activity.proto\x12\x0c\x63rm_activity\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa9\x03\n\x08\x41\x63tivity\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12 \n\x07\x64\x65\x61l_id\x18\x02 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x06\x64\x65\x61lId\x12.\n\x04type\x18\x03 \x01(\x0e\x32\x1a.crm_activity.ActivityTypeR\x04type\x12 \n\x05title\x18\x04 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x05title\x12\x31\n\x06\x64ue_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueAt\x12=\n\x0c\x63ompleted_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0b\x63ompletedAt\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n\tperson_id\x18\t \x01(\tR\x08personId:\x14\xc0>\x01\xca>\x0e\x63rm_activities\"C\n\rCreateRequest\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"D\n\x0e\x43reateResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"\x89\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x32\n\x08\x61\x63tivity\x18\x02 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"D\n\x0eUpdateResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"A\n\x0bGetResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"\x9a\x02\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x17\n\x07\x64\x65\x61l_id\x18\x02 \x01(\tR\x06\x64\x65\x61lId\x12.\n\x04type\x18\x03 \x01(\x0e\x32\x1a.crm_activity.ActivityTypeR\x04type\x12\x38\n\ndue_at_gte\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08\x64ueAtGte\x12\x38\n\ndue_at_lte\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08\x64ueAtLte\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12\x1b\n\tperson_id\x18\x07 \x01(\tR\x08personId\"K\n\x0cListResponse\x12;\n\ractivity_list\x18\x01 \x03(\x0b\x32\x16.crm_activity.ActivityR\x0c\x61\x63tivityList*\xad\x01\n\x0c\x41\x63tivityType\x12\x1d\n\x19\x41\x43TIVITY_TYPE_UNSPECIFIED\x10\x00\x12\x16\n\x12\x41\x43TIVITY_TYPE_TASK\x10\x01\x12\x16\n\x12\x41\x43TIVITY_TYPE_CALL\x10\x02\x12\x17\n\x13\x41\x43TIVITY_TYPE_EMAIL\x10\x03\x12\x1a\n\x16\x41\x43TIVITY_TYPE_WHATSAPP\x10\x04\x12\x19\n\x15\x41\x43TIVITY_TYPE_MEETING\x10\x05\x32\x89\x04\n\x0f\x41\x63tivityService\x12\x63\n\x06\x43reate\x12\x1b.crm_activity.CreateRequest\x1a\x1c.crm_activity.CreateResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/crm/activities\x12h\n\x06Update\x12\x1b.crm_activity.UpdateRequest\x1a\x1c.crm_activity.UpdateResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\x1a\x18/api/crm/activities/{id}\x12\x65\n\x06\x44\x65lete\x12\x1b.crm_activity.DeleteRequest\x1a\x1c.crm_activity.DeleteResponse\" \x82\xd3\xe4\x93\x02\x1a*\x18/api/crm/activities/{id}\x12\\\n\x03Get\x12\x18.crm_activity.GetRequest\x1a\x19.crm_activity.GetResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/crm/activities/{id}\x12\x62\n\x04List\x12\x19.crm_activity.ListRequest\x1a\x1a.crm_activity.ListResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/crm/activities/listB\x1cZ\x1a\x63omps/pb/apps/crm/activityb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n apps/crm/activity/activity.proto\x12\x0c\x63rm_activity\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe4\x03\n\x08\x41\x63tivity\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12 \n\x07\x64\x65\x61l_id\x18\x02 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x06\x64\x65\x61lId\x12.\n\x04type\x18\x03 \x01(\x0e\x32\x1a.crm_activity.ActivityTypeR\x04type\x12 \n\x05title\x18\x04 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x05title\x12\x31\n\x06\x64ue_at\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x05\x64ueAt\x12=\n\x0c\x63ompleted_at\x18\x06 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0b\x63ompletedAt\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n\tperson_id\x18\t \x01(\tR\x08personId\x12\x39\n\x0b\x63\x61ll_result\x18\n \x01(\x0e\x32\x18.crm_activity.CallResultR\ncallResult:\x14\xc0>\x01\xca>\x0e\x63rm_activities\"C\n\rCreateRequest\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"D\n\x0e\x43reateResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"\x89\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x32\n\x08\x61\x63tivity\x18\x02 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"D\n\x0eUpdateResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"A\n\x0bGetResponse\x12\x32\n\x08\x61\x63tivity\x18\x01 \x01(\x0b\x32\x16.crm_activity.ActivityR\x08\x61\x63tivity\"\x9a\x02\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x17\n\x07\x64\x65\x61l_id\x18\x02 \x01(\tR\x06\x64\x65\x61lId\x12.\n\x04type\x18\x03 \x01(\x0e\x32\x1a.crm_activity.ActivityTypeR\x04type\x12\x38\n\ndue_at_gte\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08\x64ueAtGte\x12\x38\n\ndue_at_lte\x18\x05 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x08\x64ueAtLte\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12\x1b\n\tperson_id\x18\x07 \x01(\tR\x08personId\"K\n\x0cListResponse\x12;\n\ractivity_list\x18\x01 \x03(\x0b\x32\x16.crm_activity.ActivityR\x0c\x61\x63tivityList*\xad\x01\n\x0c\x41\x63tivityType\x12\x1d\n\x19\x41\x43TIVITY_TYPE_UNSPECIFIED\x10\x00\x12\x16\n\x12\x41\x43TIVITY_TYPE_TASK\x10\x01\x12\x16\n\x12\x41\x43TIVITY_TYPE_CALL\x10\x02\x12\x17\n\x13\x41\x43TIVITY_TYPE_EMAIL\x10\x03\x12\x1a\n\x16\x41\x43TIVITY_TYPE_WHATSAPP\x10\x04\x12\x19\n\x15\x41\x43TIVITY_TYPE_MEETING\x10\x05*\x97\x01\n\nCallResult\x12\x1b\n\x17\x43\x41LL_RESULT_UNSPECIFIED\x10\x00\x12\x18\n\x14\x43\x41LL_RESULT_ANSWERED\x10\x01\x12\x19\n\x15\x43\x41LL_RESULT_NO_ANSWER\x10\x02\x12\x19\n\x15\x43\x41LL_RESULT_VOICEMAIL\x10\x03\x12\x1c\n\x18\x43\x41LL_RESULT_WRONG_NUMBER\x10\x04\x32\x89\x04\n\x0f\x41\x63tivityService\x12\x63\n\x06\x43reate\x12\x1b.crm_activity.CreateRequest\x1a\x1c.crm_activity.CreateResponse\"\x1e\x82\xd3\xe4\x93\x02\x18:\x01*\"\x13/api/crm/activities\x12h\n\x06Update\x12\x1b.crm_activity.UpdateRequest\x1a\x1c.crm_activity.UpdateResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\x1a\x18/api/crm/activities/{id}\x12\x65\n\x06\x44\x65lete\x12\x1b.crm_activity.DeleteRequest\x1a\x1c.crm_activity.DeleteResponse\" \x82\xd3\xe4\x93\x02\x1a*\x18/api/crm/activities/{id}\x12\\\n\x03Get\x12\x18.crm_activity.GetRequest\x1a\x19.crm_activity.GetResponse\" \x82\xd3\xe4\x93\x02\x1a\x12\x18/api/crm/activities/{id}\x12\x62\n\x04List\x12\x19.crm_activity.ListRequest\x1a\x1a.crm_activity.ListResponse\"#\x82\xd3\xe4\x93\x02\x1d:\x01*\"\x18/api/crm/activities/listB\x1cZ\x1a\x63omps/pb/apps/crm/activityb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -54,30 +54,32 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_ACTIVITYSERVICE'].methods_by_name['Get']._serialized_options = b'\202\323\344\223\002\032\022\030/api/crm/activities/{id}'
   _globals['_ACTIVITYSERVICE'].methods_by_name['List']._loaded_options = None
   _globals['_ACTIVITYSERVICE'].methods_by_name['List']._serialized_options = b'\202\323\344\223\002\035:\001*\"\030/api/crm/activities/list'
-  _globals['_ACTIVITYTYPE']._serialized_start=1554
-  _globals['_ACTIVITYTYPE']._serialized_end=1727
+  _globals['_ACTIVITYTYPE']._serialized_start=1613
+  _globals['_ACTIVITYTYPE']._serialized_end=1786
+  _globals['_CALLRESULT']._serialized_start=1789
+  _globals['_CALLRESULT']._serialized_end=1940
   _globals['_ACTIVITY']._serialized_start=231
-  _globals['_ACTIVITY']._serialized_end=656
-  _globals['_CREATEREQUEST']._serialized_start=658
-  _globals['_CREATEREQUEST']._serialized_end=725
-  _globals['_CREATERESPONSE']._serialized_start=727
-  _globals['_CREATERESPONSE']._serialized_end=795
-  _globals['_UPDATEREQUEST']._serialized_start=798
-  _globals['_UPDATEREQUEST']._serialized_end=935
-  _globals['_UPDATERESPONSE']._serialized_start=937
-  _globals['_UPDATERESPONSE']._serialized_end=1005
-  _globals['_DELETEREQUEST']._serialized_start=1007
-  _globals['_DELETEREQUEST']._serialized_end=1058
-  _globals['_DELETERESPONSE']._serialized_start=1060
-  _globals['_DELETERESPONSE']._serialized_end=1092
-  _globals['_GETREQUEST']._serialized_start=1094
-  _globals['_GETREQUEST']._serialized_end=1122
-  _globals['_GETRESPONSE']._serialized_start=1124
-  _globals['_GETRESPONSE']._serialized_end=1189
-  _globals['_LISTREQUEST']._serialized_start=1192
-  _globals['_LISTREQUEST']._serialized_end=1474
-  _globals['_LISTRESPONSE']._serialized_start=1476
-  _globals['_LISTRESPONSE']._serialized_end=1551
-  _globals['_ACTIVITYSERVICE']._serialized_start=1730
-  _globals['_ACTIVITYSERVICE']._serialized_end=2251
+  _globals['_ACTIVITY']._serialized_end=715
+  _globals['_CREATEREQUEST']._serialized_start=717
+  _globals['_CREATEREQUEST']._serialized_end=784
+  _globals['_CREATERESPONSE']._serialized_start=786
+  _globals['_CREATERESPONSE']._serialized_end=854
+  _globals['_UPDATEREQUEST']._serialized_start=857
+  _globals['_UPDATEREQUEST']._serialized_end=994
+  _globals['_UPDATERESPONSE']._serialized_start=996
+  _globals['_UPDATERESPONSE']._serialized_end=1064
+  _globals['_DELETEREQUEST']._serialized_start=1066
+  _globals['_DELETEREQUEST']._serialized_end=1117
+  _globals['_DELETERESPONSE']._serialized_start=1119
+  _globals['_DELETERESPONSE']._serialized_end=1151
+  _globals['_GETREQUEST']._serialized_start=1153
+  _globals['_GETREQUEST']._serialized_end=1181
+  _globals['_GETRESPONSE']._serialized_start=1183
+  _globals['_GETRESPONSE']._serialized_end=1248
+  _globals['_LISTREQUEST']._serialized_start=1251
+  _globals['_LISTREQUEST']._serialized_end=1533
+  _globals['_LISTRESPONSE']._serialized_start=1535
+  _globals['_LISTRESPONSE']._serialized_end=1610
+  _globals['_ACTIVITYSERVICE']._serialized_start=1943
+  _globals['_ACTIVITYSERVICE']._serialized_end=2464
 # @@protoc_insertion_point(module_scope)

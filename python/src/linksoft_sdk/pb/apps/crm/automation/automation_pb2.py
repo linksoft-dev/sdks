@@ -30,7 +30,7 @@ from linksoft_sdk.pb.common.metadata import metadata_pb2 as common_dot_metadata_
 from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$apps/crm/automation/automation.proto\x12\x0e\x63rm_automation\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x85\x01\n\x11\x41utomationTrigger\x12\x1b\n\x04type\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x04type\x12\x12\n\x04\x64\x61ys\x18\x02 \x01(\x05R\x04\x64\x61ys\x12 \n\x0csend_at_time\x18\x03 \x01(\tR\nsendAtTime\x12\x1d\n\nreply_text\x18\x04 \x01(\tR\treplyText\"_\n\x10\x41utomationAction\x12\x1b\n\x04type\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x04type\x12.\n\rconfiguration\x18\x02 \x01(\tB\x08\xfa\x42\x05r\x03\x18\x88\'R\rconfiguration\"\xfb\x01\n\x0e\x41utomationRule\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08stage_id\x18\x02 \x01(\tR\x07stageId\x12;\n\x07trigger\x18\x03 \x01(\x0b\x32!.crm_automation.AutomationTriggerR\x07trigger\x12:\n\x07\x61\x63tions\x18\x04 \x03(\x0b\x32 .crm_automation.AutomationActionR\x07\x61\x63tions\x12+\n\x12run_on_every_entry\x18\x05 \x01(\x08R\x0frunOnEveryEntry\x12\x18\n\x07\x65nabled\x18\x06 \x01(\x08R\x07\x65nabled\"\xbe\x03\n\x12PipelineAutomation\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n\x04name\x18\x02 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x04name\x12(\n\x0bpipeline_id\x18\x03 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\npipelineId\x12#\n\rpipeline_name\x18\x04 \x01(\tR\x0cpipelineName\x12\x16\n\x06status\x18\x05 \x01(\tR\x06status\x12\x34\n\x05rules\x18\x06 \x03(\x0b\x32\x1e.crm_automation.AutomationRuleR\x05rules\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x45\n\x0bsend_window\x18\t \x01(\x0b\x32$.crm_automation.AutomationSendWindowR\nsendWindow:\x1e\xc0>\x01\xca>\x18\x63rm_pipeline_automations\"l\n\x14\x41utomationSendWindow\x12\x1d\n\nstart_time\x18\x01 \x01(\tR\tstartTime\x12\x19\n\x08\x65nd_time\x18\x02 \x01(\tR\x07\x65ndTime\x12\x1a\n\x08weekdays\x18\x03 \x03(\x05R\x08weekdays\"\xfb\x03\n\rAutomationRun\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12#\n\rautomation_id\x18\x02 \x01(\tR\x0c\x61utomationId\x12\x17\n\x07rule_id\x18\x03 \x01(\tR\x06ruleId\x12\x17\n\x07\x64\x65\x61l_id\x18\x04 \x01(\tR\x06\x64\x65\x61lId\x12\x1f\n\x0bpipeline_id\x18\x05 \x01(\tR\npipelineId\x12\x19\n\x08stage_id\x18\x06 \x01(\tR\x07stageId\x12!\n\x0ctrigger_type\x18\x07 \x01(\tR\x0btriggerType\x12=\n\x0ctriggered_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0btriggeredAt\x12\x44\n\x10stage_entered_at\x18\t \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0estageEnteredAt\x12\x16\n\x06status\x18\n \x01(\tR\x06status\x12\x14\n\x05\x65rror\x18\x0b \x01(\tR\x05\x65rror\x12\x43\n\x0e\x61\x63tion_results\x18\x0c \x03(\x0b\x32\x1c.crm_automation.ActionResultR\ractionResults\x12\'\n\x0fidempotency_key\x18\r \x01(\tR\x0eidempotencyKey:\x03\xd0>\x01\"u\n\x0c\x41\x63tionResult\x12\x1f\n\x0b\x61\x63tion_type\x18\x01 \x01(\tR\nactionType\x12\x16\n\x06status\x18\x02 \x01(\tR\x06status\x12\x14\n\x05\x65rror\x18\x03 \x01(\tR\x05\x65rror\x12\x16\n\x06\x64\x65tail\x18\x04 \x01(\tR\x06\x64\x65tail\"d\n\rCreateRequest\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"e\n\x0e\x43reateResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"\xaa\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12S\n\x13pipeline_automation\x18\x02 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"e\n\x0eUpdateResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"b\n\x0bGetResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"y\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1f\n\x0bpipeline_id\x18\x02 \x01(\tR\npipelineId\x12\x16\n\x06status\x18\x03 \x01(\tR\x06status\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"l\n\x0cListResponse\x12\\\n\x18pipeline_automation_list\x18\x01 \x03(\x0b\x32\".crm_automation.PipelineAutomationR\x16pipelineAutomationList\":\n\x10SetStatusRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n\x06status\x18\x02 \x01(\tR\x06status\"h\n\x11SetStatusResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"\xc5\x01\n\x0fListRunsRequest\x12#\n\rautomation_id\x18\x01 \x01(\tR\x0c\x61utomationId\x12\x17\n\x07\x64\x65\x61l_id\x18\x02 \x01(\tR\x06\x64\x65\x61lId\x12\x17\n\x07rule_id\x18\x03 \x01(\tR\x06ruleId\x12\x1b\n\tpage_size\x18\x04 \x01(\rR\x08pageSize\x12\x1d\n\npage_token\x18\x05 \x01(\tR\tpageToken\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"m\n\x10ListRunsResponse\x12\x31\n\x04runs\x18\x01 \x03(\x0b\x32\x1d.crm_automation.AutomationRunR\x04runs\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xb3\x01\n\x14SendTestEmailRequest\x12 \n\x0b\x64\x65stination\x18\x01 \x01(\tR\x0b\x64\x65stination\x12$\n\rconfiguration\x18\x02 \x01(\tR\rconfiguration\x12\x17\n\x07\x64\x65\x61l_id\x18\x03 \x01(\tR\x06\x64\x65\x61lId\x12\x1f\n\x0bpipeline_id\x18\x04 \x01(\tR\npipelineId\x12\x19\n\x08stage_id\x18\x05 \x01(\tR\x07stageId\"r\n\x15SendTestEmailResponse\x12 \n\x0b\x64\x65stination\x18\x01 \x01(\tR\x0b\x64\x65stination\x12\x1d\n\ndeal_title\x18\x02 \x01(\tR\tdealTitle\x12\x18\n\x07subject\x18\x03 \x01(\tR\x07subject2\xb5\x07\n\x19PipelineAutomationService\x12h\n\x06\x43reate\x12\x1d.crm_automation.CreateRequest\x1a\x1e.crm_automation.CreateResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/crm/automations\x12m\n\x06Update\x12\x1d.crm_automation.UpdateRequest\x1a\x1e.crm_automation.UpdateResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\x1a\x19/api/crm/automations/{id}\x12j\n\x06\x44\x65lete\x12\x1d.crm_automation.DeleteRequest\x1a\x1e.crm_automation.DeleteResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/api/crm/automations/{id}\x12\x61\n\x03Get\x12\x1a.crm_automation.GetRequest\x1a\x1b.crm_automation.GetResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/crm/automations/{id}\x12g\n\x04List\x12\x1b.crm_automation.ListRequest\x1a\x1c.crm_automation.ListResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/crm/automations/list\x12}\n\tSetStatus\x12 .crm_automation.SetStatusRequest\x1a!.crm_automation.SetStatusResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/crm/automations/{id}/status\x12x\n\x08ListRuns\x12\x1f.crm_automation.ListRunsRequest\x1a .crm_automation.ListRunsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/crm/automations/runs/list\x12\x8d\x01\n\rSendTestEmail\x12$.crm_automation.SendTestEmailRequest\x1a%.crm_automation.SendTestEmailResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/crm/automations/send-test-emailB\x1eZ\x1c\x63omps/pb/apps/crm/automationb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n$apps/crm/automation/automation.proto\x12\x0e\x63rm_automation\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x85\x01\n\x11\x41utomationTrigger\x12\x1b\n\x04type\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x04type\x12\x12\n\x04\x64\x61ys\x18\x02 \x01(\x05R\x04\x64\x61ys\x12 \n\x0csend_at_time\x18\x03 \x01(\tR\nsendAtTime\x12\x1d\n\nreply_text\x18\x04 \x01(\tR\treplyText\"_\n\x10\x41utomationAction\x12\x1b\n\x04type\x18\x01 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\x04type\x12.\n\rconfiguration\x18\x02 \x01(\tB\x08\xfa\x42\x05r\x03\x18\x88\'R\rconfiguration\"\xa4\x02\n\x0e\x41utomationRule\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n\x08stage_id\x18\x02 \x01(\tR\x07stageId\x12;\n\x07trigger\x18\x03 \x01(\x0b\x32!.crm_automation.AutomationTriggerR\x07trigger\x12:\n\x07\x61\x63tions\x18\x04 \x03(\x0b\x32 .crm_automation.AutomationActionR\x07\x61\x63tions\x12+\n\x12run_on_every_entry\x18\x05 \x01(\x08R\x0frunOnEveryEntry\x12\x18\n\x07\x65nabled\x18\x06 \x01(\x08R\x07\x65nabled\x12\'\n\x10only_if_no_reply\x18\x07 \x01(\x08R\ronlyIfNoReply\"\xbe\x03\n\x12PipelineAutomation\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x1e\n\x04name\x18\x02 \x01(\tB\n\xfa\x42\x07r\x05\x10\x03\x18\xa0\x01R\x04name\x12(\n\x0bpipeline_id\x18\x03 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\npipelineId\x12#\n\rpipeline_name\x18\x04 \x01(\tR\x0cpipelineName\x12\x16\n\x06status\x18\x05 \x01(\tR\x06status\x12\x34\n\x05rules\x18\x06 \x03(\x0b\x32\x1e.crm_automation.AutomationRuleR\x05rules\x12\x39\n\ncreated_at\x18\x07 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x45\n\x0bsend_window\x18\t \x01(\x0b\x32$.crm_automation.AutomationSendWindowR\nsendWindow:\x1e\xc0>\x01\xca>\x18\x63rm_pipeline_automations\"l\n\x14\x41utomationSendWindow\x12\x1d\n\nstart_time\x18\x01 \x01(\tR\tstartTime\x12\x19\n\x08\x65nd_time\x18\x02 \x01(\tR\x07\x65ndTime\x12\x1a\n\x08weekdays\x18\x03 \x03(\x05R\x08weekdays\"\xfb\x03\n\rAutomationRun\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12#\n\rautomation_id\x18\x02 \x01(\tR\x0c\x61utomationId\x12\x17\n\x07rule_id\x18\x03 \x01(\tR\x06ruleId\x12\x17\n\x07\x64\x65\x61l_id\x18\x04 \x01(\tR\x06\x64\x65\x61lId\x12\x1f\n\x0bpipeline_id\x18\x05 \x01(\tR\npipelineId\x12\x19\n\x08stage_id\x18\x06 \x01(\tR\x07stageId\x12!\n\x0ctrigger_type\x18\x07 \x01(\tR\x0btriggerType\x12=\n\x0ctriggered_at\x18\x08 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0btriggeredAt\x12\x44\n\x10stage_entered_at\x18\t \x01(\x0b\x32\x1a.google.protobuf.TimestampR\x0estageEnteredAt\x12\x16\n\x06status\x18\n \x01(\tR\x06status\x12\x14\n\x05\x65rror\x18\x0b \x01(\tR\x05\x65rror\x12\x43\n\x0e\x61\x63tion_results\x18\x0c \x03(\x0b\x32\x1c.crm_automation.ActionResultR\ractionResults\x12\'\n\x0fidempotency_key\x18\r \x01(\tR\x0eidempotencyKey:\x03\xd0>\x01\"u\n\x0c\x41\x63tionResult\x12\x1f\n\x0b\x61\x63tion_type\x18\x01 \x01(\tR\nactionType\x12\x16\n\x06status\x18\x02 \x01(\tR\x06status\x12\x14\n\x05\x65rror\x18\x03 \x01(\tR\x05\x65rror\x12\x16\n\x06\x64\x65tail\x18\x04 \x01(\tR\x06\x64\x65tail\"d\n\rCreateRequest\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"e\n\x0e\x43reateResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"\xaa\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12S\n\x13pipeline_automation\x18\x02 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"e\n\x0eUpdateResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"b\n\x0bGetResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"y\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12\x1f\n\x0bpipeline_id\x18\x02 \x01(\tR\npipelineId\x12\x16\n\x06status\x18\x03 \x01(\tR\x06status\x12\x1f\n\x06\x66ilter\x18\x04 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"l\n\x0cListResponse\x12\\\n\x18pipeline_automation_list\x18\x01 \x03(\x0b\x32\".crm_automation.PipelineAutomationR\x16pipelineAutomationList\":\n\x10SetStatusRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n\x06status\x18\x02 \x01(\tR\x06status\"h\n\x11SetStatusResponse\x12S\n\x13pipeline_automation\x18\x01 \x01(\x0b\x32\".crm_automation.PipelineAutomationR\x12pipelineAutomation\"\xc5\x01\n\x0fListRunsRequest\x12#\n\rautomation_id\x18\x01 \x01(\tR\x0c\x61utomationId\x12\x17\n\x07\x64\x65\x61l_id\x18\x02 \x01(\tR\x06\x64\x65\x61lId\x12\x17\n\x07rule_id\x18\x03 \x01(\tR\x06ruleId\x12\x1b\n\tpage_size\x18\x04 \x01(\rR\x08pageSize\x12\x1d\n\npage_token\x18\x05 \x01(\tR\tpageToken\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\"m\n\x10ListRunsResponse\x12\x31\n\x04runs\x18\x01 \x03(\x0b\x32\x1d.crm_automation.AutomationRunR\x04runs\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xb3\x01\n\x14SendTestEmailRequest\x12 \n\x0b\x64\x65stination\x18\x01 \x01(\tR\x0b\x64\x65stination\x12$\n\rconfiguration\x18\x02 \x01(\tR\rconfiguration\x12\x17\n\x07\x64\x65\x61l_id\x18\x03 \x01(\tR\x06\x64\x65\x61lId\x12\x1f\n\x0bpipeline_id\x18\x04 \x01(\tR\npipelineId\x12\x19\n\x08stage_id\x18\x05 \x01(\tR\x07stageId\"r\n\x15SendTestEmailResponse\x12 \n\x0b\x64\x65stination\x18\x01 \x01(\tR\x0b\x64\x65stination\x12\x1d\n\ndeal_title\x18\x02 \x01(\tR\tdealTitle\x12\x18\n\x07subject\x18\x03 \x01(\tR\x07subject2\xb5\x07\n\x19PipelineAutomationService\x12h\n\x06\x43reate\x12\x1d.crm_automation.CreateRequest\x1a\x1e.crm_automation.CreateResponse\"\x1f\x82\xd3\xe4\x93\x02\x19:\x01*\"\x14/api/crm/automations\x12m\n\x06Update\x12\x1d.crm_automation.UpdateRequest\x1a\x1e.crm_automation.UpdateResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\x1a\x19/api/crm/automations/{id}\x12j\n\x06\x44\x65lete\x12\x1d.crm_automation.DeleteRequest\x1a\x1e.crm_automation.DeleteResponse\"!\x82\xd3\xe4\x93\x02\x1b*\x19/api/crm/automations/{id}\x12\x61\n\x03Get\x12\x1a.crm_automation.GetRequest\x1a\x1b.crm_automation.GetResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/crm/automations/{id}\x12g\n\x04List\x12\x1b.crm_automation.ListRequest\x1a\x1c.crm_automation.ListResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/crm/automations/list\x12}\n\tSetStatus\x12 .crm_automation.SetStatusRequest\x1a!.crm_automation.SetStatusResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/crm/automations/{id}/status\x12x\n\x08ListRuns\x12\x1f.crm_automation.ListRunsRequest\x1a .crm_automation.ListRunsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/crm/automations/runs/list\x12\x8d\x01\n\rSendTestEmail\x12$.crm_automation.SendTestEmailRequest\x1a%.crm_automation.SendTestEmailResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/crm/automations/send-test-emailB\x1eZ\x1c\x63omps/pb/apps/crm/automationb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -73,47 +73,47 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_AUTOMATIONACTION']._serialized_start=372
   _globals['_AUTOMATIONACTION']._serialized_end=467
   _globals['_AUTOMATIONRULE']._serialized_start=470
-  _globals['_AUTOMATIONRULE']._serialized_end=721
-  _globals['_PIPELINEAUTOMATION']._serialized_start=724
-  _globals['_PIPELINEAUTOMATION']._serialized_end=1170
-  _globals['_AUTOMATIONSENDWINDOW']._serialized_start=1172
-  _globals['_AUTOMATIONSENDWINDOW']._serialized_end=1280
-  _globals['_AUTOMATIONRUN']._serialized_start=1283
-  _globals['_AUTOMATIONRUN']._serialized_end=1790
-  _globals['_ACTIONRESULT']._serialized_start=1792
-  _globals['_ACTIONRESULT']._serialized_end=1909
-  _globals['_CREATEREQUEST']._serialized_start=1911
-  _globals['_CREATEREQUEST']._serialized_end=2011
-  _globals['_CREATERESPONSE']._serialized_start=2013
-  _globals['_CREATERESPONSE']._serialized_end=2114
-  _globals['_UPDATEREQUEST']._serialized_start=2117
-  _globals['_UPDATEREQUEST']._serialized_end=2287
-  _globals['_UPDATERESPONSE']._serialized_start=2289
-  _globals['_UPDATERESPONSE']._serialized_end=2390
-  _globals['_DELETEREQUEST']._serialized_start=2392
-  _globals['_DELETEREQUEST']._serialized_end=2443
-  _globals['_DELETERESPONSE']._serialized_start=2445
-  _globals['_DELETERESPONSE']._serialized_end=2477
-  _globals['_GETREQUEST']._serialized_start=2479
-  _globals['_GETREQUEST']._serialized_end=2507
-  _globals['_GETRESPONSE']._serialized_start=2509
-  _globals['_GETRESPONSE']._serialized_end=2607
-  _globals['_LISTREQUEST']._serialized_start=2609
-  _globals['_LISTREQUEST']._serialized_end=2730
-  _globals['_LISTRESPONSE']._serialized_start=2732
-  _globals['_LISTRESPONSE']._serialized_end=2840
-  _globals['_SETSTATUSREQUEST']._serialized_start=2842
-  _globals['_SETSTATUSREQUEST']._serialized_end=2900
-  _globals['_SETSTATUSRESPONSE']._serialized_start=2902
-  _globals['_SETSTATUSRESPONSE']._serialized_end=3006
-  _globals['_LISTRUNSREQUEST']._serialized_start=3009
-  _globals['_LISTRUNSREQUEST']._serialized_end=3206
-  _globals['_LISTRUNSRESPONSE']._serialized_start=3208
-  _globals['_LISTRUNSRESPONSE']._serialized_end=3317
-  _globals['_SENDTESTEMAILREQUEST']._serialized_start=3320
-  _globals['_SENDTESTEMAILREQUEST']._serialized_end=3499
-  _globals['_SENDTESTEMAILRESPONSE']._serialized_start=3501
-  _globals['_SENDTESTEMAILRESPONSE']._serialized_end=3615
-  _globals['_PIPELINEAUTOMATIONSERVICE']._serialized_start=3618
-  _globals['_PIPELINEAUTOMATIONSERVICE']._serialized_end=4567
+  _globals['_AUTOMATIONRULE']._serialized_end=762
+  _globals['_PIPELINEAUTOMATION']._serialized_start=765
+  _globals['_PIPELINEAUTOMATION']._serialized_end=1211
+  _globals['_AUTOMATIONSENDWINDOW']._serialized_start=1213
+  _globals['_AUTOMATIONSENDWINDOW']._serialized_end=1321
+  _globals['_AUTOMATIONRUN']._serialized_start=1324
+  _globals['_AUTOMATIONRUN']._serialized_end=1831
+  _globals['_ACTIONRESULT']._serialized_start=1833
+  _globals['_ACTIONRESULT']._serialized_end=1950
+  _globals['_CREATEREQUEST']._serialized_start=1952
+  _globals['_CREATEREQUEST']._serialized_end=2052
+  _globals['_CREATERESPONSE']._serialized_start=2054
+  _globals['_CREATERESPONSE']._serialized_end=2155
+  _globals['_UPDATEREQUEST']._serialized_start=2158
+  _globals['_UPDATEREQUEST']._serialized_end=2328
+  _globals['_UPDATERESPONSE']._serialized_start=2330
+  _globals['_UPDATERESPONSE']._serialized_end=2431
+  _globals['_DELETEREQUEST']._serialized_start=2433
+  _globals['_DELETEREQUEST']._serialized_end=2484
+  _globals['_DELETERESPONSE']._serialized_start=2486
+  _globals['_DELETERESPONSE']._serialized_end=2518
+  _globals['_GETREQUEST']._serialized_start=2520
+  _globals['_GETREQUEST']._serialized_end=2548
+  _globals['_GETRESPONSE']._serialized_start=2550
+  _globals['_GETRESPONSE']._serialized_end=2648
+  _globals['_LISTREQUEST']._serialized_start=2650
+  _globals['_LISTREQUEST']._serialized_end=2771
+  _globals['_LISTRESPONSE']._serialized_start=2773
+  _globals['_LISTRESPONSE']._serialized_end=2881
+  _globals['_SETSTATUSREQUEST']._serialized_start=2883
+  _globals['_SETSTATUSREQUEST']._serialized_end=2941
+  _globals['_SETSTATUSRESPONSE']._serialized_start=2943
+  _globals['_SETSTATUSRESPONSE']._serialized_end=3047
+  _globals['_LISTRUNSREQUEST']._serialized_start=3050
+  _globals['_LISTRUNSREQUEST']._serialized_end=3247
+  _globals['_LISTRUNSRESPONSE']._serialized_start=3249
+  _globals['_LISTRUNSRESPONSE']._serialized_end=3358
+  _globals['_SENDTESTEMAILREQUEST']._serialized_start=3361
+  _globals['_SENDTESTEMAILREQUEST']._serialized_end=3540
+  _globals['_SENDTESTEMAILRESPONSE']._serialized_start=3542
+  _globals['_SENDTESTEMAILRESPONSE']._serialized_end=3656
+  _globals['_PIPELINEAUTOMATIONSERVICE']._serialized_start=3659
+  _globals['_PIPELINEAUTOMATIONSERVICE']._serialized_end=4608
 # @@protoc_insertion_point(module_scope)
