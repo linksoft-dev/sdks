@@ -111,7 +111,14 @@ class Values(_message.Message):
     def __init__(self, value: _Optional[str] = ..., label: _Optional[str] = ...) -> None: ...
 
 class condition(_message.Message):
-    __slots__ = ("field_name", "label", "field_type", "operator", "value", "lookup_url", "lookup_value", "values", "filter_operator", "raw", "pin", "view_only")
+    __slots__ = ("field_name", "label", "field_type", "operator", "value", "lookup_url", "lookup_value", "values", "filter_operator", "raw", "pin", "view_only", "lookup_filter")
+    class LookupFilterEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
     FIELD_NAME_FIELD_NUMBER: _ClassVar[int]
     LABEL_FIELD_NUMBER: _ClassVar[int]
     FIELD_TYPE_FIELD_NUMBER: _ClassVar[int]
@@ -125,6 +132,7 @@ class condition(_message.Message):
     RAW_FIELD_NUMBER: _ClassVar[int]
     PIN_FIELD_NUMBER: _ClassVar[int]
     VIEW_ONLY_FIELD_NUMBER: _ClassVar[int]
+    LOOKUP_FILTER_FIELD_NUMBER: _ClassVar[int]
     field_name: str
     label: str
     field_type: FieldType
@@ -137,7 +145,8 @@ class condition(_message.Message):
     raw: str
     pin: bool
     view_only: bool
-    def __init__(self, field_name: _Optional[str] = ..., label: _Optional[str] = ..., field_type: _Optional[_Union[FieldType, str]] = ..., operator: _Optional[_Union[Operator, str]] = ..., value: _Optional[str] = ..., lookup_url: _Optional[str] = ..., lookup_value: _Optional[str] = ..., values: _Optional[_Iterable[_Union[Values, _Mapping]]] = ..., filter_operator: _Optional[str] = ..., raw: _Optional[str] = ..., pin: _Optional[bool] = ..., view_only: _Optional[bool] = ..., **kwargs) -> None: ...
+    lookup_filter: _containers.ScalarMap[str, str]
+    def __init__(self, field_name: _Optional[str] = ..., label: _Optional[str] = ..., field_type: _Optional[_Union[FieldType, str]] = ..., operator: _Optional[_Union[Operator, str]] = ..., value: _Optional[str] = ..., lookup_url: _Optional[str] = ..., lookup_value: _Optional[str] = ..., values: _Optional[_Iterable[_Union[Values, _Mapping]]] = ..., filter_operator: _Optional[str] = ..., raw: _Optional[str] = ..., pin: _Optional[bool] = ..., view_only: _Optional[bool] = ..., lookup_filter: _Optional[_Mapping[str, str]] = ..., **kwargs) -> None: ...
 
 class OrderBy(_message.Message):
     __slots__ = ("field_name", "direction")

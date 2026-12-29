@@ -470,7 +470,9 @@ type Condition struct {
 	Pin            bool                   `protobuf:"varint,12,opt,name=pin,proto3" json:"pin,omitempty"`
 	// Condicao que controla a visao da listagem em vez de restringir dados. Quem
 	// consome o catalogo para montar consulta propria deve ignora-la.
-	ViewOnly      bool `protobuf:"varint,13,opt,name=view_only,json=viewOnly,proto3" json:"view_only,omitempty"`
+	ViewOnly bool `protobuf:"varint,13,opt,name=view_only,json=viewOnly,proto3" json:"view_only,omitempty"`
+	// Filtros fixos aplicados a busca do lookup, com as chaves que a listagem de destino aceita.
+	LookupFilter  map[string]string `protobuf:"bytes,14,rep,name=lookup_filter,json=lookupFilter,proto3" json:"lookup_filter,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -596,6 +598,13 @@ func (x *Condition) GetViewOnly() bool {
 	return false
 }
 
+func (x *Condition) GetLookupFilter() map[string]string {
+	if x != nil {
+		return x.LookupFilter
+	}
+	return nil
+}
+
 type OrderBy struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	FieldName     string                 `protobuf:"bytes,1,opt,name=field_name,json=fieldName,proto3" json:"field_name,omitempty"`
@@ -682,7 +691,7 @@ const file_filter_filter_proto_rawDesc = "" +
 	"\tmain_help\x18\x12 \x01(\tR\bmainHelp\"4\n" +
 	"\x06Values\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
-	"\x05label\x18\x02 \x01(\tR\x05label\"\x87\x03\n" +
+	"\x05label\x18\x02 \x01(\tR\x05label\"\x8b\x04\n" +
 	"\tcondition\x12\x1d\n" +
 	"\n" +
 	"field_name\x18\x01 \x01(\tR\tfieldName\x12\x14\n" +
@@ -701,7 +710,11 @@ const file_filter_filter_proto_rawDesc = "" +
 	" \x01(\tR\x0efilterOperator\x12\x10\n" +
 	"\x03raw\x18\v \x01(\tR\x03raw\x12\x10\n" +
 	"\x03pin\x18\f \x01(\bR\x03pin\x12\x1b\n" +
-	"\tview_only\x18\r \x01(\bR\bviewOnly\"R\n" +
+	"\tview_only\x18\r \x01(\bR\bviewOnly\x12A\n" +
+	"\rlookup_filter\x18\x0e \x03(\v2\x1c.condition.LookupFilterEntryR\flookupFilter\x1a?\n" +
+	"\x11LookupFilterEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"R\n" +
 	"\aOrderBy\x12\x1d\n" +
 	"\n" +
 	"field_name\x18\x01 \x01(\tR\tfieldName\x12(\n" +
@@ -753,7 +766,7 @@ func file_filter_filter_proto_rawDescGZIP() []byte {
 }
 
 var file_filter_filter_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_filter_filter_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_filter_filter_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_filter_filter_proto_goTypes = []any{
 	(FieldType)(0),    // 0: FieldType
 	(Direction)(0),    // 1: Direction
@@ -762,6 +775,7 @@ var file_filter_filter_proto_goTypes = []any{
 	(*Values)(nil),    // 4: Values
 	(*Condition)(nil), // 5: condition
 	(*OrderBy)(nil),   // 6: OrderBy
+	nil,               // 7: condition.LookupFilterEntry
 }
 var file_filter_filter_proto_depIdxs = []int32{
 	5, // 0: Filter.main_fields:type_name -> condition
@@ -771,12 +785,13 @@ var file_filter_filter_proto_depIdxs = []int32{
 	0, // 4: condition.field_type:type_name -> FieldType
 	2, // 5: condition.operator:type_name -> Operator
 	4, // 6: condition.values:type_name -> Values
-	1, // 7: OrderBy.direction:type_name -> Direction
-	8, // [8:8] is the sub-list for method output_type
-	8, // [8:8] is the sub-list for method input_type
-	8, // [8:8] is the sub-list for extension type_name
-	8, // [8:8] is the sub-list for extension extendee
-	0, // [0:8] is the sub-list for field type_name
+	7, // 7: condition.lookup_filter:type_name -> condition.LookupFilterEntry
+	1, // 8: OrderBy.direction:type_name -> Direction
+	9, // [9:9] is the sub-list for method output_type
+	9, // [9:9] is the sub-list for method input_type
+	9, // [9:9] is the sub-list for extension type_name
+	9, // [9:9] is the sub-list for extension extendee
+	0, // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_filter_filter_proto_init() }
@@ -790,7 +805,7 @@ func file_filter_filter_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_filter_filter_proto_rawDesc), len(file_filter_filter_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
