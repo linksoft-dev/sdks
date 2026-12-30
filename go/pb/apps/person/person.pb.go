@@ -3367,14 +3367,29 @@ func (x *ListResponse) GetNextPageToken() string {
 }
 
 type ImportRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Persons       []*Person              `protobuf:"bytes,1,rep,name=persons,proto3" json:"persons,omitempty"`
-	FileString    string                 `protobuf:"bytes,2,opt,name=file_string,json=fileString,proto3" json:"file_string,omitempty"`
-	FileName      string                 `protobuf:"bytes,3,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
-	Cliente       bool                   `protobuf:"varint,4,opt,name=cliente,proto3" json:"cliente,omitempty"`
-	Fornecedor    bool                   `protobuf:"varint,5,opt,name=fornecedor,proto3" json:"fornecedor,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Persons    []*Person              `protobuf:"bytes,1,rep,name=persons,proto3" json:"persons,omitempty"`
+	FileString string                 `protobuf:"bytes,2,opt,name=file_string,json=fileString,proto3" json:"file_string,omitempty"`
+	FileName   string                 `protobuf:"bytes,3,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
+	Cliente    bool                   `protobuf:"varint,4,opt,name=cliente,proto3" json:"cliente,omitempty"`
+	Fornecedor bool                   `protobuf:"varint,5,opt,name=fornecedor,proto3" json:"fornecedor,omitempty"`
+	// As opções abaixo valem para a importação por arquivo (file_string + file_name).
+	// Confere o arquivo e devolve o resumo sem gravar.
+	ValidateOnly bool `protobuf:"varint,6,opt,name=validate_only,json=validateOnly,proto3" json:"validate_only,omitempty"`
+	// Falso ignora quem já está cadastrado; ausente ou verdadeiro, atualiza.
+	UpdateIfExists *bool `protobuf:"varint,7,opt,name=update_if_exists,json=updateIfExists,proto3,oneof" json:"update_if_exists,omitempty"`
+	// Ao atualizar: verdadeiro troca o campo do cadastro pelo que veio preenchido no arquivo;
+	// falso só preenche o que está em branco. Campo que não veio no arquivo nunca é apagado.
+	OverwriteExistingFields bool `protobuf:"varint,8,opt,name=overwrite_existing_fields,json=overwriteExistingFields,proto3" json:"overwrite_existing_fields,omitempty"`
+	// Com overwrite_existing_fields: troca a lista do cadastro pela do arquivo. Falso mantém a
+	// lista e acrescenta o que o arquivo traz de novo.
+	ReplaceAddresses bool `protobuf:"varint,9,opt,name=replace_addresses,json=replaceAddresses,proto3" json:"replace_addresses,omitempty"`
+	ReplaceContacts  bool `protobuf:"varint,10,opt,name=replace_contacts,json=replaceContacts,proto3" json:"replace_contacts,omitempty"`
+	// Com overwrite_existing_fields: zera o limite de crédito do cadastro quando o arquivo traz
+	// o limite sem valor. No CSV, exige a coluna limitecredito; no JSON, o objeto cliente.
+	ResetMissingCreditLimit bool `protobuf:"varint,11,opt,name=reset_missing_credit_limit,json=resetMissingCreditLimit,proto3" json:"reset_missing_credit_limit,omitempty"`
+	unknownFields           protoimpl.UnknownFields
+	sizeCache               protoimpl.SizeCache
 }
 
 func (x *ImportRequest) Reset() {
@@ -3442,15 +3457,62 @@ func (x *ImportRequest) GetFornecedor() bool {
 	return false
 }
 
+func (x *ImportRequest) GetValidateOnly() bool {
+	if x != nil {
+		return x.ValidateOnly
+	}
+	return false
+}
+
+func (x *ImportRequest) GetUpdateIfExists() bool {
+	if x != nil && x.UpdateIfExists != nil {
+		return *x.UpdateIfExists
+	}
+	return false
+}
+
+func (x *ImportRequest) GetOverwriteExistingFields() bool {
+	if x != nil {
+		return x.OverwriteExistingFields
+	}
+	return false
+}
+
+func (x *ImportRequest) GetReplaceAddresses() bool {
+	if x != nil {
+		return x.ReplaceAddresses
+	}
+	return false
+}
+
+func (x *ImportRequest) GetReplaceContacts() bool {
+	if x != nil {
+		return x.ReplaceContacts
+	}
+	return false
+}
+
+func (x *ImportRequest) GetResetMissingCreditLimit() bool {
+	if x != nil {
+		return x.ResetMissingCreditLimit
+	}
+	return false
+}
+
 type ImportResponse struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	Result           string                 `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
-	Error            string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
-	SuccessCount     int32                  `protobuf:"varint,3,opt,name=success_count,json=successCount,proto3" json:"success_count,omitempty"`
-	FailedCount      int32                  `protobuf:"varint,4,opt,name=failed_count,json=failedCount,proto3" json:"failed_count,omitempty"`
-	ValidationErrors []string               `protobuf:"bytes,5,rep,name=validation_errors,json=validationErrors,proto3" json:"validation_errors,omitempty"`
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Result string                 `protobuf:"bytes,1,opt,name=result,proto3" json:"result,omitempty"`
+	Error  string                 `protobuf:"bytes,2,opt,name=error,proto3" json:"error,omitempty"`
+	// Incluídos mais atualizados.
+	SuccessCount     int32    `protobuf:"varint,3,opt,name=success_count,json=successCount,proto3" json:"success_count,omitempty"`
+	FailedCount      int32    `protobuf:"varint,4,opt,name=failed_count,json=failedCount,proto3" json:"failed_count,omitempty"`
+	ValidationErrors []string `protobuf:"bytes,5,rep,name=validation_errors,json=validationErrors,proto3" json:"validation_errors,omitempty"`
+	CreatedCount     int32    `protobuf:"varint,6,opt,name=created_count,json=createdCount,proto3" json:"created_count,omitempty"`
+	UpdatedCount     int32    `protobuf:"varint,7,opt,name=updated_count,json=updatedCount,proto3" json:"updated_count,omitempty"`
+	// Já cadastrados deixados como estavam.
+	SkippedCount  int32 `protobuf:"varint,8,opt,name=skipped_count,json=skippedCount,proto3" json:"skipped_count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ImportResponse) Reset() {
@@ -3516,6 +3578,27 @@ func (x *ImportResponse) GetValidationErrors() []string {
 		return x.ValidationErrors
 	}
 	return nil
+}
+
+func (x *ImportResponse) GetCreatedCount() int32 {
+	if x != nil {
+		return x.CreatedCount
+	}
+	return 0
+}
+
+func (x *ImportResponse) GetUpdatedCount() int32 {
+	if x != nil {
+		return x.UpdatedCount
+	}
+	return 0
+}
+
+func (x *ImportResponse) GetSkippedCount() int32 {
+	if x != nil {
+		return x.SkippedCount
+	}
+	return 0
 }
 
 type ReportRequest struct {
@@ -4339,7 +4422,7 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\fListResponse\x12/\n" +
 	"\vperson_list\x18\x01 \x03(\v2\x0e.person.PersonR\n" +
 	"personList\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xb1\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xeb\x03\n" +
 	"\rImportRequest\x12(\n" +
 	"\apersons\x18\x01 \x03(\v2\x0e.person.PersonR\apersons\x12\x1f\n" +
 	"\vfile_string\x18\x02 \x01(\tR\n" +
@@ -4348,13 +4431,24 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\acliente\x18\x04 \x01(\bR\acliente\x12\x1e\n" +
 	"\n" +
 	"fornecedor\x18\x05 \x01(\bR\n" +
-	"fornecedor\"\xb3\x01\n" +
+	"fornecedor\x12#\n" +
+	"\rvalidate_only\x18\x06 \x01(\bR\fvalidateOnly\x12-\n" +
+	"\x10update_if_exists\x18\a \x01(\bH\x00R\x0eupdateIfExists\x88\x01\x01\x12:\n" +
+	"\x19overwrite_existing_fields\x18\b \x01(\bR\x17overwriteExistingFields\x12+\n" +
+	"\x11replace_addresses\x18\t \x01(\bR\x10replaceAddresses\x12)\n" +
+	"\x10replace_contacts\x18\n" +
+	" \x01(\bR\x0freplaceContacts\x12;\n" +
+	"\x1areset_missing_credit_limit\x18\v \x01(\bR\x17resetMissingCreditLimitB\x13\n" +
+	"\x11_update_if_exists\"\xa2\x02\n" +
 	"\x0eImportResponse\x12\x16\n" +
 	"\x06result\x18\x01 \x01(\tR\x06result\x12\x14\n" +
 	"\x05error\x18\x02 \x01(\tR\x05error\x12#\n" +
 	"\rsuccess_count\x18\x03 \x01(\x05R\fsuccessCount\x12!\n" +
 	"\ffailed_count\x18\x04 \x01(\x05R\vfailedCount\x12+\n" +
-	"\x11validation_errors\x18\x05 \x03(\tR\x10validationErrors\"\x82\x01\n" +
+	"\x11validation_errors\x18\x05 \x03(\tR\x10validationErrors\x12#\n" +
+	"\rcreated_count\x18\x06 \x01(\x05R\fcreatedCount\x12#\n" +
+	"\rupdated_count\x18\a \x01(\x05R\fupdatedCount\x12#\n" +
+	"\rskipped_count\x18\b \x01(\x05R\fskippedCount\"\x82\x01\n" +
 	"\rReportRequest\x12%\n" +
 	"\x0etipo_relatorio\x18\x01 \x01(\tR\rtipoRelatorio\x126\n" +
 	"\flist_request\x18\x02 \x01(\v2\x13.person.ListRequestR\vlistRequest\x12\x12\n" +
@@ -4620,6 +4714,7 @@ func file_apps_person_person_proto_init() {
 	if File_apps_person_person_proto != nil {
 		return
 	}
+	file_apps_person_person_proto_msgTypes[34].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

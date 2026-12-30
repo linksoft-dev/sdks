@@ -673,32 +673,50 @@ class ListResponse(_message.Message):
     def __init__(self, person_list: _Optional[_Iterable[_Union[Person, _Mapping]]] = ..., next_page_token: _Optional[str] = ...) -> None: ...
 
 class ImportRequest(_message.Message):
-    __slots__ = ("persons", "file_string", "file_name", "cliente", "fornecedor")
+    __slots__ = ("persons", "file_string", "file_name", "cliente", "fornecedor", "validate_only", "update_if_exists", "overwrite_existing_fields", "replace_addresses", "replace_contacts", "reset_missing_credit_limit")
     PERSONS_FIELD_NUMBER: _ClassVar[int]
     FILE_STRING_FIELD_NUMBER: _ClassVar[int]
     FILE_NAME_FIELD_NUMBER: _ClassVar[int]
     CLIENTE_FIELD_NUMBER: _ClassVar[int]
     FORNECEDOR_FIELD_NUMBER: _ClassVar[int]
+    VALIDATE_ONLY_FIELD_NUMBER: _ClassVar[int]
+    UPDATE_IF_EXISTS_FIELD_NUMBER: _ClassVar[int]
+    OVERWRITE_EXISTING_FIELDS_FIELD_NUMBER: _ClassVar[int]
+    REPLACE_ADDRESSES_FIELD_NUMBER: _ClassVar[int]
+    REPLACE_CONTACTS_FIELD_NUMBER: _ClassVar[int]
+    RESET_MISSING_CREDIT_LIMIT_FIELD_NUMBER: _ClassVar[int]
     persons: _containers.RepeatedCompositeFieldContainer[Person]
     file_string: str
     file_name: str
     cliente: bool
     fornecedor: bool
-    def __init__(self, persons: _Optional[_Iterable[_Union[Person, _Mapping]]] = ..., file_string: _Optional[str] = ..., file_name: _Optional[str] = ..., cliente: _Optional[bool] = ..., fornecedor: _Optional[bool] = ...) -> None: ...
+    validate_only: bool
+    update_if_exists: bool
+    overwrite_existing_fields: bool
+    replace_addresses: bool
+    replace_contacts: bool
+    reset_missing_credit_limit: bool
+    def __init__(self, persons: _Optional[_Iterable[_Union[Person, _Mapping]]] = ..., file_string: _Optional[str] = ..., file_name: _Optional[str] = ..., cliente: _Optional[bool] = ..., fornecedor: _Optional[bool] = ..., validate_only: _Optional[bool] = ..., update_if_exists: _Optional[bool] = ..., overwrite_existing_fields: _Optional[bool] = ..., replace_addresses: _Optional[bool] = ..., replace_contacts: _Optional[bool] = ..., reset_missing_credit_limit: _Optional[bool] = ...) -> None: ...
 
 class ImportResponse(_message.Message):
-    __slots__ = ("result", "error", "success_count", "failed_count", "validation_errors")
+    __slots__ = ("result", "error", "success_count", "failed_count", "validation_errors", "created_count", "updated_count", "skipped_count")
     RESULT_FIELD_NUMBER: _ClassVar[int]
     ERROR_FIELD_NUMBER: _ClassVar[int]
     SUCCESS_COUNT_FIELD_NUMBER: _ClassVar[int]
     FAILED_COUNT_FIELD_NUMBER: _ClassVar[int]
     VALIDATION_ERRORS_FIELD_NUMBER: _ClassVar[int]
+    CREATED_COUNT_FIELD_NUMBER: _ClassVar[int]
+    UPDATED_COUNT_FIELD_NUMBER: _ClassVar[int]
+    SKIPPED_COUNT_FIELD_NUMBER: _ClassVar[int]
     result: str
     error: str
     success_count: int
     failed_count: int
     validation_errors: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, result: _Optional[str] = ..., error: _Optional[str] = ..., success_count: _Optional[int] = ..., failed_count: _Optional[int] = ..., validation_errors: _Optional[_Iterable[str]] = ...) -> None: ...
+    created_count: int
+    updated_count: int
+    skipped_count: int
+    def __init__(self, result: _Optional[str] = ..., error: _Optional[str] = ..., success_count: _Optional[int] = ..., failed_count: _Optional[int] = ..., validation_errors: _Optional[_Iterable[str]] = ..., created_count: _Optional[int] = ..., updated_count: _Optional[int] = ..., skipped_count: _Optional[int] = ...) -> None: ...
 
 class ReportRequest(_message.Message):
     __slots__ = ("tipo_relatorio", "list_request", "mail")
