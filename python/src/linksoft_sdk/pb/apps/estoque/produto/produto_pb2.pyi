@@ -1045,7 +1045,7 @@ class AlteracoesConjuntasRequest(_message.Message):
     def __init__(self, filtro: _Optional[_Union[AlteracoesFiltro, _Mapping]] = ..., fabricante: _Optional[_Union[AlteracaoCadastro, _Mapping]] = ..., categoria: _Optional[_Union[AlteracaoCadastro, _Mapping]] = ..., unidade: _Optional[str] = ..., fracionavel: _Optional[bool] = ..., naoFracionavel: _Optional[bool] = ..., situacao: _Optional[str] = ..., reprecificacao: _Optional[_Union[ReprecificacaoConjunta, _Mapping]] = ..., ncm: _Optional[str] = ..., cest: _Optional[str] = ..., tributacao: _Optional[_Union[AlteracaoCadastro, _Mapping]] = ...) -> None: ...
 
 class ReprecificacaoConjunta(_message.Message):
-    __slots__ = ("recalcularPrecos", "margemLucro", "margemCusto", "margemComissao", "margemOutrasDespesas", "margemLucroAprazo", "margemDescontoAtacado", "margemSobreVenda", "reajusteCustoPercentual")
+    __slots__ = ("recalcularPrecos", "margemLucro", "margemCusto", "margemComissao", "margemOutrasDespesas", "margemLucroAprazo", "margemDescontoAtacado", "margemSobreVenda", "reajusteCustoPercentual", "preco_venda", "preco_venda_aprazo", "preco_venda_atacado")
     RECALCULARPRECOS_FIELD_NUMBER: _ClassVar[int]
     MARGEMLUCRO_FIELD_NUMBER: _ClassVar[int]
     MARGEMCUSTO_FIELD_NUMBER: _ClassVar[int]
@@ -1055,6 +1055,9 @@ class ReprecificacaoConjunta(_message.Message):
     MARGEMDESCONTOATACADO_FIELD_NUMBER: _ClassVar[int]
     MARGEMSOBREVENDA_FIELD_NUMBER: _ClassVar[int]
     REAJUSTECUSTOPERCENTUAL_FIELD_NUMBER: _ClassVar[int]
+    PRECO_VENDA_FIELD_NUMBER: _ClassVar[int]
+    PRECO_VENDA_APRAZO_FIELD_NUMBER: _ClassVar[int]
+    PRECO_VENDA_ATACADO_FIELD_NUMBER: _ClassVar[int]
     recalcularPrecos: bool
     margemLucro: float
     margemCusto: float
@@ -1064,7 +1067,10 @@ class ReprecificacaoConjunta(_message.Message):
     margemDescontoAtacado: float
     margemSobreVenda: float
     reajusteCustoPercentual: float
-    def __init__(self, recalcularPrecos: _Optional[bool] = ..., margemLucro: _Optional[float] = ..., margemCusto: _Optional[float] = ..., margemComissao: _Optional[float] = ..., margemOutrasDespesas: _Optional[float] = ..., margemLucroAprazo: _Optional[float] = ..., margemDescontoAtacado: _Optional[float] = ..., margemSobreVenda: _Optional[float] = ..., reajusteCustoPercentual: _Optional[float] = ...) -> None: ...
+    preco_venda: float
+    preco_venda_aprazo: float
+    preco_venda_atacado: float
+    def __init__(self, recalcularPrecos: _Optional[bool] = ..., margemLucro: _Optional[float] = ..., margemCusto: _Optional[float] = ..., margemComissao: _Optional[float] = ..., margemOutrasDespesas: _Optional[float] = ..., margemLucroAprazo: _Optional[float] = ..., margemDescontoAtacado: _Optional[float] = ..., margemSobreVenda: _Optional[float] = ..., reajusteCustoPercentual: _Optional[float] = ..., preco_venda: _Optional[float] = ..., preco_venda_aprazo: _Optional[float] = ..., preco_venda_atacado: _Optional[float] = ...) -> None: ...
 
 class AlteracoesConjuntasResponse(_message.Message):
     __slots__ = ("quantidadeAlterada", "status", "produtosSemCusto")

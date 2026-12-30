@@ -4621,7 +4621,8 @@ func (x *AlteracoesConjuntasRequest) GetTributacao() *AlteracaoCadastro {
 // Reprecificação de vários produtos de uma vez.
 type ReprecificacaoConjunta struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Quando true, os preços de venda são recalculados a partir do custo.
+	// Quando true, os preços de venda são recalculados a partir do custo. Produto
+	// composto sem composição fixa fica de fora: o preço dele é a soma da composição.
 	RecalcularPrecos bool `protobuf:"varint,1,opt,name=recalcularPrecos,proto3" json:"recalcularPrecos,omitempty"`
 	// Percentuais a gravar antes do recálculo. Zero mantém o do produto.
 	MargemLucro           float64 `protobuf:"fixed64,2,opt,name=margemLucro,proto3" json:"margemLucro,omitempty"`
@@ -4636,8 +4637,16 @@ type ReprecificacaoConjunta struct {
 	// Reajuste percentual direto sobre o custo de aquisição, para repassar
 	// aumento de fornecedor sem digitar produto a produto.
 	ReajusteCustoPercentual float64 `protobuf:"fixed64,9,opt,name=reajusteCustoPercentual,proto3" json:"reajusteCustoPercentual,omitempty"`
-	unknownFields           protoimpl.UnknownFields
-	sizeCache               protoimpl.SizeCache
+	// Preços de venda gravados com o mesmo valor em todos os produtos. Zero mantém
+	// o do produto. Não podem vir junto com recalcularPrecos. O preço a prazo do
+	// produto que ficar abaixo do à vista sobe até ele, e o de atacado que ficar
+	// acima desce até ele. Produto composto sem composição fixa não recebe preço:
+	// o preço dele é a soma da composição.
+	PrecoVenda        float64 `protobuf:"fixed64,10,opt,name=preco_venda,json=precoVenda,proto3" json:"preco_venda,omitempty"`
+	PrecoVendaAprazo  float64 `protobuf:"fixed64,11,opt,name=preco_venda_aprazo,json=precoVendaAprazo,proto3" json:"preco_venda_aprazo,omitempty"`
+	PrecoVendaAtacado float64 `protobuf:"fixed64,12,opt,name=preco_venda_atacado,json=precoVendaAtacado,proto3" json:"preco_venda_atacado,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *ReprecificacaoConjunta) Reset() {
@@ -4729,6 +4738,27 @@ func (x *ReprecificacaoConjunta) GetMargemSobreVenda() float64 {
 func (x *ReprecificacaoConjunta) GetReajusteCustoPercentual() float64 {
 	if x != nil {
 		return x.ReajusteCustoPercentual
+	}
+	return 0
+}
+
+func (x *ReprecificacaoConjunta) GetPrecoVenda() float64 {
+	if x != nil {
+		return x.PrecoVenda
+	}
+	return 0
+}
+
+func (x *ReprecificacaoConjunta) GetPrecoVendaAprazo() float64 {
+	if x != nil {
+		return x.PrecoVendaAprazo
+	}
+	return 0
+}
+
+func (x *ReprecificacaoConjunta) GetPrecoVendaAtacado() float64 {
+	if x != nil {
+		return x.PrecoVendaAtacado
 	}
 	return 0
 }
@@ -7404,7 +7434,7 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	" \x01(\tR\x04cest\x12:\n" +
 	"\n" +
 	"tributacao\x18\v \x01(\v2\x1a.produto.AlteracaoCadastroR\n" +
-	"tributacao\"\xae\x03\n" +
+	"tributacao\"\xad\x04\n" +
 	"\x16ReprecificacaoConjunta\x12*\n" +
 	"\x10recalcularPrecos\x18\x01 \x01(\bR\x10recalcularPrecos\x12 \n" +
 	"\vmargemLucro\x18\x02 \x01(\x01R\vmargemLucro\x12 \n" +
@@ -7414,7 +7444,12 @@ const file_apps_estoque_produto_produto_proto_rawDesc = "" +
 	"\x11margemLucroAprazo\x18\x06 \x01(\x01R\x11margemLucroAprazo\x124\n" +
 	"\x15margemDescontoAtacado\x18\a \x01(\x01R\x15margemDescontoAtacado\x12*\n" +
 	"\x10margemSobreVenda\x18\b \x01(\x01R\x10margemSobreVenda\x128\n" +
-	"\x17reajusteCustoPercentual\x18\t \x01(\x01R\x17reajusteCustoPercentual\"\x91\x01\n" +
+	"\x17reajusteCustoPercentual\x18\t \x01(\x01R\x17reajusteCustoPercentual\x12\x1f\n" +
+	"\vpreco_venda\x18\n" +
+	" \x01(\x01R\n" +
+	"precoVenda\x12,\n" +
+	"\x12preco_venda_aprazo\x18\v \x01(\x01R\x10precoVendaAprazo\x12.\n" +
+	"\x13preco_venda_atacado\x18\f \x01(\x01R\x11precoVendaAtacado\"\x91\x01\n" +
 	"\x1bAlteracoesConjuntasResponse\x12.\n" +
 	"\x12quantidadeAlterada\x18\x01 \x01(\x05R\x12quantidadeAlterada\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12*\n" +
