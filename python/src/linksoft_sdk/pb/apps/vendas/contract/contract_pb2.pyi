@@ -15,18 +15,20 @@ from typing import ClassVar as _ClassVar, Optional as _Optional, Union as _Union
 DESCRIPTOR: _descriptor.FileDescriptor
 
 class ContractDashboardRequest(_message.Message):
-    __slots__ = ("startDate", "endDate", "receivableStart", "receivableEnd", "refresh")
+    __slots__ = ("startDate", "endDate", "receivableStart", "receivableEnd", "refresh", "receivable_items")
     STARTDATE_FIELD_NUMBER: _ClassVar[int]
     ENDDATE_FIELD_NUMBER: _ClassVar[int]
     RECEIVABLESTART_FIELD_NUMBER: _ClassVar[int]
     RECEIVABLEEND_FIELD_NUMBER: _ClassVar[int]
     REFRESH_FIELD_NUMBER: _ClassVar[int]
+    RECEIVABLE_ITEMS_FIELD_NUMBER: _ClassVar[int]
     startDate: str
     endDate: str
     receivableStart: str
     receivableEnd: str
     refresh: bool
-    def __init__(self, startDate: _Optional[str] = ..., endDate: _Optional[str] = ..., receivableStart: _Optional[str] = ..., receivableEnd: _Optional[str] = ..., refresh: _Optional[bool] = ...) -> None: ...
+    receivable_items: bool
+    def __init__(self, startDate: _Optional[str] = ..., endDate: _Optional[str] = ..., receivableStart: _Optional[str] = ..., receivableEnd: _Optional[str] = ..., refresh: _Optional[bool] = ..., receivable_items: _Optional[bool] = ...) -> None: ...
 
 class SimulateReadjustmentRequest(_message.Message):
     __slots__ = ("plan", "notice_channel")

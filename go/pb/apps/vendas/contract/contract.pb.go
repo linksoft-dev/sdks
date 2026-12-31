@@ -29,11 +29,12 @@ const (
 
 type ContractDashboardRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
-	StartDate       string                 `protobuf:"bytes,1,opt,name=startDate,proto3" json:"startDate,omitempty"`             // AAAA-MM-DD; vazio = 12 meses atrás
-	EndDate         string                 `protobuf:"bytes,2,opt,name=endDate,proto3" json:"endDate,omitempty"`                 // AAAA-MM-DD; vazio = hoje
-	ReceivableStart string                 `protobuf:"bytes,3,opt,name=receivableStart,proto3" json:"receivableStart,omitempty"` // início do período de recebimento; vazio = mês corrente
-	ReceivableEnd   string                 `protobuf:"bytes,4,opt,name=receivableEnd,proto3" json:"receivableEnd,omitempty"`     // fim do período de recebimento
-	Refresh         bool                   `protobuf:"varint,5,opt,name=refresh,proto3" json:"refresh,omitempty"`                // calcula de novo, sem usar o resultado guardado
+	StartDate       string                 `protobuf:"bytes,1,opt,name=startDate,proto3" json:"startDate,omitempty"`                                     // AAAA-MM-DD; vazio = 12 meses atrás
+	EndDate         string                 `protobuf:"bytes,2,opt,name=endDate,proto3" json:"endDate,omitempty"`                                         // AAAA-MM-DD; vazio = hoje
+	ReceivableStart string                 `protobuf:"bytes,3,opt,name=receivableStart,proto3" json:"receivableStart,omitempty"`                         // início do período de recebimento; vazio = mês corrente
+	ReceivableEnd   string                 `protobuf:"bytes,4,opt,name=receivableEnd,proto3" json:"receivableEnd,omitempty"`                             // fim do período de recebimento
+	Refresh         bool                   `protobuf:"varint,5,opt,name=refresh,proto3" json:"refresh,omitempty"`                                        // calcula de novo, sem usar o resultado guardado
+	ReceivableItems bool                   `protobuf:"varint,6,opt,name=receivable_items,json=receivableItems,proto3" json:"receivable_items,omitempty"` // traz também cada parcela que falta receber no período, em receivable.items
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -99,6 +100,13 @@ func (x *ContractDashboardRequest) GetReceivableEnd() string {
 func (x *ContractDashboardRequest) GetRefresh() bool {
 	if x != nil {
 		return x.Refresh
+	}
+	return false
+}
+
+func (x *ContractDashboardRequest) GetReceivableItems() bool {
+	if x != nil {
+		return x.ReceivableItems
 	}
 	return false
 }
@@ -492,13 +500,14 @@ var File_apps_vendas_contract_contract_proto protoreflect.FileDescriptor
 
 const file_apps_vendas_contract_contract_proto_rawDesc = "" +
 	"\n" +
-	"#apps/vendas/contract/contract.proto\x12\bcontract\x1a\x1cgoogle/api/annotations.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fapps/vendas/pedido/pedido.proto\x1a3apps/vendas/readjustmentplan/readjustmentplan.proto\x1a5apps/vendas/readjustmentbatch/readjustmentbatch.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xbc\x01\n" +
+	"#apps/vendas/contract/contract.proto\x12\bcontract\x1a\x1cgoogle/api/annotations.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fapps/vendas/pedido/pedido.proto\x1a3apps/vendas/readjustmentplan/readjustmentplan.proto\x1a5apps/vendas/readjustmentbatch/readjustmentbatch.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xe7\x01\n" +
 	"\x18ContractDashboardRequest\x12\x1c\n" +
 	"\tstartDate\x18\x01 \x01(\tR\tstartDate\x12\x18\n" +
 	"\aendDate\x18\x02 \x01(\tR\aendDate\x12(\n" +
 	"\x0freceivableStart\x18\x03 \x01(\tR\x0freceivableStart\x12$\n" +
 	"\rreceivableEnd\x18\x04 \x01(\tR\rreceivableEnd\x12\x18\n" +
-	"\arefresh\x18\x05 \x01(\bR\arefresh\"\x95\x01\n" +
+	"\arefresh\x18\x05 \x01(\bR\arefresh\x12)\n" +
+	"\x10receivable_items\x18\x06 \x01(\bR\x0freceivableItems\"\x95\x01\n" +
 	"\x1bSimulateReadjustmentRequest\x126\n" +
 	"\x04plan\x18\x01 \x01(\v2\".readjustmentplan.ReadjustmentPlanR\x04plan\x12>\n" +
 	"\x0enotice_channel\x18\x02 \x01(\x0e2\x17.readjustmentplan.CanalR\rnoticeChannel\"\x8a\x01\n" +
