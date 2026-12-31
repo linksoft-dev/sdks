@@ -29,7 +29,7 @@ AUTHORIZATION_SCHEDULE_REQUIRED: AuthorizationSchedule
 AUTHORIZATION_SCHEDULE_CONTACT: AuthorizationSchedule
 
 class PartnershipProfessional(_message.Message):
-    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "partnership_id", "person_id", "person_name", "specialty", "registration_number", "photo_url", "inactive", "inactive_reason", "inactive_at", "fields", "authorization_payment_minutes", "authorization_schedule", "service_ids", "specialties", "service_prices", "performed_service_ids", "description", "extra_photo_urls")
+    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "partnership_id", "person_id", "person_name", "specialty", "registration_number", "photo_url", "inactive", "inactive_reason", "inactive_at", "fields", "authorization_payment_minutes", "authorization_schedule", "service_ids", "specialties", "service_prices", "performed_service_ids")
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -51,8 +51,6 @@ class PartnershipProfessional(_message.Message):
     SPECIALTIES_FIELD_NUMBER: _ClassVar[int]
     SERVICE_PRICES_FIELD_NUMBER: _ClassVar[int]
     PERFORMED_SERVICE_IDS_FIELD_NUMBER: _ClassVar[int]
-    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
-    EXTRA_PHOTO_URLS_FIELD_NUMBER: _ClassVar[int]
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     user_id: str
@@ -74,9 +72,7 @@ class PartnershipProfessional(_message.Message):
     specialties: _containers.RepeatedCompositeFieldContainer[_person_pb2.Specialty]
     service_prices: _containers.RepeatedCompositeFieldContainer[ServicePrice]
     performed_service_ids: _containers.RepeatedScalarFieldContainer[str]
-    description: str
-    extra_photo_urls: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., partnership_id: _Optional[str] = ..., person_id: _Optional[str] = ..., person_name: _Optional[str] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., photo_url: _Optional[str] = ..., inactive: _Optional[bool] = ..., inactive_reason: _Optional[str] = ..., inactive_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., authorization_payment_minutes: _Optional[int] = ..., authorization_schedule: _Optional[_Union[AuthorizationSchedule, str]] = ..., service_ids: _Optional[_Iterable[str]] = ..., specialties: _Optional[_Iterable[_Union[_person_pb2.Specialty, _Mapping]]] = ..., service_prices: _Optional[_Iterable[_Union[ServicePrice, _Mapping]]] = ..., performed_service_ids: _Optional[_Iterable[str]] = ..., description: _Optional[str] = ..., extra_photo_urls: _Optional[_Iterable[str]] = ...) -> None: ...
+    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., partnership_id: _Optional[str] = ..., person_id: _Optional[str] = ..., person_name: _Optional[str] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., photo_url: _Optional[str] = ..., inactive: _Optional[bool] = ..., inactive_reason: _Optional[str] = ..., inactive_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., fields: _Optional[_Union[_metadata_pb2.BasicFields, _Mapping]] = ..., authorization_payment_minutes: _Optional[int] = ..., authorization_schedule: _Optional[_Union[AuthorizationSchedule, str]] = ..., service_ids: _Optional[_Iterable[str]] = ..., specialties: _Optional[_Iterable[_Union[_person_pb2.Specialty, _Mapping]]] = ..., service_prices: _Optional[_Iterable[_Union[ServicePrice, _Mapping]]] = ..., performed_service_ids: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class ServicePrice(_message.Message):
     __slots__ = ("service_id", "service_name", "amount", "commission")

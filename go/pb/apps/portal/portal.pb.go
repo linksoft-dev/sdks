@@ -1921,11 +1921,8 @@ type PortalOrder struct {
 	// marcado ou ele foi cancelado.
 	AppointmentStart *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=appointment_start,json=appointmentStart,proto3" json:"appointment_start,omitempty"`
 	AppointmentEnd   *timestamppb.Timestamp `protobuf:"bytes,16,opt,name=appointment_end,json=appointmentEnd,proto3" json:"appointment_end,omitempty"`
-	// Autorização: endereço do cadastro do profissional que atende, em uma linha. Vazio quando
-	// ele não tem endereço cadastrado.
-	ProfessionalAddress string `protobuf:"bytes,17,opt,name=professional_address,json=professionalAddress,proto3" json:"professional_address,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *PortalOrder) Reset() {
@@ -2068,13 +2065,6 @@ func (x *PortalOrder) GetAppointmentEnd() *timestamppb.Timestamp {
 		return x.AppointmentEnd
 	}
 	return nil
-}
-
-func (x *PortalOrder) GetProfessionalAddress() string {
-	if x != nil {
-		return x.ProfessionalAddress
-	}
-	return ""
 }
 
 type GetPortalPartnershipsRequest struct {
@@ -2949,12 +2939,8 @@ type PortalPartnershipProfessional struct {
 	BooksByContact bool `protobuf:"varint,13,opt,name=books_by_contact,json=booksByContact,proto3" json:"books_by_contact,omitempty"`
 	// Serviços (service_id) que o profissional realiza, além dos das especialidades dele.
 	PerformedServiceIds []string `protobuf:"bytes,14,rep,name=performed_service_ids,json=performedServiceIds,proto3" json:"performed_service_ids,omitempty"`
-	// Apresentação do profissional.
-	Description string `protobuf:"bytes,15,opt,name=description,proto3" json:"description,omitempty"`
-	// Outras fotos do profissional, além da photo_url.
-	ExtraPhotoUrls []string `protobuf:"bytes,16,rep,name=extra_photo_urls,json=extraPhotoUrls,proto3" json:"extra_photo_urls,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *PortalPartnershipProfessional) Reset() {
@@ -3081,20 +3067,6 @@ func (x *PortalPartnershipProfessional) GetBooksByContact() bool {
 func (x *PortalPartnershipProfessional) GetPerformedServiceIds() []string {
 	if x != nil {
 		return x.PerformedServiceIds
-	}
-	return nil
-}
-
-func (x *PortalPartnershipProfessional) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *PortalPartnershipProfessional) GetExtraPhotoUrls() []string {
-	if x != nil {
-		return x.ExtraPhotoUrls
 	}
 	return nil
 }
@@ -12072,7 +12044,7 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\vcomplemento\x18\x04 \x01(\tR\vcomplemento\x12\x16\n" +
 	"\x06bairro\x18\x05 \x01(\tR\x06bairro\x12\x16\n" +
 	"\x06cidade\x18\x06 \x01(\tR\x06cidade\x12\x0e\n" +
-	"\x02uf\x18\a \x01(\tR\x02uf\"\xe0\x05\n" +
+	"\x02uf\x18\a \x01(\tR\x02uf\"\xad\x05\n" +
 	"\vPortalOrder\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x16\n" +
 	"\x06numero\x18\x02 \x01(\x05R\x06numero\x12\x12\n" +
@@ -12093,8 +12065,7 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"pessoaNome\x12E\n" +
 	"\x10payment_deadline\x18\x0e \x01(\v2\x1a.google.protobuf.TimestampR\x0fpaymentDeadline\x12G\n" +
 	"\x11appointment_start\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampR\x10appointmentStart\x12C\n" +
-	"\x0fappointment_end\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x0eappointmentEnd\x121\n" +
-	"\x14professional_address\x18\x11 \x01(\tR\x13professionalAddress\"5\n" +
+	"\x0fappointment_end\x18\x10 \x01(\v2\x1a.google.protobuf.TimestampR\x0eappointmentEnd\"5\n" +
 	"\x1cGetPortalPartnershipsRequest\x12\x15\n" +
 	"\x06org_id\x18\x01 \x01(\tR\x05orgId\"\x1b\n" +
 	"\x19ListMyPartnershipsRequest\"|\n" +
@@ -12151,7 +12122,7 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\x1acontract_service_available\x18\n" +
 	" \x01(\bR\x18contractServiceAvailable\x12,\n" +
 	"\x12has_valid_contract\x18\v \x01(\bR\x10hasValidContract\x126\n" +
-	"\x17contract_requires_terms\x18\f \x01(\bR\x15contractRequiresTerms\"\xa2\x05\n" +
+	"\x17contract_requires_terms\x18\f \x01(\bR\x15contractRequiresTerms\"\xd6\x04\n" +
 	"\x1dPortalPartnershipProfessional\x12\x1b\n" +
 	"\tperson_id\x18\x01 \x01(\tR\bpersonId\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1c\n" +
@@ -12169,9 +12140,7 @@ const file_apps_portal_portal_proto_rawDesc = "" +
 	"\x0eservice_prices\x18\v \x03(\v2\x1a.portal.PortalServicePriceR\rservicePrices\x12$\n" +
 	"\x0ebooks_by_shift\x18\f \x01(\bR\fbooksByShift\x12(\n" +
 	"\x10books_by_contact\x18\r \x01(\bR\x0ebooksByContact\x122\n" +
-	"\x15performed_service_ids\x18\x0e \x03(\tR\x13performedServiceIds\x12 \n" +
-	"\vdescription\x18\x0f \x01(\tR\vdescription\x12(\n" +
-	"\x10extra_photo_urls\x18\x10 \x03(\tR\x0eextraPhotoUrls\"K\n" +
+	"\x15performed_service_ids\x18\x0e \x03(\tR\x13performedServiceIds\"K\n" +
 	"\x12PortalServicePrice\x12\x1d\n" +
 	"\n" +
 	"service_id\x18\x01 \x01(\tR\tserviceId\x12\x16\n" +

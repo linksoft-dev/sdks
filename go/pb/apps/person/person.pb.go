@@ -483,16 +483,10 @@ type Person struct {
 	Company   *Company   `protobuf:"bytes,69,opt,name=company,proto3" json:"company,omitempty"`
 	Attendant *Attendant `protobuf:"bytes,70,opt,name=attendant,proto3" json:"attendant,omitempty"`
 	// A pessoa pediu para não receber mensagens de marketing
-	MarketingOptOut bool `protobuf:"varint,71,opt,name=marketing_opt_out,json=marketingOptOut,proto3" json:"marketing_opt_out,omitempty"`
-	// Profissional: apresentação que o portal do convênio mostra ao cliente.
-	PortalDescription string `protobuf:"bytes,72,opt,name=portal_description,json=portalDescription,proto3" json:"portal_description,omitempty"`
-	// Profissional: outras fotos, exibidas depois da photo_url. URLs públicas, até 5.
-	ExtraPhotoUrls []string `protobuf:"bytes,73,rep,name=extra_photo_urls,json=extraPhotoUrls,proto3" json:"extra_photo_urls,omitempty"`
-	// Convênio: modelo de impressão da autorização. Vazio, vale o modelo geral.
-	AuthorizationReportId string                 `protobuf:"bytes,74,opt,name=authorization_report_id,json=authorizationReportId,proto3" json:"authorization_report_id,omitempty"`
-	SaldoAtualizadoEm     *timestamppb.Timestamp `protobuf:"bytes,44,opt,name=saldo_atualizado_em,json=saldoAtualizadoEm,proto3" json:"saldo_atualizado_em,omitempty"` // Hora da última mudança do saldo devedor
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	MarketingOptOut   bool                   `protobuf:"varint,71,opt,name=marketing_opt_out,json=marketingOptOut,proto3" json:"marketing_opt_out,omitempty"`
+	SaldoAtualizadoEm *timestamppb.Timestamp `protobuf:"bytes,44,opt,name=saldo_atualizado_em,json=saldoAtualizadoEm,proto3" json:"saldo_atualizado_em,omitempty"` // Hora da última mudança do saldo devedor
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Person) Reset() {
@@ -894,27 +888,6 @@ func (x *Person) GetMarketingOptOut() bool {
 		return x.MarketingOptOut
 	}
 	return false
-}
-
-func (x *Person) GetPortalDescription() string {
-	if x != nil {
-		return x.PortalDescription
-	}
-	return ""
-}
-
-func (x *Person) GetExtraPhotoUrls() []string {
-	if x != nil {
-		return x.ExtraPhotoUrls
-	}
-	return nil
-}
-
-func (x *Person) GetAuthorizationReportId() string {
-	if x != nil {
-		return x.AuthorizationReportId
-	}
-	return ""
 }
 
 func (x *Person) GetSaldoAtualizadoEm() *timestamppb.Timestamp {
@@ -4157,7 +4130,7 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"\x18apps/person/person.proto\x12\x06person\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x18apps/report/report.proto\x1a\x15exports/exports.proto\"7\n" +
 	"\tPersonTag\x12\x14\n" +
 	"\x05value\x18\x01 \x01(\tR\x05value\x12\x14\n" +
-	"\x05color\x18\x02 \x01(\tR\x05color\"\x94\x14\n" +
+	"\x05color\x18\x02 \x01(\tR\x05color\"\x83\x13\n" +
 	"\x06Person\x12?\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\tcreatedAt\x12?\n" +
@@ -4223,10 +4196,7 @@ const file_apps_person_person_proto_rawDesc = "" +
 	"profession\x12)\n" +
 	"\acompany\x18E \x01(\v2\x0f.person.CompanyR\acompany\x12/\n" +
 	"\tattendant\x18F \x01(\v2\x11.person.AttendantR\tattendant\x12*\n" +
-	"\x11marketing_opt_out\x18G \x01(\bR\x0fmarketingOptOut\x12-\n" +
-	"\x12portal_description\x18H \x01(\tR\x11portalDescription\x12(\n" +
-	"\x10extra_photo_urls\x18I \x03(\tR\x0eextraPhotoUrls\x126\n" +
-	"\x17authorization_report_id\x18J \x01(\tR\x15authorizationReportId\x12P\n" +
+	"\x11marketing_opt_out\x18G \x01(\bR\x0fmarketingOptOut\x12P\n" +
 	"\x13saldo_atualizado_em\x18, \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\x11saldoAtualizadoEm\x1a6\n" +
 	"\bIesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
