@@ -32,7 +32,7 @@ from google.api import field_behavior_pb2 as google_dot_api_dot_field__behavior_
 from linksoft_sdk.pb.apps.person import person_pb2 as apps_dot_person_dot_person__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\nAapps/person/partnershipprofessional/partnershipprofessional.proto\x12\x17partnershipprofessional\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x18\x61pps/person/person.proto\"\xee\x07\n\x17PartnershipProfessional\x12\x39\n\ncreated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x17\n\x07user_id\x18\x03 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x04 \x01(\tR\x08userName\x12\x0e\n\x02id\x18\x05 \x01(\tR\x02id\x12.\n\x0epartnership_id\x18\x06 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\rpartnershipId\x12\x1b\n\tperson_id\x18\x07 \x01(\tR\x08personId\x12\x1f\n\x0bperson_name\x18\x08 \x01(\tR\npersonName\x12\x1c\n\tspecialty\x18\t \x01(\tR\tspecialty\x12/\n\x13registration_number\x18\n \x01(\tR\x12registrationNumber\x12\x1b\n\tphoto_url\x18\x0f \x01(\tR\x08photoUrl\x12\x1a\n\x08inactive\x18\x0b \x01(\x08R\x08inactive\x12\'\n\x0finactive_reason\x18\x0c \x01(\tR\x0einactiveReason\x12;\n\x0binactive_at\x18\r \x01(\x0b\x32\x1a.google.protobuf.TimestampR\ninactiveAt\x12-\n\x06\x66ields\x18\x0e \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x42\n\x1d\x61uthorization_payment_minutes\x18\x10 \x01(\x05R\x1b\x61uthorizationPaymentMinutes\x12\x65\n\x16\x61uthorization_schedule\x18\x11 \x01(\x0e\x32..partnershipprofessional.AuthorizationScheduleR\x15\x61uthorizationSchedule\x12\x1f\n\x0bservice_ids\x18\x12 \x03(\tR\nserviceIds\x12\x33\n\x0bspecialties\x18\x13 \x03(\x0b\x32\x11.person.SpecialtyR\x0bspecialties\x12L\n\x0eservice_prices\x18\x14 \x03(\x0b\x32%.partnershipprofessional.ServicePriceR\rservicePrices\x12\x38\n\x15performed_service_ids\x18\x15 \x03(\tB\x04\xe2\x41\x01\x03R\x13performedServiceIds:\x03\xc0>\x01\"\xac\x01\n\x0cServicePrice\x12\x1d\n\nservice_id\x18\x01 \x01(\tR\tserviceId\x12!\n\x0cservice_name\x18\x02 \x01(\tR\x0bserviceName\x12\x1b\n\x06\x61mount\x18\x03 \x01(\x01H\x00R\x06\x61mount\x88\x01\x01\x12#\n\ncommission\x18\x04 \x01(\x01H\x01R\ncommission\x88\x01\x01\x42\t\n\x07_amountB\r\n\x0b_commission\"|\n\rCreateRequest\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"}\n\x0e\x43reateResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"\xc2\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12k\n\x18partnership_professional\x18\x02 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"}\n\x0eUpdateResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"z\n\x0bGetResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"\xde\x01\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12%\n\x0epartnership_id\x18\x02 \x01(\tR\rpartnershipId\x12\x1b\n\tperson_id\x18\x03 \x01(\tR\x08personId\x12\x1b\n\tpage_size\x18\x04 \x01(\rR\x08pageSize\x12\x1d\n\npage_token\x18\x05 \x01(\tR\tpageToken\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12\x1c\n\tsituation\x18\x07 \x01(\tR\tsituation\"\xac\x01\n\x0cListResponse\x12t\n\x1dpartnership_professional_list\x18\x01 \x03(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x1bpartnershipProfessionalList\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken*\xad\x01\n\x15\x41uthorizationSchedule\x12&\n\"AUTHORIZATION_SCHEDULE_PARTNERSHIP\x10\x00\x12#\n\x1f\x41UTHORIZATION_SCHEDULE_OPTIONAL\x10\x01\x12#\n\x1f\x41UTHORIZATION_SCHEDULE_REQUIRED\x10\x02\x12\"\n\x1e\x41UTHORIZATION_SCHEDULE_CONTACT\x10\x03\x32\xb2\x05\n\x1ePartnershipProfessionalService\x12\x82\x01\n\x06\x43reate\x12&.partnershipprofessional.CreateRequest\x1a\'.partnershipprofessional.CreateResponse\"\'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/convenios/profissionais\x12\x82\x01\n\x06Update\x12&.partnershipprofessional.UpdateRequest\x1a\'.partnershipprofessional.UpdateResponse\"\'\x82\xd3\xe4\x93\x02!:\x01*\x1a\x1c/api/convenios/profissionais\x12\x84\x01\n\x06\x44\x65lete\x12&.partnershipprofessional.DeleteRequest\x1a\'.partnershipprofessional.DeleteResponse\")\x82\xd3\xe4\x93\x02#*!/api/convenios/profissionais/{id}\x12{\n\x03Get\x12#.partnershipprofessional.GetRequest\x1a$.partnershipprofessional.GetResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/convenios/profissionais/{id}\x12\x81\x01\n\x04List\x12$.partnershipprofessional.ListRequest\x1a%.partnershipprofessional.ListResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/convenios/profissionais/listB.Z,comps/pb/apps/person/partnershipprofessionalb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\nAapps/person/partnershipprofessional/partnershipprofessional.proto\x12\x17partnershipprofessional\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13\x66ilter/filter.proto\x1a\x1e\x63ommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x18\x61pps/person/person.proto\"\xc6\x08\n\x17PartnershipProfessional\x12\x39\n\ncreated_at\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tcreatedAt\x12\x39\n\nupdated_at\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x17\n\x07user_id\x18\x03 \x01(\tR\x06userId\x12\x1b\n\tuser_name\x18\x04 \x01(\tR\x08userName\x12\x0e\n\x02id\x18\x05 \x01(\tR\x02id\x12.\n\x0epartnership_id\x18\x06 \x01(\tB\x07\xfa\x42\x04r\x02\x10\x01R\rpartnershipId\x12\x1b\n\tperson_id\x18\x07 \x01(\tR\x08personId\x12\x1f\n\x0bperson_name\x18\x08 \x01(\tR\npersonName\x12\x1c\n\tspecialty\x18\t \x01(\tR\tspecialty\x12/\n\x13registration_number\x18\n \x01(\tR\x12registrationNumber\x12\x1b\n\tphoto_url\x18\x0f \x01(\tR\x08photoUrl\x12\x1a\n\x08inactive\x18\x0b \x01(\x08R\x08inactive\x12\'\n\x0finactive_reason\x18\x0c \x01(\tR\x0einactiveReason\x12;\n\x0binactive_at\x18\r \x01(\x0b\x32\x1a.google.protobuf.TimestampR\ninactiveAt\x12-\n\x06\x66ields\x18\x0e \x01(\x0b\x32\x15.metadata.BasicFieldsR\x06\x66ields\x12\x42\n\x1d\x61uthorization_payment_minutes\x18\x10 \x01(\x05R\x1b\x61uthorizationPaymentMinutes\x12\x65\n\x16\x61uthorization_schedule\x18\x11 \x01(\x0e\x32..partnershipprofessional.AuthorizationScheduleR\x15\x61uthorizationSchedule\x12\x1f\n\x0bservice_ids\x18\x12 \x03(\tR\nserviceIds\x12\x33\n\x0bspecialties\x18\x13 \x03(\x0b\x32\x11.person.SpecialtyR\x0bspecialties\x12L\n\x0eservice_prices\x18\x14 \x03(\x0b\x32%.partnershipprofessional.ServicePriceR\rservicePrices\x12\x38\n\x15performed_service_ids\x18\x15 \x03(\tB\x04\xe2\x41\x01\x03R\x13performedServiceIds\x12&\n\x0b\x64\x65scription\x18\x16 \x01(\tB\x04\xe2\x41\x01\x03R\x0b\x64\x65scription\x12.\n\x10\x65xtra_photo_urls\x18\x17 \x03(\tB\x04\xe2\x41\x01\x03R\x0e\x65xtraPhotoUrls:\x03\xc0>\x01\"\xac\x01\n\x0cServicePrice\x12\x1d\n\nservice_id\x18\x01 \x01(\tR\tserviceId\x12!\n\x0cservice_name\x18\x02 \x01(\tR\x0bserviceName\x12\x1b\n\x06\x61mount\x18\x03 \x01(\x01H\x00R\x06\x61mount\x88\x01\x01\x12#\n\ncommission\x18\x04 \x01(\x01H\x01R\ncommission\x88\x01\x01\x42\t\n\x07_amountB\r\n\x0b_commission\"|\n\rCreateRequest\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"}\n\x0e\x43reateResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"\xc2\x01\n\rUpdateRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12k\n\x18partnership_professional\x18\x02 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\x12\x34\n\x0bupdate_mask\x18\x03 \x01(\x0b\x32\x13.metadata.FieldMaskR\nupdateMask\"}\n\x0eUpdateResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"3\n\rDeleteRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n\x04hard\x18\x02 \x01(\x08R\x04hard\" \n\x0e\x44\x65leteResponse\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"\x1c\n\nGetRequest\x12\x0e\n\x02id\x18\x01 \x01(\tR\x02id\"z\n\x0bGetResponse\x12k\n\x18partnership_professional\x18\x01 \x01(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x17partnershipProfessional\"\xde\x01\n\x0bListRequest\x12\x10\n\x03ids\x18\x01 \x03(\tR\x03ids\x12%\n\x0epartnership_id\x18\x02 \x01(\tR\rpartnershipId\x12\x1b\n\tperson_id\x18\x03 \x01(\tR\x08personId\x12\x1b\n\tpage_size\x18\x04 \x01(\rR\x08pageSize\x12\x1d\n\npage_token\x18\x05 \x01(\tR\tpageToken\x12\x1f\n\x06\x66ilter\x18\x06 \x01(\x0b\x32\x07.FilterR\x06\x66ilter\x12\x1c\n\tsituation\x18\x07 \x01(\tR\tsituation\"\xac\x01\n\x0cListResponse\x12t\n\x1dpartnership_professional_list\x18\x01 \x03(\x0b\x32\x30.partnershipprofessional.PartnershipProfessionalR\x1bpartnershipProfessionalList\x12&\n\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken*\xad\x01\n\x15\x41uthorizationSchedule\x12&\n\"AUTHORIZATION_SCHEDULE_PARTNERSHIP\x10\x00\x12#\n\x1f\x41UTHORIZATION_SCHEDULE_OPTIONAL\x10\x01\x12#\n\x1f\x41UTHORIZATION_SCHEDULE_REQUIRED\x10\x02\x12\"\n\x1e\x41UTHORIZATION_SCHEDULE_CONTACT\x10\x03\x32\xb2\x05\n\x1ePartnershipProfessionalService\x12\x82\x01\n\x06\x43reate\x12&.partnershipprofessional.CreateRequest\x1a\'.partnershipprofessional.CreateResponse\"\'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/convenios/profissionais\x12\x82\x01\n\x06Update\x12&.partnershipprofessional.UpdateRequest\x1a\'.partnershipprofessional.UpdateResponse\"\'\x82\xd3\xe4\x93\x02!:\x01*\x1a\x1c/api/convenios/profissionais\x12\x84\x01\n\x06\x44\x65lete\x12&.partnershipprofessional.DeleteRequest\x1a\'.partnershipprofessional.DeleteResponse\")\x82\xd3\xe4\x93\x02#*!/api/convenios/profissionais/{id}\x12{\n\x03Get\x12#.partnershipprofessional.GetRequest\x1a$.partnershipprofessional.GetResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/convenios/profissionais/{id}\x12\x81\x01\n\x04List\x12$.partnershipprofessional.ListRequest\x1a%.partnershipprofessional.ListResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/convenios/profissionais/listB.Z,comps/pb/apps/person/partnershipprofessionalb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -44,6 +44,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['partnership_id']._serialized_options = b'\372B\004r\002\020\001'
   _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['performed_service_ids']._loaded_options = None
   _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['performed_service_ids']._serialized_options = b'\342A\001\003'
+  _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['description']._loaded_options = None
+  _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['description']._serialized_options = b'\342A\001\003'
+  _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['extra_photo_urls']._loaded_options = None
+  _globals['_PARTNERSHIPPROFESSIONAL'].fields_by_name['extra_photo_urls']._serialized_options = b'\342A\001\003'
   _globals['_PARTNERSHIPPROFESSIONAL']._loaded_options = None
   _globals['_PARTNERSHIPPROFESSIONAL']._serialized_options = b'\300>\001'
   _globals['_PARTNERSHIPPROFESSIONALSERVICE'].methods_by_name['Create']._loaded_options = None
@@ -56,32 +60,32 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_PARTNERSHIPPROFESSIONALSERVICE'].methods_by_name['Get']._serialized_options = b'\202\323\344\223\002#\022!/api/convenios/profissionais/{id}'
   _globals['_PARTNERSHIPPROFESSIONALSERVICE'].methods_by_name['List']._loaded_options = None
   _globals['_PARTNERSHIPPROFESSIONALSERVICE'].methods_by_name['List']._serialized_options = b'\202\323\344\223\002&:\001*\"!/api/convenios/profissionais/list'
-  _globals['_AUTHORIZATIONSCHEDULE']._serialized_start=2736
-  _globals['_AUTHORIZATIONSCHEDULE']._serialized_end=2909
+  _globals['_AUTHORIZATIONSCHEDULE']._serialized_start=2824
+  _globals['_AUTHORIZATIONSCHEDULE']._serialized_end=2997
   _globals['_PARTNERSHIPPROFESSIONAL']._serialized_start=334
-  _globals['_PARTNERSHIPPROFESSIONAL']._serialized_end=1340
-  _globals['_SERVICEPRICE']._serialized_start=1343
-  _globals['_SERVICEPRICE']._serialized_end=1515
-  _globals['_CREATEREQUEST']._serialized_start=1517
-  _globals['_CREATEREQUEST']._serialized_end=1641
-  _globals['_CREATERESPONSE']._serialized_start=1643
-  _globals['_CREATERESPONSE']._serialized_end=1768
-  _globals['_UPDATEREQUEST']._serialized_start=1771
-  _globals['_UPDATEREQUEST']._serialized_end=1965
-  _globals['_UPDATERESPONSE']._serialized_start=1967
-  _globals['_UPDATERESPONSE']._serialized_end=2092
-  _globals['_DELETEREQUEST']._serialized_start=2094
-  _globals['_DELETEREQUEST']._serialized_end=2145
-  _globals['_DELETERESPONSE']._serialized_start=2147
-  _globals['_DELETERESPONSE']._serialized_end=2179
-  _globals['_GETREQUEST']._serialized_start=2181
-  _globals['_GETREQUEST']._serialized_end=2209
-  _globals['_GETRESPONSE']._serialized_start=2211
-  _globals['_GETRESPONSE']._serialized_end=2333
-  _globals['_LISTREQUEST']._serialized_start=2336
-  _globals['_LISTREQUEST']._serialized_end=2558
-  _globals['_LISTRESPONSE']._serialized_start=2561
-  _globals['_LISTRESPONSE']._serialized_end=2733
-  _globals['_PARTNERSHIPPROFESSIONALSERVICE']._serialized_start=2912
-  _globals['_PARTNERSHIPPROFESSIONALSERVICE']._serialized_end=3602
+  _globals['_PARTNERSHIPPROFESSIONAL']._serialized_end=1428
+  _globals['_SERVICEPRICE']._serialized_start=1431
+  _globals['_SERVICEPRICE']._serialized_end=1603
+  _globals['_CREATEREQUEST']._serialized_start=1605
+  _globals['_CREATEREQUEST']._serialized_end=1729
+  _globals['_CREATERESPONSE']._serialized_start=1731
+  _globals['_CREATERESPONSE']._serialized_end=1856
+  _globals['_UPDATEREQUEST']._serialized_start=1859
+  _globals['_UPDATEREQUEST']._serialized_end=2053
+  _globals['_UPDATERESPONSE']._serialized_start=2055
+  _globals['_UPDATERESPONSE']._serialized_end=2180
+  _globals['_DELETEREQUEST']._serialized_start=2182
+  _globals['_DELETEREQUEST']._serialized_end=2233
+  _globals['_DELETERESPONSE']._serialized_start=2235
+  _globals['_DELETERESPONSE']._serialized_end=2267
+  _globals['_GETREQUEST']._serialized_start=2269
+  _globals['_GETREQUEST']._serialized_end=2297
+  _globals['_GETRESPONSE']._serialized_start=2299
+  _globals['_GETRESPONSE']._serialized_end=2421
+  _globals['_LISTREQUEST']._serialized_start=2424
+  _globals['_LISTREQUEST']._serialized_end=2646
+  _globals['_LISTRESPONSE']._serialized_start=2649
+  _globals['_LISTRESPONSE']._serialized_end=2821
+  _globals['_PARTNERSHIPPROFESSIONALSERVICE']._serialized_start=3000
+  _globals['_PARTNERSHIPPROFESSIONALSERVICE']._serialized_end=3690
 # @@protoc_insertion_point(module_scope)

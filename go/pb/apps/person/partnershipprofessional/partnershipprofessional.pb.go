@@ -116,8 +116,12 @@ type PartnershipProfessional struct {
 	ServicePrices []*ServicePrice `protobuf:"bytes,20,rep,name=service_prices,json=servicePrices,proto3" json:"service_prices,omitempty"`
 	// Serviços que o profissional realiza, lidos da Person.
 	PerformedServiceIds []string `protobuf:"bytes,21,rep,name=performed_service_ids,json=performedServiceIds,proto3" json:"performed_service_ids,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// Apresentação do profissional ao cliente, lida da Person.
+	Description string `protobuf:"bytes,22,opt,name=description,proto3" json:"description,omitempty"`
+	// Outras fotos do profissional, lidas da Person.
+	ExtraPhotoUrls []string `protobuf:"bytes,23,rep,name=extra_photo_urls,json=extraPhotoUrls,proto3" json:"extra_photo_urls,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *PartnershipProfessional) Reset() {
@@ -293,6 +297,20 @@ func (x *PartnershipProfessional) GetServicePrices() []*ServicePrice {
 func (x *PartnershipProfessional) GetPerformedServiceIds() []string {
 	if x != nil {
 		return x.PerformedServiceIds
+	}
+	return nil
+}
+
+func (x *PartnershipProfessional) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *PartnershipProfessional) GetExtraPhotoUrls() []string {
+	if x != nil {
+		return x.ExtraPhotoUrls
 	}
 	return nil
 }
@@ -894,7 +912,7 @@ var File_apps_person_partnershipprofessional_partnershipprofessional_proto proto
 
 const file_apps_person_partnershipprofessional_partnershipprofessional_proto_rawDesc = "" +
 	"\n" +
-	"Aapps/person/partnershipprofessional/partnershipprofessional.proto\x12\x17partnershipprofessional\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x18apps/person/person.proto\"\xee\a\n" +
+	"Aapps/person/partnershipprofessional/partnershipprofessional.proto\x12\x17partnershipprofessional\x1a\x1cgoogle/api/annotations.proto\x1a\x1fplugins/validate/validate.proto\x1a\x1dplugins/service/service.proto\x1a\x13filter/filter.proto\x1a\x1ecommon/metadata/metadata.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x18apps/person/person.proto\"\xc6\b\n" +
 	"\x17PartnershipProfessional\x129\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
@@ -922,7 +940,9 @@ const file_apps_person_partnershipprofessional_partnershipprofessional_proto_raw
 	"serviceIds\x123\n" +
 	"\vspecialties\x18\x13 \x03(\v2\x11.person.SpecialtyR\vspecialties\x12L\n" +
 	"\x0eservice_prices\x18\x14 \x03(\v2%.partnershipprofessional.ServicePriceR\rservicePrices\x128\n" +
-	"\x15performed_service_ids\x18\x15 \x03(\tB\x04\xe2A\x01\x03R\x13performedServiceIds:\x03\xc0>\x01\"\xac\x01\n" +
+	"\x15performed_service_ids\x18\x15 \x03(\tB\x04\xe2A\x01\x03R\x13performedServiceIds\x12&\n" +
+	"\vdescription\x18\x16 \x01(\tB\x04\xe2A\x01\x03R\vdescription\x12.\n" +
+	"\x10extra_photo_urls\x18\x17 \x03(\tB\x04\xe2A\x01\x03R\x0eextraPhotoUrls:\x03\xc0>\x01\"\xac\x01\n" +
 	"\fServicePrice\x12\x1d\n" +
 	"\n" +
 	"service_id\x18\x01 \x01(\tR\tserviceId\x12!\n" +

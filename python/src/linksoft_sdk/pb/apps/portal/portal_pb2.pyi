@@ -350,7 +350,7 @@ class PortalAddress(_message.Message):
     def __init__(self, cep: _Optional[str] = ..., logradouro: _Optional[str] = ..., numero: _Optional[str] = ..., complemento: _Optional[str] = ..., bairro: _Optional[str] = ..., cidade: _Optional[str] = ..., uf: _Optional[str] = ...) -> None: ...
 
 class PortalOrder(_message.Message):
-    __slots__ = ("id", "numero", "tipo", "situacao", "data", "valor_total", "items", "vendedor_nome", "previsao_entrega", "nfe_numero", "nfe_url_danfe", "checkout_url", "pessoa_nome", "payment_deadline", "appointment_start", "appointment_end")
+    __slots__ = ("id", "numero", "tipo", "situacao", "data", "valor_total", "items", "vendedor_nome", "previsao_entrega", "nfe_numero", "nfe_url_danfe", "checkout_url", "pessoa_nome", "payment_deadline", "appointment_start", "appointment_end", "professional_address")
     ID_FIELD_NUMBER: _ClassVar[int]
     NUMERO_FIELD_NUMBER: _ClassVar[int]
     TIPO_FIELD_NUMBER: _ClassVar[int]
@@ -367,6 +367,7 @@ class PortalOrder(_message.Message):
     PAYMENT_DEADLINE_FIELD_NUMBER: _ClassVar[int]
     APPOINTMENT_START_FIELD_NUMBER: _ClassVar[int]
     APPOINTMENT_END_FIELD_NUMBER: _ClassVar[int]
+    PROFESSIONAL_ADDRESS_FIELD_NUMBER: _ClassVar[int]
     id: str
     numero: int
     tipo: str
@@ -383,7 +384,8 @@ class PortalOrder(_message.Message):
     payment_deadline: _timestamp_pb2.Timestamp
     appointment_start: _timestamp_pb2.Timestamp
     appointment_end: _timestamp_pb2.Timestamp
-    def __init__(self, id: _Optional[str] = ..., numero: _Optional[int] = ..., tipo: _Optional[str] = ..., situacao: _Optional[str] = ..., data: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., valor_total: _Optional[float] = ..., items: _Optional[_Iterable[_Union[PortalOrderItem, _Mapping]]] = ..., vendedor_nome: _Optional[str] = ..., previsao_entrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfe_numero: _Optional[int] = ..., nfe_url_danfe: _Optional[str] = ..., checkout_url: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., payment_deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., appointment_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., appointment_end: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    professional_address: str
+    def __init__(self, id: _Optional[str] = ..., numero: _Optional[int] = ..., tipo: _Optional[str] = ..., situacao: _Optional[str] = ..., data: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., valor_total: _Optional[float] = ..., items: _Optional[_Iterable[_Union[PortalOrderItem, _Mapping]]] = ..., vendedor_nome: _Optional[str] = ..., previsao_entrega: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., nfe_numero: _Optional[int] = ..., nfe_url_danfe: _Optional[str] = ..., checkout_url: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., payment_deadline: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., appointment_start: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., appointment_end: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., professional_address: _Optional[str] = ...) -> None: ...
 
 class GetPortalPartnershipsRequest(_message.Message):
     __slots__ = ("org_id",)
@@ -522,7 +524,7 @@ class PortalPartnership(_message.Message):
     def __init__(self, partnership_id: _Optional[str] = ..., partnership_name: _Optional[str] = ..., professionals: _Optional[_Iterable[_Union[PortalPartnershipProfessional, _Mapping]]] = ..., services: _Optional[_Iterable[_Union[PortalPartnershipService, _Mapping]]] = ..., benefits: _Optional[str] = ..., requires_contract: _Optional[bool] = ..., contract_service_id: _Optional[str] = ..., contract_service_name: _Optional[str] = ..., contract_service_price: _Optional[float] = ..., contract_service_available: _Optional[bool] = ..., has_valid_contract: _Optional[bool] = ..., contract_requires_terms: _Optional[bool] = ...) -> None: ...
 
 class PortalPartnershipProfessional(_message.Message):
-    __slots__ = ("person_id", "name", "specialty", "registration_number", "photo_url", "resource_id", "payment_minutes", "requires_schedule", "service_ids", "specialties", "service_prices", "books_by_shift", "books_by_contact", "performed_service_ids")
+    __slots__ = ("person_id", "name", "specialty", "registration_number", "photo_url", "resource_id", "payment_minutes", "requires_schedule", "service_ids", "specialties", "service_prices", "books_by_shift", "books_by_contact", "performed_service_ids", "description", "extra_photo_urls")
     PERSON_ID_FIELD_NUMBER: _ClassVar[int]
     NAME_FIELD_NUMBER: _ClassVar[int]
     SPECIALTY_FIELD_NUMBER: _ClassVar[int]
@@ -537,6 +539,8 @@ class PortalPartnershipProfessional(_message.Message):
     BOOKS_BY_SHIFT_FIELD_NUMBER: _ClassVar[int]
     BOOKS_BY_CONTACT_FIELD_NUMBER: _ClassVar[int]
     PERFORMED_SERVICE_IDS_FIELD_NUMBER: _ClassVar[int]
+    DESCRIPTION_FIELD_NUMBER: _ClassVar[int]
+    EXTRA_PHOTO_URLS_FIELD_NUMBER: _ClassVar[int]
     person_id: str
     name: str
     specialty: str
@@ -551,7 +555,9 @@ class PortalPartnershipProfessional(_message.Message):
     books_by_shift: bool
     books_by_contact: bool
     performed_service_ids: _containers.RepeatedScalarFieldContainer[str]
-    def __init__(self, person_id: _Optional[str] = ..., name: _Optional[str] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., photo_url: _Optional[str] = ..., resource_id: _Optional[str] = ..., payment_minutes: _Optional[int] = ..., requires_schedule: _Optional[bool] = ..., service_ids: _Optional[_Iterable[str]] = ..., specialties: _Optional[_Iterable[_Union[PortalSpecialty, _Mapping]]] = ..., service_prices: _Optional[_Iterable[_Union[PortalServicePrice, _Mapping]]] = ..., books_by_shift: _Optional[bool] = ..., books_by_contact: _Optional[bool] = ..., performed_service_ids: _Optional[_Iterable[str]] = ...) -> None: ...
+    description: str
+    extra_photo_urls: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, person_id: _Optional[str] = ..., name: _Optional[str] = ..., specialty: _Optional[str] = ..., registration_number: _Optional[str] = ..., photo_url: _Optional[str] = ..., resource_id: _Optional[str] = ..., payment_minutes: _Optional[int] = ..., requires_schedule: _Optional[bool] = ..., service_ids: _Optional[_Iterable[str]] = ..., specialties: _Optional[_Iterable[_Union[PortalSpecialty, _Mapping]]] = ..., service_prices: _Optional[_Iterable[_Union[PortalServicePrice, _Mapping]]] = ..., books_by_shift: _Optional[bool] = ..., books_by_contact: _Optional[bool] = ..., performed_service_ids: _Optional[_Iterable[str]] = ..., description: _Optional[str] = ..., extra_photo_urls: _Optional[_Iterable[str]] = ...) -> None: ...
 
 class PortalServicePrice(_message.Message):
     __slots__ = ("service_id", "amount")
