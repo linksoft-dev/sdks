@@ -41,6 +41,11 @@ class AbastecimentoServiceStub:
                 request_serializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoRequest.SerializeToString,
                 response_deserializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoResponse.FromString,
                 _registered_method=True)
+        self.SoldToCalibration = channel.unary_unary(
+                '/abastecimento.AbastecimentoService/SoldToCalibration',
+                request_serializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationRequest.SerializeToString,
+                response_deserializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationResponse.FromString,
+                _registered_method=True)
         self.ResumoPorBico = channel.unary_unary(
                 '/abastecimento.AbastecimentoService/ResumoPorBico',
                 request_serializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.ResumoPorBicoRequest.SerializeToString,
@@ -87,6 +92,14 @@ class AbastecimentoServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SoldToCalibration(self, request, context):
+        """Registra como aferição de bico um abastecimento já vendido, como o que o fechamento de caixa
+        transformou em venda: ele sai da venda, o estoque volta e o caixa do período é acertado.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def ResumoPorBico(self, request, context):
         """Quadro por bico do período: encerrantes, litros vendidos, aferições e diferenças.
         """
@@ -121,6 +134,11 @@ def add_AbastecimentoServiceServicer_to_server(servicer, server):
                     servicer.Afericao,
                     request_deserializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoRequest.FromString,
                     response_serializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoResponse.SerializeToString,
+            ),
+            'SoldToCalibration': grpc.unary_unary_rpc_method_handler(
+                    servicer.SoldToCalibration,
+                    request_deserializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationRequest.FromString,
+                    response_serializer=apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationResponse.SerializeToString,
             ),
             'ResumoPorBico': grpc.unary_unary_rpc_method_handler(
                     servicer.ResumoPorBico,
@@ -265,6 +283,33 @@ class AbastecimentoService:
             '/abastecimento.AbastecimentoService/Afericao',
             apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoRequest.SerializeToString,
             apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.AfericaoResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SoldToCalibration(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/abastecimento.AbastecimentoService/SoldToCalibration',
+            apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationRequest.SerializeToString,
+            apps_dot_posto_dot_abastecimento_dot_abastecimento__pb2.SoldToCalibrationResponse.FromString,
             options,
             channel_credentials,
             insecure,

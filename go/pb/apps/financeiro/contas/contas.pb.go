@@ -1884,8 +1884,11 @@ type Pagamento struct {
 	// dois. Informe o percentual (sobre essa soma) ou o valor: o outro é calculado.
 	AnticipationFeePercent float64 `protobuf:"fixed64,16,opt,name=anticipation_fee_percent,json=anticipationFeePercent,proto3" json:"anticipation_fee_percent,omitempty"`
 	AnticipationFeeAmount  float64 `protobuf:"fixed64,17,opt,name=anticipation_fee_amount,json=anticipationFeeAmount,proto3" json:"anticipation_fee_amount,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// Pessoa que responde pelo caixa em que o pagamento entrou, quando não é o usuário.
+	OperatorId    string `protobuf:"bytes,18,opt,name=operator_id,json=operatorId,proto3" json:"operator_id,omitempty"`
+	OperatorName  string `protobuf:"bytes,19,opt,name=operator_name,json=operatorName,proto3" json:"operator_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Pagamento) Reset() {
@@ -2035,6 +2038,20 @@ func (x *Pagamento) GetAnticipationFeeAmount() float64 {
 		return x.AnticipationFeeAmount
 	}
 	return 0
+}
+
+func (x *Pagamento) GetOperatorId() string {
+	if x != nil {
+		return x.OperatorId
+	}
+	return ""
+}
+
+func (x *Pagamento) GetOperatorName() string {
+	if x != nil {
+		return x.OperatorName
+	}
+	return ""
 }
 
 type Comprovante struct {
@@ -5583,7 +5600,7 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\n" +
 	"percentual\x18\x05 \x01(\x01R\n" +
 	"percentual\x12\x14\n" +
-	"\x05valor\x18\x06 \x01(\x01R\x05valor\"\xe3\x05\n" +
+	"\x05valor\x18\x06 \x01(\x01R\x05valor\"\xa9\x06\n" +
 	"\tPagamento\x129\n" +
 	"\n" +
 	"created_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
@@ -5605,7 +5622,10 @@ const file_apps_financeiro_contas_contas_proto_rawDesc = "" +
 	"\vcomprovante\x18\x0e \x01(\v2\x13.contas.ComprovanteR\vcomprovante\x12(\n" +
 	"\x10carta_credito_id\x18\x0f \x01(\tR\x0ecartaCreditoId\x128\n" +
 	"\x18anticipation_fee_percent\x18\x10 \x01(\x01R\x16anticipationFeePercent\x126\n" +
-	"\x17anticipation_fee_amount\x18\x11 \x01(\x01R\x15anticipationFeeAmount\"\xb9\x01\n" +
+	"\x17anticipation_fee_amount\x18\x11 \x01(\x01R\x15anticipationFeeAmount\x12\x1f\n" +
+	"\voperator_id\x18\x12 \x01(\tR\n" +
+	"operatorId\x12#\n" +
+	"\roperator_name\x18\x13 \x01(\tR\foperatorName\"\xb9\x01\n" +
 	"\vComprovante\x12\x16\n" +
 	"\x06base64\x18\x01 \x01(\tR\x06base64\x12!\n" +
 	"\furl_download\x18\x02 \x01(\tR\vurlDownload\x12!\n" +

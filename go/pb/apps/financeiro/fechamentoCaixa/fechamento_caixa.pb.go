@@ -1073,8 +1073,11 @@ type AceitaFechamentoRequest struct {
 	CaixaDestinoId   string                 `protobuf:"bytes,3,opt,name=caixaDestinoId,proto3" json:"caixaDestinoId,omitempty"`    // se informado, transfere o valor para este caixa; senão apenas retira (sangria)
 	CaixaDestinoNome string                 `protobuf:"bytes,4,opt,name=caixaDestinoNome,proto3" json:"caixaDestinoNome,omitempty"`
 	LancaFalta       bool                   `protobuf:"varint,5,opt,name=lanca_falta,json=lancaFalta,proto3" json:"lanca_falta,omitempty"` // ao aceitar com falta, lança o valor como conta a receber da pessoa ligada ao usuário do caixa
-	unknownFields    protoimpl.UnknownFields
-	sizeCache        protoimpl.SizeCache
+	// Conta que recebe o Pix apurado neste fechamento. Ausente: a conta da configuração do financeiro. Vazio: o Pix fica no caixa de vendas.
+	PixCashId     *string `protobuf:"bytes,6,opt,name=pix_cash_id,json=pixCashId,proto3,oneof" json:"pix_cash_id,omitempty"`
+	PixCashName   string  `protobuf:"bytes,7,opt,name=pix_cash_name,json=pixCashName,proto3" json:"pix_cash_name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AceitaFechamentoRequest) Reset() {
@@ -1140,6 +1143,20 @@ func (x *AceitaFechamentoRequest) GetLancaFalta() bool {
 		return x.LancaFalta
 	}
 	return false
+}
+
+func (x *AceitaFechamentoRequest) GetPixCashId() string {
+	if x != nil && x.PixCashId != nil {
+		return *x.PixCashId
+	}
+	return ""
+}
+
+func (x *AceitaFechamentoRequest) GetPixCashName() string {
+	if x != nil {
+		return x.PixCashName
+	}
+	return ""
 }
 
 type AceitaFechamentoResponse struct {
@@ -2247,8 +2264,12 @@ type FormasFechamentoResponse struct {
 	state                 protoimpl.MessageState `protogen:"open.v1"`
 	FormasPagamento       []*ResumoGeralTotal    `protobuf:"bytes,1,rep,name=formas_pagamento,json=formasPagamento,proto3" json:"formas_pagamento,omitempty"`
 	SangriasPorModalidade []*ResumoGeralTotal    `protobuf:"bytes,2,rep,name=sangrias_por_modalidade,json=sangriasPorModalidade,proto3" json:"sangrias_por_modalidade,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// Contas recebidas no caixa. O estorno vem com valor negativo.
+	Receipts []*ResumoGeralLancamento `protobuf:"bytes,3,rep,name=receipts,proto3" json:"receipts,omitempty"`
+	// Contas pagas e pagamentos feitos com o dinheiro do caixa. O estorno vem com valor negativo.
+	Payments      []*ResumoGeralLancamento `protobuf:"bytes,4,rep,name=payments,proto3" json:"payments,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *FormasFechamentoResponse) Reset() {
@@ -2291,6 +2312,20 @@ func (x *FormasFechamentoResponse) GetFormasPagamento() []*ResumoGeralTotal {
 func (x *FormasFechamentoResponse) GetSangriasPorModalidade() []*ResumoGeralTotal {
 	if x != nil {
 		return x.SangriasPorModalidade
+	}
+	return nil
+}
+
+func (x *FormasFechamentoResponse) GetReceipts() []*ResumoGeralLancamento {
+	if x != nil {
+		return x.Receipts
+	}
+	return nil
+}
+
+func (x *FormasFechamentoResponse) GetPayments() []*ResumoGeralLancamento {
+	if x != nil {
+		return x.Payments
 	}
 	return nil
 }
@@ -2363,6 +2398,7 @@ type ResumoGeralLancamento struct {
 	Modalidade    string                 `protobuf:"bytes,4,opt,name=modalidade,proto3" json:"modalidade,omitempty"`
 	Valor         float64                `protobuf:"fixed64,5,opt,name=valor,proto3" json:"valor,omitempty"`
 	DataHora      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=data_hora,json=dataHora,proto3" json:"data_hora,omitempty"`
+	PersonName    string                 `protobuf:"bytes,7,opt,name=person_name,json=personName,proto3" json:"person_name,omitempty"` // cliente ou favorecido
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2437,6 +2473,13 @@ func (x *ResumoGeralLancamento) GetDataHora() *timestamppb.Timestamp {
 		return x.DataHora
 	}
 	return nil
+}
+
+func (x *ResumoGeralLancamento) GetPersonName() string {
+	if x != nil {
+		return x.PersonName
+	}
+	return ""
 }
 
 type ResumoGeralOperador struct {
@@ -2636,14 +2679,17 @@ const file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_rawDesc = "" +
 	"\bresponse\x18\x01 \x01(\v2\x10.report.ResponseR\bresponse\"\x99\x01\n" +
 	"\x1bListFechamentoCaixaResponse\x12R\n" +
 	"\x13fechamentoCaixaList\x18\x01 \x03(\v2 .fechamentocaixa.FechamentoCaixaR\x13fechamentoCaixaList\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xc8\x01\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\xa1\x02\n" +
 	"\x17AceitaFechamentoRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12(\n" +
 	"\x0frealizarSangria\x18\x02 \x01(\bR\x0frealizarSangria\x12&\n" +
 	"\x0ecaixaDestinoId\x18\x03 \x01(\tR\x0ecaixaDestinoId\x12*\n" +
 	"\x10caixaDestinoNome\x18\x04 \x01(\tR\x10caixaDestinoNome\x12\x1f\n" +
 	"\vlanca_falta\x18\x05 \x01(\bR\n" +
-	"lancaFalta\"f\n" +
+	"lancaFalta\x12#\n" +
+	"\vpix_cash_id\x18\x06 \x01(\tH\x00R\tpixCashId\x88\x01\x01\x12\"\n" +
+	"\rpix_cash_name\x18\a \x01(\tR\vpixCashNameB\x0e\n" +
+	"\f_pix_cash_id\"f\n" +
 	"\x18AceitaFechamentoResponse\x12J\n" +
 	"\x0ffechamentoCaixa\x18\x01 \x01(\v2 .fechamentocaixa.FechamentoCaixaR\x0ffechamentoCaixa\"B\n" +
 	"\x18RejeitaFechamentoRequest\x12\x0e\n" +
@@ -2728,10 +2774,12 @@ const file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_rawDesc = "" +
 	"\aservice\x18\x04 \x01(\bR\aservice\x12\x1a\n" +
 	"\bquantity\x18\x05 \x01(\x01R\bquantity\x12\x14\n" +
 	"\x05total\x18\x06 \x01(\x01R\x05total\x12\x14\n" +
-	"\x05sales\x18\a \x01(\x05R\x05sales\"\xc3\x01\n" +
+	"\x05sales\x18\a \x01(\x05R\x05sales\"\xcb\x02\n" +
 	"\x18FormasFechamentoResponse\x12L\n" +
 	"\x10formas_pagamento\x18\x01 \x03(\v2!.fechamentocaixa.ResumoGeralTotalR\x0fformasPagamento\x12Y\n" +
-	"\x17sangrias_por_modalidade\x18\x02 \x03(\v2!.fechamentocaixa.ResumoGeralTotalR\x15sangriasPorModalidade\"h\n" +
+	"\x17sangrias_por_modalidade\x18\x02 \x03(\v2!.fechamentocaixa.ResumoGeralTotalR\x15sangriasPorModalidade\x12B\n" +
+	"\breceipts\x18\x03 \x03(\v2&.fechamentocaixa.ResumoGeralLancamentoR\breceipts\x12B\n" +
+	"\bpayments\x18\x04 \x03(\v2&.fechamentocaixa.ResumoGeralLancamentoR\bpayments\"h\n" +
 	"\x10ResumoGeralTotal\x12\x1e\n" +
 	"\n" +
 	"modalidade\x18\x01 \x01(\tR\n" +
@@ -2739,7 +2787,7 @@ const file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_rawDesc = "" +
 	"\n" +
 	"quantidade\x18\x02 \x01(\x05R\n" +
 	"quantidade\x12\x14\n" +
-	"\x05valor\x18\x03 \x01(\x01R\x05valor\"\xde\x01\n" +
+	"\x05valor\x18\x03 \x01(\x01R\x05valor\"\xff\x01\n" +
 	"\x15ResumoGeralLancamento\x12\x1c\n" +
 	"\tdescricao\x18\x01 \x01(\tR\tdescricao\x12\x1c\n" +
 	"\tcategoria\x18\x02 \x01(\tR\tcategoria\x12\x1a\n" +
@@ -2748,7 +2796,9 @@ const file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_rawDesc = "" +
 	"modalidade\x18\x04 \x01(\tR\n" +
 	"modalidade\x12\x14\n" +
 	"\x05valor\x18\x05 \x01(\x01R\x05valor\x127\n" +
-	"\tdata_hora\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bdataHora\"\xec\x02\n" +
+	"\tdata_hora\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\bdataHora\x12\x1f\n" +
+	"\vperson_name\x18\a \x01(\tR\n" +
+	"personName\"\xec\x02\n" +
 	"\x13ResumoGeralOperador\x12#\n" +
 	"\rfechamento_id\x18\x01 \x01(\tR\ffechamentoId\x12\x16\n" +
 	"\x06numero\x18\x02 \x01(\x05R\x06numero\x12\x1a\n" +
@@ -2877,46 +2927,48 @@ var file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_depIdxs = []int3
 	31, // 40: fechamentocaixa.SoldItemsResponse.items:type_name -> fechamentocaixa.SoldItem
 	33, // 41: fechamentocaixa.FormasFechamentoResponse.formas_pagamento:type_name -> fechamentocaixa.ResumoGeralTotal
 	33, // 42: fechamentocaixa.FormasFechamentoResponse.sangrias_por_modalidade:type_name -> fechamentocaixa.ResumoGeralTotal
-	36, // 43: fechamentocaixa.ResumoGeralLancamento.data_hora:type_name -> google.protobuf.Timestamp
-	36, // 44: fechamentocaixa.ResumoGeralOperador.data_hora_inicial:type_name -> google.protobuf.Timestamp
-	36, // 45: fechamentocaixa.ResumoGeralOperador.data_hora_final:type_name -> google.protobuf.Timestamp
-	2,  // 46: fechamentocaixa.FechamentoCaixaService.Create:input_type -> fechamentocaixa.CreateFechamentoCaixaRequest
-	4,  // 47: fechamentocaixa.FechamentoCaixaService.Update:input_type -> fechamentocaixa.UpdateFechamentoCaixaRequest
-	6,  // 48: fechamentocaixa.FechamentoCaixaService.Delete:input_type -> fechamentocaixa.DeleteFechamentoCaixaRequest
-	8,  // 49: fechamentocaixa.FechamentoCaixaService.Get:input_type -> fechamentocaixa.GetFechamentoCaixaRequest
-	10, // 50: fechamentocaixa.FechamentoCaixaService.List:input_type -> fechamentocaixa.ListFechamentoCaixaRequest
-	11, // 51: fechamentocaixa.FechamentoCaixaService.Report:input_type -> fechamentocaixa.ReportFechamentoCaixaRequest
-	14, // 52: fechamentocaixa.FechamentoCaixaService.AceitaFechamento:input_type -> fechamentocaixa.AceitaFechamentoRequest
-	16, // 53: fechamentocaixa.FechamentoCaixaService.RejeitaFechamento:input_type -> fechamentocaixa.RejeitaFechamentoRequest
-	18, // 54: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaRapido:input_type -> fechamentocaixa.FechamentoCaixaRapidoRequest
-	20, // 55: fechamentocaixa.FechamentoCaixaService.UpdateApuracao:input_type -> fechamentocaixa.UpdateApuracaoRequest
-	22, // 56: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaValeDiferenca:input_type -> fechamentocaixa.FechamentoCaixaValeDiferencaRequest
-	24, // 57: fechamentocaixa.FechamentoCaixaService.ResumoGeral:input_type -> fechamentocaixa.ResumoGeralRequest
-	24, // 58: fechamentocaixa.FechamentoCaixaService.EnviaResumoGeral:input_type -> fechamentocaixa.ResumoGeralRequest
-	26, // 59: fechamentocaixa.FechamentoCaixaService.FormasFechamento:input_type -> fechamentocaixa.FormasFechamentoRequest
-	27, // 60: fechamentocaixa.FechamentoCaixaService.OpenCashSales:input_type -> fechamentocaixa.OpenCashSalesRequest
-	29, // 61: fechamentocaixa.FechamentoCaixaService.SoldItems:input_type -> fechamentocaixa.SoldItemsRequest
-	3,  // 62: fechamentocaixa.FechamentoCaixaService.Create:output_type -> fechamentocaixa.CreateFechamentoCaixaResponse
-	5,  // 63: fechamentocaixa.FechamentoCaixaService.Update:output_type -> fechamentocaixa.UpdateFechamentoCaixaResponse
-	7,  // 64: fechamentocaixa.FechamentoCaixaService.Delete:output_type -> fechamentocaixa.DeleteFechamentoCaixaResponse
-	9,  // 65: fechamentocaixa.FechamentoCaixaService.Get:output_type -> fechamentocaixa.GetFechamentoCaixaResponse
-	13, // 66: fechamentocaixa.FechamentoCaixaService.List:output_type -> fechamentocaixa.ListFechamentoCaixaResponse
-	12, // 67: fechamentocaixa.FechamentoCaixaService.Report:output_type -> fechamentocaixa.ReportFechamentoCaixaResponse
-	15, // 68: fechamentocaixa.FechamentoCaixaService.AceitaFechamento:output_type -> fechamentocaixa.AceitaFechamentoResponse
-	17, // 69: fechamentocaixa.FechamentoCaixaService.RejeitaFechamento:output_type -> fechamentocaixa.RejeitaFechamentoResponse
-	19, // 70: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaRapido:output_type -> fechamentocaixa.FechamentoCaixaRapidoResponse
-	21, // 71: fechamentocaixa.FechamentoCaixaService.UpdateApuracao:output_type -> fechamentocaixa.UpdateApuracaoResponse
-	23, // 72: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaValeDiferenca:output_type -> fechamentocaixa.FechamentoCaixaValeDiferencaResponse
-	25, // 73: fechamentocaixa.FechamentoCaixaService.ResumoGeral:output_type -> fechamentocaixa.ResumoGeralResponse
-	25, // 74: fechamentocaixa.FechamentoCaixaService.EnviaResumoGeral:output_type -> fechamentocaixa.ResumoGeralResponse
-	32, // 75: fechamentocaixa.FechamentoCaixaService.FormasFechamento:output_type -> fechamentocaixa.FormasFechamentoResponse
-	28, // 76: fechamentocaixa.FechamentoCaixaService.OpenCashSales:output_type -> fechamentocaixa.OpenCashSalesResponse
-	30, // 77: fechamentocaixa.FechamentoCaixaService.SoldItems:output_type -> fechamentocaixa.SoldItemsResponse
-	62, // [62:78] is the sub-list for method output_type
-	46, // [46:62] is the sub-list for method input_type
-	46, // [46:46] is the sub-list for extension type_name
-	46, // [46:46] is the sub-list for extension extendee
-	0,  // [0:46] is the sub-list for field type_name
+	34, // 43: fechamentocaixa.FormasFechamentoResponse.receipts:type_name -> fechamentocaixa.ResumoGeralLancamento
+	34, // 44: fechamentocaixa.FormasFechamentoResponse.payments:type_name -> fechamentocaixa.ResumoGeralLancamento
+	36, // 45: fechamentocaixa.ResumoGeralLancamento.data_hora:type_name -> google.protobuf.Timestamp
+	36, // 46: fechamentocaixa.ResumoGeralOperador.data_hora_inicial:type_name -> google.protobuf.Timestamp
+	36, // 47: fechamentocaixa.ResumoGeralOperador.data_hora_final:type_name -> google.protobuf.Timestamp
+	2,  // 48: fechamentocaixa.FechamentoCaixaService.Create:input_type -> fechamentocaixa.CreateFechamentoCaixaRequest
+	4,  // 49: fechamentocaixa.FechamentoCaixaService.Update:input_type -> fechamentocaixa.UpdateFechamentoCaixaRequest
+	6,  // 50: fechamentocaixa.FechamentoCaixaService.Delete:input_type -> fechamentocaixa.DeleteFechamentoCaixaRequest
+	8,  // 51: fechamentocaixa.FechamentoCaixaService.Get:input_type -> fechamentocaixa.GetFechamentoCaixaRequest
+	10, // 52: fechamentocaixa.FechamentoCaixaService.List:input_type -> fechamentocaixa.ListFechamentoCaixaRequest
+	11, // 53: fechamentocaixa.FechamentoCaixaService.Report:input_type -> fechamentocaixa.ReportFechamentoCaixaRequest
+	14, // 54: fechamentocaixa.FechamentoCaixaService.AceitaFechamento:input_type -> fechamentocaixa.AceitaFechamentoRequest
+	16, // 55: fechamentocaixa.FechamentoCaixaService.RejeitaFechamento:input_type -> fechamentocaixa.RejeitaFechamentoRequest
+	18, // 56: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaRapido:input_type -> fechamentocaixa.FechamentoCaixaRapidoRequest
+	20, // 57: fechamentocaixa.FechamentoCaixaService.UpdateApuracao:input_type -> fechamentocaixa.UpdateApuracaoRequest
+	22, // 58: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaValeDiferenca:input_type -> fechamentocaixa.FechamentoCaixaValeDiferencaRequest
+	24, // 59: fechamentocaixa.FechamentoCaixaService.ResumoGeral:input_type -> fechamentocaixa.ResumoGeralRequest
+	24, // 60: fechamentocaixa.FechamentoCaixaService.EnviaResumoGeral:input_type -> fechamentocaixa.ResumoGeralRequest
+	26, // 61: fechamentocaixa.FechamentoCaixaService.FormasFechamento:input_type -> fechamentocaixa.FormasFechamentoRequest
+	27, // 62: fechamentocaixa.FechamentoCaixaService.OpenCashSales:input_type -> fechamentocaixa.OpenCashSalesRequest
+	29, // 63: fechamentocaixa.FechamentoCaixaService.SoldItems:input_type -> fechamentocaixa.SoldItemsRequest
+	3,  // 64: fechamentocaixa.FechamentoCaixaService.Create:output_type -> fechamentocaixa.CreateFechamentoCaixaResponse
+	5,  // 65: fechamentocaixa.FechamentoCaixaService.Update:output_type -> fechamentocaixa.UpdateFechamentoCaixaResponse
+	7,  // 66: fechamentocaixa.FechamentoCaixaService.Delete:output_type -> fechamentocaixa.DeleteFechamentoCaixaResponse
+	9,  // 67: fechamentocaixa.FechamentoCaixaService.Get:output_type -> fechamentocaixa.GetFechamentoCaixaResponse
+	13, // 68: fechamentocaixa.FechamentoCaixaService.List:output_type -> fechamentocaixa.ListFechamentoCaixaResponse
+	12, // 69: fechamentocaixa.FechamentoCaixaService.Report:output_type -> fechamentocaixa.ReportFechamentoCaixaResponse
+	15, // 70: fechamentocaixa.FechamentoCaixaService.AceitaFechamento:output_type -> fechamentocaixa.AceitaFechamentoResponse
+	17, // 71: fechamentocaixa.FechamentoCaixaService.RejeitaFechamento:output_type -> fechamentocaixa.RejeitaFechamentoResponse
+	19, // 72: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaRapido:output_type -> fechamentocaixa.FechamentoCaixaRapidoResponse
+	21, // 73: fechamentocaixa.FechamentoCaixaService.UpdateApuracao:output_type -> fechamentocaixa.UpdateApuracaoResponse
+	23, // 74: fechamentocaixa.FechamentoCaixaService.FechamentoCaixaValeDiferenca:output_type -> fechamentocaixa.FechamentoCaixaValeDiferencaResponse
+	25, // 75: fechamentocaixa.FechamentoCaixaService.ResumoGeral:output_type -> fechamentocaixa.ResumoGeralResponse
+	25, // 76: fechamentocaixa.FechamentoCaixaService.EnviaResumoGeral:output_type -> fechamentocaixa.ResumoGeralResponse
+	32, // 77: fechamentocaixa.FechamentoCaixaService.FormasFechamento:output_type -> fechamentocaixa.FormasFechamentoResponse
+	28, // 78: fechamentocaixa.FechamentoCaixaService.OpenCashSales:output_type -> fechamentocaixa.OpenCashSalesResponse
+	30, // 79: fechamentocaixa.FechamentoCaixaService.SoldItems:output_type -> fechamentocaixa.SoldItemsResponse
+	64, // [64:80] is the sub-list for method output_type
+	48, // [48:64] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_init() }
@@ -2924,6 +2976,7 @@ func file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_init() {
 	if File_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto != nil {
 		return
 	}
+	file_apps_financeiro_fechamentoCaixa_fechamento_caixa_proto_msgTypes[14].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

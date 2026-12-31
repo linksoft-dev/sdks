@@ -60,8 +60,8 @@ type FechamentoCaixaServiceClient interface {
 	ResumoGeral(ctx context.Context, in *ResumoGeralRequest, opts ...grpc.CallOption) (*ResumoGeralResponse, error)
 	// Envia o resumo geral do período a quem recebe o aviso de fechamento geral de caixa.
 	EnviaResumoGeral(ctx context.Context, in *ResumoGeralRequest, opts ...grpc.CallOption) (*ResumoGeralResponse, error)
-	// Vendas e recebimentos do fechamento por meio de pagamento e bandeira, e as sangrias por
-	// modalidade, no período exato do fechamento.
+	// Vendas e recebimentos do fechamento por meio de pagamento e bandeira, as sangrias por
+	// modalidade e cada conta recebida e paga no caixa, no período exato do fechamento.
 	FormasFechamento(ctx context.Context, in *FormasFechamentoRequest, opts ...grpc.CallOption) (*FormasFechamentoResponse, error)
 	// Vendas já recebidas no caixa aberto, por tipo de pagamento, desde o último fechamento de quem
 	// responde por ele.
@@ -262,8 +262,8 @@ type FechamentoCaixaServiceServer interface {
 	ResumoGeral(context.Context, *ResumoGeralRequest) (*ResumoGeralResponse, error)
 	// Envia o resumo geral do período a quem recebe o aviso de fechamento geral de caixa.
 	EnviaResumoGeral(context.Context, *ResumoGeralRequest) (*ResumoGeralResponse, error)
-	// Vendas e recebimentos do fechamento por meio de pagamento e bandeira, e as sangrias por
-	// modalidade, no período exato do fechamento.
+	// Vendas e recebimentos do fechamento por meio de pagamento e bandeira, as sangrias por
+	// modalidade e cada conta recebida e paga no caixa, no período exato do fechamento.
 	FormasFechamento(context.Context, *FormasFechamentoRequest) (*FormasFechamentoResponse, error)
 	// Vendas já recebidas no caixa aberto, por tipo de pagamento, desde o último fechamento de quem
 	// responde por ele.

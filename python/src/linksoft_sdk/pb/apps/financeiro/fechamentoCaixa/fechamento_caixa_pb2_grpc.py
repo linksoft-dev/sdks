@@ -184,8 +184,8 @@ class FechamentoCaixaServiceServicer:
         raise NotImplementedError('Method not implemented!')
 
     def FormasFechamento(self, request, context):
-        """Vendas e recebimentos do fechamento por meio de pagamento e bandeira, e as sangrias por
-        modalidade, no período exato do fechamento.
+        """Vendas e recebimentos do fechamento por meio de pagamento e bandeira, as sangrias por
+        modalidade e cada conta recebida e paga no caixa, no período exato do fechamento.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')

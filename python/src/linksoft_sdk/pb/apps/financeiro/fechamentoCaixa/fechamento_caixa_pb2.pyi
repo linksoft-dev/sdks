@@ -203,18 +203,22 @@ class ListFechamentoCaixaResponse(_message.Message):
     def __init__(self, fechamentoCaixaList: _Optional[_Iterable[_Union[FechamentoCaixa, _Mapping]]] = ..., next_page_token: _Optional[str] = ...) -> None: ...
 
 class AceitaFechamentoRequest(_message.Message):
-    __slots__ = ("id", "realizarSangria", "caixaDestinoId", "caixaDestinoNome", "lanca_falta")
+    __slots__ = ("id", "realizarSangria", "caixaDestinoId", "caixaDestinoNome", "lanca_falta", "pix_cash_id", "pix_cash_name")
     ID_FIELD_NUMBER: _ClassVar[int]
     REALIZARSANGRIA_FIELD_NUMBER: _ClassVar[int]
     CAIXADESTINOID_FIELD_NUMBER: _ClassVar[int]
     CAIXADESTINONOME_FIELD_NUMBER: _ClassVar[int]
     LANCA_FALTA_FIELD_NUMBER: _ClassVar[int]
+    PIX_CASH_ID_FIELD_NUMBER: _ClassVar[int]
+    PIX_CASH_NAME_FIELD_NUMBER: _ClassVar[int]
     id: str
     realizarSangria: bool
     caixaDestinoId: str
     caixaDestinoNome: str
     lanca_falta: bool
-    def __init__(self, id: _Optional[str] = ..., realizarSangria: _Optional[bool] = ..., caixaDestinoId: _Optional[str] = ..., caixaDestinoNome: _Optional[str] = ..., lanca_falta: _Optional[bool] = ...) -> None: ...
+    pix_cash_id: str
+    pix_cash_name: str
+    def __init__(self, id: _Optional[str] = ..., realizarSangria: _Optional[bool] = ..., caixaDestinoId: _Optional[str] = ..., caixaDestinoNome: _Optional[str] = ..., lanca_falta: _Optional[bool] = ..., pix_cash_id: _Optional[str] = ..., pix_cash_name: _Optional[str] = ...) -> None: ...
 
 class AceitaFechamentoResponse(_message.Message):
     __slots__ = ("fechamentoCaixa",)
@@ -403,12 +407,16 @@ class SoldItem(_message.Message):
     def __init__(self, item_id: _Optional[str] = ..., name: _Optional[str] = ..., unit: _Optional[str] = ..., service: _Optional[bool] = ..., quantity: _Optional[float] = ..., total: _Optional[float] = ..., sales: _Optional[int] = ...) -> None: ...
 
 class FormasFechamentoResponse(_message.Message):
-    __slots__ = ("formas_pagamento", "sangrias_por_modalidade")
+    __slots__ = ("formas_pagamento", "sangrias_por_modalidade", "receipts", "payments")
     FORMAS_PAGAMENTO_FIELD_NUMBER: _ClassVar[int]
     SANGRIAS_POR_MODALIDADE_FIELD_NUMBER: _ClassVar[int]
+    RECEIPTS_FIELD_NUMBER: _ClassVar[int]
+    PAYMENTS_FIELD_NUMBER: _ClassVar[int]
     formas_pagamento: _containers.RepeatedCompositeFieldContainer[ResumoGeralTotal]
     sangrias_por_modalidade: _containers.RepeatedCompositeFieldContainer[ResumoGeralTotal]
-    def __init__(self, formas_pagamento: _Optional[_Iterable[_Union[ResumoGeralTotal, _Mapping]]] = ..., sangrias_por_modalidade: _Optional[_Iterable[_Union[ResumoGeralTotal, _Mapping]]] = ...) -> None: ...
+    receipts: _containers.RepeatedCompositeFieldContainer[ResumoGeralLancamento]
+    payments: _containers.RepeatedCompositeFieldContainer[ResumoGeralLancamento]
+    def __init__(self, formas_pagamento: _Optional[_Iterable[_Union[ResumoGeralTotal, _Mapping]]] = ..., sangrias_por_modalidade: _Optional[_Iterable[_Union[ResumoGeralTotal, _Mapping]]] = ..., receipts: _Optional[_Iterable[_Union[ResumoGeralLancamento, _Mapping]]] = ..., payments: _Optional[_Iterable[_Union[ResumoGeralLancamento, _Mapping]]] = ...) -> None: ...
 
 class ResumoGeralTotal(_message.Message):
     __slots__ = ("modalidade", "quantidade", "valor")
@@ -421,20 +429,22 @@ class ResumoGeralTotal(_message.Message):
     def __init__(self, modalidade: _Optional[str] = ..., quantidade: _Optional[int] = ..., valor: _Optional[float] = ...) -> None: ...
 
 class ResumoGeralLancamento(_message.Message):
-    __slots__ = ("descricao", "categoria", "operador", "modalidade", "valor", "data_hora")
+    __slots__ = ("descricao", "categoria", "operador", "modalidade", "valor", "data_hora", "person_name")
     DESCRICAO_FIELD_NUMBER: _ClassVar[int]
     CATEGORIA_FIELD_NUMBER: _ClassVar[int]
     OPERADOR_FIELD_NUMBER: _ClassVar[int]
     MODALIDADE_FIELD_NUMBER: _ClassVar[int]
     VALOR_FIELD_NUMBER: _ClassVar[int]
     DATA_HORA_FIELD_NUMBER: _ClassVar[int]
+    PERSON_NAME_FIELD_NUMBER: _ClassVar[int]
     descricao: str
     categoria: str
     operador: str
     modalidade: str
     valor: float
     data_hora: _timestamp_pb2.Timestamp
-    def __init__(self, descricao: _Optional[str] = ..., categoria: _Optional[str] = ..., operador: _Optional[str] = ..., modalidade: _Optional[str] = ..., valor: _Optional[float] = ..., data_hora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ...) -> None: ...
+    person_name: str
+    def __init__(self, descricao: _Optional[str] = ..., categoria: _Optional[str] = ..., operador: _Optional[str] = ..., modalidade: _Optional[str] = ..., valor: _Optional[float] = ..., data_hora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., person_name: _Optional[str] = ...) -> None: ...
 
 class ResumoGeralOperador(_message.Message):
     __slots__ = ("fechamento_id", "numero", "operador", "situacao", "data_hora_inicial", "data_hora_final", "apurado", "informado", "diferenca")

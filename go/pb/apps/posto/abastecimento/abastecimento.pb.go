@@ -1014,6 +1014,94 @@ func (x *AfericaoResponse) GetAbastecimento() *Abastecimento {
 	return nil
 }
 
+type SoldToCalibrationRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SoldToCalibrationRequest) Reset() {
+	*x = SoldToCalibrationRequest{}
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SoldToCalibrationRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SoldToCalibrationRequest) ProtoMessage() {}
+
+func (x *SoldToCalibrationRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SoldToCalibrationRequest.ProtoReflect.Descriptor instead.
+func (*SoldToCalibrationRequest) Descriptor() ([]byte, []int) {
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *SoldToCalibrationRequest) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+type SoldToCalibrationResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Abastecimento *Abastecimento         `protobuf:"bytes,1,opt,name=abastecimento,proto3" json:"abastecimento,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SoldToCalibrationResponse) Reset() {
+	*x = SoldToCalibrationResponse{}
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SoldToCalibrationResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SoldToCalibrationResponse) ProtoMessage() {}
+
+func (x *SoldToCalibrationResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SoldToCalibrationResponse.ProtoReflect.Descriptor instead.
+func (*SoldToCalibrationResponse) Descriptor() ([]byte, []int) {
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *SoldToCalibrationResponse) GetAbastecimento() *Abastecimento {
+	if x != nil {
+		return x.Abastecimento
+	}
+	return nil
+}
+
 type ResumoPorBicoRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	DataHoraInicial *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=data_hora_inicial,json=dataHoraInicial,proto3" json:"data_hora_inicial,omitempty"`
@@ -1024,7 +1112,7 @@ type ResumoPorBicoRequest struct {
 
 func (x *ResumoPorBicoRequest) Reset() {
 	*x = ResumoPorBicoRequest{}
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[12]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1036,7 +1124,7 @@ func (x *ResumoPorBicoRequest) String() string {
 func (*ResumoPorBicoRequest) ProtoMessage() {}
 
 func (x *ResumoPorBicoRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[12]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1049,7 +1137,7 @@ func (x *ResumoPorBicoRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoPorBicoRequest.ProtoReflect.Descriptor instead.
 func (*ResumoPorBicoRequest) Descriptor() ([]byte, []int) {
-	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{12}
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ResumoPorBicoRequest) GetDataHoraInicial() *timestamppb.Timestamp {
@@ -1078,7 +1166,7 @@ type Salto struct {
 
 func (x *Salto) Reset() {
 	*x = Salto{}
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[13]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1090,7 +1178,7 @@ func (x *Salto) String() string {
 func (*Salto) ProtoMessage() {}
 
 func (x *Salto) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[13]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1103,7 +1191,7 @@ func (x *Salto) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Salto.ProtoReflect.Descriptor instead.
 func (*Salto) Descriptor() ([]byte, []int) {
-	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{13}
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Salto) GetDataHora() *timestamppb.Timestamp {
@@ -1158,7 +1246,7 @@ type ResumoBico struct {
 
 func (x *ResumoBico) Reset() {
 	*x = ResumoBico{}
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[14]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1170,7 +1258,7 @@ func (x *ResumoBico) String() string {
 func (*ResumoBico) ProtoMessage() {}
 
 func (x *ResumoBico) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[14]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1183,7 +1271,7 @@ func (x *ResumoBico) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoBico.ProtoReflect.Descriptor instead.
 func (*ResumoBico) Descriptor() ([]byte, []int) {
-	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{14}
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ResumoBico) GetNumBico() int32 {
@@ -1308,7 +1396,7 @@ type ResumoPorBicoResponse struct {
 
 func (x *ResumoPorBicoResponse) Reset() {
 	*x = ResumoPorBicoResponse{}
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[15]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1320,7 +1408,7 @@ func (x *ResumoPorBicoResponse) String() string {
 func (*ResumoPorBicoResponse) ProtoMessage() {}
 
 func (x *ResumoPorBicoResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[15]
+	mi := &file_apps_posto_abastecimento_abastecimento_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1333,7 +1421,7 @@ func (x *ResumoPorBicoResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumoPorBicoResponse.ProtoReflect.Descriptor instead.
 func (*ResumoPorBicoResponse) Descriptor() ([]byte, []int) {
-	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{15}
+	return file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ResumoPorBicoResponse) GetBicos() []*ResumoBico {
@@ -1433,6 +1521,10 @@ const file_apps_posto_abastecimento_abastecimento_proto_rawDesc = "" +
 	"\x0fAfericaoRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"V\n" +
 	"\x10AfericaoResponse\x12B\n" +
+	"\rabastecimento\x18\x01 \x01(\v2\x1c.abastecimento.AbastecimentoR\rabastecimento\"*\n" +
+	"\x18SoldToCalibrationRequest\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\"_\n" +
+	"\x19SoldToCalibrationResponse\x12B\n" +
 	"\rabastecimento\x18\x01 \x01(\v2\x1c.abastecimento.AbastecimentoR\rabastecimento\"\xa2\x01\n" +
 	"\x14ResumoPorBicoRequest\x12F\n" +
 	"\x11data_hora_inicial\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\x0fdataHoraInicial\x12B\n" +
@@ -1478,13 +1570,14 @@ const file_apps_posto_abastecimento_abastecimento_proto_rawDesc = "" +
 	"\x10TIPO_UNSPECIFIED\x10\x00\x12\x0f\n" +
 	"\vTIPO_NORMAL\x10\x01\x12\x11\n" +
 	"\rTIPO_AFERICAO\x10\x02\x12\x10\n" +
-	"\fTIPO_OFFLINE\x10\x032\xa2\x06\n" +
+	"\fTIPO_OFFLINE\x10\x032\xc7\a\n" +
 	"\x14AbastecimentoService\x12~\n" +
 	"\x03Get\x12&.abastecimento.GetAbastecimentoRequest\x1a'.abastecimento.GetAbastecimentoResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/posto/abastecimentos/{id}\x12\x84\x01\n" +
 	"\x04List\x12'.abastecimento.ListAbastecimentoRequest\x1a(.abastecimento.ListAbastecimentoResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/posto/abastecimentos/list\x12r\n" +
 	"\x06Recebe\x12\x1c.abastecimento.RecebeRequest\x1a\x1d.abastecimento.RecebeResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/posto/abastecimentos/recebe\x12{\n" +
 	"\aReserva\x12\x1d.abastecimento.ReservaRequest\x1a\x1e.abastecimento.ReservaResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/posto/abastecimentos/{id}/reserva\x12\x7f\n" +
-	"\bAfericao\x12\x1e.abastecimento.AfericaoRequest\x1a\x1f.abastecimento.AfericaoResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/posto/abastecimentos/{id}/afericao\x12\x90\x01\n" +
+	"\bAfericao\x12\x1e.abastecimento.AfericaoRequest\x1a\x1f.abastecimento.AfericaoResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/posto/abastecimentos/{id}/afericao\x12\xa2\x01\n" +
+	"\x11SoldToCalibration\x12'.abastecimento.SoldToCalibrationRequest\x1a(.abastecimento.SoldToCalibrationResponse\":\x82\xd3\xe4\x93\x024:\x01*\"//api/posto/abastecimentos/{id}/afericao-vendido\x12\x90\x01\n" +
 	"\rResumoPorBico\x12#.abastecimento.ResumoPorBicoRequest\x1a$.abastecimento.ResumoPorBicoResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/posto/abastecimentos/resumo-por-bicoB\xb8\x01\n" +
 	"\x11com.abastecimentoB\x12AbastecimentoProtoP\x01Z;github.com/linksoft-dev/sdks/go/pb/apps/posto/abastecimento\xa2\x02\x03AXX\xaa\x02\rAbastecimento\xca\x02\rAbastecimento\xe2\x02\x19Abastecimento\\GPBMetadata\xea\x02\rAbastecimentob\x06proto3"
 
@@ -1501,7 +1594,7 @@ func file_apps_posto_abastecimento_abastecimento_proto_rawDescGZIP() []byte {
 }
 
 var file_apps_posto_abastecimento_abastecimento_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_apps_posto_abastecimento_abastecimento_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_apps_posto_abastecimento_abastecimento_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_apps_posto_abastecimento_abastecimento_proto_goTypes = []any{
 	(Situacao)(0),                     // 0: abastecimento.Situacao
 	(Tipo)(0),                         // 1: abastecimento.Tipo
@@ -1517,51 +1610,56 @@ var file_apps_posto_abastecimento_abastecimento_proto_goTypes = []any{
 	(*ReservaResponse)(nil),           // 11: abastecimento.ReservaResponse
 	(*AfericaoRequest)(nil),           // 12: abastecimento.AfericaoRequest
 	(*AfericaoResponse)(nil),          // 13: abastecimento.AfericaoResponse
-	(*ResumoPorBicoRequest)(nil),      // 14: abastecimento.ResumoPorBicoRequest
-	(*Salto)(nil),                     // 15: abastecimento.Salto
-	(*ResumoBico)(nil),                // 16: abastecimento.ResumoBico
-	(*ResumoPorBicoResponse)(nil),     // 17: abastecimento.ResumoPorBicoResponse
-	(*timestamppb.Timestamp)(nil),     // 18: google.protobuf.Timestamp
-	(*metadata.BasicFields)(nil),      // 19: metadata.BasicFields
-	(*filter.Filter)(nil),             // 20: Filter
+	(*SoldToCalibrationRequest)(nil),  // 14: abastecimento.SoldToCalibrationRequest
+	(*SoldToCalibrationResponse)(nil), // 15: abastecimento.SoldToCalibrationResponse
+	(*ResumoPorBicoRequest)(nil),      // 16: abastecimento.ResumoPorBicoRequest
+	(*Salto)(nil),                     // 17: abastecimento.Salto
+	(*ResumoBico)(nil),                // 18: abastecimento.ResumoBico
+	(*ResumoPorBicoResponse)(nil),     // 19: abastecimento.ResumoPorBicoResponse
+	(*timestamppb.Timestamp)(nil),     // 20: google.protobuf.Timestamp
+	(*metadata.BasicFields)(nil),      // 21: metadata.BasicFields
+	(*filter.Filter)(nil),             // 22: Filter
 }
 var file_apps_posto_abastecimento_abastecimento_proto_depIdxs = []int32{
-	18, // 0: abastecimento.Abastecimento.created_at:type_name -> google.protobuf.Timestamp
-	18, // 1: abastecimento.Abastecimento.updated_at:type_name -> google.protobuf.Timestamp
-	19, // 2: abastecimento.Abastecimento.fields:type_name -> metadata.BasicFields
-	18, // 3: abastecimento.Abastecimento.data_hora:type_name -> google.protobuf.Timestamp
+	20, // 0: abastecimento.Abastecimento.created_at:type_name -> google.protobuf.Timestamp
+	20, // 1: abastecimento.Abastecimento.updated_at:type_name -> google.protobuf.Timestamp
+	21, // 2: abastecimento.Abastecimento.fields:type_name -> metadata.BasicFields
+	20, // 3: abastecimento.Abastecimento.data_hora:type_name -> google.protobuf.Timestamp
 	0,  // 4: abastecimento.Abastecimento.situacao:type_name -> abastecimento.Situacao
 	1,  // 5: abastecimento.Abastecimento.tipo:type_name -> abastecimento.Tipo
-	18, // 6: abastecimento.Abastecimento.reserva_em:type_name -> google.protobuf.Timestamp
+	20, // 6: abastecimento.Abastecimento.reserva_em:type_name -> google.protobuf.Timestamp
 	2,  // 7: abastecimento.GetAbastecimentoResponse.abastecimento:type_name -> abastecimento.Abastecimento
-	20, // 8: abastecimento.ListAbastecimentoRequest.filter:type_name -> Filter
+	22, // 8: abastecimento.ListAbastecimentoRequest.filter:type_name -> Filter
 	2,  // 9: abastecimento.ListAbastecimentoResponse.abastecimento_list:type_name -> abastecimento.Abastecimento
 	2,  // 10: abastecimento.RecebeRequest.abastecimentos:type_name -> abastecimento.Abastecimento
 	8,  // 11: abastecimento.RecebeResponse.recusas:type_name -> abastecimento.Recusa
 	2,  // 12: abastecimento.ReservaResponse.abastecimento:type_name -> abastecimento.Abastecimento
 	2,  // 13: abastecimento.AfericaoResponse.abastecimento:type_name -> abastecimento.Abastecimento
-	18, // 14: abastecimento.ResumoPorBicoRequest.data_hora_inicial:type_name -> google.protobuf.Timestamp
-	18, // 15: abastecimento.ResumoPorBicoRequest.data_hora_final:type_name -> google.protobuf.Timestamp
-	18, // 16: abastecimento.Salto.data_hora:type_name -> google.protobuf.Timestamp
-	15, // 17: abastecimento.ResumoBico.saltos:type_name -> abastecimento.Salto
-	16, // 18: abastecimento.ResumoPorBicoResponse.bicos:type_name -> abastecimento.ResumoBico
-	3,  // 19: abastecimento.AbastecimentoService.Get:input_type -> abastecimento.GetAbastecimentoRequest
-	5,  // 20: abastecimento.AbastecimentoService.List:input_type -> abastecimento.ListAbastecimentoRequest
-	7,  // 21: abastecimento.AbastecimentoService.Recebe:input_type -> abastecimento.RecebeRequest
-	10, // 22: abastecimento.AbastecimentoService.Reserva:input_type -> abastecimento.ReservaRequest
-	12, // 23: abastecimento.AbastecimentoService.Afericao:input_type -> abastecimento.AfericaoRequest
-	14, // 24: abastecimento.AbastecimentoService.ResumoPorBico:input_type -> abastecimento.ResumoPorBicoRequest
-	4,  // 25: abastecimento.AbastecimentoService.Get:output_type -> abastecimento.GetAbastecimentoResponse
-	6,  // 26: abastecimento.AbastecimentoService.List:output_type -> abastecimento.ListAbastecimentoResponse
-	9,  // 27: abastecimento.AbastecimentoService.Recebe:output_type -> abastecimento.RecebeResponse
-	11, // 28: abastecimento.AbastecimentoService.Reserva:output_type -> abastecimento.ReservaResponse
-	13, // 29: abastecimento.AbastecimentoService.Afericao:output_type -> abastecimento.AfericaoResponse
-	17, // 30: abastecimento.AbastecimentoService.ResumoPorBico:output_type -> abastecimento.ResumoPorBicoResponse
-	25, // [25:31] is the sub-list for method output_type
-	19, // [19:25] is the sub-list for method input_type
-	19, // [19:19] is the sub-list for extension type_name
-	19, // [19:19] is the sub-list for extension extendee
-	0,  // [0:19] is the sub-list for field type_name
+	2,  // 14: abastecimento.SoldToCalibrationResponse.abastecimento:type_name -> abastecimento.Abastecimento
+	20, // 15: abastecimento.ResumoPorBicoRequest.data_hora_inicial:type_name -> google.protobuf.Timestamp
+	20, // 16: abastecimento.ResumoPorBicoRequest.data_hora_final:type_name -> google.protobuf.Timestamp
+	20, // 17: abastecimento.Salto.data_hora:type_name -> google.protobuf.Timestamp
+	17, // 18: abastecimento.ResumoBico.saltos:type_name -> abastecimento.Salto
+	18, // 19: abastecimento.ResumoPorBicoResponse.bicos:type_name -> abastecimento.ResumoBico
+	3,  // 20: abastecimento.AbastecimentoService.Get:input_type -> abastecimento.GetAbastecimentoRequest
+	5,  // 21: abastecimento.AbastecimentoService.List:input_type -> abastecimento.ListAbastecimentoRequest
+	7,  // 22: abastecimento.AbastecimentoService.Recebe:input_type -> abastecimento.RecebeRequest
+	10, // 23: abastecimento.AbastecimentoService.Reserva:input_type -> abastecimento.ReservaRequest
+	12, // 24: abastecimento.AbastecimentoService.Afericao:input_type -> abastecimento.AfericaoRequest
+	14, // 25: abastecimento.AbastecimentoService.SoldToCalibration:input_type -> abastecimento.SoldToCalibrationRequest
+	16, // 26: abastecimento.AbastecimentoService.ResumoPorBico:input_type -> abastecimento.ResumoPorBicoRequest
+	4,  // 27: abastecimento.AbastecimentoService.Get:output_type -> abastecimento.GetAbastecimentoResponse
+	6,  // 28: abastecimento.AbastecimentoService.List:output_type -> abastecimento.ListAbastecimentoResponse
+	9,  // 29: abastecimento.AbastecimentoService.Recebe:output_type -> abastecimento.RecebeResponse
+	11, // 30: abastecimento.AbastecimentoService.Reserva:output_type -> abastecimento.ReservaResponse
+	13, // 31: abastecimento.AbastecimentoService.Afericao:output_type -> abastecimento.AfericaoResponse
+	15, // 32: abastecimento.AbastecimentoService.SoldToCalibration:output_type -> abastecimento.SoldToCalibrationResponse
+	19, // 33: abastecimento.AbastecimentoService.ResumoPorBico:output_type -> abastecimento.ResumoPorBicoResponse
+	27, // [27:34] is the sub-list for method output_type
+	20, // [20:27] is the sub-list for method input_type
+	20, // [20:20] is the sub-list for extension type_name
+	20, // [20:20] is the sub-list for extension extendee
+	0,  // [0:20] is the sub-list for field type_name
 }
 
 func init() { file_apps_posto_abastecimento_abastecimento_proto_init() }
@@ -1575,7 +1673,7 @@ func file_apps_posto_abastecimento_abastecimento_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_apps_posto_abastecimento_abastecimento_proto_rawDesc), len(file_apps_posto_abastecimento_abastecimento_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   16,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

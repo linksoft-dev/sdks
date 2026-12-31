@@ -19,12 +19,13 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AbastecimentoService_Get_FullMethodName           = "/abastecimento.AbastecimentoService/Get"
-	AbastecimentoService_List_FullMethodName          = "/abastecimento.AbastecimentoService/List"
-	AbastecimentoService_Recebe_FullMethodName        = "/abastecimento.AbastecimentoService/Recebe"
-	AbastecimentoService_Reserva_FullMethodName       = "/abastecimento.AbastecimentoService/Reserva"
-	AbastecimentoService_Afericao_FullMethodName      = "/abastecimento.AbastecimentoService/Afericao"
-	AbastecimentoService_ResumoPorBico_FullMethodName = "/abastecimento.AbastecimentoService/ResumoPorBico"
+	AbastecimentoService_Get_FullMethodName               = "/abastecimento.AbastecimentoService/Get"
+	AbastecimentoService_List_FullMethodName              = "/abastecimento.AbastecimentoService/List"
+	AbastecimentoService_Recebe_FullMethodName            = "/abastecimento.AbastecimentoService/Recebe"
+	AbastecimentoService_Reserva_FullMethodName           = "/abastecimento.AbastecimentoService/Reserva"
+	AbastecimentoService_Afericao_FullMethodName          = "/abastecimento.AbastecimentoService/Afericao"
+	AbastecimentoService_SoldToCalibration_FullMethodName = "/abastecimento.AbastecimentoService/SoldToCalibration"
+	AbastecimentoService_ResumoPorBico_FullMethodName     = "/abastecimento.AbastecimentoService/ResumoPorBico"
 )
 
 // AbastecimentoServiceClient is the client API for AbastecimentoService service.
@@ -43,6 +44,9 @@ type AbastecimentoServiceClient interface {
 	Reserva(ctx context.Context, in *ReservaRequest, opts ...grpc.CallOption) (*ReservaResponse, error)
 	// Registra o abastecimento como aferição de bico: o combustível voltou ao tanque, não há venda.
 	Afericao(ctx context.Context, in *AfericaoRequest, opts ...grpc.CallOption) (*AfericaoResponse, error)
+	// Registra como aferição de bico um abastecimento já vendido, como o que o fechamento de caixa
+	// transformou em venda: ele sai da venda, o estoque volta e o caixa do período é acertado.
+	SoldToCalibration(ctx context.Context, in *SoldToCalibrationRequest, opts ...grpc.CallOption) (*SoldToCalibrationResponse, error)
 	// Quadro por bico do período: encerrantes, litros vendidos, aferições e diferenças.
 	ResumoPorBico(ctx context.Context, in *ResumoPorBicoRequest, opts ...grpc.CallOption) (*ResumoPorBicoResponse, error)
 }
@@ -105,6 +109,16 @@ func (c *abastecimentoServiceClient) Afericao(ctx context.Context, in *AfericaoR
 	return out, nil
 }
 
+func (c *abastecimentoServiceClient) SoldToCalibration(ctx context.Context, in *SoldToCalibrationRequest, opts ...grpc.CallOption) (*SoldToCalibrationResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(SoldToCalibrationResponse)
+	err := c.cc.Invoke(ctx, AbastecimentoService_SoldToCalibration_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *abastecimentoServiceClient) ResumoPorBico(ctx context.Context, in *ResumoPorBicoRequest, opts ...grpc.CallOption) (*ResumoPorBicoResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ResumoPorBicoResponse)
@@ -131,6 +145,9 @@ type AbastecimentoServiceServer interface {
 	Reserva(context.Context, *ReservaRequest) (*ReservaResponse, error)
 	// Registra o abastecimento como aferição de bico: o combustível voltou ao tanque, não há venda.
 	Afericao(context.Context, *AfericaoRequest) (*AfericaoResponse, error)
+	// Registra como aferição de bico um abastecimento já vendido, como o que o fechamento de caixa
+	// transformou em venda: ele sai da venda, o estoque volta e o caixa do período é acertado.
+	SoldToCalibration(context.Context, *SoldToCalibrationRequest) (*SoldToCalibrationResponse, error)
 	// Quadro por bico do período: encerrantes, litros vendidos, aferições e diferenças.
 	ResumoPorBico(context.Context, *ResumoPorBicoRequest) (*ResumoPorBicoResponse, error)
 	mustEmbedUnimplementedAbastecimentoServiceServer()
@@ -157,6 +174,9 @@ func (UnimplementedAbastecimentoServiceServer) Reserva(context.Context, *Reserva
 }
 func (UnimplementedAbastecimentoServiceServer) Afericao(context.Context, *AfericaoRequest) (*AfericaoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Afericao not implemented")
+}
+func (UnimplementedAbastecimentoServiceServer) SoldToCalibration(context.Context, *SoldToCalibrationRequest) (*SoldToCalibrationResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method SoldToCalibration not implemented")
 }
 func (UnimplementedAbastecimentoServiceServer) ResumoPorBico(context.Context, *ResumoPorBicoRequest) (*ResumoPorBicoResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResumoPorBico not implemented")
@@ -272,6 +292,24 @@ func _AbastecimentoService_Afericao_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _AbastecimentoService_SoldToCalibration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SoldToCalibrationRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AbastecimentoServiceServer).SoldToCalibration(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AbastecimentoService_SoldToCalibration_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AbastecimentoServiceServer).SoldToCalibration(ctx, req.(*SoldToCalibrationRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _AbastecimentoService_ResumoPorBico_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ResumoPorBicoRequest)
 	if err := dec(in); err != nil {
@@ -316,6 +354,10 @@ var AbastecimentoService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "Afericao",
 			Handler:    _AbastecimentoService_Afericao_Handler,
+		},
+		{
+			MethodName: "SoldToCalibration",
+			Handler:    _AbastecimentoService_SoldToCalibration_Handler,
 		},
 		{
 			MethodName: "ResumoPorBico",

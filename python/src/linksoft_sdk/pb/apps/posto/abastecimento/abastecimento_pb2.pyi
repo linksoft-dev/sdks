@@ -195,6 +195,18 @@ class AfericaoResponse(_message.Message):
     abastecimento: Abastecimento
     def __init__(self, abastecimento: _Optional[_Union[Abastecimento, _Mapping]] = ...) -> None: ...
 
+class SoldToCalibrationRequest(_message.Message):
+    __slots__ = ("id",)
+    ID_FIELD_NUMBER: _ClassVar[int]
+    id: str
+    def __init__(self, id: _Optional[str] = ...) -> None: ...
+
+class SoldToCalibrationResponse(_message.Message):
+    __slots__ = ("abastecimento",)
+    ABASTECIMENTO_FIELD_NUMBER: _ClassVar[int]
+    abastecimento: Abastecimento
+    def __init__(self, abastecimento: _Optional[_Union[Abastecimento, _Mapping]] = ...) -> None: ...
+
 class ResumoPorBicoRequest(_message.Message):
     __slots__ = ("data_hora_inicial", "data_hora_final")
     DATA_HORA_INICIAL_FIELD_NUMBER: _ClassVar[int]

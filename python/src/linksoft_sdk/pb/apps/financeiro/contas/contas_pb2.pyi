@@ -397,7 +397,7 @@ class Taxa(_message.Message):
     def __init__(self, id: _Optional[str] = ..., pessoa_id: _Optional[str] = ..., pessoa_nome: _Optional[str] = ..., pessoa_cpf_cnpj: _Optional[str] = ..., percentual: _Optional[float] = ..., valor: _Optional[float] = ...) -> None: ...
 
 class Pagamento(_message.Message):
-    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "data_hora", "forma_pagamento_id", "forma_pagamento_nome", "tipo_pagamento", "caixa_id", "caixa_nome", "valor", "identificacao_transacao", "comprovante", "carta_credito_id", "anticipation_fee_percent", "anticipation_fee_amount")
+    __slots__ = ("created_at", "updated_at", "user_id", "user_name", "id", "data_hora", "forma_pagamento_id", "forma_pagamento_nome", "tipo_pagamento", "caixa_id", "caixa_nome", "valor", "identificacao_transacao", "comprovante", "carta_credito_id", "anticipation_fee_percent", "anticipation_fee_amount", "operator_id", "operator_name")
     CREATED_AT_FIELD_NUMBER: _ClassVar[int]
     UPDATED_AT_FIELD_NUMBER: _ClassVar[int]
     USER_ID_FIELD_NUMBER: _ClassVar[int]
@@ -415,6 +415,8 @@ class Pagamento(_message.Message):
     CARTA_CREDITO_ID_FIELD_NUMBER: _ClassVar[int]
     ANTICIPATION_FEE_PERCENT_FIELD_NUMBER: _ClassVar[int]
     ANTICIPATION_FEE_AMOUNT_FIELD_NUMBER: _ClassVar[int]
+    OPERATOR_ID_FIELD_NUMBER: _ClassVar[int]
+    OPERATOR_NAME_FIELD_NUMBER: _ClassVar[int]
     created_at: _timestamp_pb2.Timestamp
     updated_at: _timestamp_pb2.Timestamp
     user_id: str
@@ -432,7 +434,9 @@ class Pagamento(_message.Message):
     carta_credito_id: str
     anticipation_fee_percent: float
     anticipation_fee_amount: float
-    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., data_hora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., forma_pagamento_id: _Optional[str] = ..., forma_pagamento_nome: _Optional[str] = ..., tipo_pagamento: _Optional[str] = ..., caixa_id: _Optional[str] = ..., caixa_nome: _Optional[str] = ..., valor: _Optional[float] = ..., identificacao_transacao: _Optional[str] = ..., comprovante: _Optional[_Union[Comprovante, _Mapping]] = ..., carta_credito_id: _Optional[str] = ..., anticipation_fee_percent: _Optional[float] = ..., anticipation_fee_amount: _Optional[float] = ...) -> None: ...
+    operator_id: str
+    operator_name: str
+    def __init__(self, created_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., updated_at: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., user_id: _Optional[str] = ..., user_name: _Optional[str] = ..., id: _Optional[str] = ..., data_hora: _Optional[_Union[datetime.datetime, _timestamp_pb2.Timestamp, _Mapping]] = ..., forma_pagamento_id: _Optional[str] = ..., forma_pagamento_nome: _Optional[str] = ..., tipo_pagamento: _Optional[str] = ..., caixa_id: _Optional[str] = ..., caixa_nome: _Optional[str] = ..., valor: _Optional[float] = ..., identificacao_transacao: _Optional[str] = ..., comprovante: _Optional[_Union[Comprovante, _Mapping]] = ..., carta_credito_id: _Optional[str] = ..., anticipation_fee_percent: _Optional[float] = ..., anticipation_fee_amount: _Optional[float] = ..., operator_id: _Optional[str] = ..., operator_name: _Optional[str] = ...) -> None: ...
 
 class Comprovante(_message.Message):
     __slots__ = ("base64", "url_download", "link_externo", "nome_arquivo", "extensao_arquivo")
